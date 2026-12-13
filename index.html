@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b5d63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ไดอารี่หุ้น">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>ไดอารี่เทรดหุ้น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Noto+Serif+Thai:wght@600;700&family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7eeee);--soft:light-dark(#5b646b,#9fb0b3);
+--teal:light-dark(#0b5d63,#0f4a4f);--tealink:#ffffff;--accent:light-dark(#0b5d63,#5cc3ca);
+--rule:light-dark(#dfe3e6,#24343a);--card:light-dark(#f4f7f7,#132024);
+--up:light-dark(#0e7a3c,#44d483);--dn:light-dark(#c4232b,#ff6e6e);
+--upbg:light-dark(#e6f4ec,#123224);--dnbg:light-dark(#fbe9ea,#3a1719);
+--serif:"Libre Caslon Text","Noto Serif Thai",Georgia,serif;--sans:Inter,"Noto Sans Thai",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.up{color:var(--up)}.dn{color:var(--dn)}.flat{color:var(--soft)}
+.band{background:var(--teal);color:var(--tealink);padding:22px 0 20px}
+h1{font:700 32px/1.05 var(--serif);margin:0}
+.sub{margin:6px 0 0;font-size:14px;opacity:.85}
+.big{margin:20px 0 4px;display:flex;flex-direction:column}
+.big .lbl{font-size:14px;opacity:.85}
+.big strong{font:700 clamp(36px,10vw,52px)/1.05 var(--sans);letter-spacing:-.01em}
+.pill{display:inline-flex;font-weight:700;font-size:14px;width:max-content;margin-top:8px}.pill>span{display:inline-flex;align-items:center;gap:2px;padding:2px 10px 2px 6px!important;border-radius:99px!important}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:16px;background:rgba(255,255,255,.22);border-radius:14px;overflow:hidden}
+.kpis div{background:var(--teal);padding:10px 12px}
+.kpis span{display:block;font-size:13px;opacity:.82}
+.kpis b{font-size:18px;display:block}
+.kpis em{font-style:normal;font-size:13px;font-weight:600}
+.band .up,.band .dn{padding:0 6px;border-radius:6px;background:#fff}
+.band .up{color:#0e7a3c}.band .dn{color:#c4232b}
+.big small{font-size:.45em;font-weight:600;margin-inline-start:6px}.cur{font-size:13px;font-weight:600;opacity:.85;margin:22px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}.cur:first-child{margin-top:0;padding-top:0;border:0}
+.note{font-size:13px;opacity:.85;margin:10px 0 0}
+.tabs{display:flex;gap:8px;padding-top:14px;padding-bottom:6px;position:sticky;top:0;background:var(--bg);z-index:3}
+.tabs button{flex:1;min-height:46px;border:1px solid var(--rule);background:var(--card);border-radius:12px;font-weight:600;display:flex;gap:8px;align-items:center;justify-content:center;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding-bottom:110px}
+h2{font:700 20px/1.2 var(--serif);margin:22px 0 10px}
+.card{border:1px solid var(--rule);background:var(--card);border-radius:16px;padding:14px;margin:10px 0}
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sym{font:700 22px/1.1 var(--sans);background:none;border:0;padding:0;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;text-align:start}
+.sym svg{width:18px;height:18px;opacity:.6}
+.plv{text-align:end;font-weight:700;font-size:18px;line-height:1.2}
+.plv small{display:block;font-size:13px;font-weight:600}
+.meta{color:var(--soft);font-size:14px;margin:4px 0 0}
+.meta b{color:var(--ink);font-weight:600}
+.pxrow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.pxrow label{font-size:14px;color:var(--soft)}
+input,textarea,select{font-size:16px;border:1px solid var(--rule);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:72px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.px{width:9em}
+.bar{position:relative;height:10px;border-radius:99px;background:var(--rule);margin-top:12px}
+.bar i{position:absolute;top:-4px;width:3px;height:18px;border-radius:2px}
+.bar .a{background:var(--soft)}.bar .c{background:var(--accent)}
+.barl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
+.empty{text-align:center;padding:24px 12px;color:var(--soft)}
+.steps{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none;text-align:start}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;color:var(--ink)}
+.steps b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:14px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 9em 44px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}.crow:first-child{border-top:0;padding-top:0}.crow label{display:grid;line-height:1.3}.crow label span{font-size:13px;color:var(--soft)}.crow .px{width:100%;text-align:end}.crow.tot{grid-template-columns:1fr auto;font-size:17px}.crow .x svg{width:20px;height:20px}
+.chips{display:flex;gap:8px;padding:4px 0 8px}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--rule);background:var(--card);font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tr{border-top:1px solid var(--rule);padding:12px 0}
+.tr:first-child{border-top:0}
+.trh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}
+.tag.buy{background:var(--upbg);color:var(--up)}.tag.sell{background:var(--dnbg);color:var(--dn)}
+.date{color:var(--soft);font-size:14px}
+.tr p{margin:4px 0 0;font-size:15px}
+.tr .why{color:var(--soft);font-size:14px}
+.tr .rev{background:var(--bg);border-left:3px solid var(--accent);padding:6px 10px;border-radius:0 8px 8px 0;margin-top:6px;font-size:14px}
+.err{color:var(--dn);font-weight:600;font-size:14px}
+.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--rule);background:var(--bg);display:inline-flex;align-items:center;gap:6px;font-weight:600;cursor:pointer}
+.btn svg{width:18px;height:18px}
+#ofc{display:block;width:100%;height:auto;margin:10px 0 12px;border-radius:14px}
+#ofc text{font-family:"Noto Sans Thai",Inter,sans-serif}
+.ofh{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
+.ofb{display:flex;gap:10px}
+.stf.walk .lgA{animation:ofLeg .34s ease-in-out infinite alternate}
+.stf.walk .lgB{animation:ofLeg .34s ease-in-out -.34s infinite alternate}
+.stf.walk .bod{animation:ofBob .34s ease-in-out infinite alternate}
+@keyframes ofLeg{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
+@keyframes ofBob{from{transform:translateY(0)}to{transform:translateY(-1px)}}
+@media(prefers-reduced-motion:reduce){.stf.walk .lgA,.stf.walk .lgB,.stf.walk .bod{animation:none}}
+.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.del{color:var(--dn)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;min-height:56px;padding:0 20px 0 16px;border-radius:99px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+.fab svg{width:24px;height:24px}
+dialog{border:0;padding:0;width:min(640px,100%);max-height:92vh;border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,15,18,.55)}
+@media(max-width:600px){dialog{margin:auto 0 0;max-width:100%;border-radius:20px 20px 0 0;max-height:92dvh}}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg);z-index:2}
+.dh h3{margin:0;font:700 20px/1.2 var(--serif)}
+.x{width:44px;height:44px;border-radius:12px;border:0;background:var(--card);display:grid;place-items:center;cursor:pointer}
+.db{padding:14px 16px 20px}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.f label span{font-weight:400;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;cursor:pointer;font-size:16px}
+.seg input:checked+label.b{background:var(--up);color:#fff}
+.seg input:checked+label.s{background:var(--dn);color:#fff}
+.seg input:checked+label:not(.b):not(.s){background:var(--ink);color:var(--bg)}
+.chk{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;min-height:44px;font-weight:600}.chk[hidden]{display:none!important}.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--teal)}
+.tag.open{background:var(--card);color:var(--accent);border:1px solid var(--rule)}
+.seg input:focus-visible+label{outline:3px solid var(--accent);outline-offset:-3px}
+.prev{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:15px}
+.prev:empty{display:none}
+.fbtn{display:flex;gap:10px;justify-content:flex-end;padding-top:4px}
+.fbtn .btn{flex:1;justify-content:center;min-height:50px}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sum div{background:var(--card);border-radius:12px;padding:10px 12px}
+.sum span{display:block;font-size:13px;color:var(--soft)}
+.sum b{font-size:17px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:20;max-width:calc(100% - 32px);font-size:15px}
+#toast[hidden]{display:none}
+#toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;min-height:40px;cursor:pointer}
+.sample{font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.card,.tabs button{transition:background .15s}}
+.bar .t{background:var(--up)}.bar .s{background:var(--dn)}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.plan>div{border:1px solid var(--rule);border-radius:12px;padding:8px 10px;background:var(--bg);line-height:1.35}
+.plan span{display:block;font-size:13px;color:var(--soft)}.plan b{font-size:16px}.plan em{display:block;font-style:normal;font-size:13px;color:var(--soft)}
+.plan .tg b{color:var(--up)}.plan .sl b{color:var(--dn)}
+.plan .act{grid-column:1/-1;border:0;padding:0;background:none}
+.alert{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:8px 10px;border-radius:12px;font-size:14px;font-weight:600;line-height:1.4}
+.alert svg{width:18px;height:18px;margin-top:1px}
+.alert.hi{background:var(--upbg);color:var(--up)}.alert.lo{background:var(--dnbg);color:var(--dn)}
+.upd{font-size:13px;color:var(--soft)}.upd.old{color:var(--dn);font-weight:600}
+.mon{border-top:1px solid var(--rule);padding:12px 0 4px}.mon:first-of-type{border-top:0;padding-top:4px}
+.mon h3{font:700 18px/1.3 var(--serif);margin:0 0 8px}
+.mon .sum div{background:var(--bg)}
+.mon ul{margin:6px 0 0;padding-inline-start:20px}.mon li{margin:2px 0}
+.bk p{margin:0 0 12px}.bkb{display:flex;flex-wrap:wrap;gap:8px}.bkb .btn{flex:1 1 150px;justify-content:center}.bkb input{position:absolute;width:1px;height:1px;opacity:0}.bkb label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}.bkn{font-size:13px;opacity:.75;margin:10px 0 0!important}
+.bkl{margin:0 0 12px;padding:0;list-style:none}.bkl li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.mh{display:flex;align-items:center;gap:8px;font:700 20px/1.2 var(--serif);margin:4px 0 6px}
+.hero{display:grid;gap:6px}
+@media(min-width:640px){.hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:end;gap:24px}}
+.pc{margin-top:14px}.pch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;opacity:.9}
+.pch b{font-size:14px}.pch .g{color:#7DF0B0}.pch .r{color:#FFA39B}
+#pcs{display:block;width:100%;height:150px;touch-action:pan-y;overflow:visible}
+#pcs text{font:11px var(--sans);fill:rgba(255,255,255,.72)}
+.rng{display:flex;gap:6px;margin-top:4px}
+.rng button{min-height:40px;min-width:48px;padding:0 12px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.rng button[aria-pressed=true]{background:#fff;color:#0b5d63;border-color:#fff}
+.pcn{font-size:12.5px;opacity:.78;margin:6px 0 0}
+.flw{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);line-height:1.35}
+.flw small{display:block;color:var(--soft);font-size:13px}
+.flw .x svg{width:20px;height:20px}
+.acts.w{flex-wrap:wrap}
+.fxb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+.fxb .rng{margin:0}.fxr{display:flex;align-items:center;gap:6px;font-size:14px}
+.fxr input{width:6.5em;min-height:40px;padding:6px 10px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff;text-align:end}
+.fxn{flex-basis:100%;font-size:12.5px;opacity:.78;margin:0}
+.al{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:420px){.al{grid-template-columns:120px minmax(0,1fr);gap:12px}}
+.al svg{width:100%;height:auto;display:block}
+.al ul{list-style:none;margin:0;padding:0;font-size:14px}
+.al li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0}
+.al li i{width:12px;height:12px;border-radius:4px}.al li b{font-variant-numeric:tabular-nums}
+.al li small{display:block;color:var(--soft);font-size:12.5px}
+.seg input:checked+label.d{background:var(--teal);color:#fff}
+.seg3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="ic-hold" viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/><circle cx="16" cy="8" r="1.4"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="ic-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+<symbol id="ic-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="ic-upa" viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></symbol>
+<symbol id="ic-dna" viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></symbol>
+<symbol id="ic-go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="ic-office" viewBox="0 0 24 24"><path d="M3 21h18M5 21V6l7-3v18M12 9h7v12M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1"/></symbol>
+<symbol id="ic-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+<symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+<symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12h6"/></symbol>
+<symbol id="ic-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="ic-save" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></symbol>
+<symbol id="ic-load" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3-3 3 3"/></symbol>
+<symbol id="ic-in" viewBox="0 0 24 24"><path d="M12 3v11M7 9l5 5 5-5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="ic-out" viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="ic-div" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/></symbol>
+<symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+<symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol>
+</svg>
+
+<header class="band">
+  <div class="wrap">
+    <h1>ไดอารี่เทรดหุ้น</h1>
+    <p class="sub" id="status">กำลังโหลดข้อมูล…</p>
+    <div class="fxb" id="fxBar"></div>
+    <div id="sumWrap"><div class="big"><span class="lbl">กำไร/ขาดทุนรวม (ขายแล้ว + ยังไม่ขาย)</span><strong>0.00</strong></div></div>
+  </div>
+</header>
+
+<nav class="wrap tabs" aria-label="มุมมอง">
+  <button id="tb-hold" data-v="hold" aria-selected="true"><svg class="i"><use href="#ic-hold"/></svg>หุ้นที่ถือ</button>
+  <button id="tb-hist" data-v="hist" aria-selected="false"><svg class="i"><use href="#ic-book"/></svg>ประวัติไม้</button>
+  <button id="tb-office" data-v="office" aria-selected="false"><svg class="i"><use href="#ic-office"/></svg>ออฟฟิศ</button>
+</nav>
+
+<main class="wrap">
+  <section id="v-hold">
+    <div id="allocWrap"></div>
+    <div id="holdList"></div>
+    <div id="cashWrap"></div>
+    <div id="closedWrap"></div>
+  </section>
+  <section id="v-hist" hidden>
+    <div class="card" id="monWrap"></div>
+    <div class="chips scroll" id="filter"></div>
+    <div class="card" id="histList"></div>
+    <div class="card bk" id="bakWrap"></div>
+  </section>
+  <section id="v-office" hidden>
+    <div class="card ofc">
+      <h2 class="ofh"><svg class="i"><use href="#ic-office"/></svg>มินิออฟฟิศกระทิงกับหมี</h2>
+      <p class="meta">พนักงานเดินไปมาในออฟฟิศ แล้วพูดสรุปตัวเลขจริงจากไดอารี่นี้ ชุดเดียวกับแท็บหุ้นที่ถือ</p>
+      <svg id="ofc" viewBox="0 0 380 296" role="img" aria-labelledby="ofcT"><title id="ofcT">มินิออฟฟิศ ห้องเทรด ห้องวิเคราะห์ และห้องเงินสด</title><g><rect x="0" y="0" width="380" height="296" rx="14" fill="#141B26"/><polygon points="26.51,171.35 208.37,276.35 208.37,269 26.51,164" fill="#1B2433" /><polygon points="353.86,192.35 208.37,276.35 208.37,269 353.86,185" fill="#151C28" /><polygon points="172,80 353.86,185 208.37,269 26.51,164" fill="#2A3547" /><g transform="matrix(18.19,10.5,-18.19,10.5,172,80)"><rect width="5" height="4" fill="#2B3A50"/><path d="M0.42 0V4M0.84 0V4M1.26 0V4M1.68 0V4M2.1 0V4M2.52 0V4M2.94 0V4M3.36 0V4M3.78 0V4M4.2 0V4M4.62 0V4" stroke="#33445C" stroke-width="0.04" fill="none"/></g><g transform="matrix(18.19,10.5,-18.19,10.5,262.93,132.5)"><rect width="5" height="4" fill="#24344A"/><path d="M0.8 0V4M1.6 0V4M2.4 0V4M3.2 0V4M4 0V4M4.8 0V4M0 0.8H5M0 1.6H5M0 2.4H5M0 3.2H5" stroke="#2E405A" stroke-width="0.03" fill="none"/></g><g transform="matrix(18.19,10.5,-18.19,10.5,99.26,122)"><rect width="4" height="4" fill="#2E3442"/><path d="M0.8 0V4M1.6 0V4M2.4 0V4M3.2 0V4M0 0.8H4M0 1.6H4M0 2.4H4M0 3.2H4" stroke="#3A4252" stroke-width="0.03" fill="none"/></g><g transform="matrix(18.19,10.5,-18.19,10.5,172,164)"><rect width="6" height="4" fill="#2F3E55"/><path d="M0.42 0V4M0.84 0V4M1.26 0V4M1.68 0V4M2.1 0V4M2.52 0V4M2.94 0V4M3.36 0V4M3.78 0V4M4.2 0V4M4.62 0V4M5.04 0V4M5.46 0V4M5.88 0V4" stroke="#33445C" stroke-width="0.04" fill="none"/></g><polygon points="21.97,161.38 26.51,164 26.51,101 21.97,98.38" fill="#253145" /><polygon points="176.55,77.38 26.51,164 26.51,101 176.55,14.38" fill="#2C394F" /><polygon points="172,11.75 176.55,14.38 26.51,101 21.97,98.38" fill="#3A4860" /><polygon points="172,80 353.86,185 353.86,122 172,17" fill="#2E3B52" /><polygon points="358.41,182.38 353.86,185 353.86,122 358.41,119.38" fill="#222D40" /><polygon points="176.55,14.38 358.41,119.38 353.86,122 172,17" fill="#3A4860" /><g transform="matrix(18.19,10.5,0,21,181.09,31.7)"><rect x="0" y="0" width="3.9" height="1.55" rx=".08" fill="#11161E"/><rect x=".1" y=".1" width="3.7" height="1.35" fill="#05080C"/><g transform="translate(.15 .18)"><line x1="0.18" y1="0.53" x2="0.18" y2="0.73" stroke="#FF5A5F" stroke-width="0.03"/><rect x="0.1" y="0.61" width="0.16" height="0.05" fill="#FF5A5F"/><line x1="0.43" y1="0.57" x2="0.43" y2="0.82" stroke="#FF5A5F" stroke-width="0.03"/><rect x="0.35" y="0.65" width="0.16" height="0.09" fill="#FF5A5F"/><line x1="0.69" y1="0.48" x2="0.69" y2="0.82" stroke="#3DDC84" stroke-width="0.03"/><rect x="0.61" y="0.55" width="0.16" height="0.19" fill="#3DDC84"/><line x1="0.94" y1="0.48" x2="0.94" y2="0.66" stroke="#FF5A5F" stroke-width="0.03"/><rect x="0.86" y="0.55" width="0.16" height="0.04" fill="#FF5A5F"/><line x1="1.2" y1="0.42" x2="1.2" y2="0.66" stroke="#3DDC84" stroke-width="0.03"/><rect x="1.12" y="0.5" width="0.16" height="0.08" fill="#3DDC84"/><line x1="1.45" y1="0.42" x2="1.45" y2="0.65" stroke="#FF5A5F" stroke-width="0.03"/><rect x="1.37" y="0.5" width="0.16" height="0.08" fill="#FF5A5F"/><line x1="1.71" y1="0.3" x2="1.71" y2="0.65" stroke="#3DDC84" stroke-width="0.03"/><rect x="1.63" y="0.38" width="0.16" height="0.2" fill="#3DDC84"/><line x1="1.96" y1="0.3" x2="1.96" y2="0.46" stroke="#FF5A5F" stroke-width="0.03"/><rect x="1.88" y="0.38" width="0.16" height="0.04" fill="#FF5A5F"/><line x1="2.22" y1="0.31" x2="2.22" y2="0.49" stroke="#FF5A5F" stroke-width="0.03"/><rect x="2.14" y="0.39" width="0.16" height="0.04" fill="#FF5A5F"/></g><rect x="2.6" y=".25" width="1.05" height=".18" rx=".04" fill="#3DDC84" opacity=".9"/><rect x="2.6" y=".55" width=".8" height=".18" rx=".04" fill="#FF5A5F" opacity=".9"/><rect x="2.6" y=".85" width=".95" height=".18" rx=".04" fill="#3DDC84" opacity=".9"/><rect x="2.6" y="1.15" width=".6" height=".18" rx=".04" fill="#3DDC84" opacity=".9"/></g><g transform="matrix(18.19,10.5,0,21,273.84,87.35)"><rect x="0" y="0" width="3.6" height="1.45" rx=".05" fill="#0E1724" stroke="#4C6A8A" stroke-width=".05"/><polyline points=".25,1.15 .7,.85 1.1,.95 1.5,.55 1.9,.65 2.1,.3" fill="none" stroke="#3DDC84" stroke-width=".07" stroke-linejoin="round"/><circle cx="2.85" cy=".72" r=".42" fill="#3DDC84"/><path d="M2.85 .72 L2.85 .3 A.42 .42 0 0 1 3.25 .85 Z" fill="#FFD666"/><path d="M2.85 .72 L3.25 .85 A.42 .42 0 0 1 2.6 1.06 Z" fill="#FF5A5F"/></g><g transform="matrix(-18.19,10.5,0,21,90.16,72.65)"><rect x="0" y="0" width="2.4" height="2.45" rx=".1" fill="#66707F"/><circle cx="1.2" cy="1.22" r="1.02" fill="#AEB8C6" stroke="#66707F" stroke-width=".08"/><circle cx="1.2" cy="1.22" r=".62" fill="none" stroke="#66707F" stroke-width=".06"/><circle cx="1.2" cy="1.22" r=".16" fill="#D9A93A"/><path d="M1.2 .62 V1.82 M.6 1.22 H1.8 M.78 .8 L1.62 1.64 M1.62 .8 L.78 1.64" stroke="#66707F" stroke-width=".08" stroke-linecap="round"/></g><g transform="matrix(-18.19,10.5,0,21,42.88,118.85)"><rect x="0" y="0" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.42" y="0" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.84" y="0" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0" y="0.42" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.42" y="0.42" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.84" y="0.42" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0" y="0.84" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.42" y="0.84" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.84" y="0.84" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/></g><text x="215.65" y="30.65" text-anchor="middle" font-size="11" font-weight="700" fill="#E9EEF5" font-family="Noto Sans Thai,sans-serif">ห้องเทรด</text><text x="215.65" y="40.65" text-anchor="middle" font-size="7.5" fill="#93A3BA" font-family="Inter,sans-serif" letter-spacing=".5">TRADING</text><text x="306.58" y="83.15" text-anchor="middle" font-size="11" font-weight="700" fill="#E9EEF5" font-family="Noto Sans Thai,sans-serif">ห้องวิเคราะห์</text><text x="306.58" y="93.15" text-anchor="middle" font-size="7.5" fill="#93A3BA" font-family="Inter,sans-serif" letter-spacing=".5">ANALYSIS</text><text x="59.25" y="69.5" text-anchor="middle" font-size="11" font-weight="700" fill="#E9EEF5" font-family="Noto Sans Thai,sans-serif">ห้องเงินสด</text><text x="59.25" y="79.5" text-anchor="middle" font-size="7.5" fill="#93A3BA" font-family="Inter,sans-serif" letter-spacing=".5">CASH VAULT</text></g><g id="ofObj"><g data-b="0.6,0.9,1.7,0.75"><polygon points="152.9,103.63 183.82,121.47 183.82,109.92 152.9,92.08" fill="#34445C" /><polygon points="197.46,113.6 183.82,121.47 183.82,109.92 197.46,102.05" fill="#3E506A" /><polygon points="166.54,84.2 197.46,102.05 183.82,109.92 152.9,92.08" fill="#4B5D78" /><polygon points="167.27,87.98 178.55,94.49 178.55,85.67 167.27,79.16" fill="#0B0F15" /><polygon points="180,93.65 178.55,94.49 178.55,85.67 180,84.83" fill="#0E131A" /><polygon points="168.73,78.32 180,84.83 178.55,85.67 167.27,79.16" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,168,80.42)"><rect width=".54" height=".34" fill="#05080C"/><g transform="translate(.03 .03)"><line x1="0.07" y1="0.13" x2="0.07" y2="0.18" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.04" y="0.15" width="0.06" height="0.01" fill="#FF5A5F"/><line x1="0.16" y1="0.14" x2="0.16" y2="0.2" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.13" y="0.16" width="0.06" height="0.02" fill="#FF5A5F"/><line x1="0.26" y1="0.14" x2="0.26" y2="0.2" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.23" y="0.16" width="0.06" height="0.02" fill="#3DDC84"/><line x1="0.35" y1="0.14" x2="0.35" y2="0.2" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.32" y="0.16" width="0.06" height="0.02" fill="#FF5A5F"/><line x1="0.45" y1="0.13" x2="0.45" y2="0.2" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.42" y="0.15" width="0.06" height="0.03" fill="#3DDC84"/></g></g><polygon points="180.91,95.86 192.19,102.36 192.19,93.54 180.91,87.03" fill="#0B0F15" /><polygon points="193.64,101.52 192.19,102.36 192.19,93.54 193.64,92.7" fill="#0E131A" /><polygon points="182.37,86.19 193.64,92.7 192.19,93.54 180.91,87.03" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,181.64,88.3)"><rect width=".54" height=".34" fill="#05080C"/><polyline points=".05,.26 .15,.2 .25,.22 .35,.12 .47,.06" fill="none" stroke="#3DDC84" stroke-width=".03"/></g></g><g data-b="2.9,0.9,1.7,0.75"><polygon points="194.73,127.78 225.65,145.63 225.65,134.07 194.73,116.23" fill="#34445C" /><polygon points="239.29,137.75 225.65,145.63 225.65,134.07 239.29,126.2" fill="#3E506A" /><polygon points="208.37,108.35 239.29,126.2 225.65,134.07 194.73,116.23" fill="#4B5D78" /><polygon points="209.1,112.13 220.37,118.64 220.37,109.82 209.1,103.31" fill="#0B0F15" /><polygon points="221.83,117.8 220.37,118.64 220.37,109.82 221.83,108.98" fill="#0E131A" /><polygon points="210.55,102.47 221.83,108.98 220.37,109.82 209.1,103.31" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,209.83,104.57)"><rect width=".54" height=".34" fill="#05080C"/><g transform="translate(.03 .03)"><line x1="0.07" y1="0.13" x2="0.07" y2="0.22" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.04" y="0.15" width="0.06" height="0.04" fill="#FF5A5F"/><line x1="0.16" y1="0.15" x2="0.16" y2="0.22" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.13" y="0.17" width="0.06" height="0.02" fill="#3DDC84"/><line x1="0.26" y1="0.11" x2="0.26" y2="0.19" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.23" y="0.13" width="0.06" height="0.04" fill="#3DDC84"/><line x1="0.35" y1="0.11" x2="0.35" y2="0.19" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.32" y="0.13" width="0.06" height="0.04" fill="#FF5A5F"/><line x1="0.45" y1="0.15" x2="0.45" y2="0.22" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.42" y="0.17" width="0.06" height="0.03" fill="#FF5A5F"/></g></g><polygon points="222.74,120.01 234.01,126.52 234.01,117.69 222.74,111.19" fill="#0B0F15" /><polygon points="235.47,125.67 234.01,126.52 234.01,117.69 235.47,116.85" fill="#0E131A" /><polygon points="224.19,110.34 235.47,116.85 234.01,117.69 222.74,111.19" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,223.47,112.44)"><rect width=".54" height=".34" fill="#05080C"/><polyline points=".05,.26 .15,.2 .25,.22 .35,.12 .47,.06" fill="none" stroke="#3DDC84" stroke-width=".03"/></g></g><g data-b="1.1,2.05,0.55,0.5"><polygon points="145.63,118.32 155.63,124.1 155.63,115.7 145.63,109.92" fill="#12171F" /><polygon points="164.73,118.85 155.63,124.1 155.63,115.7 164.73,110.45" fill="#161C25" /><polygon points="154.72,104.67 164.73,110.45 155.63,115.7 145.63,109.92" fill="#1A212C" /></g><g data-b="3.4,2.05,0.55,0.5"><polygon points="187.46,142.47 197.46,148.25 197.46,139.85 187.46,134.07" fill="#12171F" /><polygon points="206.55,143 197.46,148.25 197.46,139.85 206.55,134.6" fill="#161C25" /><polygon points="196.55,128.82 206.55,134.6 197.46,139.85 187.46,134.07" fill="#1A212C" /></g><g data-b="4.93,0,0.14,2.5"><polygon points="216.19,158.01 218.74,159.49 218.74,137.44 216.19,135.96" fill="#36506A" /><polygon points="264.2,133.23 218.74,159.49 218.74,137.44 264.2,111.18" fill="#2C445C" /><polygon points="261.66,109.71 264.2,111.18 218.74,137.44 216.19,135.96" fill="#4A5A75" /></g><g data-b="4.93,3.5,0.14,0.5"><polygon points="188.91,173.76 191.46,175.24 191.46,153.19 188.91,151.71" fill="#36506A" /><polygon points="200.55,169.99 191.46,175.24 191.46,153.19 200.55,147.94" fill="#2C445C" /><polygon points="198.01,146.46 200.55,147.94 191.46,153.19 188.91,151.71" fill="#4A5A75" /></g><g data-b="6.3,1.5,1.9,1.1"><polygon points="239.29,173.45 273.84,193.4 273.84,182.9 239.29,162.95" fill="#34445C" /><polygon points="293.85,181.85 273.84,193.4 273.84,182.9 293.85,171.35" fill="#3E506A" /><polygon points="259.29,151.4 293.85,171.35 273.84,182.9 239.29,162.95" fill="#4B5D78" /><polygon points="254.38,158.44 262.57,163.16 262.57,162.53 254.38,157.81" fill="#DDD" /><polygon points="268.39,159.8 262.57,163.16 262.57,162.53 268.39,159.17" fill="#EEE" /><polygon points="260.2,154.44 268.39,159.17 262.57,162.53 254.38,157.81" fill="#FFFFFF" /><polygon points="267.29,169.88 276.39,175.13 276.39,174.5 267.29,169.25" fill="#DDD" /><polygon points="282.93,171.35 276.39,175.13 276.39,174.5 282.93,170.72" fill="#EEE" /><polygon points="273.84,165.47 282.93,170.72 276.39,174.5 267.29,169.25" fill="#FFFFFF" /></g><g data-b="9.2,0.4,0.42,0.42"><polygon points="324.4,185.21 332.04,189.62 332.04,181.22 324.4,176.81" fill="#323D50" /><polygon points="339.67,185.21 332.04,189.62 332.04,181.22 339.67,176.81" fill="#3B475C" /><polygon points="332.04,172.4 339.67,176.81 332.04,181.22 324.4,176.81" fill="#46536A" /><circle cx="332.04" cy="169.81" r="7" fill="#3F8F57"/><circle cx="327.04" cy="173.81" r="4.5" fill="#3F8F57"/><circle cx="337.04" cy="172.81" r="5" fill="#3F8F57"/></g><g data-b="4.3,0.3,0.34,0.34"><polygon points="238.63,131.83 244.74,135.36 244.74,128.64 238.63,125.11" fill="#323D50" /><polygon points="250.85,131.83 244.74,135.36 244.74,128.64 250.85,125.11" fill="#3B475C" /><polygon points="244.74,121.58 250.85,125.11 244.74,128.64 238.63,125.11" fill="#46536A" /><circle cx="244.74" cy="119.51" r="5.6" fill="#3F8F57"/><circle cx="240.74" cy="122.71" r="3.6" fill="#3F8F57"/><circle cx="248.74" cy="121.91" r="4" fill="#3F8F57"/></g><g data-b="0,3.93,1.3,0.14"><polygon points="97.98,122.73 121.62,136.38 121.62,114.33 97.98,100.69" fill="#36506A" /><polygon points="124.17,134.92 121.62,136.38 121.62,114.33 124.17,112.87" fill="#2C445C" /><polygon points="100.53,99.22 124.17,112.87 121.62,114.33 97.98,100.69" fill="#4A5A75" /></g><g data-b="2.4,3.93,1.6,0.14"><polygon points="141.63,147.94 170.73,164.74 170.73,142.69 141.63,125.89" fill="#36506A" /><polygon points="173.27,163.26 170.73,164.74 170.73,142.69 173.27,141.21" fill="#2C445C" /><polygon points="144.18,124.42 173.27,141.21 170.73,142.69 141.63,125.89" fill="#4A5A75" /></g><g data-b="1.1,6.9,1.15,0.28"><polygon points="61.43,166.94 71.43,172.72 71.43,169.35 61.43,163.58" fill="#D9A93A" /><polygon points="76.52,169.78 71.43,172.72 71.43,169.35 76.52,166.41" fill="#ECBC45" /><polygon points="66.52,160.64 76.52,166.41 71.43,169.35 61.43,163.58" fill="#FFD666" /><polygon points="72.34,173.24 82.34,179.01 82.34,175.65 72.34,169.88" fill="#D9A93A" /><polygon points="87.44,176.07 82.34,179.01 82.34,175.65 87.44,172.71" fill="#ECBC45" /><polygon points="77.43,166.94 87.44,172.71 82.34,175.65 72.34,169.88" fill="#FFD666" /><polygon points="66.88,166.73 76.89,172.5 76.89,169.15 66.88,163.37" fill="#D9A93A" /><polygon points="81.98,169.56 76.89,172.5 76.89,169.15 81.98,166.21" fill="#ECBC45" /><polygon points="71.98,160.43 81.98,166.21 76.89,169.15 66.88,163.37" fill="#FFD666" /></g><g data-b="2.3,6.9,1.1,0.32"><polygon points="82.52,179.96 91.62,185.21 91.62,182.27 82.52,177.02" fill="#3E9A5D" /><polygon points="97.44,181.85 91.62,185.21 91.62,182.27 97.44,178.91" fill="#4BB06E" /><polygon points="88.34,173.66 97.44,178.91 91.62,182.27 82.52,177.02" fill="#5FCB82" /><polygon points="82.52,177.02 91.62,182.27 91.62,179.33 82.52,174.08" fill="#3E9A5D" /><polygon points="97.44,178.91 91.62,182.27 91.62,179.33 97.44,175.97" fill="#4BB06E" /><polygon points="88.34,170.72 97.44,175.97 91.62,179.33 82.52,174.08" fill="#5FCB82" /><polygon points="93.44,186.26 102.53,191.51 102.53,188.57 93.44,183.32" fill="#3E9A5D" /><polygon points="108.35,188.15 102.53,191.51 102.53,188.57 108.35,185.21" fill="#4BB06E" /><polygon points="99.26,179.96 108.35,185.21 102.53,188.57 93.44,183.32" fill="#5FCB82" /></g><g data-b="3.93,4,0.14,0.9"><polygon points="154.36,172.72 156.91,174.19 156.91,152.13 154.36,150.66" fill="#36506A" /><polygon points="173.27,164.74 156.91,174.19 156.91,152.13 173.27,142.69" fill="#2C445C" /><polygon points="170.73,141.21 173.27,142.69 156.91,152.13 154.36,150.66" fill="#4A5A75" /></g><g data-b="3.93,5.9,0.14,2.1"><polygon points="97.98,205.26 100.53,206.74 100.53,184.69 97.98,183.21" fill="#36506A" /><polygon points="138.72,184.69 100.53,206.74 100.53,184.69 138.72,162.63" fill="#2C445C" /><polygon points="136.17,161.16 138.72,162.63 100.53,184.69 97.98,183.21" fill="#4A5A75" /></g><g data-b="9.3,7.3,0.46,0.46"><polygon points="199.97,259.15 208.37,264 208.37,254.76 199.97,249.91" fill="#323D50" /><polygon points="216.77,259.15 208.37,264 208.37,254.76 216.77,249.91" fill="#3B475C" /><polygon points="208.37,245.06 216.77,249.91 208.37,254.76 199.97,249.91" fill="#46536A" /><circle cx="208.37" cy="242.21" r="7.7" fill="#3F8F57"/><circle cx="202.87" cy="246.61" r="4.95" fill="#3F8F57"/><circle cx="213.87" cy="245.51" r="5.5" fill="#3F8F57"/></g><g data-b="4.6,7.4,0.38,0.38"><polygon points="114.2,209.97 121.08,213.94 121.08,206.38 114.2,202.41" fill="#323D50" /><polygon points="127.95,209.97 121.08,213.94 121.08,206.38 127.95,202.41" fill="#3B475C" /><polygon points="121.08,198.44 127.95,202.41 121.08,206.38 114.2,202.41" fill="#46536A" /><circle cx="121.08" cy="196.11" r="6.3" fill="#3F8F57"/><circle cx="116.58" cy="199.71" r="4.05" fill="#3F8F57"/><circle cx="125.58" cy="198.81" r="4.5" fill="#3F8F57"/></g><g data-b="7.3,4.4,1.9,0.8"><polygon points="220.74,205.16 255.29,225.11 255.29,210.41 220.74,190.46" fill="#12171F" /><polygon points="259.29,222.8 255.29,225.11 255.29,210.41 259.29,208.1" fill="#161C25" /><polygon points="224.74,188.15 259.29,208.1 255.29,210.41 220.74,190.46" fill="#1A212C" /><polygon points="210.19,211.25 244.74,231.2 244.74,223.85 210.19,203.9" fill="#12171F" /><polygon points="255.66,224.9 244.74,231.2 244.74,223.85 255.66,217.55" fill="#161C25" /><polygon points="221.1,197.6 255.66,217.55 244.74,223.85 210.19,203.9" fill="#1A212C" /></g></g><g id="ofBub"></g></svg>
+      <div class="ofb"><button class="btn pri" id="ofPause" aria-pressed="false"><svg class="i"><use href="#ic-pause"/></svg><span>หยุดเดิน</span></button></div>
+    </div>
+  </section>
+</main>
+
+<button class="fab" id="fab"><svg class="i"><use href="#ic-plus"/></svg>จดไม้ใหม่</button>
+
+<dialog id="formDlg" aria-labelledby="formTitle">
+  <div class="dh"><h3 id="formTitle">จดไม้ใหม่</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <form class="db f" id="tf" novalidate>
+    <div class="seg" role="radiogroup" aria-label="ซื้อหรือขาย">
+      <input type="radio" name="side" id="sBuy" value="buy" checked><label for="sBuy" class="b"><svg class="i"><use href="#ic-upa"/></svg>ซื้อ</label>
+      <input type="radio" name="side" id="sSell" value="sell"><label for="sSell" class="s"><svg class="i"><use href="#ic-dna"/></svg>ขาย</label>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="สกุลเงิน">
+      <input type="radio" name="cur" id="cUSD" value="USD"><label for="cUSD">USD</label>
+      <input type="radio" name="cur" id="cTHB" value="THB" checked><label for="cTHB">บาท</label>
+    </div>
+    <div class="two">
+      <label>ชื่อหุ้น<input id="fSym" list="symList" autocomplete="off" autocapitalize="characters" placeholder="เช่น PTT" required></label>
+      <label>วันที่<input id="fDate" type="date" required></label>
+    </div>
+    <datalist id="symList"></datalist>
+    <div class="chips scroll" id="symChips"></div>
+    <div class="two">
+      <label>จำนวนหุ้น<input id="fQty" inputmode="decimal" placeholder="0"></label>
+      <label>ราคาต่อหุ้น (<b class="cu">บาท</b>)<input id="fPx" inputmode="decimal" placeholder="0.00"></label>
+    </div>
+    <label class="chk" id="openWrap"><input type="checkbox" id="fOpen">เป็นยอดยกมา (หุ้นที่ถือไว้ก่อนเริ่มจด)</label>
+    <label id="fCashWrap"><span id="fCashLbl" style="color:inherit;font-weight:600">จ่ายจากบัญชีเงินสด</span><select id="fCash"></select></label>
+    <label>ค่าธรรมเนียมไม้นี้ (<b class="cu">บาท</b>) <span>ค่าคอมมิชชั่นรวมภาษีตามที่โบรกเกอร์คิด ไม่มีให้เว้นว่าง</span><input id="fFee" inputmode="decimal" placeholder="0.00"></label>
+    <div class="prev" id="fPrev" aria-live="polite"></div>
+    <label><span id="whyLbl" style="color:inherit;font-weight:600">เหตุผลที่เข้าไม้</span><textarea id="fWhy" placeholder="เช่น ราคาลงมาที่แนวรับ ซื้อถัวเพิ่ม"></textarea></label>
+    <label id="revWrap" hidden>บันทึกทบทวนหลังขาย <span>ทำอะไรถูก ทำอะไรผิด ครั้งหน้าจะทำอะไรต่างไป</span><textarea id="fRev"></textarea></label>
+    <p class="err" id="fErr" role="alert" hidden></p>
+    <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="submit" class="btn pri" id="fSave">บันทึกไม้นี้</button></div>
+  </form>
+</dialog>
+
+<dialog id="stockDlg" aria-labelledby="stTitle">
+  <div class="dh"><h3 id="stTitle"></h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="db" id="stBody"></div>
+</dialog>
+
+<dialog id="cashDlg" aria-labelledby="cashT">
+  <div class="dh"><h3 id="cashT">เพิ่มบัญชีเงินสด</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <form class="db f" id="cf" novalidate>
+    <label>ชื่อบัญชี<input id="cName" placeholder="เช่น ชื่อบัญชีในแอปโบรกเกอร์" autocomplete="off"></label>
+    <div class="seg" role="radiogroup" aria-label="สกุลเงิน">
+      <input type="radio" name="ccur" id="ccUSD" value="USD" checked><label for="ccUSD">USD</label>
+      <input type="radio" name="ccur" id="ccTHB" value="THB"><label for="ccTHB">บาท</label>
+    </div>
+    <label>ยอดเงินที่พร้อมซื้อ<input id="cAmt" inputmode="decimal" placeholder="0.00"></label>
+    <p class="err" id="cErr" role="alert" hidden></p>
+    <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="submit" class="btn pri">บันทึก</button></div>
+  </form>
+</dialog>
+
+<dialog id="flowDlg" aria-labelledby="flowT">
+  <div class="dh"><h3 id="flowT">ฝากหรือถอนเงินสด</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <form class="db f" id="ff" novalidate>
+    <div class="seg seg3" role="radiogroup" aria-label="ประเภทรายการ">
+      <input type="radio" name="fk" id="fkIn" value="in" checked><label for="fkIn" class="b"><svg class="i"><use href="#ic-in"/></svg>ฝากเข้า</label>
+      <input type="radio" name="fk" id="fkOut" value="out"><label for="fkOut" class="s"><svg class="i"><use href="#ic-out"/></svg>ถอนออก</label>
+      <input type="radio" name="fk" id="fkDiv" value="div"><label for="fkDiv" class="d"><svg class="i"><use href="#ic-div"/></svg>ปันผล</label>
+    </div>
+    <label id="flSymW" hidden>หุ้นที่จ่ายปันผล<select id="flSym"></select></label>
+    <label><span id="flAccL" style="color:inherit;font-weight:600">บัญชีเงินสด</span><select id="flAcc"></select></label>
+    <div class="two">
+      <label>วันที่<input id="flDate" type="date"></label>
+      <label><span id="flAmtL" style="color:inherit;font-weight:600">จำนวนเงิน</span><input id="flAmt" inputmode="decimal" placeholder="0.00"></label>
+    </div>
+    <label>หมายเหตุ <span>ไม่ใส่ก็ได้ เช่น เงินเดือนธันวาคม</span><input id="flNote" autocomplete="off"></label>
+    <div class="prev" id="flPrev" aria-live="polite"></div>
+    <p class="sample" style="margin:0" id="flHint">เงินที่ฝากหรือถอนไม่ถูกนับเป็นกำไรขาดทุนของหุ้น พอร์ตรวมจะเพิ่มหรือลดตามเงินสดเท่านั้น</p>
+    <p class="err" id="flErr" role="alert" hidden></p>
+    <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="submit" class="btn pri" id="flSave">บันทึก</button></div>
+  </form>
+</dialog>
+
+<dialog id="planDlg" aria-labelledby="planT">
+  <div class="dh"><h3 id="planT">แผนเทรด</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <form class="db f" id="pf" novalidate>
+    <p class="meta" id="pInfo" style="margin:0"></p>
+    <div class="two">
+      <label>ราคาเป้าขาย (<b id="pCu1">USD</b>)<input id="pTgt" inputmode="decimal" placeholder="ยังไม่ได้ตั้ง"></label>
+      <label>จุดตัดขาดทุน (<b id="pCu2">USD</b>)<input id="pStop" inputmode="decimal" placeholder="ยังไม่ได้ตั้ง"></label>
+    </div>
+    <p class="sample" style="margin:0">เว้นว่างช่องที่ยังไม่อยากตั้ง พนักงานในออฟฟิศจะเตือนเมื่อราคาห่างจากเป้าหรือจุดตัดขาดทุนไม่ถึง 5% และเมื่อแตะหรือเลยไปแล้ว</p>
+    <p class="err" id="pErr" role="alert" hidden></p>
+    <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="submit" class="btn pri">บันทึกแผน</button></div>
+  </form>
+</dialog>
+
+<dialog id="bakDlg" aria-labelledby="bakT">
+  <div class="dh"><h3 id="bakT">โหลดไฟล์สำรอง</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="db">
+    <p id="bakWhen" style="margin:0 0 10px"></p>
+    <ul class="bkl" id="bakList"></ul>
+    <p id="bakMsg" style="margin:0 0 14px"></p>
+    <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="button" class="btn pri" id="bakGo"><svg class="i"><use href="#ic-load"/></svg>เพิ่มเข้าไดอารี่</button></div>
+  </div>
+</dialog>
+<dialog id="askDlg" aria-labelledby="askT">
+  <div class="db">
+    <h3 id="askT" style="font:700 20px/1.2 var(--serif);margin:4px 0 8px">ลบไม้นี้?</h3>
+    <p id="askMsg" style="margin:0 0 14px"></p>
+    <div class="fbtn"><button class="btn" data-close>ไม่ลบ</button><button class="btn del" id="askYes"><svg class="i"><use href="#ic-bin"/></svg>ลบไม้นี้</button></div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" hidden><span id="toastMsg"></span><button id="toastUndo" hidden>เลิกทำ</button></div>
+
+<script>
+/*CALC*/
+const EPS=1e-9;
+function order(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.at||0)-(b.at||0)}
+function calc(trades){
+  const S={};
+  for(const t of [...trades].sort(order)){
+    const s=S[t.sym]||(S[t.sym]={sym:t.sym,qty:0,cost:0,realized:0,rows:[],err:false,last:''});s.cur=t.cur||'THB';
+    const q=+t.shares,p=+t.price,fee=+t.fee||0;
+    const r={t,pl:null,plPct:null,err:false,held:s.qty};
+    if(t.side==='buy'){s.cost+=q*p+fee;s.qty+=q}
+    else{
+      if(q>s.qty+EPS){r.err=true;s.err=true}
+      const avg=s.qty>EPS?s.cost/s.qty:0,basis=avg*q;
+      r.pl=q*p-fee-basis;r.plPct=basis>0?r.pl/basis*100:null;
+      s.realized+=r.pl;s.cost-=basis;s.qty-=q;
+    }
+    if(Math.abs(s.qty)<=EPS){s.qty=0;s.cost=0}
+    r.qtyAfter=s.qty;r.avgAfter=s.qty>EPS?s.cost/s.qty:0;
+    s.rows.push(r);s.last=t.date;
+  }
+  for(const s of Object.values(S))s.avg=s.qty>EPS?s.cost/s.qty:0;
+  return S;
+}
+function unreal(s,price){if(!(s.qty>0)||!(price>0))return null;const v=s.qty*price,pl=v-s.cost;return{value:v,pl,pct:s.cost>0?pl/s.cost*100:null}}
+/*END*/
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf2=new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const nfq=new Intl.NumberFormat('th-TH',{maximumFractionDigits:8});
+const CU={THB:'บาท',USD:'USD'},cu=c=>CU[c]||'บาท';
+const nfp=new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:4});
+const m2=v=>nf2.format(v),sg=v=>(v>0.004?'+':v<-0.004?'−':'')+nf2.format(Math.abs(v));
+const cls=v=>v>0.004?'up':v<-0.004?'dn':'flat';
+const arrow=v=>v>0.004?'<svg class="i" style="width:16px;height:16px"><use href="#ic-upa"/></svg>':v<-0.004?'<svg class="i" style="width:16px;height:16px"><use href="#ic-dna"/></svg>':'';
+const pct=v=>v==null?'':(v>0.004?'+':v<-0.004?'−':'')+nf2.format(Math.abs(v))+'%';
+const num=s=>{s=String(s??'').replace(/[,\s฿]/g,'');if(s==='')return NaN;return Number(s)};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const thDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})};
+const pid=sym=>'p_'+Array.from(new TextEncoder().encode(sym),b=>b.toString(16).padStart(2,'0')).join('');
+const icon=n=>`<svg class="i"><use href="#ic-${n}"/></svg>`;
+
+let cash={},trades=[],prices={},plans={},flows={},snaps={},prefs={},rng='all',S={},view='hold',filt='',store=null,pending=false,ready=false;
+const NEAR=5,DAY=864e5,FX0=33.86;
+let inTHB=false;try{inTHB=localStorage.getItem('tradeDiary.view')==='THB'}catch(e){}
+const fxRate=()=>+prefs.fx?.rate>0?+prefs.fx.rate:FX0;
+const divCur=f=>f.cur||S[f.sym]?.cur||cash[f.cashId]?.cur||'USD';
+/* cash moves with trades: a linked buy takes money out, a linked sell puts it back; carried-over rows never move cash */
+const cashFx=t=>{const q=+t.shares,p=+t.price,f=+t.fee||0;return t.side==='sell'?q*p-f:-(q*p+f)};
+const links=(id,list=trades)=>list.filter(t=>t.cashId===id&&!t.open);
+const flowFx=(id,skip)=>Object.values(flows).filter(f=>f.cashId===id&&f.id!==skip).reduce((v,f)=>v+(f.kind==='out'?-1:1)*(+f.amount||0),0);
+const cashBal=(c,list=trades,skip)=>links(c.id,list).filter(t=>(t.cur||'THB')===(c.cur||'THB')).reduce((v,t)=>v+cashFx(t),(+c.amount||0)+flowFx(c.id,skip));
+/* trade plan: distance from the current price to the target and the stop */
+function planState(sym,p){
+  const pl=plans[sym];if(!pl||!(p>0))return null;const o={};
+  if(pl.target>0){const d=(pl.target-p)/p*100;o.t={lv:pl.target,d,hit:p>=pl.target-EPS,near:p<pl.target-EPS&&d<=NEAR}}
+  if(pl.stop>0){const d=(p-pl.stop)/p*100;o.s={lv:pl.stop,d,hit:p<=pl.stop+EPS,near:p>pl.stop+EPS&&d<=NEAR}}
+  return o;
+}
+const ago=at=>{if(!at)return'';const d=new Date(at);return d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
+
+/* ---------- storage ---------- */
+const LK='tradeDiary.v1';
+function localMode(msg){
+  let d={trades:[],prices:{}};
+  try{d=JSON.parse(localStorage.getItem(LK))||d}catch(e){}
+  trades=d.trades||[];prices=d.prices||{};cash=d.cash||{};plans=d.plans||{};flows=d.flows||{};snaps=d.snaps||{};prefs=d.prefs||{};
+  const save=()=>{try{localStorage.setItem(LK,JSON.stringify({trades,prices,cash,plans,flows,snaps,prefs}))}catch(e){}};
+  store={
+    putT:async t=>{trades=trades.filter(x=>x.id!==t.id).concat(t);save();render()},
+    delT:async id=>{trades=trades.filter(x=>x.id!==id);save();render()},
+    putP:async(sym,p)=>{if(p==null)delete prices[sym];else prices[sym]={sym,price:p,at:Date.now()};save();render()},
+    putC:async c=>{cash[c.id]=c;save();render()},
+    delC:async id=>{delete cash[id];save();render()},
+    putL:async(sym,o)=>{if(o==null)delete plans[sym];else plans[sym]=o;save();render()},
+    putF:async f=>{flows[f.id]=f;save();render()},
+    delF:async id=>{delete flows[id];save();render()},
+    putS:async o=>{snaps[o.id]=o;save()},
+    putPx:async o=>{prices[o.sym]=o;save();render()},
+    putPref:async o=>{prefs[o.id]=o;save();render()}
+  };
+  $('status').textContent=msg;ready=true;render();
+}
+let DL=null;
+if(!window.claude){DL={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}};
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+document.addEventListener('change',e=>{if(e.target.id!=='bakFile')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(!store||!ready){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
+  if(f.size>5e6){toast('ไฟล์ใหญ่เกินไป ไม่ใช่ไฟล์สำรองของไดอารี่');return}
+  f.text().then(openBak,()=>toast('อ่านไฟล์ไม่สำเร็จ'))});
+async function boot(){
+  try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{DL=x;renderBak()},()=>{})}catch(e){}
+  const slow=setTimeout(()=>{if(!ready)$('status').textContent='ที่เก็บข้อมูลตอบช้า กำลังรออยู่…'},10000);
+  let db=null,u=null,uid=null;
+  try{if(window.claude&&claude.use)[db,u]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
+  try{uid=u?await u.id():null}catch(e){}
+  if(!db||!uid){clearTimeout(slow);localMode('ข้อมูลเก็บไว้ในมือถือเครื่องนี้เท่านั้น กดสำรองเป็นไฟล์ไว้เสมอ ที่ท้ายแท็บประวัติไม้');return}
+  const base='data/users/'+uid;
+  const optimistic=(f)=>{f();render()};
+  store={
+    putT:t=>{optimistic(()=>{trades=trades.filter(x=>x.id!==t.id).concat(t)});return db.doc(base+'/'+t.id).set(t)},
+    delT:id=>{optimistic(()=>{trades=trades.filter(x=>x.id!==id)});return db.doc(base+'/'+id).delete()},
+    putP:(sym,p)=>{const path=base+'/lists/prices/'+pid(sym);
+      if(p==null){optimistic(()=>{delete prices[sym]});return db.doc(path).delete()}
+      const o={sym,price:p,at:Date.now()};optimistic(()=>{prices[sym]=o});return db.doc(path).set(o)},
+    putC:c=>{optimistic(()=>{cash[c.id]=c});return db.doc(base+'/lists/cash/'+c.id).set(c)},
+    delC:id=>{optimistic(()=>{delete cash[id]});return db.doc(base+'/lists/cash/'+id).delete()},
+    putL:(sym,o)=>{const path=base+'/lists/plans/'+pid(sym);
+      if(o==null){optimistic(()=>{delete plans[sym]});return db.doc(path).delete()}
+      optimistic(()=>{plans[sym]=o});return db.doc(path).set(o)},
+    putF:f=>{optimistic(()=>{flows[f.id]=f});return db.doc(base+'/lists/flows/'+f.id).set(f)},
+    delF:id=>{optimistic(()=>{delete flows[id]});return db.doc(base+'/lists/flows/'+id).delete()},
+    putS:o=>{snaps[o.id]=o;return db.doc(base+'/lists/snaps/'+o.id).set(o)},
+    putPx:o=>{optimistic(()=>{prices[o.sym]=o});return db.doc(base+'/lists/prices/'+pid(o.sym)).set(o)},
+    putPref:o=>{optimistic(()=>{prefs[o.id]=o});return db.doc(base+'/lists/prefs/'+o.id).set(o)}
+  };
+  let gotT=false,gotP=false,gotC=false,gotL=false,gotF=false,gotS=false,gotR=false;
+  const done=()=>{if(gotT&&gotP&&gotC&&gotL&&gotF&&gotS&&gotR&&!ready){ready=true;clearTimeout(slow);$('status').textContent='บันทึกไว้ในบัญชีของคุณ เปิดเครื่องไหนก็เห็นข้อมูลเดิม'}};
+  const fail=()=>{$('status').textContent='โหลดข้อมูลไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง'};
+  db.collection(base).onSnapshot(snap=>{trades=snap.docs.map(d=>d.data()).filter(t=>t&&t.id&&t.sym);gotT=true;done();render()},fail);
+  db.collection(base+'/lists/prices').onSnapshot(snap=>{const o={};for(const d of snap.docs){const x=d.data();if(x&&x.sym)o[x.sym]=x}prices=o;gotP=true;done();render()},fail);
+  db.collection(base+'/lists/cash').onSnapshot(snap=>{const o={};for(const d of snap.docs){const x=d.data();if(x&&x.id)o[x.id]=x}cash=o;gotC=true;done();render()},fail);
+  db.collection(base+'/lists/prefs').onSnapshot(snap=>{const o={};for(const d of snap.docs){const x=d.data();if(x&&x.id)o[x.id]=x}prefs=o;gotR=true;done();render()},fail);
+  db.collection(base+'/lists/flows').onSnapshot(snap=>{const o={};for(const d of snap.docs){const x=d.data();if(x&&x.id)o[x.id]=x}flows=o;gotF=true;done();render()},fail);
+  db.collection(base+'/lists/snaps').onSnapshot(snap=>{const o={};for(const d of snap.docs){const x=d.data();if(x&&x.id&&Array.isArray(x.pts))o[x.id]=x}snaps=o;gotS=true;done();render()},fail);
+  db.collection(base+'/lists/plans').onSnapshot(snap=>{const o={};for(const d of snap.docs){const x=d.data();if(x&&x.sym)o[x.sym]=x}plans=o;gotL=true;done();render()},fail);
+}
+
+/* ---------- mini office ---------- */
+const OF=(()=>{
+  const S0=21,OX=172,OY=80,K=.62,SPD=0.9;
+  const P=(x,y)=>[OX+(x-y)*0.866*S0,OY+(x+y)*0.5*S0];
+  const NS='http://www.w3.org/2000/svg';
+  const HUB={T:[2.6,3.2],A:[7.2,3.3],V:[2.2,5.6],L:[6.0,6.0]};
+  const SPOT={T:[[2.6,2.3],[1.0,3.2],[4.2,2.6],[4.4,3.4],[2.6,3.2]],A:[[7.2,3.3],[8.9,2.3],[5.6,2.0],[9.0,3.5]],V:[[1.2,6.3],[3.2,6.4],[0.8,5.0],[2.5,6.5],[2.2,5.6]],L:[[6.0,6.3],[8.2,6.2],[5.2,5.0],[7.0,7.2]]};
+  const DOOR={TA:[5.0,3.0],TV:[1.85,4.0],TL:[4.5,4.0],VL:[4.0,5.4],AL:[6.3,4.0]};
+  const door=(a,b)=>DOOR[a+b]||DOOR[b+a];
+  const NB={T:['A','V','L'],A:['T','L'],V:['T','L'],L:['T','A','V']};
+  function route(a,b){if(a===b)return[a];const prev={[a]:null},q=[a];while(q.length){const r=q.shift();for(const n of NB[r])if(!(n in prev)){prev[n]=r;q.push(n)}}const out=[];for(let r=b;r;r=prev[r])out.unshift(r);return out}
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  function staffSVG(kind,o){
+    const fur=kind==='bull'?'#B5643A':'#7A5230',suit=o.suit,tie=kind==='bull'?'#2FA866':'#E0524F',sn=kind==='bull'?'#EFC3A0':'#D8B28A';
+    let g=`<ellipse cx="0" cy="0" rx="9" ry="3" fill="#000" opacity=".22"/><rect x="-6" y="-9" width="4.5" height="9" rx="2" fill="#20232A" class="lgA"/><rect x="1.5" y="-9" width="4.5" height="9" rx="2" fill="#20232A" class="lgB"/><g class="bod"><path d="M-9 -8 Q-9 -24 0 -24 Q9 -24 9 -8 Z" fill="${suit}"/><path d="M-3 -24 L0 -18 L3 -24 Z" fill="#fff"/><path d="M-1.4 -21 L1.4 -21 L1 -12 L0 -10.5 L-1 -12 Z" fill="${tie}"/><rect x="-11.5" y="-21" width="4" height="11" rx="2" fill="${suit}"/><rect x="7.5" y="-21" width="4" height="11" rx="2" fill="${suit}"/><circle cx="-9.5" cy="-9.5" r="2.4" fill="${fur}"/><circle cx="9.5" cy="-9.5" r="2.4" fill="${fur}"/>`;
+    if(kind==='bull')g+=`<path d="M-8 -37 Q-15 -40 -14 -48 Q-11 -42 -5 -41 Z" fill="#F4E7C9" stroke="#CDBA8E" stroke-width=".6"/><path d="M8 -37 Q15 -40 14 -48 Q11 -42 5 -41 Z" fill="#F4E7C9" stroke="#CDBA8E" stroke-width=".6"/><ellipse cx="-11" cy="-34" rx="4" ry="2.2" fill="${fur}" transform="rotate(-20 -11 -34)"/><ellipse cx="11" cy="-34" rx="4" ry="2.2" fill="${fur}" transform="rotate(20 11 -34)"/><circle cx="0" cy="-33" r="10" fill="${fur}"/><path d="M-4 -42 Q0 -45 4 -42 Q2 -39 0 -40 Q-2 -39 -4 -42Z" fill="#6E3A1F"/><ellipse cx="0" cy="-27.5" rx="7" ry="4.6" fill="${sn}"/><ellipse cx="-2.6" cy="-27.5" rx="1.1" ry="1.5" fill="#5B2E18"/><ellipse cx="2.6" cy="-27.5" rx="1.1" ry="1.5" fill="#5B2E18"/><path d="M-2.4 -23.4 A2.4 2.4 0 0 0 2.4 -23.4" fill="none" stroke="#D9A53A" stroke-width="1"/>`;
+    else g+=`<circle cx="-8" cy="-41" r="4" fill="${fur}"/><circle cx="8" cy="-41" r="4" fill="${fur}"/><circle cx="-8" cy="-41" r="2" fill="${sn}"/><circle cx="8" cy="-41" r="2" fill="${sn}"/><circle cx="0" cy="-33" r="10" fill="${fur}"/><ellipse cx="0" cy="-28.5" rx="5.4" ry="4" fill="${sn}"/><ellipse cx="0" cy="-30" rx="2.2" ry="1.5" fill="#2A1A10"/><path d="M0 -28.5 V-27 M-1.6 -26.6 Q0 -25.4 1.6 -26.6" fill="none" stroke="#2A1A10" stroke-width=".7" stroke-linecap="round"/>`;
+    g+=`<circle cx="-3.6" cy="-35" r="1.3" fill="#1D1D22"/><circle cx="3.6" cy="-35" r="1.3" fill="#1D1D22"/><circle cx="-3.2" cy="-35.5" r=".4" fill="#fff"/><circle cx="4" cy="-35.5" r=".4" fill="#fff"/>`;
+    if(o.glasses)g+=`<circle cx="-3.6" cy="-35" r="2.6" fill="none" stroke="#1D1D22" stroke-width=".7"/><circle cx="3.6" cy="-35" r="2.6" fill="none" stroke="#1D1D22" stroke-width=".7"/><path d="M-1 -35 H1" stroke="#1D1D22" stroke-width=".7"/>`;
+    if(o.prop==='tablet')g+=`<rect x="7" y="-20" width="7" height="9" rx="1" fill="#E9EEF3" stroke="#56606B" stroke-width=".6"/><path d="M8.5 -13 L10 -15 L11 -14 L12.8 -17" fill="none" stroke="#2FA866" stroke-width=".8"/>`;
+    if(o.prop==='coin')g+=`<circle cx="11" cy="-14" r="3.4" fill="#F2C14E" stroke="#B98A1E" stroke-width=".6"/><path d="M11 -16 V-12" stroke="#B98A1E" stroke-width=".7"/>`;
+    return g+'</g>';
+  }
+  const CAST=[
+    {kind:'bull',role:'trade',home:'T',rooms:['T','T','A','L'],o:{suit:'#3A5A8C'},at:[2.6,2.3]},
+    {kind:'bear',role:'analyst',home:'A',rooms:['A','A','T','L'],o:{suit:'#56607A',glasses:1,prop:'tablet'},at:[7.2,3.3]},
+    {kind:'bull',role:'vault',home:'V',rooms:['V','V','L'],o:{suit:'#6B5420',prop:'coin'},at:[1.2,6.3]},
+    {kind:'bear',role:'roam',home:'L',rooms:['L','A','T','V'],o:{suit:'#4A4F59'},at:[6.0,6.3]}
+  ];
+  let svg,objL,objs,bub,staff=[],running=false,paused=false,shown=false,last=0,nextTalk=0,msgs={},sig='',rot={};
+  function init(){
+    svg=$('ofc');if(!svg)return;objL=$('ofObj');bub=$('ofBub');
+    objs=[...objL.children].map(el=>{const b=el.dataset.b.split(',').map(Number);return{el,x2:b[0]+b[2],y2:b[1]+b[3]}});
+    staff=CAST.map((c,i)=>{const el=document.createElementNS(NS,'g');el.setAttribute('class','stf');
+      const inner=document.createElementNS(NS,'g');inner.innerHTML=staffSVG(c.kind,c.o);el.appendChild(inner);
+      return{...c,i,el,inner,room:c.home,x:c.at[0],y:c.at[1],path:[],wait:1+i*1.3,flip:i%2?-1:1,talk:null}});
+    paused=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    $('ofPause').addEventListener('click',()=>{paused=!paused;btn();if(!paused)kick()});
+    document.addEventListener('visibilitychange',kick);
+    btn();place();
+  }
+  function btn(){const b=$('ofPause');b.querySelector('use').setAttribute('href',paused?'#ic-play':'#ic-pause');b.querySelector('span').textContent=paused?'เดินต่อ':'หยุดเดิน';b.setAttribute('aria-pressed',paused)}
+  function plan(s){
+    const to=pick(s.rooms),r=route(s.room,to),pts=[];
+    pts.push(HUB[s.room]);
+    for(let i=1;i<r.length;i++){pts.push(door(r[i-1],r[i]));pts.push(HUB[r[i]])}
+    pts.push(pick(SPOT[to]));s.path=pts;s.dest=to;
+  }
+  function depthIdx(s){for(let i=0;i<objs.length;i++){const o=objs[i];if(s.x<o.x2-0.02&&s.y<o.y2-0.02)return i}return objs.length}
+  function place(){
+    for(const s of staff){const [a,b]=P(s.x,s.y);s.sx=a;s.sy=b;s.el.setAttribute('transform',`translate(${a.toFixed(1)},${b.toFixed(1)})`);s.inner.setAttribute('transform',`scale(${(K*s.flip).toFixed(2)},${K})`);s.el.classList.toggle('walk',!!s.path.length&&!paused&&!s.talk);s.di=depthIdx(s)}
+    const ord=[...staff].sort((a,b)=>a.di-b.di||(a.x+a.y)-(b.x+b.y));const k=ord.map(s=>s.i+':'+s.di).join('|');
+    if(k!==sig){sig=k;for(const s of ord){const ref=objs[s.di]?objs[s.di].el:null;objL.insertBefore(s.el,ref)}}
+    for(const s of staff)if(s.talk)posBubble(s);
+  }
+  function step(dt){
+    for(const s of staff){
+      if(s.talk)continue;
+      if(!s.path.length){s.wait-=dt;if(s.wait<=0)plan(s);continue}
+      const [tx,ty]=s.path[0],dx=tx-s.x,dy=ty-s.y,d=Math.hypot(dx,dy),m=SPD*dt;
+      const sdx=(dx-dy);if(Math.abs(sdx)>0.01)s.flip=sdx<0?-1:1;
+      if(d<=m){s.x=tx;s.y=ty;s.path.shift();if(!s.path.length){s.room=s.dest;s.wait=1.5+Math.random()*3}}
+      else{s.x+=dx/d*m;s.y+=dy/d*m}
+    }
+  }
+  function bubbleBox(s,w){const h=22;const x=Math.min(Math.max(s.sx-w/2,4),376-w);return{x,y:s.sy-31-h-8+2,w,h}}
+  function posBubble(s){const t=s.talk;const bx=bubbleBox(s,t.w);t.r.setAttribute('x',bx.x.toFixed(1));t.r.setAttribute('y',bx.y.toFixed(1));t.tx.setAttribute('x',(bx.x+t.w/2).toFixed(1));t.tx.setAttribute('y',(bx.y+15).toFixed(1));
+    const cx=s.sx,by=bx.y+bx.h;t.tl.setAttribute('d',`M${(cx-5).toFixed(1)} ${(by-.5).toFixed(1)} L${cx.toFixed(1)} ${(by+6).toFixed(1)} L${(cx+5).toFixed(1)} ${(by-.5).toFixed(1)} Z`);t.ts.setAttribute('d',`M${(cx-5).toFixed(1)} ${by.toFixed(1)} L${cx.toFixed(1)} ${(by+6).toFixed(1)} L${(cx+5).toFixed(1)} ${by.toFixed(1)}`);t.box=bx}
+  function say(s,text,now=performance.now()){
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','bub');
+    const wn=WARN.has(text),bg=wn?'#FFE3A3':'#F7FAFF',bd=wn?'#D9901E':'#9FB3CF';
+    const r=document.createElementNS(NS,'rect');r.setAttribute('height',22);r.setAttribute('rx',11);r.setAttribute('fill',bg);r.setAttribute('stroke',bd);r.setAttribute('stroke-width',wn?'1.2':'.8');
+    const tl=document.createElementNS(NS,'path');tl.setAttribute('fill',bg);
+    const ts=document.createElementNS(NS,'path');ts.setAttribute('fill','none');ts.setAttribute('stroke',bd);ts.setAttribute('stroke-width',wn?'1.2':'.8');
+    const tx=document.createElementNS(NS,'text');tx.setAttribute('text-anchor','middle');tx.setAttribute('font-size','11.5');tx.setAttribute('fill','#16202C');tx.textContent=text;
+    g.append(r,tl,ts,tx);bub.appendChild(g);
+    let w=0;try{w=tx.getComputedTextLength()}catch(e){}
+    if(!(w>0))w=[...text].filter(c=>!/[ัิ-ฺ็-๎]/.test(c)).length*6.4;
+    w=Math.min(372,w+22);r.setAttribute('width',w.toFixed(1));
+    s.talk={g,r,tl,ts,tx,w,until:now+4600};posBubble(s);return s.talk.box;
+  }
+  const hit=(a,b)=>a.x<b.x+b.w+4&&b.x<a.x+a.w+4&&a.y<b.y+b.h+6&&b.y<a.y+a.h+6;
+  function talkTick(now){
+    for(const s of staff)if(s.talk&&now>s.talk.until){s.talk.g.remove();s.talk=null}
+    if(now<nextTalk)return;nextTalk=now+2600;
+    const busy=staff.filter(s=>s.talk);if(busy.length>=2)return;
+    const cand=staff.filter(s=>!s.talk&&(msgs[s.role]||[]).length).sort(()=>Math.random()-.5);
+    for(const s of cand){const list=msgs[s.role];const t=list[(rot[s.role]=((rot[s.role]??-1)+1))%list.length];
+      const est=Math.min(372,[...t].length*6.4+22),bx=bubbleBox(s,est);if(busy.some(b=>hit(b.talk.box,bx))){rot[s.role]--;continue}
+      say(s,t,now);return}
+  }
+  function loop(now){
+    if(!running)return;
+    const dt=Math.min(.05,(now-last)/1000||0);last=now;
+    if(!paused)step(dt);
+    talkTick(now);place();
+    requestAnimationFrame(loop);
+  }
+  function kick(){const want=shown&&!document.hidden;if(want&&!running){running=true;last=performance.now();nextTalk=last+600;requestAnimationFrame(loop)}else if(!want)running=false}
+  function show(v){shown=v;kick()}
+  let WARN=new Set();
+  function data(gs,open){
+    const M={trade:[],analyst:[],vault:[],roam:[]};const multi=gs.filter(g=>g.cost||g.cash||g.rz).length>1;
+    const held=open.map(s=>({s,u:unreal(s,prices[s.sym]?.price)}));
+    if(!trades.length&&!gs.some(g=>g.nc)){M.roam.push('ยังไม่มีไม้ในไดอารี่');M.trade.push('กดจดไม้ใหม่ได้เลย');M.vault.push('ยังไม่มีเงินสดรอซื้อ');M.analyst.push('รอไม้แรกอยู่นะ');}
+    for(const g of gs){const c=cu(g.cur),tot=g.val+(g.cost-g.pcost)+g.cash,sfx=multi?` (${g.cur==='USD'?'USD':'บาท'})`:'';
+      if(g.cost||g.cash)M.roam.push(`พอร์ตรวม ${m2(tot)} ${c}`);
+      const n=held.filter(h=>h.s.cur===g.cur).length;if(n)M.roam.push(`ถือหุ้นอยู่ ${n} ตัว${sfx}`);
+      if(g.nc){M.vault.push(`เงินสดรอซื้อ ${m2(g.cash)} ${c}`);if(tot>0)M.vault.push(`เงินสดเป็น ${nf2.format(g.cash/tot*100)}% ของพอร์ต${sfx}`)}
+      if(g.pcost){M.analyst.push(`ยังไม่ขาย ${sg(g.ur)} ${c} (${pct(g.ur/g.pcost*100)})`)}
+      if(Math.abs(g.rz)>0.004)M.trade.push(`ขายแล้ว ${sg(g.rz)} ${c}`);
+      const pr=held.filter(h=>h.s.cur===g.cur&&h.u&&h.u.pct!=null).sort((a,b)=>a.u.pct-b.u.pct);
+      if(pr.length){const lo=pr[0],hi=pr[pr.length-1];
+        if(lo.u.pct<0)M.analyst.push(`${lo.s.sym} ขาดทุนหนักสุด ${pct(lo.u.pct)}`);
+        if(hi.u.pct>0)M.analyst.push(`${hi.s.sym} กำไรดีสุด ${pct(hi.u.pct)}`);else M.analyst.push(`ตอนนี้ทุกตัวยังติดลบ${sfx}`);}
+      for(const h of pr)M.trade.push(`${h.s.sym} ${h.u.pct>0.004?'กำไร':h.u.pct<-0.004?'ขาดทุน':'เท่าทุน'} ${pct(h.u.pct)}`);
+      const np=held.filter(h=>h.s.cur===g.cur&&!h.u);for(const h of np)M.trade.push(`${h.s.sym} ยังไม่ได้ใส่ราคาปัจจุบัน`);
+    }
+    /* trade-plan warnings: the trading desk says them between its usual lines, so they come round more often */
+    const W=[];
+    for(const h of held){const st=planState(h.s.sym,prices[h.s.sym]?.price);if(!st)continue;
+      if(st.t&&st.t.hit)W.push(`${h.s.sym} ถึงเป้าขาย ${nfp.format(st.t.lv)} แล้ว`);else if(st.t&&st.t.near)W.push(`${h.s.sym} ใกล้เป้าขาย อีก ${nf2.format(st.t.d)}%`);
+      if(st.s&&st.s.hit)W.push(`${h.s.sym} หลุดจุดตัดขาดทุน ${nfp.format(st.s.lv)} แล้ว`);else if(st.s&&st.s.near)W.push(`${h.s.sym} ใกล้จุดตัดขาดทุน อีก ${nf2.format(st.s.d)}%`);}
+    WARN=new Set(W);
+    if(W.length){const base=M.trade,out=[];for(let i=0;i<Math.max(base.length,W.length);i++){out.push(W[i%W.length]);if(i<base.length)out.push(base[i])}M.trade=out;
+      const a=`มี ${W.length} เรื่องต้องดูแผนเทรด`;M.analyst.unshift(a);WARN.add(a)}
+    const old=held.filter(h=>prices[h.s.sym]?.at&&Date.now()-prices[h.s.sym].at>DAY).length;
+    if(old)M.roam.push(`ราคาหุ้น ${old} ตัวอัปเดตเกิน 1 วันแล้ว`);
+    if(!M.roam.length)M.roam.push('ออฟฟิศพร้อมทำงาน');
+    msgs=M;
+  }
+  return{init,show,data,get warn(){return WARN},get msgs(){return msgs},get staff(){return staff},step,place,talkTick,say};
+})();
+
+/* ---------- render ---------- */
+function render(){
+  const a=document.activeElement;
+  if(a&&a.classList&&a.classList.contains('px')){pending=true;return}
+  pending=false;
+  S=calc(trades);
+  const all=Object.values(S);
+  const open=all.filter(s=>s.qty>0).sort((a,b)=>b.cost-a.cost);
+  const closed=all.filter(s=>s.qty===0).sort((a,b)=>b.last<a.last?-1:1);
+  const G={},grp=c=>G[c]||(G[c]={cur:c,cost:0,val:0,ur:0,pcost:0,rz:0,nop:0,cash:0,nc:0,div:0});
+  for(const f of Object.values(flows))if(f.kind==='div')grp(divCur(f)).div+=+f.amount||0;
+  for(const c of Object.values(cash)){const g=grp(c.cur||'THB');g.cash+=cashBal(c);g.nc++}
+  for(const s of all){const g=grp(s.cur);g.rz+=s.realized;
+    if(s.qty>0){g.cost+=s.cost;const u=unreal(s,prices[s.sym]?.price);if(u){g.val+=u.value;g.ur+=u.pl;g.pcost+=s.cost}else g.nop++}}
+  const gs=Object.values(G).sort((a,b)=>(b.cost+b.cash)-(a.cost+a.cash));
+  if(!gs.length)gs.push(grp('THB'));
+  const fx=fxRate(),hasUSD=gs.some(g=>g.cur==='USD'&&(g.cost||g.cash||g.rz||g.div));
+  if(!hasUSD)inTHB=false;
+  const ds=inTHB?[gs.reduce((m,g)=>{const k=g.cur==='USD'?fx:1;for(const f of ['cost','val','ur','pcost','rz','cash','div'])m[f]+=g[f]*k;m.nop+=g.nop;m.nc+=g.nc;return m},{cur:'THB',cost:0,val:0,ur:0,pcost:0,rz:0,nop:0,cash:0,nc:0,div:0,fx:true})]:gs;
+  renderFx(hasUSD,fx);
+  const tag=v=>`<em class="${cls(v)}">${arrow(v)}${sg(v)}</em>`;
+  $('sumWrap').innerHTML=ds.map(g=>{const tot=g.rz+g.ur;return `
+    ${ds.length>1?`<p class="cur">หุ้นที่ซื้อขายเป็น ${g.cur==='USD'?'USD':'เงินบาท'}</p>`:''}
+    <div class="hero"><div class="big"><span class="lbl">กำไร/ขาดทุนรวม (ขายแล้ว + ยังไม่ขาย)</span><strong>${sg(tot)}<small>${cu(g.cur)}</small></strong>
+    <span class="pill">${Math.abs(tot)<0.005?'ยังไม่มีกำไรขาดทุน':`<span class="${cls(tot)}">${arrow(tot)}${tot>0?'กำไร':'ขาดทุน'}</span>`}</span></div>
+    ${g===ds[0]?'<div class="pc" id="pcWrap"></div>':''}</div>
+    <div class="kpis">
+    <div><span>ต้นทุนหุ้นที่ถืออยู่ (${cu(g.cur)})</span><b>${m2(g.cost)}</b></div>
+    <div><span>มูลค่าตามราคาปัจจุบัน</span><b>${g.pcost?m2(g.val+(g.cost-g.pcost)):'–'}</b></div>
+    <div><span>กำไร/ขาดทุนที่ยังไม่ขาย</span><b>${tag(g.ur)}</b><em>${g.pcost?pct(g.ur/g.pcost*100):''}</em></div>
+    <div><span>กำไร/ขาดทุนที่ขายแล้ว</span><b>${tag(g.rz)}</b></div>
+    <div><span>เงินสดรอซื้อ</span><b>${g.nc?m2(g.cash):'–'}</b></div>
+    <div><span>พอร์ตรวม (หุ้น + เงินสด)</span><b>${m2(g.val+(g.cost-g.pcost)+g.cash)}</b></div></div>
+    ${g.div>0.004?`<p class="note">ปันผลที่ได้รับแล้ว +${m2(g.div)} ${cu(g.cur)} แยกจากกำไรขาดทุนจากราคาหุ้น</p>`:''}
+    ${g.fx?`<p class="note">แปลงจาก USD ที่ 1 USD = ${nfp.format(fx)} บาท</p>`:''}
+    ${g.nop?`<p class="note">มี ${g.nop} ตัวที่ยังไม่ได้กรอกราคาปัจจุบัน ตัวเลขยังไม่ขายจึงยังไม่นับตัวนั้น${g.pcost?' และมูลค่าใช้ต้นทุนแทน':''}</p>`:''}`}).join('');
+
+  snapNow(gs);drawChart(gs[0],inTHB&&gs[0].cur==='USD'?fx:1,inTHB?'THB':gs[0].cur);
+  renderAlloc(open,gs,fx);
+  OF.data(gs,open);
+  /* holdings */
+  if(!trades.length){
+    $('holdList').innerHTML=ready?`<div class="empty"><p style="font:700 20px/1.3 var(--serif);color:var(--ink);margin:10px 0 0">ยังไม่มีไม้ในไดอารี่</p>
+      <ol class="steps">
+        <li><b>1</b><span>กด <strong>จดไม้ใหม่</strong> แล้วกรอกไม้ที่ซื้อไว้ ถ้าซื้อถัวหลายครั้ง ให้จดแยกทีละไม้</span></li>
+        <li><b>2</b><span>ระบบคิดต้นทุนเฉลี่ยให้เองหลังทุกไม้ รวมค่าธรรมเนียมด้วย</span></li>
+        <li><b>3</b><span>กรอกราคาปัจจุบันของแต่ละหุ้น เพื่อดูว่าตอนนี้กำไรหรือขาดทุนเท่าไร กี่เปอร์เซ็นต์</span></li>
+        <li><b>4</b><span>ตอนขาย ระบบคิดกำไรขาดทุนของไม้นั้นให้ แล้วเขียนทบทวนสั้นๆ ไว้อ่านทีหลัง</span></li>
+      </ol></div>`:`<div class="empty">กำลังโหลด…</div>`;
+  }else{
+    $('holdList').innerHTML=(open.length?`<h2>หุ้นที่ถืออยู่ (${open.length})</h2>`:'<h2>ตอนนี้ไม่ได้ถือหุ้นตัวไหน</h2>')+open.map(holdCard).join('');
+  }
+  renderCash();
+  $('closedWrap').innerHTML=closed.length?`<h2>ขายหมดแล้ว (${closed.length})</h2>`+closed.map(s=>`
+    <div class="card"><div class="hd"><button class="sym" data-open="${esc(s.sym)}">${esc(s.sym)}${icon('go')}</button>
+    <div class="plv ${cls(s.realized)}">${sg(s.realized)}<small>กำไร/ขาดทุนที่ขายแล้ว</small></div></div>
+    <p class="meta">ขายหมดเมื่อ ${thDate(s.last)} · ${s.rows.length} ไม้</p></div>`).join(''):'';
+
+  renderMonths(all);renderBak();
+  /* history */
+  const syms=[...new Set(trades.map(t=>t.sym))].sort();
+  if(filt&&!syms.includes(filt))filt='';
+  $('filter').innerHTML=trades.length?[['','ทั้งหมด'],...syms.map(s=>[s,s])].map(([v,l])=>`<button data-f="${esc(v)}" aria-pressed="${filt===v}">${esc(l)}</button>`).join(''):'';
+  const rows=all.flatMap(s=>s.rows).filter(r=>!filt||r.t.sym===filt).sort((a,b)=>-order(a.t,b.t));
+  $('histList').innerHTML=rows.length?rows.map(r=>rowHTML(r,true)).join(''):'<div class="empty">ยังไม่มีไม้</div>';
+
+  $('symList').innerHTML=syms.map(s=>`<option value="${esc(s)}">`).join('');
+  if($('stockDlg').open)renderStock($('stockDlg').dataset.sym);
+  if($('formDlg').open)preview();
+}
+function renderCash(){
+  const list=Object.values(cash).sort((a,b)=>(a.at||0)-(b.at||0));
+  const tot={};for(const c of list)tot[c.cur]=(tot[c.cur]||0)+cashBal(c);
+  $('cashWrap').innerHTML=`<h2>เงินสดรอซื้อ</h2><div class="card">
+    ${list.length?list.map(c=>`<div class="crow">
+      <label for="ca-${esc(c.id)}"><strong>${esc(c.name)}</strong><span>${cu(c.cur)}${links(c.id).length?` · ผูกกับ ${links(c.id).length} ไม้`:''}</span></label>
+      <input class="px" id="ca-${esc(c.id)}" data-cash="${esc(c.id)}" inputmode="decimal" value="${cashBal(c).toFixed(2)}">
+      <button class="x" data-cdel="${esc(c.id)}" aria-label="ลบบัญชี ${esc(c.name)}">${icon('bin')}</button></div>`).join('')
+      +Object.entries(tot).map(([k,v])=>`<div class="crow tot"><strong>รวมเงินสด</strong><b>${m2(v)} ${cu(k)}</b></div>`).join('')
+      :'<p class="meta" style="margin:0">ยังไม่มีเงินสดที่จดไว้</p>'}
+    <p class="sample" style="margin:10px 0 0">ฝากหรือถอนเงินด้วยปุ่มด้านล่าง ไม้ซื้อที่เลือกบัญชีนี้จะหักเงินออก ไม้ขายจะเพิ่มเงินเข้าให้เอง ยอดยกมาไม่หักเงินสด แตะตัวเลขเพื่อแก้ให้ตรงกับแอปโบรกเกอร์ได้ทุกเมื่อ เงินสดไม่ถูกนับในกำไรขาดทุนของหุ้น</p>
+    <div class="acts w">${list.length?`<button class="btn" data-flow="in">${icon('in')}ฝากเงินเข้า</button><button class="btn" data-flow="out">${icon('out')}ถอนเงินออก</button>`:''}${trades.length?`<button class="btn" data-flow="div">${icon('div')}จดปันผล</button>`:''}<button class="btn" id="cAdd">${icon('plus')}เพิ่มบัญชีเงินสด</button></div></div>
+    ${flowHTML()}`;
+}
+function planHTML(s,p){
+  const pl=plans[s.sym],st=planState(s.sym,p),c=cu(s.cur);
+  const btn=`<div class="act"><button class="btn" data-plan="${esc(s.sym)}">${icon('target')}${pl?'แก้แผนเทรด':'ตั้งเป้าขายและจุดตัดขาดทุน'}</button></div>`;
+  if(!pl)return `<div class="plan">${btn}</div>`;
+  const tg=pl.target>0?`<div class="tg"><span>เป้าขาย</span><b>${nfp.format(pl.target)}</b> <small>${c}</small><em>${st?.t?(st.t.hit?`เลยเป้ามาแล้ว ${nf2.format(-st.t.d)}%`:`ต้องขึ้นอีก ${nf2.format(st.t.d)}%`):'ใส่ราคาตอนนี้เพื่อดูระยะห่าง'}</em></div>`:`<div><span>เป้าขาย</span><b class="flat">ยังไม่ได้ตั้ง</b></div>`;
+  const sl=pl.stop>0?`<div class="sl"><span>จุดตัดขาดทุน</span><b>${nfp.format(pl.stop)}</b> <small>${c}</small><em>${st?.s?(st.s.hit?`หลุดมาแล้ว ${nf2.format(-st.s.d)}%`:`ห่างอีก ${nf2.format(st.s.d)}%`):'ใส่ราคาตอนนี้เพื่อดูระยะห่าง'}</em></div>`:`<div><span>จุดตัดขาดทุน</span><b class="flat">ยังไม่ได้ตั้ง</b></div>`;
+  return `<div class="plan">${tg}${sl}${btn}</div>`;
+}
+function alertHTML(s,p){
+  const st=planState(s.sym,p);if(!st)return'';const out=[];
+  if(st.t&&st.t.hit)out.push(['hi',`ถึงเป้าขาย ${nfp.format(st.t.lv)} แล้ว ลองดูแผนว่าจะขายตามเป้าไหม`]);
+  else if(st.t&&st.t.near)out.push(['hi',`ใกล้เป้าขาย อีก ${nf2.format(st.t.d)}% ถึง ${nfp.format(st.t.lv)}`]);
+  if(st.s&&st.s.hit)out.push(['lo',`หลุดจุดตัดขาดทุน ${nfp.format(st.s.lv)} แล้ว ลองดูแผนว่าจะตัดขาดทุนไหม`]);
+  else if(st.s&&st.s.near)out.push(['lo',`ใกล้จุดตัดขาดทุน อีก ${nf2.format(st.s.d)}% ถึง ${nfp.format(st.s.lv)}`]);
+  return out.map(([k,t])=>`<p class="alert ${k}">${icon('bell')}<span>${t}</span></p>`).join('');
+}
+function flowHTML(){
+  const fl=Object.values(flows).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.at||0)-(a.at||0));if(!fl.length)return'';
+  const sum={};for(const f of fl){const c=f.kind==='div'?divCur(f):cash[f.cashId]?.cur||'USD',o=sum[c]||(sum[c]={i:0,o:0,d:0});o[f.kind==='out'?'o':f.kind==='div'?'d':'i']+=+f.amount||0}
+  return `<h2>ประวัติฝากถอนและปันผล</h2><div class="card">
+    ${Object.entries(sum).map(([c,v])=>`<p class="meta" style="margin:0 0 6px">ฝากเข้ารวม <b>${m2(v.i)}</b> · ถอนออกรวม <b>${m2(v.o)}</b>${v.d?` · ปันผลรวม <b>${m2(v.d)}</b>`:''} ${cu(c)}</p>`).join('')}
+    ${fl.map(f=>{const c=cash[f.cashId],out=f.kind==='out',dv=f.kind==='div';return `<div class="flw"><div><strong>${out?'ถอนเงินออก':dv?'ปันผล '+esc(f.sym):'ฝากเงินเข้า'}</strong><small>${thDate(f.date)} · ${c?esc(c.name):dv?'ไม่ผูกกับเงินสด':'บัญชีที่ลบไปแล้ว'}${f.note?' · '+esc(f.note):''}</small></div>
+      <b class="${out?'dn':'up'}">${out?'−':'+'}${m2(+f.amount||0)} ${cu(dv?divCur(f):c?.cur||'USD')}</b>
+      <button class="x" data-fdel="${esc(f.id)}" aria-label="ลบรายการนี้">${icon('bin')}</button></div>`}).join('')}</div>`;
+}
+function renderFx(has,fx){
+  const el=$('fxBar');if(!has){el.innerHTML='';return}
+  const saved=+prefs.fx?.rate>0;
+  el.innerHTML=`<div class="rng" role="group" aria-label="ดูพอร์ตเป็นสกุลเงิน"><button type="button" data-view="USD" aria-pressed="${!inTHB}">USD</button><button type="button" data-view="THB" aria-pressed="${inTHB}">บาท</button></div>
+    ${inTHB?`<label class="fxr" for="fxIn">1 USD =<input class="px" id="fxIn" data-fx inputmode="decimal" value="${fx}">บาท</label>
+    <p class="fxn">${saved?`อัตราแลกเปลี่ยนที่คุณกรอกเมื่อ ${ago(prefs.fx.at)} แก้ให้ตรงกับแอปโบรกเกอร์ได้ทุกเมื่อ`:'อัตราเริ่มต้น 33.86 บาท ตามแอป Dime วันที่ 13 ธ.ค. 2569 แก้ให้ตรงกับวันนี้ได้'}</p>`:''}`;
+}
+const PAL=['#0B7A75','#E0A43A','#4F7CC9','#C8553D','#7D5BBE','#5BA55B','#D06C9F','#8C7A4B','#3CA3B5','#B5652E'];
+function renderAlloc(open,gs,fx){
+  const el=$('allocWrap');
+  const dc=inTHB?'THB':(gs[0]?.cur||'THB'),conv=c=>c===dc?1:c==='USD'?fx:1/fx;
+  const items=open.map(s=>{const u=unreal(s,prices[s.sym]?.price);return{n:s.sym,v:(u?u.value:s.cost)*conv(s.cur),est:!u}});
+  const cv=Object.values(cash).reduce((v,c)=>v+cashBal(c)*conv(c.cur||'THB'),0);
+  if(cv>0.004)items.push({n:'เงินสด',v:cv,cash:true});
+  const tot=items.reduce((v,x)=>v+Math.max(0,x.v),0);
+  if(!(tot>0)||items.length<2){el.innerHTML='';return}
+  items.sort((a,b)=>(!!a.cash-!!b.cash)||b.v-a.v);
+  let k=0;items.forEach(x=>{x.c=x.cash?'#93A4AB':PAL[k++%PAL.length];x.p=Math.max(0,x.v)/tot*100});
+  const R=58,C=2*Math.PI*R;let off=0;
+  const arcs=items.map(x=>{const len=x.p/100*C,gap=items.length>1&&len>3?1.5:0;const a=`<circle cx="80" cy="80" r="${R}" fill="none" stroke="${x.c}" stroke-width="26" stroke-dasharray="${Math.max(0,len-gap).toFixed(2)} ${(C-Math.max(0,len-gap)).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 80 80)"/>`;off+=len;return a}).join('');
+  const top=items.filter(x=>!x.cash)[0];
+  el.innerHTML=`<h2 class="mh">${icon('pie')}สัดส่วนพอร์ต</h2><div class="card"><div class="al">
+    <svg viewBox="0 0 160 160" role="img" aria-label="กราฟวงกลมสัดส่วนพอร์ต">${arcs}<text x="80" y="76" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">พอร์ตรวม</text><text x="80" y="95" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">${m2(tot)}</text><text x="80" y="111" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${cu(dc)}</text></svg>
+    <ul>${items.map(x=>`<li><i style="background:${x.c}"></i><span>${esc(x.n)}<small>${m2(x.v)} ${cu(dc)}${x.est?' · ใช้ต้นทุนแทน':''}</small></span><b>${nf2.format(x.p)}%</b></li>`).join('')}</ul></div>
+    ${top?`<p class="meta" style="margin:10px 0 0">หุ้นที่สัดส่วนมากสุดคือ <b>${esc(top.n)}</b> ${nf2.format(top.p)}% ของพอร์ต${top.p>=40?' ซึ่งเกิน 40% ของพอร์ตแล้ว':''}</p>`:''}</div>`;
+}
+/* ---------- portfolio P/L history: one saved point each time the figure changes ---------- */
+const dayKey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const series=cur=>Object.values(snaps).filter(x=>x.cur===cur).flatMap(x=>x.pts).filter(p=>Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1])).sort((a,b)=>a[0]-b[0]);
+function snapNow(gs){
+  if(!ready||!store||!store.putS||!trades.length)return;
+  for(const g of gs){if(!g.cost&&!g.rz)continue;
+    const pl=+(g.rz+g.ur).toFixed(2),tot=+(g.val+(g.cost-g.pcost)+g.cash).toFixed(2),now=Date.now(),cap=+(tot-pl-divL(g.cur)).toFixed(2);
+    const id='d'+dayKey(now)+g.cur,doc=snaps[id]||{id,cur:g.cur,day:dayKey(now),pts:[]},last=series(g.cur).slice(-1)[0];
+    if(last&&Math.abs(last[1]-pl)<0.005&&Math.abs((last[2]??tot)-tot)<0.005&&Math.abs((last[3]??cap)-cap)<0.005)continue;
+    let pts=doc.pts.slice();const lp=pts[pts.length-1];
+    if(lp&&now-lp[0]<5*60e3)pts[pts.length-1]=[now,pl,tot,cap];else pts.push([now,pl,tot,cap]);
+    if(pts.length>96)pts=pts.filter((p,i)=>i===0||i>=pts.length-95);
+    store.putS({...doc,pts}).catch(()=>{});
+  }
+}
+/* capital = money put into the portfolio: stocks at cost + cash, less dividends that went into cash. value - capital = profit/loss + dividends */
+const divL=(cur,t=Infinity)=>Object.values(flows).reduce((v,f)=>f.kind==='div'&&f.cashId&&cash[f.cashId]&&(cash[f.cashId].cur||'THB')===cur&&(f.at||0)<=t?v+(+f.amount||0):v,0);
+const capPt=p=>{const tot=p[2];if(tot==null||!isFinite(tot))return null;const cap=isFinite(p[3])?p[3]:tot-p[1];return[p[0],tot-cap,tot,cap]};
+const RNG=[['1w','1 สัปดาห์',7],['1m','1 เดือน',30],['3m','3 เดือน',91],['all','ทั้งหมด',0]];
+function drawChart(g,k=1,dc=g.cur){
+  const box=$('pcWrap');if(!box)return;
+  const now=Date.now(),cur=g.cur,pl=+(g.rz+g.ur).toFixed(2),tot=+(g.val+(g.cost-g.pcost)+g.cash).toFixed(2),cap=+(tot-pl-divL(cur)).toFixed(2),days=RNG.find(r=>r[0]===rng)[2];
+  let all=series(cur).map(capPt).filter(Boolean);const lp=all[all.length-1];
+  if(!lp||Math.abs(lp[2]-tot)>=0.005||Math.abs(lp[3]-cap)>=0.005)all=all.concat([[now,tot-cap,tot,cap]]);
+  all=all.map(p=>p.map((v,i)=>i?v*k:v));
+  const t0=days?now-days*864e5:all[0][0];
+  let pts=all.filter(p=>p[0]>=t0);const before=all.filter(p=>p[0]<t0).slice(-1)[0];
+  if(before)pts.unshift([t0,...before.slice(1)]);
+  const L=pts[pts.length-1],d=L[1],c=cu(dc),pc=L[3]>0.004?d/L[3]*100:null;
+  const low=pts.reduce((m,p)=>p[1]<m[1]?p:m,pts[0]),fd=t=>new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+  const st=d<-0.004?`<b class="r">ต่ำกว่าเงินทุน ${m2(-d)} ${c}${pc!=null?` (${pct(pc)})`:''}</b>`:d>0.004?`<b class="g">สูงกว่าเงินทุน ${m2(d)} ${c}${pc!=null?` (${pct(pc)})`:''}</b>`:'<b>เท่ากับเงินทุน</b>';
+  box.innerHTML=`<div class="pch"><span>เงินทุน ${m2(L[3])} ${c}</span>${st}</div>
+    <svg id="pcs" role="img" aria-label="กราฟมูลค่าพอร์ตเทียบเงินทุน เงินทุน ${m2(L[3])} ${c} พอร์ตตอนนี้ ${m2(L[2])} ${c}"></svg>
+    <div class="rng" role="group" aria-label="ช่วงเวลา">${RNG.map(r=>`<button type="button" data-rng="${r[0]}" aria-pressed="${rng===r[0]}">${r[0]==='all'?'ทั้งหมด':r[0].toUpperCase()}</button>`).join('')}</div>
+    ${pts.length>1&&low[1]<-0.004&&low!==L?`<p class="pcn">ช่วงนี้เคยต่ำกว่าเงินทุนมากสุด ${m2(-low[1])} ${c}${low[3]>0.004?` (${pct(low[1]/low[3]*100)})`:''} เมื่อ ${fd(low[0])}</p>`:''}
+    <p class="pcn">เส้นประตรงกลางคือเงินทุน (ต้นทุนหุ้นที่ถือ + เงินสด) ฝากเงินเพิ่มแล้วเงินทุนจะขยับขึ้นตาม${all.length<3?' เส้นจะยาวขึ้นทุกครั้งที่อัปเดตราคา เริ่มเก็บตั้งแต่วันนี้':''}</p>`;
+  const svg=$('pcs');chartPts={pts,c,svg};paint();
+}
+let chartPts=null;
+function paint(hover){
+  if(!chartPts)return;const {pts,c,svg}=chartPts,W=svg.clientWidth||340,H=150,T=10,B=H-22,L=0,R=W-30;
+  const NS='http://www.w3.org/2000/svg';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const ta=pts[0][0],tb=Math.max(pts[pts.length-1][0],ta+1),vs=pts.map(p=>p[1]);
+  let hi=Math.max(...vs.map(Math.abs))*1.18;if(!(hi>1e-9))hi=1;const lo=-hi;
+  const X=t=>pts.length<2?R:L+(t-ta)/(tb-ta)*(R-L),Y=v=>T+(hi-v)/(hi-lo)*(B-T),z=Y(0);
+  const xy=pts.length<2?[[L,Y(pts[0][1])],[R,Y(pts[0][1])]]:pts.map(p=>[X(p[0]),Y(p[1])]);
+  const line='M'+xy.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),area=line+`L${xy[xy.length-1][0].toFixed(1)} ${z.toFixed(1)}L${xy[0][0].toFixed(1)} ${z.toFixed(1)}Z`;
+  const last=xy[xy.length-1],lv=pts[pts.length-1][1],fd=d=>new Date(d).toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+  let h='';
+  if(hover!=null){const p=pts[hover],x=pts.length<2?R:X(p[0]),y=Y(p[1]),tx=`พอร์ต ${m2(p[2])} (${sg(p[1])}) · ${fd(p[0])} ${new Date(p[0]).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}`;
+    const w=Math.min(W,tx.length*6.2+16),bx=Math.min(Math.max(x-w/2,0),W-w);
+    h=`<line x1="${x}" x2="${x}" y1="${T}" y2="${B}" stroke="rgba(255,255,255,.45)" stroke-width="1"/><circle cx="${x}" cy="${y}" r="4.5" fill="#fff"/>
+      <rect x="${bx}" y="0" width="${w}" height="18" rx="9" fill="rgba(0,0,0,.35)"/><text x="${bx+w/2}" y="13" text-anchor="middle" style="fill:#fff">${esc(tx)}</text>`}
+  svg.innerHTML=`<defs>
+    <linearGradient id="pgU" gradientUnits="userSpaceOnUse" x1="0" y1="${T}" x2="0" y2="${z}"><stop offset="0" stop-color="#7DF0B0" stop-opacity=".42"/><stop offset="1" stop-color="#7DF0B0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="pgD" gradientUnits="userSpaceOnUse" x1="0" y1="${B}" x2="0" y2="${z}"><stop offset="0" stop-color="#FF8A80" stop-opacity=".42"/><stop offset="1" stop-color="#FF8A80" stop-opacity="0"/></linearGradient>
+    <clipPath id="pcU"><rect x="-5" y="-5" width="${W+10}" height="${(z+5).toFixed(1)}"/></clipPath>
+    <clipPath id="pcD"><rect x="-5" y="${z.toFixed(1)}" width="${W+10}" height="${(H-z+5).toFixed(1)}"/></clipPath></defs>
+    <path d="${area}" fill="url(#pgU)" clip-path="url(#pcU)"/><path d="${area}" fill="url(#pgD)" clip-path="url(#pcD)"/>
+    <line x1="${L}" x2="${R}" y1="${z}" y2="${z}" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 4"/><text x="${R+5}" y="${z+4}">ทุน</text>
+    <path d="${line}" fill="none" stroke="#7DF0B0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#pcU)"/>
+    <path d="${line}" fill="none" stroke="#FF8A80" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#pcD)"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="7" fill="${lv<-0.004?'#FF8A80':'#7DF0B0'}" opacity=".25"/><circle cx="${last[0]}" cy="${last[1]}" r="3.6" fill="${lv<-0.004?'#FF8A80':'#7DF0B0'}"/>
+    <text x="${L}" y="${H-4}">${fd(pts[0][0])===fd(tb)?new Date(pts[0][0]).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):fd(pts[0][0])}</text><text x="${R}" y="${H-4}" text-anchor="end">${pts.length<2||fd(pts[0][0])===fd(tb)?'วันนี้':fd(tb)}</text>${h}`;
+}
+function holdCard(s){
+  const p=prices[s.sym]?.price,u=unreal(s,p),at=prices[s.sym]?.at,old=at&&Date.now()-at>DAY,pl=plans[s.sym]||{};
+  let bar='';
+  if(p>0){
+    const vs=[s.avg,p,pl.target,pl.stop].filter(v=>v>0),lo=Math.min(...vs)*0.9,hi=Math.max(...vs)*1.1||1,pos=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+    bar=`<div class="bar" aria-hidden="true">${pl.stop>0?`<i class="s" style="left:${pos(pl.stop)}%"></i>`:''}${pl.target>0?`<i class="t" style="left:${pos(pl.target)}%"></i>`:''}<i class="a" style="left:${pos(s.avg)}%"></i><i class="c" style="left:${pos(p)}%"></i></div>
+    <div class="barl"><span>ต้นทุนเฉลี่ย ${nfp.format(s.avg)}</span><span style="color:var(--accent);font-weight:600">ราคาตอนนี้ ${nfp.format(p)}</span></div>`;
+  }
+  return `<div class="card">
+    <div class="hd"><button class="sym" data-open="${esc(s.sym)}" aria-label="ดูทุกไม้ของ ${esc(s.sym)}">${esc(s.sym)}${icon('go')}</button>
+    ${u?`<div class="plv ${cls(u.pl)}">${arrow(u.pl)}${sg(u.pl)} <span style="font-size:13px">${cu(s.cur)}</span><small>${pct(u.pct)}</small></div>`:'<div class="plv flat" style="font-size:14px;font-weight:600">กรอกราคาปัจจุบัน<small>เพื่อดูกำไรขาดทุน</small></div>'}</div>
+    <p class="meta">ถือ <b>${nfq.format(s.qty)}</b> หุ้น · ต้นทุนเฉลี่ย <b>${nfp.format(s.avg)}</b> · ต้นทุนรวม <b>${m2(s.cost)}</b> ${cu(s.cur)}</p>
+    ${s.err?'<p class="err">มีไม้ขายที่มากกว่าจำนวนที่ถือ ตรวจในประวัติไม้</p>':''}
+    <div class="pxrow"><label for="px-${pid(s.sym)}">ราคาตอนนี้ (${cu(s.cur)})</label><input class="px" id="px-${pid(s.sym)}" data-px="${esc(s.sym)}" inputmode="decimal" placeholder="0.00" value="${p>0?p:''}">
+    ${u?`<span class="meta" style="margin:0">มูลค่า <b>${m2(u.value)}</b> ${cu(s.cur)}${inTHB&&s.cur==='USD'?` ≈ <b>${m2(u.value*fxRate())}</b> บาท`:''}</span>`:''}</div>
+    ${at&&p>0?`<p class="upd${old?' old':''}" style="margin:4px 0 0">ราคาอัปเดตเมื่อ ${ago(at)}${old?' · เกิน 1 วันแล้ว ลองกรอกราคาล่าสุด':''}</p>`:''}
+    ${bar}${alertHTML(s,p)}${planHTML(s,p)}</div>`;
+}
+const STOP=new Set(['และ','แต่','กับ','ที่','ไม่','ได้','ให้','จะ','เพราะ','ครั้งหน้า','ไม้นี้','ก็','ว่า','แล้ว','the','a','an','and','to','of','is','it','i']);
+function points(texts){
+  const n=new Map();
+  for(const tx of texts){const seen=new Set();
+    for(let w of String(tx).split(/[\n\r,;:.!?()\/"“”]+|\s+/)){w=w.replace(/^[-•*·\d]+/,'').trim().toLowerCase();
+      if([...w].length<2||STOP.has(w)||seen.has(w))continue;seen.add(w);n.set(w,(n.get(w)||0)+1)}}
+  return [...n].filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]||[...b[0]].length-[...a[0]].length).slice(0,3);
+}
+function monthStats(all){
+  const M={};
+  for(const s of all)for(const r of s.rows){if(r.t.side!=='sell')continue;
+    const k=r.t.date.slice(0,7),m=M[k]||(M[k]={k,n:0,win:0,loss:0,even:0,rz:{},rev:[],norev:0});
+    m.n++;if(r.pl>0.004)m.win++;else if(r.pl<-0.004)m.loss++;else m.even++;
+    const c=r.t.cur||'THB';m.rz[c]=(m.rz[c]||0)+r.pl;
+    if(r.t.review)m.rev.push(r.t.review);else m.norev++}
+  for(const f of Object.values(flows)){if(f.kind!=='div'||!f.date)continue;const k=f.date.slice(0,7),m=M[k]||(M[k]={k,n:0,win:0,loss:0,even:0,rz:{},rev:[],norev:0});
+    const c=divCur(f);(m.dv||(m.dv={}))[c]=(m.dv[c]||0)+(+f.amount||0)}
+  return Object.values(M).sort((a,b)=>a.k<b.k?1:-1).map(m=>({...m,rate:m.n?m.win/m.n*100:0,pts:points(m.rev)}));
+}
+/* ---------- backup: save everything to a file, load it back adding only what is missing ---------- */
+const ymd=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdt=t=>new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' '+new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+function renderBak(){
+  const el=$('bakWrap');if(!el)return;const b=prefs.bak;
+  el.innerHTML=`<h2 class="mh"><svg class="i"><use href="#ic-save"/></svg>สำรองข้อมูล</h2>
+    <p>เก็บทุกอย่างในไดอารี่เป็นไฟล์ไว้ในเครื่อง ไว้โหลดกลับเมื่อเปลี่ยนบัญชีหรือข้อมูลหาย เอาไฟล์ไปฝาก Google Drive ต่อได้</p>
+    <div class="bkb">${DL?'<button type="button" class="btn pri" id="bakSave"><svg class="i"><use href="#ic-save"/></svg>บันทึกไฟล์สำรอง</button>':'<button type="button" class="btn pri" id="bakCopy"><svg class="i"><use href="#ic-save"/></svg>คัดลอกข้อมูลสำรอง</button>'}
+    <label class="btn"><svg class="i"><use href="#ic-load"/></svg>โหลดไฟล์สำรอง<input type="file" id="bakFile" accept=".json,application/json"></label></div>
+    <p class="bkn">${b&&isFinite(b.at)?'สำรองล่าสุด '+esc(fdt(b.at)):'ยังไม่เคยสำรอง'}${DL?'':' · หน้านี้บันทึกไฟล์ไม่ได้ จึงให้คัดลอกข้อมูลไปวางเก็บไว้แทน'}</p>`;
+}
+function bakData(){
+  const pf={};for(const k in prefs)if(k!=='bak')pf[k]=prefs[k];
+  return {app:'tradeDiary',v:1,at:Date.now(),trades,prices,cash,plans,flows,snaps,prefs:pf};
+}
+const okNum=v=>typeof v==='number'&&isFinite(v);
+const okStr=v=>typeof v==='string'&&v.length<=2000;
+const okId=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(v);
+const BK=[
+  ['trades','ไม้ซื้อขาย',t=>t&&okId(t.id)&&okStr(t.sym)&&(t.side==='buy'||t.side==='sell')&&okNum(+t.shares)&&+t.shares>0&&okNum(+t.price)&&okStr(t.date),()=>new Set(trades.map(x=>x.id)),t=>t.id,t=>store.putT(t)],
+  ['cash','บัญชีเงินสด',c=>c&&okId(c.id)&&okStr(c.name)&&okNum(+c.amount),()=>new Set(Object.keys(cash)),c=>c.id,c=>store.putC(c)],
+  ['flows','ฝากถอนและปันผล',f=>f&&okId(f.id)&&['in','out','div'].includes(f.kind)&&okNum(+f.amount),()=>new Set(Object.keys(flows)),f=>f.id,f=>store.putF(f)],
+  ['prices','ราคาล่าสุด',x=>x&&okStr(x.sym)&&x.sym.length<=20&&okNum(+x.price),()=>new Set(Object.keys(prices)),x=>x.sym,x=>store.putPx(x)],
+  ['plans','แผนเทรด',x=>x&&okStr(x.sym)&&x.sym.length<=20,()=>new Set(Object.keys(plans)),x=>x.sym,x=>store.putL(x.sym,x)],
+  ['snaps','จุดบนกราฟพอร์ต',x=>x&&okId(x.id)&&Array.isArray(x.pts),()=>new Set(Object.keys(snaps)),x=>x.id,x=>store.putS(x)],
+  ['prefs','การตั้งค่า',x=>x&&okId(x.id)&&x.id!=='bak',()=>new Set(Object.keys(prefs)),x=>x.id,x=>store.putPref(x)]
+];
+let bakIn=null;
+function readBak(text){
+  let d;try{d=JSON.parse(text)}catch(e){return null}
+  if(!d||d.app!=='tradeDiary'||typeof d!=='object')return null;
+  return BK.map(([k,name,ok,have,key,put])=>{const raw=d[k],arr=Array.isArray(raw)?raw:raw&&typeof raw==='object'?Object.values(raw):[];
+    const good=arr.filter(x=>{try{return ok(x)}catch(e){return false}}),h=have();
+    return {k,name,all:arr.length,bad:arr.length-good.length,add:good.filter(x=>!h.has(key(x))),put}}).concat([{at:okNum(d.at)?d.at:null}]);
+}
+function openBak(text){
+  const r=readBak(text);if(!r){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของไดอารี่');return}
+  const at=r.pop().at,n=r.reduce((v,x)=>v+x.add.length,0),bad=r.reduce((v,x)=>v+x.bad,0);bakIn=r;
+  $('bakWhen').textContent=at?'ไฟล์นี้สำรองไว้เมื่อ '+fdt(at):'ไฟล์นี้ไม่ได้บอกวันที่สำรอง';
+  $('bakList').innerHTML=r.filter(x=>x.all).map(x=>`<li><span>${esc(x.name)}</span><b>เพิ่มได้ ${x.add.length} จาก ${x.all}</b></li>`).join('')||'<li><span>ไฟล์นี้ไม่มีข้อมูล</span></li>';
+  $('bakMsg').textContent=n?`จะเพิ่มเฉพาะ ${n} รายการที่ยังไม่มีในไดอารี่ ของเดิมจะไม่ถูกลบหรือแก้${bad?` มี ${bad} รายการในไฟล์ที่อ่านไม่ได้ จะข้ามไป`:''}`:'ทุกอย่างในไฟล์มีอยู่ในไดอารี่แล้ว ไม่ต้องเพิ่มอะไร';
+  $('bakGo').hidden=!n;$('bakDlg').showModal();
+}
+async function goBak(){
+  if(!bakIn||!store)return;const r=bakIn;bakIn=null;$('bakGo').disabled=true;let ok=0,fail=0;
+  for(const x of r)for(const o of x.add){try{await x.put(o);ok++}catch(e){fail++}}
+  $('bakGo').disabled=false;$('bakDlg').close();render();
+  toast(fail?`เพิ่มแล้ว ${ok} รายการ ไม่สำเร็จ ${fail} รายการ ลองโหลดไฟล์อีกครั้ง`:`เพิ่มจากไฟล์สำรองแล้ว ${ok} รายการ`);
+}
+async function saveBak(){
+  if(!store||!ready){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
+  const json=JSON.stringify(bakData(),null,1);
+  try{await DL.save({filename:'trade-diary-backup-'+ymd()+'.json',data:json});}
+  catch(e){toast('ยังไม่ได้บันทึกไฟล์สำรอง');return}
+  store.putPref({id:'bak',at:Date.now()}).catch(()=>{});toast('บันทึกไฟล์สำรองแล้ว');
+}
+async function copyBak(){
+  if(!store||!ready){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
+  try{await navigator.clipboard.writeText(JSON.stringify(bakData()));store.putPref({id:'bak',at:Date.now()}).catch(()=>{});toast('คัดลอกแล้ว วางเก็บไว้ในโน้ตหรือไฟล์ของคุณ')}
+  catch(e){toast('คัดลอกไม่สำเร็จ')}
+}
+function renderMonths(all){
+  const ms=monthStats(all),mn=k=>{const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'long',year:'numeric'})};
+  $('monWrap').innerHTML=`<h2 class="mh">${icon('cal')}สรุปรายเดือน</h2>`+(ms.length?`<p class="sample" style="margin:0 0 4px">นับไม้ขายทุกหุ้นตามเดือนที่ขาย ไม้ที่ได้กำไรนับเป็นชนะ ไม้ที่ขาดทุนนับเป็นแพ้</p>`+ms.map(m=>`<div class="mon">
+    <h3>${mn(m.k)}</h3>
+    ${m.dv?`<p class="meta" style="margin:0 0 6px">ปันผลที่ได้รับ ${Object.entries(m.dv).map(([c,v])=>`<b class="up">+${m2(v)}</b> ${cu(c)}`).join(' · ')} แยกจากกำไรขาดทุนจากราคา</p>`:''}
+    ${m.n?`<div class="sum">
+      <div><span>ไม้ที่ขายปิดแล้ว</span><b>${m.n} ไม้</b></div>
+      <div><span>ชนะ / แพ้</span><b><em class="up" style="font-style:normal">${m.win}</em> / <em class="dn" style="font-style:normal">${m.loss}</em>${m.even?` · เท่าทุน ${m.even}`:''}</b></div>
+      <div><span>อัตราชนะ</span><b>${nf2.format(m.rate)}%</b></div>
+      <div><span>กำไร/ขาดทุนที่ขายแล้ว</span>${Object.entries(m.rz).map(([c,v])=>`<b class="${cls(v)}" style="display:block">${sg(v)} ${cu(c)}</b>`).join('')}</div>
+    </div>
+    <p style="margin:6px 0 0;font-weight:600">เรื่องที่เขียนในบันทึกทบทวนบ่อยสุด</p>
+    ${m.pts.length?`<ul>${m.pts.map(([w,c])=>`<li>${esc(w)} <span class="sample">(${c} ไม้)</span></li>`).join('')}</ul>`:`<p class="meta" style="margin:2px 0 0">${m.rev.length?'ยังไม่มีเรื่องไหนที่เขียนซ้ำกันเกิน 1 ไม้':'ยังไม่มีบันทึกทบทวนในเดือนนี้'}</p>`}
+    ${m.norev?`<p class="meta" style="margin:4px 0 0">ยังไม่ได้เขียนทบทวน ${m.norev} ไม้</p>`:''}`:'<p class="meta" style="margin:0">เดือนนี้ยังไม่มีไม้ขาย</p>'}</div>`).join('')
+    :`<p class="meta" style="margin:0">ยังไม่มีไม้ขายหรือปันผล สรุปจะขึ้นที่นี่เมื่อขายไม้แรก พร้อมจำนวนไม้ อัตราชนะ กำไรขาดทุน และเรื่องที่เขียนในบันทึกทบทวนบ่อยสุด</p>`);
+}
+function rowHTML(r,showSym){
+  const t=r.t,sell=t.side==='sell',c=cu(t.cur);
+  return `<div class="tr">
+    <div class="trh">${showSym?`<strong>${esc(t.sym)}</strong>`:''}<span class="tag ${sell?'sell':t.open?'open':'buy'}">${sell?'ขาย':t.open?'ยอดยกมา':'ซื้อ'}</span><span class="date">${thDate(t.date)}</span></div>
+    <p>${nfq.format(t.shares)} หุ้น × ${nfp.format(t.price)} ${c}${+t.fee?` · ค่าธรรมเนียม ${m2(+t.fee)}`:''}${t.open?` · ต้นทุนรวม ${m2(t.shares*t.price+(+t.fee||0))} ${c}`:''}</p>
+    ${sell?`<p>กำไร/ขาดทุนไม้นี้ <strong class="${cls(r.pl)}">${sg(r.pl)} ${c} (${pct(r.plPct)})</strong></p>`:''}
+    <p class="meta" style="margin-top:2px">${r.qtyAfter>0?`หลังไม้นี้ ถือ ${nfq.format(r.qtyAfter)} หุ้น ต้นทุนเฉลี่ย ${nfp.format(r.avgAfter)}`:'หลังไม้นี้ ขายหมดแล้ว'}</p>
+    ${r.err?`<p class="err">ขายเกินจำนวนที่ถือ ณ วันนั้น (ถือ ${nfq.format(r.held)} หุ้น)</p>`:''}
+    ${t.cashId&&!t.open?`<p class="meta" style="margin-top:2px">${sell?'เงินเข้า':'จ่ายจาก'} ${cash[t.cashId]?esc(cash[t.cashId].name):'บัญชีที่ลบไปแล้ว'} ${sell?'+':'−'}${m2(Math.abs(cashFx(t)))} ${c}</p>`:''}
+    ${t.why?`<p class="why">เหตุผล: ${esc(t.why)}</p>`:''}
+    ${sell?(t.review?`<p class="rev"><strong>ทบทวน:</strong> ${esc(t.review)}</p>`:`<p class="why">ยังไม่ได้เขียนทบทวนไม้นี้</p>`):''}
+    <div class="acts"><button class="btn" data-edit="${esc(t.id)}">${icon(sell&&!t.review?'note':'pen')}${sell&&!t.review?'เขียนทบทวน':'แก้ไข'}</button><button class="btn del" data-del="${esc(t.id)}">${icon('bin')}ลบ</button></div>
+  </div>`;
+}
+function renderStock(sym){
+  const s=S[sym];
+  if(!s){$('stockDlg').close();return}
+  $('stTitle').textContent=sym;
+  const u=unreal(s,prices[sym]?.price);
+  $('stBody').innerHTML=`<div class="sum">
+    <div><span>ถืออยู่</span><b>${nfq.format(s.qty)} หุ้น</b></div>
+    <div><span>ต้นทุนเฉลี่ย (${cu(s.cur)})</span><b>${s.qty?nfp.format(s.avg):'–'}</b></div>
+    <div><span>ยังไม่ขาย (${cu(s.cur)})</span><b class="${u?cls(u.pl):'flat'}">${u?sg(u.pl)+' ('+pct(u.pct)+')':'–'}</b></div>
+    <div><span>ขายแล้ว (${cu(s.cur)})</span><b class="${cls(s.realized)}">${sg(s.realized)}</b></div></div>
+    ${u?'<p class="sample" style="margin:0 0 8px">กำไรที่ยังไม่ขายยังไม่หักค่าธรรมเนียมตอนขาย</p>':''}
+    ${(()=>{const dv=Object.values(flows).filter(f=>f.kind==='div'&&f.sym===sym);return dv.length?`<p class="meta" style="margin:0 0 8px">ปันผลที่ได้รับ <b class="up">+${m2(dv.reduce((v,f)=>v+(+f.amount||0),0))}</b> ${cu(s.cur)} จาก ${dv.length} ครั้ง</p>`:''})()}
+    <h2 style="margin-top:8px">ทุกไม้ของ ${esc(sym)}</h2>
+    <div>${[...s.rows].reverse().map(r=>rowHTML(r,false)).join('')}</div>
+    <div class="acts"><button class="btn pri" data-new="${esc(sym)}">${icon('plus')}จดไม้ ${esc(sym)} เพิ่ม</button></div>`;
+}
+
+/* ---------- form ---------- */
+let editId=null;
+function openForm(t,presetSym){
+  editId=t?.id||null;
+  $('formTitle').textContent=t?'แก้ไขไม้':'จดไม้ใหม่';
+  $('fSave').textContent=t?'บันทึกการแก้ไข':'บันทึกไม้นี้';
+  $(t?.side==='sell'?'sSell':'sBuy').checked=true;
+  $('fOpen').checked=!!t?.open;
+  setCur(t?.cur||S[presetSym]?.cur||(trades.length?[...trades].sort((a,b)=>(b.at||0)-(a.at||0))[0].cur||'THB':lastCur));
+  $('fSym').value=t?.sym||presetSym||'';
+  $('fDate').value=t?.date||today();
+  $('fQty').value=t?t.shares:'';$('fPx').value=t?t.price:'';$('fFee').value=t&&+t.fee?t.fee:'';
+  $('fWhy').value=t?.why||'';$('fRev').value=t?.review||'';
+  $('fErr').hidden=true;
+  const held=Object.values(S).filter(s=>s.qty>0).map(s=>s.sym);
+  $('symChips').innerHTML=t?'':held.map(s=>`<button type="button" data-chip="${esc(s)}">${esc(s)}</button>`).join('');
+  fillCash(t?(t.cashId||''):null);
+  sideUI();preview();
+  $('formDlg').showModal();
+  if(t&&t.side==='sell'&&!t.review)setTimeout(()=>$('fRev').focus(),50);
+}
+let lastCur='THB',lastCash='';
+function fillCash(keep){
+  const c=$('cUSD').checked?'USD':'THB',list=Object.values(cash).filter(x=>(x.cur||'THB')===c).sort((a,b)=>(a.at||0)-(b.at||0));
+  const sel=$('fCash'),cur=keep!==undefined?keep:sel.value;
+  sel.innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} (${m2(cashBal(x))} ${cu(c)})</option>`).join('')+'<option value="">ไม่ผูกกับเงินสด</option>';
+  sel.value=list.some(x=>x.id===cur)||cur===''?cur:(list.some(x=>x.id===lastCash)?lastCash:(list[0]?.id||''));
+  cashUI();
+}
+function cashUI(){const sell=$('sSell').checked,op=!sell&&$('fOpen').checked,none=$('fCash').options.length<2;
+  $('fCashWrap').hidden=op||none;$('fCashLbl').textContent=sell?'เงินที่ขายได้เข้าบัญชีเงินสด':'จ่ายจากบัญชีเงินสด'}
+function setCur(c){$(c==='USD'?'cUSD':'cTHB').checked=true;curUI()}
+function curUI(){const c=$('cUSD').checked?'USD':'THB';for(const b of document.querySelectorAll('.cu'))b.textContent=cu(c)}
+function sideUI(){const sell=$('sSell').checked;$('revWrap').hidden=!sell;$('openWrap').hidden=sell;$('whyLbl').textContent=sell?'เหตุผลที่ขาย':'เหตุผลที่เข้าไม้';cashUI()}
+function readForm(){
+  return{id:editId||('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),
+    sym:$('fSym').value.trim().toUpperCase(),date:$('fDate').value,side:$('sSell').checked?'sell':'buy',cur:$('cUSD').checked?'USD':'THB',open:!$('sSell').checked&&$('fOpen').checked,
+    shares:num($('fQty').value),price:num($('fPx').value),fee:$('fFee').value.trim()===''?0:num($('fFee').value),
+    cashId:(!$('sSell').checked&&$('fOpen').checked)||$('fCashWrap').hidden?'':$('fCash').value,
+    why:$('fWhy').value.trim(),review:$('sSell').checked?$('fRev').value.trim():'',
+    at:editId?(trades.find(x=>x.id===editId)?.at||Date.now()):Date.now()};
+}
+function check(t){
+  if(!t.sym)return'กรอกชื่อหุ้น';
+  if(!t.date)return'เลือกวันที่';
+  if(!(t.shares>0))return'กรอกจำนวนหุ้นเป็นตัวเลขมากกว่า 0';
+  if(!(t.price>0))return'กรอกราคาต่อหุ้นเป็นตัวเลขมากกว่า 0';
+  if(!(t.fee>=0))return'ค่าธรรมเนียมต้องเป็นตัวเลข 0 ขึ้นไป';
+  const mix=trades.find(x=>x.sym===t.sym&&x.id!==t.id&&(x.cur||'THB')!==t.cur);
+  if(mix)return`${t.sym} จดไว้เป็น ${cu(mix.cur||'THB')} แล้ว เลือกสกุลเงินให้ตรงกัน`;
+  const old=trades.find(x=>x.id===t.id),now=calc(trades),nx=calc(trades.filter(x=>x.id!==t.id).concat(t));
+  let bad=null;
+  for(const sym of new Set([t.sym,old?.sym].filter(Boolean))){
+    const was=new Set((now[sym]?.rows||[]).filter(r=>r.err).map(r=>r.t.id));
+    bad=bad||(nx[sym]?.rows||[]).find(r=>r.err&&!was.has(r.t.id));
+  }
+  if(bad)return bad.t.id===t.id?`ไม้นี้ขายมากกว่าที่ถืออยู่ ณ วันนั้น (ถือ ${nfq.format(bad.held)} หุ้น)`:`ถ้าบันทึกแบบนี้ ไม้ขายวันที่ ${thDate(bad.t.date)} จะขายมากกว่าที่ถืออยู่`;
+  return'';
+}
+function cashLine(t){
+  const c=cash[t.cashId];if(!c)return'';
+  const was=cashBal(c,trades.filter(x=>x.id!==t.id)),now=was+cashFx(t);
+  return `<br>${esc(c.name)}: ${m2(was)} → <strong>${m2(now)}</strong> ${cu(c.cur)}${now<-0.004?' <span class="err">เงินสดไม่พอ ตรวจยอดในแอปโบรกเกอร์</span>':''}`;
+}
+function preview(){
+  const t=readForm(),el=$('fPrev');
+  if(!t.sym||!(t.shares>0)||!(t.price>0)||!(t.fee>=0)){el.innerHTML='';return}
+  preview2(t,el);el.innerHTML+=cashLine(t);
+}
+function preview2(t,el){
+  const others=trades.filter(x=>x.id!==t.id);
+  const before=calc(others.filter(x=>order(x,t)<0))[t.sym];
+  const after=calc(others.concat(t))[t.sym];
+  const r=after.rows.find(x=>x.t.id===t.id);
+  if(t.side==='buy'){
+    const b=before&&before.qty>0?before:null;
+    el.innerHTML=`ต้นทุนไม้นี้ <strong>${m2(t.shares*t.price+t.fee)}</strong> ${cu(t.cur)}<br>`+
+      (b?`ต้นทุนเฉลี่ย ${nfp.format(b.avg)} → <strong>${nfp.format(r.avgAfter)}</strong> ${r.avgAfter<b.avg-1e-9?'<span class="up">(ถัวลง)</span>':r.avgAfter>b.avg+1e-9?'<span class="dn">(ถัวขึ้น)</span>':''} · ถือ ${nfq.format(r.qtyAfter)} หุ้น`
+         :`ต้นทุนเฉลี่ย <strong>${nfp.format(r.avgAfter)}</strong> ต่อหุ้น (รวมค่าธรรมเนียม)`);
+  }else{
+    el.innerHTML=r.err?`<span class="err">ถืออยู่แค่ ${nfq.format(r.held)} หุ้น ณ วันนั้น</span>`:
+      `กำไร/ขาดทุนไม้นี้ <strong class="${cls(r.pl)}">${sg(r.pl)} ${cu(t.cur)} (${pct(r.plPct)})</strong><br>ขายที่ ${nfp.format(t.price)} เทียบต้นทุนเฉลี่ย ${nfp.format((t.shares*t.price-t.fee-r.pl)/t.shares)} · เหลือ ${nfq.format(r.qtyAfter)} หุ้น`;
+  }
+}
+
+/* ---------- toast ---------- */
+let toastT=null;
+function toast(msg,undo){
+  $('toastMsg').textContent=msg;const b=$('toastUndo');b.hidden=!undo;b.onclick=()=>{undo();$('toast').hidden=true};
+  $('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,6000);
+}
+
+/* ---------- events ---------- */
+function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';OF.show(v==='office')}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
+$('fab').onclick=()=>{if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openForm(null,$('stockDlg').open?$('stockDlg').dataset.sym:'')};
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
+  if(e.target.closest('#bakSave')){saveBak();return}
+  if(e.target.closest('#bakCopy')){copyBak();return}
+  if(e.target.closest('#bakGo')){goBak();return}
+  const o=e.target.closest('[data-open]');if(o){$('stockDlg').dataset.sym=o.dataset.open;renderStock(o.dataset.open);$('stockDlg').showModal();return}
+  const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;render();return}
+  const ed=e.target.closest('[data-edit]');if(ed){const t=trades.find(x=>x.id===ed.dataset.edit);if(t)openForm(t);return}
+  const nw=e.target.closest('[data-new]');if(nw){openForm(null,nw.dataset.new);return}
+  const ch=e.target.closest('[data-chip]');if(ch){$('fSym').value=ch.dataset.chip;if(S[ch.dataset.chip]){setCur(S[ch.dataset.chip].cur);fillCash()}preview();$('fQty').focus();return}
+  const pb=e.target.closest('[data-plan]');if(pb&&store){openPlan(pb.dataset.plan);return}
+  const rb=e.target.closest('[data-rng]');if(rb){rng=rb.dataset.rng;render();return}
+  const vb=e.target.closest('[data-view]');if(vb){inTHB=vb.dataset.view==='THB';try{localStorage.setItem('tradeDiary.view',inTHB?'THB':'USD')}catch(x){}render();return}
+  const fb=e.target.closest('[data-flow]');if(fb&&store){openFlow(fb.dataset.flow);return}
+  const fx=e.target.closest('[data-fdel]');if(fx){const f=flows[fx.dataset.fdel];if(f){const c=cash[f.cashId];if(c&&f.kind!=='out'&&cashBal(c,trades,f.id)<-0.004){toast('ลบไม่ได้ เพราะยอดเงินสดจะติดลบ');return}store.delF(f.id).then(()=>toast('ลบรายการแล้ว',()=>store.putF(f))).catch(()=>toast('ลบไม่สำเร็จ'))}return}
+  const d=e.target.closest('[data-del]');if(d){askDel(d.dataset.del);return}
+  if(e.target.closest('#cAdd')){if(!store)return;$('cName').value='';$('cAmt').value='';$('cErr').hidden=true;$('cashDlg').showModal();return}
+  const cd=e.target.closest('[data-cdel]');if(cd){const c=cash[cd.dataset.cdel];if(c){store.delC(c.id).then(()=>toast(`ลบ ${c.name} แล้ว`,()=>store.putC(c))).catch(()=>toast('ลบไม่สำเร็จ'))}return}
+});
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
+let delId=null;
+function askDel(id){
+  const t=trades.find(x=>x.id===id);if(!t)return;
+  const rest=trades.filter(x=>x.id!==id),bad=calc(rest)[t.sym]?.rows.find(r=>r.err);
+  delId=bad?null:id;
+  $('askMsg').textContent=`${t.side==='sell'?'ขาย':'ซื้อ'} ${t.sym} ${nfq.format(t.shares)} หุ้น วันที่ ${thDate(t.date)}`+(bad?` — ลบไม่ได้ เพราะไม้ขายวันที่ ${thDate(bad.t.date)} จะขายมากกว่าที่ถืออยู่ ลบหรือแก้ไม้ขายนั้นก่อน`:'');
+  $('askYes').hidden=!!bad;$('askDlg').showModal();
+}
+$('askYes').onclick=async()=>{
+  const t=trades.find(x=>x.id===delId);$('askDlg').close();if(!t)return;
+  try{await store.delT(t.id);toast(`ลบไม้ ${t.sym} แล้ว`,()=>store.putT(t))}catch(e){toast('ลบไม่สำเร็จ ลองอีกครั้ง')}
+};
+$('tf').addEventListener('change',e=>{if(e.target.name==='side'){sideUI();preview()}if(e.target.name==='cur'){curUI();fillCash();preview()}if(e.target.id==='fOpen'){cashUI();preview()}if(e.target.id==='fCash')preview();if(e.target.id==='fSym'){const x=S[e.target.value.trim().toUpperCase()];if(x){setCur(x.cur);fillCash()}preview()}});
+$('tf').addEventListener('input',e=>{if(e.target.name==='side')sideUI();if(e.target.name==='cur')curUI();$('fErr').hidden=true;preview()});
+$('tf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const t=readForm(),err=check(t);
+  if(err){$('fErr').textContent=err;$('fErr').hidden=false;return}
+  $('fSave').disabled=true;
+  try{await store.putT(t);lastCur=t.cur;if(t.cashId)lastCash=t.cashId;$('formDlg').close();toast(editId?'บันทึกการแก้ไขแล้ว':`จดไม้ ${t.sym} แล้ว`)}
+  catch(x){$('fErr').textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง';$('fErr').hidden=false}
+  finally{$('fSave').disabled=false}
+});
+document.addEventListener('change',async e=>{
+  const ci=e.target.closest('[data-cash]');
+  if(ci&&store){const c=cash[ci.dataset.cash],v=num(ci.value);if(!c)return;
+    if(!(v>=0)){toast('ยอดเงินต้องเป็นตัวเลข 0 ขึ้นไป');return}
+    ci.blur();await store.putC({...c,amount:v-(cashBal(c)-(+c.amount||0)),at:c.at||Date.now(),upd:Date.now()}).catch(()=>toast('บันทึกยอดเงินไม่สำเร็จ'));return}
+  const fi=e.target.closest('[data-fx]');
+  if(fi&&store){const v=num(fi.value);if(!(v>0)){toast('อัตราแลกเปลี่ยนต้องเป็นตัวเลขมากกว่า 0');return}fi.blur();await store.putPref({id:'fx',rate:v,at:Date.now()}).catch(()=>toast('บันทึกอัตราแลกเปลี่ยนไม่สำเร็จ'));return}
+  const i=e.target.closest('[data-px]');if(!i||!store)return;
+  const v=num(i.value),sym=i.dataset.px;
+  if(i.value.trim()===''){i.blur();await store.putP(sym,null).catch(()=>toast('บันทึกราคาไม่สำเร็จ'));return}
+  if(!(v>0)){toast('ราคาต้องเป็นตัวเลขมากกว่า 0');return}
+  i.blur();await store.putP(sym,v).catch(()=>toast('บันทึกราคาไม่สำเร็จ'));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-px],[data-cash],[data-fx]'))e.target.blur()});
+$('cf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('cName').value.trim(),v=num($('cAmt').value);
+  const err=!name?'กรอกชื่อบัญชี':!(v>=0)?'กรอกยอดเงินเป็นตัวเลข':'';
+  if(err){$('cErr').textContent=err;$('cErr').hidden=false;return}
+  const c={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,cur:$('ccUSD').checked?'USD':'THB',amount:v,at:Date.now()};
+  try{await store.putC(c);$('cashDlg').close();toast(`เพิ่ม ${name} แล้ว`)}catch(x){$('cErr').textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง';$('cErr').hidden=false}
+});
+function openFlow(k){
+  $(k==='out'?'fkOut':k==='div'?'fkDiv':'fkIn').checked=true;
+  const syms=Object.values(S).sort((a,b)=>(b.qty>0)-(a.qty>0)||(a.sym<b.sym?-1:1));
+  $('flSym').innerHTML=syms.map(s=>`<option value="${esc(s.sym)}">${esc(s.sym)}${s.qty>0?'':' (ขายหมดแล้ว)'}</option>`).join('');
+  $('flDate').value=today();$('flAmt').value='';$('flNote').value='';$('flErr').hidden=true;flowAcc(true);$('flowDlg').showModal();
+}
+function flowAcc(first){
+  const dv=$('fkDiv').checked,sc=S[$('flSym').value]?.cur||'USD',prev=first?lastCash:$('flAcc').value;
+  const list=Object.values(cash).filter(x=>!dv||(x.cur||'THB')===sc).sort((a,b)=>(a.at||0)-(b.at||0));
+  $('flAcc').innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} (${m2(cashBal(x))} ${cu(x.cur)})</option>`).join('')+(dv?'<option value="">ไม่ผูกกับเงินสด</option>':'');
+  $('flAcc').value=list.some(x=>x.id===prev)||(dv&&prev===''&&!first)?prev:(list[0]?.id||'');
+  flowUI();
+}
+function readFlow(){const dv=$('fkDiv').checked;return{kind:$('fkOut').checked?'out':dv?'div':'in',cashId:$('flAcc').value,date:$('flDate').value,amount:num($('flAmt').value),note:$('flNote').value.trim(),...(dv?{sym:$('flSym').value,cur:S[$('flSym').value]?.cur||'USD'}:{})}}
+function flowUI(){
+  const f=readFlow(),c=cash[f.cashId],dv=f.kind==='div';
+  $('flowT').textContent=f.kind==='out'?'ถอนเงินออก':dv?'จดเงินปันผล':'ฝากเงินเข้า';$('flSymW').hidden=!dv;
+  $('flAccL').textContent=dv?'เงินปันผลเข้าบัญชีเงินสด':'บัญชีเงินสด';$('flAmtL').textContent=dv?'ปันผลที่ได้รับจริง (หลังหักภาษี)':'จำนวนเงิน';
+  $('flHint').textContent=dv?'ปันผลแสดงแยกจากกำไรขาดทุนจากราคาหุ้น ถ้าเลือกบัญชีเงินสด ยอดเงินสดจะเพิ่มตามด้วย':'เงินที่ฝากหรือถอนไม่ถูกนับเป็นกำไรขาดทุนของหุ้น พอร์ตรวมจะเพิ่มหรือลดตามเงินสดเท่านั้น';
+  $('flPrev').innerHTML=c&&f.amount>0?`${esc(c.name)}: ${m2(cashBal(c))} → <strong>${m2(cashBal(c)+(f.kind==='out'?-1:1)*f.amount)}</strong> ${cu(c.cur)}`:'';
+}
+$('ff').addEventListener('input',()=>{$('flErr').hidden=true;flowUI()});
+$('ff').addEventListener('change',e=>{if(e.target.name==='fk'||e.target.id==='flSym')flowAcc();else flowUI()});
+$('ff').addEventListener('submit',async e=>{
+  e.preventDefault();const f=readFlow(),c=cash[f.cashId];
+  const err=f.kind==='div'&&!f.sym?'เลือกหุ้นที่จ่ายปันผล':!c&&f.kind!=='div'?'เลือกบัญชีเงินสด':!f.date?'เลือกวันที่':!(f.amount>0)?'กรอกจำนวนเงินเป็นตัวเลขมากกว่า 0':f.kind==='out'&&f.amount>cashBal(c)+0.004?`ถอนได้ไม่เกิน ${m2(cashBal(c))} ${cu(c.cur)}`:'';
+  if(err){$('flErr').textContent=err;$('flErr').hidden=false;return}
+  const o={...f,id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now()};
+  $('flSave').disabled=true;
+  try{await store.putF(o);if(o.cashId)lastCash=o.cashId;$('flowDlg').close();toast(o.kind==='div'?`จดปันผล ${o.sym} ${m2(o.amount)} ${cu(o.cur)} แล้ว`:`${o.kind==='out'?'ถอน':'ฝาก'} ${m2(o.amount)} ${cu(c.cur)} แล้ว`,()=>store.delF(o.id))}
+  catch(x){$('flErr').textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง';$('flErr').hidden=false}finally{$('flSave').disabled=false}
+});
+/* chart scrub */
+const near=x=>{const {pts,svg}=chartPts;if(pts.length<2)return 0;const W=svg.clientWidth||340,R=W-30,ta=pts[0][0],tb=pts[pts.length-1][0];const t=ta+Math.min(Math.max(x/R,0),1)*(tb-ta);let b=0;pts.forEach((p,i)=>{if(Math.abs(p[0]-t)<Math.abs(pts[b][0]-t))b=i});return b};
+document.addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.closest('#pcs');if(!s||!chartPts)return;const r=s.getBoundingClientRect();paint(near(e.clientX-r.left))});
+document.addEventListener('pointerdown',e=>{const s=e.target.closest&&e.target.closest('#pcs');if(!s||!chartPts)return;const r=s.getBoundingClientRect();paint(near(e.clientX-r.left))});
+document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('#pcs'))paint()});
+if(window.ResizeObserver){const pcRO=new ResizeObserver(()=>paint());pcRO.observe($('sumWrap'))}
+let planSym='';
+function openPlan(sym){
+  const s=S[sym];if(!s)return;planSym=sym;const pl=plans[sym]||{},p=prices[sym]?.price,c=cu(s.cur);
+  $('planT').textContent='แผนเทรด '+sym;$('pCu1').textContent=c;$('pCu2').textContent=c;
+  $('pInfo').innerHTML=`ต้นทุนเฉลี่ย <b>${nfp.format(s.avg)}</b>${p>0?` · ราคาตอนนี้ <b>${nfp.format(p)}</b>`:''} ${c}`;
+  $('pTgt').value=pl.target>0?pl.target:'';$('pStop').value=pl.stop>0?pl.stop:'';$('pErr').hidden=true;
+  $('planDlg').showModal();
+}
+$('pf').addEventListener('input',()=>{$('pErr').hidden=true});
+$('pf').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const tx=$('pTgt').value.trim(),sx=$('pStop').value.trim(),tg=tx===''?null:num(tx),st=sx===''?null:num(sx);
+  const err=tg!==null&&!(tg>0)?'ราคาเป้าขายต้องเป็นตัวเลขมากกว่า 0':st!==null&&!(st>0)?'จุดตัดขาดทุนต้องเป็นตัวเลขมากกว่า 0':tg&&st&&!(tg>st)?'ราคาเป้าขายต้องสูงกว่าจุดตัดขาดทุน':'';
+  if(err){$('pErr').textContent=err;$('pErr').hidden=false;return}
+  const sym=planSym,old=plans[sym]||null,o=tg||st?{sym,target:tg||0,stop:st||0,at:Date.now()}:null;
+  try{await store.putL(sym,o);$('planDlg').close();toast(o?`บันทึกแผน ${sym} แล้ว`:`ล้างแผน ${sym} แล้ว`,()=>store.putL(sym,old))}
+  catch(x){$('pErr').textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง';$('pErr').hidden=false}
+});
+document.addEventListener('focusout',()=>{setTimeout(()=>{if(pending)render()},0)});
+
+OF.init();window.__OF=OF;
+render();
+boot();
+}
+</script>
+</body>
+</html>
