@@ -182,6 +182,12 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 .al li small{display:block;color:var(--soft);font-size:12.5px}
 .seg input:checked+label.d{background:var(--teal);color:#fff}
 .seg3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.shr{display:flex;align-items:center;gap:10px}.shr>svg.i{flex:none;width:22px;height:22px;color:var(--accent)}
+.shr>div{flex:1;min-width:0}.shr b{display:block;font-size:15px}.shr span{display:block;font-size:13px;color:var(--soft)}
+.shr .btn{flex:none;padding:0 12px}.sh .err,.sh .shw{margin:8px 0 0;font-size:13px}.shw{color:var(--soft)}
+.shs{padding-left:22px;margin:0 0 12px}.shs li{margin:0 0 8px}
+.shp{white-space:pre;font:12px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;max-height:150px;overflow:auto;margin:8px 0 12px;user-select:all;-webkit-user-select:all}
+#shDlg label{display:block;font-weight:600;margin:0 0 8px}#shDlg input{width:100%;margin-top:6px}.shok{color:var(--up);font-weight:600;font-size:14px;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -208,7 +214,7 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 <symbol id="ic-out" viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="ic-div" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/></symbol>
 <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
-<symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol>
+<symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
 </svg>
 
 <header class="band">
@@ -228,6 +234,7 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 
 <main class="wrap">
   <section id="v-hold">
+    <div id="shWrap"></div>
     <div id="allocWrap"></div>
     <div id="holdList"></div>
     <div id="cashWrap"></div>
@@ -347,6 +354,25 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
     <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="button" class="btn pri" id="bakGo"><svg class="i"><use href="#ic-load"/></svg>เพิ่มเข้าไดอารี่</button></div>
   </div>
 </dialog>
+<dialog id="shDlg" aria-labelledby="shT">
+  <div class="dh"><h3 id="shT">ดึงราคาจาก Google Sheets</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="db">
+    <ol class="shs">
+      <li>เปิด Google Sheets แล้วสร้างชีตเปล่าใหม่</li>
+      <li>กด <b>คัดลอกรายชื่อหุ้น</b> ด้านล่าง แล้ววางที่ช่อง A1 ของชีต จะได้ชื่อหุ้นในคอลัมน์ A และสูตรราคาในคอลัมน์ B</li>
+      <li>กด <b>แชร์</b> มุมขวาบนของชีต ตรง "สิทธิ์เข้าถึงทั่วไป" เลือก <b>ทุกคนที่มีลิงก์</b> (ผู้มีสิทธิ์อ่าน) แล้วกด <b>คัดลอกลิงก์</b></li>
+      <li>วางลิงก์ในช่องด้านล่าง แล้วกด <b>ทดสอบและบันทึก</b></li>
+    </ol>
+    <div class="bkb"><button type="button" class="btn" id="shCopy"><svg class="i"><use href="#ic-copy"/></svg>คัดลอกรายชื่อหุ้น</button></div>
+    <pre class="shp" id="shTsv"></pre>
+    <label for="shUrl">ลิงก์ชีต<input id="shUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/..."></label>
+    <p class="sample" style="margin:0 0 8px">หุ้นไทยใส่ BKK: นำหน้า เช่น BKK:PTT หุ้นอเมริกาใส่ชื่อหุ้นได้เลย เช่น NVDA ซื้อหุ้นตัวใหม่เมื่อไหร่ ให้เพิ่มแถวในชีต: ชื่อหุ้นในคอลัมน์ A และ =GOOGLEFINANCE("ชื่อหุ้น") ในคอลัมน์ B</p>
+    <p class="sample" style="margin:0 0 12px">ราคาจาก Google ช้ากว่าตลาดจริงได้ถึงราว 20 นาที ใครมีลิงก์ก็เปิดชีตนี้ได้ แต่ในชีตมีแค่ชื่อหุ้นกับราคา ไม่มีจำนวนหุ้นหรือเงินของคุณ ลิงก์เก็บไว้ในมือถือเครื่องนี้เท่านั้น ใช้ลิงก์ "เผยแพร่บนเว็บ" แบบ CSV แทนก็ได้</p>
+    <p class="shok" id="shOk" hidden></p>
+    <p class="err" id="shErr" role="alert" hidden></p>
+    <div class="fbtn"><button type="button" class="btn" id="shOff" hidden>เลิกใช้ชีต</button><button type="button" class="btn pri" id="shTest"><svg class="i"><use href="#ic-sync"/></svg>ทดสอบและบันทึก</button></div>
+  </div>
+</dialog>
 <dialog id="askDlg" aria-labelledby="askT">
   <div class="db">
     <h3 id="askT" style="font:700 20px/1.2 var(--serif);margin:4px 0 8px">ลบไม้นี้?</h3>
@@ -403,6 +429,183 @@ const icon=n=>`<svg class="i"><use href="#ic-${n}"/></svg>`;
 let cash={},trades=[],prices={},plans={},flows={},snaps={},prefs={},rng='all',S={},view='hold',filt='',store=null,pending=false,ready=false;
 const NEAR=5,DAY=864e5,FX0=33.86;
 let inTHB=false;try{inTHB=localStorage.getItem('tradeDiary.view')==='THB'}catch(e){}
+/* ---------- prices from a Google Sheet: only on the standalone site, where nothing else can fetch for us ---------- */
+const SK='tradeDiary.sheet',SHON=!window.claude;
+const SH={cfg:null,busy:false,t:null};
+try{const c=JSON.parse(localStorage.getItem(SK));if(c&&typeof c.url==='string')SH.cfg=c}catch(e){}
+const shSave=()=>{try{SH.cfg?localStorage.setItem(SK,JSON.stringify(SH.cfg)):localStorage.removeItem(SK)}catch(e){}};
+class ShErr extends Error{constructor(code){super(code);this.code=code}}
+const SHMSG={
+  link:'ลิงก์นี้ไม่ใช่ลิงก์ Google Sheets ลองคัดลอกลิงก์จากปุ่มแชร์มาใหม่',
+  share:'เปิดชีตไม่ได้ ตั้งการแชร์เป็น "ทุกคนที่มีลิงก์" ก่อน แล้วลองใหม่',
+  pub:'อ่านชีตจากลิงก์เผยแพร่ไม่ได้ ลองใช้ลิงก์จากปุ่มแชร์แบบ "ทุกคนที่มีลิงก์" แทน',
+  net:'ต่ออินเทอร์เน็ตไม่ได้ หรือ Google ตอบช้า จะลองใหม่เองรอบหน้า',
+  gviz:'Google ตอบกลับผิดปกติ ลองใหม่อีกครั้ง',
+  empty:'ในชีตไม่เจอหุ้นที่ตรงกับไดอารี่ ใส่ชื่อหุ้นในคอลัมน์ A และสูตรราคาในคอลัมน์ B'
+};
+/* accepts a share link (/d/<id>/edit…) or a "publish to web" link (/d/e/<id>/pub…) */
+function shParse(u){
+  let x;try{x=new URL(String(u||'').trim())}catch(e){return null}
+  if(x.protocol!=='https:'||x.hostname!=='docs.google.com')return null;
+  const gidOf=()=>{let g=x.searchParams.get('gid');if(!g){const h=x.hash.match(/gid=(\d+)/);if(h)g=h[1]}return g&&/^\d{1,12}$/.test(g)?g:''};
+  let m=x.pathname.match(/^\/spreadsheets\/(?:u\/\d+\/)?d\/e\/([A-Za-z0-9_-]{20,200})\/pub(?:html)?\/?$/);
+  if(m){const o=new URL('https://docs.google.com/spreadsheets/d/e/'+m[1]+'/pub'),g=gidOf();if(g){o.searchParams.set('gid',g);o.searchParams.set('single','true')}o.searchParams.set('output','csv');return{kind:'pub',url:o.href}}
+  m=x.pathname.match(/^\/spreadsheets\/(?:u\/\d+\/)?d\/([A-Za-z0-9_-]{20,200})(?:\/.*)?$/);
+  if(m&&m[1]!=='e')return{kind:'gviz',id:m[1],gid:gidOf()};
+  return null;
+}
+/* CSV with quotes, as Google writes it */
+function csvRows(t){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+/* a price cell: a number, or text such as "1,234.50", "$12.30", "฿35.25"; #N/A and errors give NaN */
+function shNum(v){
+  if(typeof v==='number')return v;if(v==null)return NaN;
+  let t=String(v).trim().replace(/[\s ]/g,'').replace(/^[^\d\-.]+|[^\d.]+$/g,'');
+  if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t))t=t.replace(/,/g,'');else if(/^-?\d+,\d+$/.test(t))t=t.replace(',','.');
+  return /^-?\d+(\.\d+)?$/.test(t)?Number(t):NaN;
+}
+async function shCsv(url){
+  let r;try{r=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'follow'})}catch(e){throw new ShErr(navigator.onLine===false?'net':'pub')}
+  if(!r.ok)throw new ShErr(r.status>=500?'net':'pub');
+  const t=await r.text();if(/^\s*</.test(t))throw new ShErr('pub');
+  return csvRows(t);
+}
+/* Google's chart data source answers through a callback, so it works from any site without a server */
+let shN=0;
+function shGviz(id,gid){return new Promise((res,rej)=>{
+  const cb='__tdSheet'+(++shN)+Date.now(),s=document.createElement('script');let done=false,to=null;
+  const end=(f,v)=>{if(done)return;done=true;clearTimeout(to);try{delete window[cb]}catch(e){window[cb]=undefined}s.remove();f(v)};
+  window[cb]=d=>end(res,d);
+  const u=new URL('https://docs.google.com/spreadsheets/d/'+id+'/gviz/tq');
+  u.searchParams.set('tqx','out:json;responseHandler:'+cb);u.searchParams.set('headers','1');if(gid)u.searchParams.set('gid',gid);u.searchParams.set('t',String(Date.now()));
+  s.async=true;s.referrerPolicy='no-referrer';s.src=u.href;
+  s.onerror=()=>end(rej,new ShErr(navigator.onLine===false?'net':'share'));
+  s.onload=()=>setTimeout(()=>end(rej,new ShErr('share')),300);
+  to=setTimeout(()=>end(rej,new ShErr('net')),20000);
+  document.head.appendChild(s);
+})}
+function shTable(d){
+  if(!d||typeof d!=='object')throw new ShErr('gviz');
+  if(d.status==='error'){const r=(d.errors&&d.errors[0]&&d.errors[0].reason)||'';throw new ShErr(/access|auth|permission/i.test(r)?'share':'gviz')}
+  const tb=d.table;if(!tb||!Array.isArray(tb.rows))throw new ShErr('gviz');
+  const out=[(tb.cols||[]).map(c=>c&&c.label!=null?String(c.label):'')];
+  for(const r of tb.rows)out.push((r&&Array.isArray(r.c)?r.c:[]).map(c=>c==null?null:(c.v!=null?c.v:(c.f!=null?c.f:null))));
+  return out;
+}
+/* match sheet rows to the diary: column A "BKK:PTT", "NASDAQ:NVDA" or "NVDA"; column B the price */
+function shMatch(rows){
+  const want={};for(const s of Object.values(S))want[s.sym.toUpperCase()]=s;
+  const got={},na=new Set(),bad=new Set();let seen=0;
+  for(const r of rows){if(!r||r[0]==null)continue;
+    const code=String(r[0]).trim().toUpperCase();if(!code||code.length>40)continue;
+    const i=code.lastIndexOf(':'),ex=i>0?code.slice(0,i):'',tk=(i>0?code.slice(i+1):code).replace(/\.BK$/,'');
+    const s=want[tk];if(!s)continue;seen++;if(got[s.sym])continue;
+    const th=ex==='BKK'||ex==='SET'||/\.BK$/.test(code);
+    if((th&&s.cur!=='THB')||(ex&&!th&&s.cur==='THB')){bad.add(s.sym);continue}
+    const p=shNum(r[1]);if(!(p>0)||!isFinite(p)){na.add(s.sym);continue}
+    got[s.sym]=p;na.delete(s.sym);bad.delete(s.sym);
+  }
+  const held=Object.values(S).filter(s=>s.qty>0).map(s=>s.sym);
+  const miss=held.filter(x=>!got[x]&&!na.has(x)&&!bad.has(x));
+  return{got,seen,na:[...na].filter(x=>!got[x]),bad:[...bad].filter(x=>!got[x]),miss};
+}
+async function shFetch(url){
+  const L=shParse(url);if(!L)throw new ShErr('link');
+  return L.kind==='pub'?await shCsv(L.url):shTable(await shGviz(L.id,L.gid));
+}
+async function shRun(manual,url){
+  if(!SHON||!store||!store.putPs||SH.busy)return null;
+  const u=url||(SH.cfg&&SH.cfg.url);if(!u)return null;
+  SH.busy=true;renderSh();
+  let res;
+  try{
+    const m=shMatch(await shFetch(u));
+    if(!m.seen)throw new ShErr('empty');
+    const at=Date.now(),list=Object.entries(m.got).map(([sym,price])=>({sym,price,at,src:'sheet'}));
+    if(list.length)await store.putPs(list);
+    res={ok:true,at,n:list.length,na:m.na,bad:m.bad,miss:m.miss};
+  }catch(e){res={ok:false,at:Date.now(),code:e&&e.code||'gviz'}}
+  SH.busy=false;
+  if(!url||res.ok){if(url)SH.cfg={url:String(url).trim()};if(SH.cfg){SH.cfg.last=res;if(res.ok)SH.cfg.okAt=res.at;shSave()}}
+  renderSh();
+  if(manual&&!url)toast(res.ok?`ดึงราคาได้ ${res.n} ตัว`:SHMSG[res.code]||SHMSG.gviz);
+  return res;
+}
+function shKick(force){
+  if(!SHON||!SH.cfg||SH.busy||!ready)return;
+  if(document.hidden&&!force)return;
+  const l=SH.cfg.last;if(!force&&l&&Date.now()-l.at<4*60e3)return;
+  shRun(false);
+}
+function shBoot(){
+  if(!SHON||SH.t)return;renderSh();
+  shKick(true);
+  SH.t=setInterval(()=>shKick(false),60e3);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)shKick(false)});
+  window.addEventListener('online',()=>shKick(true));
+}
+const shList=a=>a.map(esc).join(', ');
+function renderSh(){
+  const el=$('shWrap');if(!el)return;
+  if(!SHON||!ready){el.innerHTML='';return}
+  const c=SH.cfg;
+  if(!c){el.innerHTML=`<h2 class="mh">${icon('sheet')}ราคาอัตโนมัติจาก Google Sheets</h2><div class="card sh">
+    <p class="meta" style="margin:0 0 10px">ตั้งครั้งเดียว แล้วไดอารี่จะดึงราคาหุ้นที่ถือให้เองทุกครั้งที่เปิด ราคาช้ากว่าตลาดจริงราว 15 ถึง 20 นาที</p>
+    <div class="bkb"><button type="button" class="btn pri" id="shOpen">${icon('sheet')}ตั้งค่า</button></div></div>`;return}
+  const l=c.last,w=[];
+  if(l&&l.ok){if(l.miss&&l.miss.length)w.push(`ยังไม่มีในชีต: ${shList(l.miss)} (กรอกราคาเองได้เหมือนเดิม)`);
+    if(l.na&&l.na.length)w.push(`Google หาราคาไม่เจอ: ${shList(l.na)} ลองเช็กชื่อหุ้นในชีต`);
+    if(l.bad&&l.bad.length)w.push(`ตลาดในชีตไม่ตรงกับไดอารี่: ${shList(l.bad)} หุ้นไทยใช้ BKK: นำหน้า หุ้นอเมริกาไม่ต้อง`)}
+  const st=SH.busy?'กำลังดึงราคา…':c.okAt?`ดึงล่าสุด ${esc(ago(c.okAt))}${l&&l.ok?` · ${l.n} ตัว`:''}`:'ยังดึงราคาไม่สำเร็จ';
+  el.innerHTML=`<div class="card sh"><div class="shr">${icon('sheet')}<div><b>ราคาจาก Google Sheets</b><span>${st}</span></div>
+    <button type="button" class="btn" id="shNow" aria-label="ดึงราคาตอนนี้"${SH.busy?' disabled':''}>${icon('sync')}</button><button type="button" class="btn" id="shOpen">ตั้งค่า</button></div>
+    ${l&&!l.ok?`<p class="err" role="alert">${esc(SHMSG[l.code]||SHMSG.gviz)}</p>`:''}${w.map(x=>`<p class="shw">${x}</p>`).join('')}</div>`;
+}
+/* rows to paste at A1: a header, then one row per stock held */
+function shTsv(){
+  const held=Object.values(S).filter(s=>s.qty>0).sort((a,b)=>a.cur===b.cur?(a.sym<b.sym?-1:1):(a.cur==='THB'?-1:1));
+  const rows=[['หุ้น','ราคา']];
+  for(const s of held){const t=s.sym.toUpperCase();if(!/^[A-Z0-9][A-Z0-9.&-]{0,14}$/.test(t))continue;
+    const code=(s.cur==='THB'?'BKK:':'')+t.replace(/\.BK$/,'');rows.push([code,`=GOOGLEFINANCE("${code}")`])}
+  if(rows.length===1)rows.push(['NVDA','=GOOGLEFINANCE("NVDA")'],['BKK:PTT','=GOOGLEFINANCE("BKK:PTT")']);
+  return rows.map(r=>r.join('\t')).join('\n');
+}
+function openSh(){
+  if(!store||!ready){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
+  $('shTsv').textContent=shTsv();$('shUrl').value=SH.cfg?SH.cfg.url:'';
+  $('shErr').hidden=true;$('shOk').hidden=true;$('shOff').hidden=!SH.cfg;$('shTest').disabled=false;
+  $('shDlg').showModal();
+}
+async function copySh(){
+  const t=shTsv();$('shTsv').textContent=t;
+  try{await navigator.clipboard.writeText(t);toast('คัดลอกแล้ว ไปวางที่ช่อง A1 ในชีต')}
+  catch(e){const r=document.createRange();r.selectNodeContents($('shTsv'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('คัดลอกเองไม่ได้ เลือกข้อความในกรอบให้แล้ว กดคัดลอกได้เลย')}
+}
+async function testSh(){
+  const u=$('shUrl').value.trim(),er=$('shErr'),ok=$('shOk');er.hidden=true;ok.hidden=true;
+  if(!u){er.textContent='วางลิงก์ชีตก่อน';er.hidden=false;return}
+  if(!shParse(u)){er.textContent=SHMSG.link;er.hidden=false;return}
+  const b=$('shTest');b.disabled=true;const old=b.lastChild.textContent;b.lastChild.textContent='กำลังทดสอบ…';
+  const r=await shRun(false,u);
+  b.disabled=false;b.lastChild.textContent=old;
+  if(!r){er.textContent='ตอนนี้ยังดึงราคาอยู่ รอสักครู่แล้วกดใหม่';er.hidden=false;return}
+  if(!r.ok){er.textContent=SHMSG[r.code]||SHMSG.gviz;er.hidden=false;return}
+  ok.textContent=`ใช้ได้แล้ว ดึงราคาได้ ${r.n} ตัว`+(r.miss.length||r.na.length||r.bad.length?' มีบางตัวต้องเช็ก ดูที่การ์ดในหน้าหุ้นที่ถือ':'');ok.hidden=false;
+  $('shOff').hidden=false;setTimeout(()=>{if($('shDlg').open)$('shDlg').close()},1600);
+}
+function offSh(){
+  SH.cfg=null;shSave();$('shDlg').close();renderSh();toast('เลิกใช้ราคาจากชีตแล้ว ราคาเดิมยังอยู่ กรอกเองได้ตามปกติ');
+}
+
+
 const fxRate=()=>+prefs.fx?.rate>0?+prefs.fx.rate:FX0;
 const divCur=f=>f.cur||S[f.sym]?.cur||cash[f.cashId]?.cur||'USD';
 /* cash moves with trades: a linked buy takes money out, a linked sell puts it back; carried-over rows never move cash */
@@ -437,9 +640,10 @@ function localMode(msg){
     delF:async id=>{delete flows[id];save();render()},
     putS:async o=>{snaps[o.id]=o;save()},
     putPx:async o=>{prices[o.sym]=o;save();render()},
+    putPs:async list=>{for(const o of list)prices[o.sym]=o;save();render()},
     putPref:async o=>{prefs[o.id]=o;save();render()}
   };
-  $('status').textContent=msg;ready=true;render();
+  $('status').textContent=msg;ready=true;render();shBoot();
 }
 let DL=null;
 if(!window.claude){DL={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}};
@@ -658,7 +862,7 @@ function render(){
     ${g.nop?`<p class="note">มี ${g.nop} ตัวที่ยังไม่ได้กรอกราคาปัจจุบัน ตัวเลขยังไม่ขายจึงยังไม่นับตัวนั้น${g.pcost?' และมูลค่าใช้ต้นทุนแทน':''}</p>`:''}`}).join('');
 
   snapNow(gs);drawChart(gs[0],inTHB&&gs[0].cur==='USD'?fx:1,inTHB?'THB':gs[0].cur);
-  renderAlloc(open,gs,fx);
+  renderAlloc(open,gs,fx);renderSh();
   OF.data(gs,open);
   /* holdings */
   if(!trades.length){
@@ -835,7 +1039,7 @@ function holdCard(s){
     ${s.err?'<p class="err">มีไม้ขายที่มากกว่าจำนวนที่ถือ ตรวจในประวัติไม้</p>':''}
     <div class="pxrow"><label for="px-${pid(s.sym)}">ราคาตอนนี้ (${cu(s.cur)})</label><input class="px" id="px-${pid(s.sym)}" data-px="${esc(s.sym)}" inputmode="decimal" placeholder="0.00" value="${p>0?p:''}">
     ${u?`<span class="meta" style="margin:0">มูลค่า <b>${m2(u.value)}</b> ${cu(s.cur)}${inTHB&&s.cur==='USD'?` ≈ <b>${m2(u.value*fxRate())}</b> บาท`:''}</span>`:''}</div>
-    ${at&&p>0?`<p class="upd${old?' old':''}" style="margin:4px 0 0">ราคาอัปเดตเมื่อ ${ago(at)}${old?' · เกิน 1 วันแล้ว ลองกรอกราคาล่าสุด':''}</p>`:''}
+    ${at&&p>0?`<p class="upd${old?' old':''}" style="margin:4px 0 0">${prices[s.sym]?.src==='sheet'?'ดึงราคาจากชีตเมื่อ':'ราคาอัปเดตเมื่อ'} ${ago(at)}${old?' · เกิน 1 วันแล้ว ลองกรอกราคาล่าสุด':''}</p>`:''}
     ${bar}${alertHTML(s,p)}${planHTML(s,p)}</div>`;
 }
 const STOP=new Set(['และ','แต่','กับ','ที่','ไม่','ได้','ให้','จะ','เพราะ','ครั้งหน้า','ไม้นี้','ก็','ว่า','แล้ว','the','a','an','and','to','of','is','it','i']);
@@ -1066,6 +1270,11 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#bakSave')){saveBak();return}
   if(e.target.closest('#bakCopy')){copyBak();return}
   if(e.target.closest('#bakGo')){goBak();return}
+  if(e.target.closest('#shOpen')){openSh();return}
+  if(e.target.closest('#shNow')){shRun(true);return}
+  if(e.target.closest('#shCopy')){copySh();return}
+  if(e.target.closest('#shTest')){testSh();return}
+  if(e.target.closest('#shOff')){offSh();return}
   const o=e.target.closest('[data-open]');if(o){$('stockDlg').dataset.sym=o.dataset.open;renderStock(o.dataset.open);$('stockDlg').showModal();return}
   const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;render();return}
   const ed=e.target.closest('[data-edit]');if(ed){const t=trades.find(x=>x.id===ed.dataset.edit);if(t)openForm(t);return}
