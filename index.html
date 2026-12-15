@@ -94,7 +94,9 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 #ofc{display:block;width:100%;height:auto;margin:10px 0 12px;border-radius:14px}
 #ofc text{font-family:"Noto Sans Thai",Inter,sans-serif}
 .ofh{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
-.ofb{display:flex;gap:10px}
+.ofb{display:flex;gap:10px;flex-wrap:wrap}
+.ofv{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:14px;font-weight:600;color:var(--soft)}.ofv[hidden]{display:none}.ofv input{flex:1;min-width:0;height:44px;accent-color:var(--accent)}.ofv svg.i{color:var(--accent)}
+.ofn{margin:10px 0 0;font-size:13px;color:var(--soft)}
 .stf.walk .lgA{animation:ofLeg .34s ease-in-out infinite alternate}
 .stf.walk .lgB{animation:ofLeg .34s ease-in-out -.34s infinite alternate}
 .stf.walk .bod{animation:ofBob .34s ease-in-out infinite alternate}
@@ -204,6 +206,9 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 <symbol id="ic-office" viewBox="0 0 24 24"><path d="M3 21h18M5 21V6l7-3v18M12 9h7v12M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1"/></symbol>
 <symbol id="ic-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
 <symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+<symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 17.5V6l11-2.5v11.5"/><path d="M9 9.5l11-2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15" r="2.5"/></symbol>
+<symbol id="ic-music-off" viewBox="0 0 24 24"><path d="M9 17.5V6l11-2.5v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15" r="2.5"/><path d="M3.5 3.5l17 17"/></symbol>
+<symbol id="ic-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></symbol>
 <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
 <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12h6"/></symbol>
 <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></symbol>
@@ -251,7 +256,9 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
       <h2 class="ofh"><svg class="i"><use href="#ic-office"/></svg>มินิออฟฟิศกระทิงกับหมี</h2>
       <p class="meta">พนักงานเดินไปมาในออฟฟิศ แล้วพูดสรุปตัวเลขจริงจากไดอารี่นี้ ชุดเดียวกับแท็บหุ้นที่ถือ</p>
       <svg id="ofc" viewBox="0 0 380 296" role="img" aria-labelledby="ofcT"><title id="ofcT">มินิออฟฟิศ ห้องเทรด ห้องวิเคราะห์ และห้องเงินสด</title><g><rect x="0" y="0" width="380" height="296" rx="14" fill="#141B26"/><polygon points="26.51,171.35 208.37,276.35 208.37,269 26.51,164" fill="#1B2433" /><polygon points="353.86,192.35 208.37,276.35 208.37,269 353.86,185" fill="#151C28" /><polygon points="172,80 353.86,185 208.37,269 26.51,164" fill="#2A3547" /><g transform="matrix(18.19,10.5,-18.19,10.5,172,80)"><rect width="5" height="4" fill="#2B3A50"/><path d="M0.42 0V4M0.84 0V4M1.26 0V4M1.68 0V4M2.1 0V4M2.52 0V4M2.94 0V4M3.36 0V4M3.78 0V4M4.2 0V4M4.62 0V4" stroke="#33445C" stroke-width="0.04" fill="none"/></g><g transform="matrix(18.19,10.5,-18.19,10.5,262.93,132.5)"><rect width="5" height="4" fill="#24344A"/><path d="M0.8 0V4M1.6 0V4M2.4 0V4M3.2 0V4M4 0V4M4.8 0V4M0 0.8H5M0 1.6H5M0 2.4H5M0 3.2H5" stroke="#2E405A" stroke-width="0.03" fill="none"/></g><g transform="matrix(18.19,10.5,-18.19,10.5,99.26,122)"><rect width="4" height="4" fill="#2E3442"/><path d="M0.8 0V4M1.6 0V4M2.4 0V4M3.2 0V4M0 0.8H4M0 1.6H4M0 2.4H4M0 3.2H4" stroke="#3A4252" stroke-width="0.03" fill="none"/></g><g transform="matrix(18.19,10.5,-18.19,10.5,172,164)"><rect width="6" height="4" fill="#2F3E55"/><path d="M0.42 0V4M0.84 0V4M1.26 0V4M1.68 0V4M2.1 0V4M2.52 0V4M2.94 0V4M3.36 0V4M3.78 0V4M4.2 0V4M4.62 0V4M5.04 0V4M5.46 0V4M5.88 0V4" stroke="#33445C" stroke-width="0.04" fill="none"/></g><polygon points="21.97,161.38 26.51,164 26.51,101 21.97,98.38" fill="#253145" /><polygon points="176.55,77.38 26.51,164 26.51,101 176.55,14.38" fill="#2C394F" /><polygon points="172,11.75 176.55,14.38 26.51,101 21.97,98.38" fill="#3A4860" /><polygon points="172,80 353.86,185 353.86,122 172,17" fill="#2E3B52" /><polygon points="358.41,182.38 353.86,185 353.86,122 358.41,119.38" fill="#222D40" /><polygon points="176.55,14.38 358.41,119.38 353.86,122 172,17" fill="#3A4860" /><g transform="matrix(18.19,10.5,0,21,181.09,31.7)"><rect x="0" y="0" width="3.9" height="1.55" rx=".08" fill="#11161E"/><rect x=".1" y=".1" width="3.7" height="1.35" fill="#05080C"/><g transform="translate(.15 .18)"><line x1="0.18" y1="0.53" x2="0.18" y2="0.73" stroke="#FF5A5F" stroke-width="0.03"/><rect x="0.1" y="0.61" width="0.16" height="0.05" fill="#FF5A5F"/><line x1="0.43" y1="0.57" x2="0.43" y2="0.82" stroke="#FF5A5F" stroke-width="0.03"/><rect x="0.35" y="0.65" width="0.16" height="0.09" fill="#FF5A5F"/><line x1="0.69" y1="0.48" x2="0.69" y2="0.82" stroke="#3DDC84" stroke-width="0.03"/><rect x="0.61" y="0.55" width="0.16" height="0.19" fill="#3DDC84"/><line x1="0.94" y1="0.48" x2="0.94" y2="0.66" stroke="#FF5A5F" stroke-width="0.03"/><rect x="0.86" y="0.55" width="0.16" height="0.04" fill="#FF5A5F"/><line x1="1.2" y1="0.42" x2="1.2" y2="0.66" stroke="#3DDC84" stroke-width="0.03"/><rect x="1.12" y="0.5" width="0.16" height="0.08" fill="#3DDC84"/><line x1="1.45" y1="0.42" x2="1.45" y2="0.65" stroke="#FF5A5F" stroke-width="0.03"/><rect x="1.37" y="0.5" width="0.16" height="0.08" fill="#FF5A5F"/><line x1="1.71" y1="0.3" x2="1.71" y2="0.65" stroke="#3DDC84" stroke-width="0.03"/><rect x="1.63" y="0.38" width="0.16" height="0.2" fill="#3DDC84"/><line x1="1.96" y1="0.3" x2="1.96" y2="0.46" stroke="#FF5A5F" stroke-width="0.03"/><rect x="1.88" y="0.38" width="0.16" height="0.04" fill="#FF5A5F"/><line x1="2.22" y1="0.31" x2="2.22" y2="0.49" stroke="#FF5A5F" stroke-width="0.03"/><rect x="2.14" y="0.39" width="0.16" height="0.04" fill="#FF5A5F"/></g><rect x="2.6" y=".25" width="1.05" height=".18" rx=".04" fill="#3DDC84" opacity=".9"/><rect x="2.6" y=".55" width=".8" height=".18" rx=".04" fill="#FF5A5F" opacity=".9"/><rect x="2.6" y=".85" width=".95" height=".18" rx=".04" fill="#3DDC84" opacity=".9"/><rect x="2.6" y="1.15" width=".6" height=".18" rx=".04" fill="#3DDC84" opacity=".9"/></g><g transform="matrix(18.19,10.5,0,21,273.84,87.35)"><rect x="0" y="0" width="3.6" height="1.45" rx=".05" fill="#0E1724" stroke="#4C6A8A" stroke-width=".05"/><polyline points=".25,1.15 .7,.85 1.1,.95 1.5,.55 1.9,.65 2.1,.3" fill="none" stroke="#3DDC84" stroke-width=".07" stroke-linejoin="round"/><circle cx="2.85" cy=".72" r=".42" fill="#3DDC84"/><path d="M2.85 .72 L2.85 .3 A.42 .42 0 0 1 3.25 .85 Z" fill="#FFD666"/><path d="M2.85 .72 L3.25 .85 A.42 .42 0 0 1 2.6 1.06 Z" fill="#FF5A5F"/></g><g transform="matrix(-18.19,10.5,0,21,90.16,72.65)"><rect x="0" y="0" width="2.4" height="2.45" rx=".1" fill="#66707F"/><circle cx="1.2" cy="1.22" r="1.02" fill="#AEB8C6" stroke="#66707F" stroke-width=".08"/><circle cx="1.2" cy="1.22" r=".62" fill="none" stroke="#66707F" stroke-width=".06"/><circle cx="1.2" cy="1.22" r=".16" fill="#D9A93A"/><path d="M1.2 .62 V1.82 M.6 1.22 H1.8 M.78 .8 L1.62 1.64 M1.62 .8 L.78 1.64" stroke="#66707F" stroke-width=".08" stroke-linecap="round"/></g><g transform="matrix(-18.19,10.5,0,21,42.88,118.85)"><rect x="0" y="0" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.42" y="0" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.84" y="0" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0" y="0.42" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.42" y="0.42" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.84" y="0.42" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0" y="0.84" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.42" y="0.84" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.84" y="0.84" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/></g><text x="215.65" y="30.65" text-anchor="middle" font-size="11" font-weight="700" fill="#E9EEF5" font-family="Noto Sans Thai,sans-serif">ห้องเทรด</text><text x="215.65" y="40.65" text-anchor="middle" font-size="7.5" fill="#93A3BA" font-family="Inter,sans-serif" letter-spacing=".5">TRADING</text><text x="306.58" y="83.15" text-anchor="middle" font-size="11" font-weight="700" fill="#E9EEF5" font-family="Noto Sans Thai,sans-serif">ห้องวิเคราะห์</text><text x="306.58" y="93.15" text-anchor="middle" font-size="7.5" fill="#93A3BA" font-family="Inter,sans-serif" letter-spacing=".5">ANALYSIS</text><text x="59.25" y="69.5" text-anchor="middle" font-size="11" font-weight="700" fill="#E9EEF5" font-family="Noto Sans Thai,sans-serif">ห้องเงินสด</text><text x="59.25" y="79.5" text-anchor="middle" font-size="7.5" fill="#93A3BA" font-family="Inter,sans-serif" letter-spacing=".5">CASH VAULT</text></g><g id="ofObj"><g data-b="0.6,0.9,1.7,0.75"><polygon points="152.9,103.63 183.82,121.47 183.82,109.92 152.9,92.08" fill="#34445C" /><polygon points="197.46,113.6 183.82,121.47 183.82,109.92 197.46,102.05" fill="#3E506A" /><polygon points="166.54,84.2 197.46,102.05 183.82,109.92 152.9,92.08" fill="#4B5D78" /><polygon points="167.27,87.98 178.55,94.49 178.55,85.67 167.27,79.16" fill="#0B0F15" /><polygon points="180,93.65 178.55,94.49 178.55,85.67 180,84.83" fill="#0E131A" /><polygon points="168.73,78.32 180,84.83 178.55,85.67 167.27,79.16" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,168,80.42)"><rect width=".54" height=".34" fill="#05080C"/><g transform="translate(.03 .03)"><line x1="0.07" y1="0.13" x2="0.07" y2="0.18" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.04" y="0.15" width="0.06" height="0.01" fill="#FF5A5F"/><line x1="0.16" y1="0.14" x2="0.16" y2="0.2" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.13" y="0.16" width="0.06" height="0.02" fill="#FF5A5F"/><line x1="0.26" y1="0.14" x2="0.26" y2="0.2" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.23" y="0.16" width="0.06" height="0.02" fill="#3DDC84"/><line x1="0.35" y1="0.14" x2="0.35" y2="0.2" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.32" y="0.16" width="0.06" height="0.02" fill="#FF5A5F"/><line x1="0.45" y1="0.13" x2="0.45" y2="0.2" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.42" y="0.15" width="0.06" height="0.03" fill="#3DDC84"/></g></g><polygon points="180.91,95.86 192.19,102.36 192.19,93.54 180.91,87.03" fill="#0B0F15" /><polygon points="193.64,101.52 192.19,102.36 192.19,93.54 193.64,92.7" fill="#0E131A" /><polygon points="182.37,86.19 193.64,92.7 192.19,93.54 180.91,87.03" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,181.64,88.3)"><rect width=".54" height=".34" fill="#05080C"/><polyline points=".05,.26 .15,.2 .25,.22 .35,.12 .47,.06" fill="none" stroke="#3DDC84" stroke-width=".03"/></g></g><g data-b="2.9,0.9,1.7,0.75"><polygon points="194.73,127.78 225.65,145.63 225.65,134.07 194.73,116.23" fill="#34445C" /><polygon points="239.29,137.75 225.65,145.63 225.65,134.07 239.29,126.2" fill="#3E506A" /><polygon points="208.37,108.35 239.29,126.2 225.65,134.07 194.73,116.23" fill="#4B5D78" /><polygon points="209.1,112.13 220.37,118.64 220.37,109.82 209.1,103.31" fill="#0B0F15" /><polygon points="221.83,117.8 220.37,118.64 220.37,109.82 221.83,108.98" fill="#0E131A" /><polygon points="210.55,102.47 221.83,108.98 220.37,109.82 209.1,103.31" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,209.83,104.57)"><rect width=".54" height=".34" fill="#05080C"/><g transform="translate(.03 .03)"><line x1="0.07" y1="0.13" x2="0.07" y2="0.22" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.04" y="0.15" width="0.06" height="0.04" fill="#FF5A5F"/><line x1="0.16" y1="0.15" x2="0.16" y2="0.22" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.13" y="0.17" width="0.06" height="0.02" fill="#3DDC84"/><line x1="0.26" y1="0.11" x2="0.26" y2="0.19" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.23" y="0.13" width="0.06" height="0.04" fill="#3DDC84"/><line x1="0.35" y1="0.11" x2="0.35" y2="0.19" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.32" y="0.13" width="0.06" height="0.04" fill="#FF5A5F"/><line x1="0.45" y1="0.15" x2="0.45" y2="0.22" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.42" y="0.17" width="0.06" height="0.03" fill="#FF5A5F"/></g></g><polygon points="222.74,120.01 234.01,126.52 234.01,117.69 222.74,111.19" fill="#0B0F15" /><polygon points="235.47,125.67 234.01,126.52 234.01,117.69 235.47,116.85" fill="#0E131A" /><polygon points="224.19,110.34 235.47,116.85 234.01,117.69 222.74,111.19" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,223.47,112.44)"><rect width=".54" height=".34" fill="#05080C"/><polyline points=".05,.26 .15,.2 .25,.22 .35,.12 .47,.06" fill="none" stroke="#3DDC84" stroke-width=".03"/></g></g><g data-b="1.1,2.05,0.55,0.5"><polygon points="145.63,118.32 155.63,124.1 155.63,115.7 145.63,109.92" fill="#12171F" /><polygon points="164.73,118.85 155.63,124.1 155.63,115.7 164.73,110.45" fill="#161C25" /><polygon points="154.72,104.67 164.73,110.45 155.63,115.7 145.63,109.92" fill="#1A212C" /></g><g data-b="3.4,2.05,0.55,0.5"><polygon points="187.46,142.47 197.46,148.25 197.46,139.85 187.46,134.07" fill="#12171F" /><polygon points="206.55,143 197.46,148.25 197.46,139.85 206.55,134.6" fill="#161C25" /><polygon points="196.55,128.82 206.55,134.6 197.46,139.85 187.46,134.07" fill="#1A212C" /></g><g data-b="4.93,0,0.14,2.5"><polygon points="216.19,158.01 218.74,159.49 218.74,137.44 216.19,135.96" fill="#36506A" /><polygon points="264.2,133.23 218.74,159.49 218.74,137.44 264.2,111.18" fill="#2C445C" /><polygon points="261.66,109.71 264.2,111.18 218.74,137.44 216.19,135.96" fill="#4A5A75" /></g><g data-b="4.93,3.5,0.14,0.5"><polygon points="188.91,173.76 191.46,175.24 191.46,153.19 188.91,151.71" fill="#36506A" /><polygon points="200.55,169.99 191.46,175.24 191.46,153.19 200.55,147.94" fill="#2C445C" /><polygon points="198.01,146.46 200.55,147.94 191.46,153.19 188.91,151.71" fill="#4A5A75" /></g><g data-b="6.3,1.5,1.9,1.1"><polygon points="239.29,173.45 273.84,193.4 273.84,182.9 239.29,162.95" fill="#34445C" /><polygon points="293.85,181.85 273.84,193.4 273.84,182.9 293.85,171.35" fill="#3E506A" /><polygon points="259.29,151.4 293.85,171.35 273.84,182.9 239.29,162.95" fill="#4B5D78" /><polygon points="254.38,158.44 262.57,163.16 262.57,162.53 254.38,157.81" fill="#DDD" /><polygon points="268.39,159.8 262.57,163.16 262.57,162.53 268.39,159.17" fill="#EEE" /><polygon points="260.2,154.44 268.39,159.17 262.57,162.53 254.38,157.81" fill="#FFFFFF" /><polygon points="267.29,169.88 276.39,175.13 276.39,174.5 267.29,169.25" fill="#DDD" /><polygon points="282.93,171.35 276.39,175.13 276.39,174.5 282.93,170.72" fill="#EEE" /><polygon points="273.84,165.47 282.93,170.72 276.39,174.5 267.29,169.25" fill="#FFFFFF" /></g><g data-b="9.2,0.4,0.42,0.42"><polygon points="324.4,185.21 332.04,189.62 332.04,181.22 324.4,176.81" fill="#323D50" /><polygon points="339.67,185.21 332.04,189.62 332.04,181.22 339.67,176.81" fill="#3B475C" /><polygon points="332.04,172.4 339.67,176.81 332.04,181.22 324.4,176.81" fill="#46536A" /><circle cx="332.04" cy="169.81" r="7" fill="#3F8F57"/><circle cx="327.04" cy="173.81" r="4.5" fill="#3F8F57"/><circle cx="337.04" cy="172.81" r="5" fill="#3F8F57"/></g><g data-b="4.3,0.3,0.34,0.34"><polygon points="238.63,131.83 244.74,135.36 244.74,128.64 238.63,125.11" fill="#323D50" /><polygon points="250.85,131.83 244.74,135.36 244.74,128.64 250.85,125.11" fill="#3B475C" /><polygon points="244.74,121.58 250.85,125.11 244.74,128.64 238.63,125.11" fill="#46536A" /><circle cx="244.74" cy="119.51" r="5.6" fill="#3F8F57"/><circle cx="240.74" cy="122.71" r="3.6" fill="#3F8F57"/><circle cx="248.74" cy="121.91" r="4" fill="#3F8F57"/></g><g data-b="0,3.93,1.3,0.14"><polygon points="97.98,122.73 121.62,136.38 121.62,114.33 97.98,100.69" fill="#36506A" /><polygon points="124.17,134.92 121.62,136.38 121.62,114.33 124.17,112.87" fill="#2C445C" /><polygon points="100.53,99.22 124.17,112.87 121.62,114.33 97.98,100.69" fill="#4A5A75" /></g><g data-b="2.4,3.93,1.6,0.14"><polygon points="141.63,147.94 170.73,164.74 170.73,142.69 141.63,125.89" fill="#36506A" /><polygon points="173.27,163.26 170.73,164.74 170.73,142.69 173.27,141.21" fill="#2C445C" /><polygon points="144.18,124.42 173.27,141.21 170.73,142.69 141.63,125.89" fill="#4A5A75" /></g><g data-b="1.1,6.9,1.15,0.28"><polygon points="61.43,166.94 71.43,172.72 71.43,169.35 61.43,163.58" fill="#D9A93A" /><polygon points="76.52,169.78 71.43,172.72 71.43,169.35 76.52,166.41" fill="#ECBC45" /><polygon points="66.52,160.64 76.52,166.41 71.43,169.35 61.43,163.58" fill="#FFD666" /><polygon points="72.34,173.24 82.34,179.01 82.34,175.65 72.34,169.88" fill="#D9A93A" /><polygon points="87.44,176.07 82.34,179.01 82.34,175.65 87.44,172.71" fill="#ECBC45" /><polygon points="77.43,166.94 87.44,172.71 82.34,175.65 72.34,169.88" fill="#FFD666" /><polygon points="66.88,166.73 76.89,172.5 76.89,169.15 66.88,163.37" fill="#D9A93A" /><polygon points="81.98,169.56 76.89,172.5 76.89,169.15 81.98,166.21" fill="#ECBC45" /><polygon points="71.98,160.43 81.98,166.21 76.89,169.15 66.88,163.37" fill="#FFD666" /></g><g data-b="2.3,6.9,1.1,0.32"><polygon points="82.52,179.96 91.62,185.21 91.62,182.27 82.52,177.02" fill="#3E9A5D" /><polygon points="97.44,181.85 91.62,185.21 91.62,182.27 97.44,178.91" fill="#4BB06E" /><polygon points="88.34,173.66 97.44,178.91 91.62,182.27 82.52,177.02" fill="#5FCB82" /><polygon points="82.52,177.02 91.62,182.27 91.62,179.33 82.52,174.08" fill="#3E9A5D" /><polygon points="97.44,178.91 91.62,182.27 91.62,179.33 97.44,175.97" fill="#4BB06E" /><polygon points="88.34,170.72 97.44,175.97 91.62,179.33 82.52,174.08" fill="#5FCB82" /><polygon points="93.44,186.26 102.53,191.51 102.53,188.57 93.44,183.32" fill="#3E9A5D" /><polygon points="108.35,188.15 102.53,191.51 102.53,188.57 108.35,185.21" fill="#4BB06E" /><polygon points="99.26,179.96 108.35,185.21 102.53,188.57 93.44,183.32" fill="#5FCB82" /></g><g data-b="3.93,4,0.14,0.9"><polygon points="154.36,172.72 156.91,174.19 156.91,152.13 154.36,150.66" fill="#36506A" /><polygon points="173.27,164.74 156.91,174.19 156.91,152.13 173.27,142.69" fill="#2C445C" /><polygon points="170.73,141.21 173.27,142.69 156.91,152.13 154.36,150.66" fill="#4A5A75" /></g><g data-b="3.93,5.9,0.14,2.1"><polygon points="97.98,205.26 100.53,206.74 100.53,184.69 97.98,183.21" fill="#36506A" /><polygon points="138.72,184.69 100.53,206.74 100.53,184.69 138.72,162.63" fill="#2C445C" /><polygon points="136.17,161.16 138.72,162.63 100.53,184.69 97.98,183.21" fill="#4A5A75" /></g><g data-b="9.3,7.3,0.46,0.46"><polygon points="199.97,259.15 208.37,264 208.37,254.76 199.97,249.91" fill="#323D50" /><polygon points="216.77,259.15 208.37,264 208.37,254.76 216.77,249.91" fill="#3B475C" /><polygon points="208.37,245.06 216.77,249.91 208.37,254.76 199.97,249.91" fill="#46536A" /><circle cx="208.37" cy="242.21" r="7.7" fill="#3F8F57"/><circle cx="202.87" cy="246.61" r="4.95" fill="#3F8F57"/><circle cx="213.87" cy="245.51" r="5.5" fill="#3F8F57"/></g><g data-b="4.6,7.4,0.38,0.38"><polygon points="114.2,209.97 121.08,213.94 121.08,206.38 114.2,202.41" fill="#323D50" /><polygon points="127.95,209.97 121.08,213.94 121.08,206.38 127.95,202.41" fill="#3B475C" /><polygon points="121.08,198.44 127.95,202.41 121.08,206.38 114.2,202.41" fill="#46536A" /><circle cx="121.08" cy="196.11" r="6.3" fill="#3F8F57"/><circle cx="116.58" cy="199.71" r="4.05" fill="#3F8F57"/><circle cx="125.58" cy="198.81" r="4.5" fill="#3F8F57"/></g><g data-b="7.3,4.4,1.9,0.8"><polygon points="220.74,205.16 255.29,225.11 255.29,210.41 220.74,190.46" fill="#12171F" /><polygon points="259.29,222.8 255.29,225.11 255.29,210.41 259.29,208.1" fill="#161C25" /><polygon points="224.74,188.15 259.29,208.1 255.29,210.41 220.74,190.46" fill="#1A212C" /><polygon points="210.19,211.25 244.74,231.2 244.74,223.85 210.19,203.9" fill="#12171F" /><polygon points="255.66,224.9 244.74,231.2 244.74,223.85 255.66,217.55" fill="#161C25" /><polygon points="221.1,197.6 255.66,217.55 244.74,223.85 210.19,203.9" fill="#1A212C" /></g></g><g id="ofBub"></g></svg>
-      <div class="ofb"><button class="btn pri" id="ofPause" aria-pressed="false"><svg class="i"><use href="#ic-pause"/></svg><span>หยุดเดิน</span></button></div>
+      <div class="ofb"><button class="btn pri" id="ofPause" aria-pressed="false"><svg class="i"><use href="#ic-pause"/></svg><span>หยุดเดิน</span></button><button class="btn" id="ofMusic" aria-pressed="false"><svg class="i"><use href="#ic-music-off"/></svg><span>เปิดเพลง</span></button></div>
+      <label class="ofv" id="ofVolW" hidden><svg class="i"><use href="#ic-vol"/></svg><span>ความดังเพลง</span><input type="range" id="ofVol" min="5" max="100" step="1" value="60"></label>
+      <p class="ofn" id="ofTap" hidden>แตะที่ออฟฟิศหนึ่งครั้งเพื่อให้เพลงเริ่มดัง ถ้ายังเงียบ ลองเช็กปุ่มเสียงข้างเครื่อง</p>
     </div>
   </section>
 </main>
@@ -824,6 +831,159 @@ const OF=(()=>{
   return{init,show,data,get warn(){return WARN},get msgs(){return msgs},get staff(){return staff},step,place,talkTick,say};
 })();
 
+/* ---------- office music (original loop, made in the page with Web Audio) ---------- */
+const MU=(()=>{
+  const BPM=132,STEP=60/BPM/4,BAR=16,LOOP=16*BAR,MK='tradeDiary.music';
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  /* chords: Am F C G, two passes per 8 bars */
+  const CH=[{r:45,a:[57,60,64,69,72]},{r:41,a:[53,57,60,65,69]},{r:48,a:[55,60,64,67,72]},{r:43,a:[55,59,62,67,71]}];
+  /* lead melody for the 8-bar B part: [bar,step,midi,len in steps] */
+  const LEAD=[
+    [0,0,76,2],[0,3,76,2],[0,6,79,2],[0,8,81,3],[0,11,79,2],[0,14,76,2],
+    [1,0,77,2],[1,3,76,2],[1,6,72,2],[1,8,74,4],[1,12,72,3],
+    [2,0,72,2],[2,3,74,2],[2,6,76,2],[2,8,79,2],[2,10,76,2],[2,12,74,2],[2,14,72,2],
+    [3,0,74,3],[3,3,71,3],[3,6,74,2],[3,8,79,6],[3,14,78,2],
+    [4,0,76,2],[4,3,76,2],[4,6,79,2],[4,8,81,3],[4,11,84,3],[4,14,83,2],
+    [5,0,81,2],[5,3,79,2],[5,6,77,2],[5,8,76,4],[5,12,77,4],
+    [6,0,79,2],[6,3,76,2],[6,6,72,2],[6,8,76,2],[6,10,79,2],[6,12,84,4],
+    [7,0,83,4],[7,4,79,2],[7,6,83,2],[7,8,86,2],[7,10,83,2],[7,12,81,4]
+  ];
+  const LEADAT={};for(const n of LEAD)LEADAT[n[0]*BAR+n[1]]=n;
+  const ARP=[0,1,2,3,4,3,2,1,0,2,1,3,2,4,3,1];
+
+  function makeSong(ctx,out){
+    const len=Math.floor(ctx.sampleRate*.5),nb=ctx.createBuffer(1,len,ctx.sampleRate),d=nb.getChannelData(0);
+    let seed=7;for(let i=0;i<len;i++){seed=(seed*16807)%2147483647;d[i]=seed/1073741823.5-1}
+    /* echo for the lead and arp */
+    const echo=ctx.createDelay(1);echo.delayTime.value=STEP*3;
+    const fb=ctx.createGain();fb.gain.value=.28;const eo=ctx.createGain();eo.gain.value=.35;
+    const ef=ctx.createBiquadFilter();ef.type='lowpass';ef.frequency.value=2600;
+    echo.connect(ef);ef.connect(fb);fb.connect(echo);ef.connect(eo);eo.connect(out);
+    const env=(g,t,a,peak,dec)=>{g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)};
+    function kick(t,v=1){
+      const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+      o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(44,t+.13);
+      env(g,t,.003,.9*v,.32);o.connect(g);g.connect(out);o.start(t);o.stop(t+.4);
+    }
+    function noise(t,type,f,q,peak,dec,send=0){
+      const s=ctx.createBufferSource(),bf=ctx.createBiquadFilter(),g=ctx.createGain();
+      s.buffer=nb;bf.type=type;bf.frequency.value=f;bf.Q.value=q;env(g,t,.002,peak,dec);
+      s.connect(bf);bf.connect(g);g.connect(out);if(send){const sg=ctx.createGain();sg.gain.value=send;g.connect(sg);sg.connect(echo)}
+      s.start(t,Math.random()*.3);s.stop(t+dec+.05);
+    }
+    const hat=(t,v=1)=>noise(t,'highpass',7500,.7,.16*v,.045);
+    const clap=(t,v=1)=>{noise(t,'bandpass',1700,1.1,.34*v,.16);noise(t+.012,'bandpass',1100,.9,.22*v,.12)};
+    function bass(t,m,dur){
+      const o=ctx.createOscillator(),o2=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+      o.type='sawtooth';o2.type='square';o.frequency.value=hz(m);o2.frequency.value=hz(m-12);
+      f.type='lowpass';f.Q.value=6;f.frequency.setValueAtTime(1500,t);f.frequency.exponentialRampToValueAtTime(260,t+dur);
+      const g2=ctx.createGain();g2.gain.value=.5;
+      env(g,t,.004,.26,dur);o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(out);
+      o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);
+    }
+    function pluck(t,m,v,dur,type,cut,send){
+      const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+      o.type=type;o.frequency.value=hz(m);f.type='lowpass';f.frequency.value=cut;
+      env(g,t,.004,v,dur);o.connect(f);f.connect(g);g.connect(out);
+      if(send){const sg=ctx.createGain();sg.gain.value=send;g.connect(sg);sg.connect(echo)}
+      o.start(t);o.stop(t+dur+.05);
+    }
+    function lead(t,m,dur){
+      for(const [det,type,v] of [[-7,'sawtooth',.07],[7,'sawtooth',.07],[0,'square',.05]]){
+        const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+        o.type=type;o.frequency.value=hz(m);o.detune.value=det;f.type='lowpass';f.frequency.value=3200;
+        g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.setValueAtTime(v*.8,t+Math.max(.02,dur-.05));g.gain.exponentialRampToValueAtTime(0.0001,t+dur+.08);
+        o.connect(f);f.connect(g);g.connect(out);const sg=ctx.createGain();sg.gain.value=.55;g.connect(sg);sg.connect(echo);
+        o.start(t);o.stop(t+dur+.12);
+      }
+    }
+    function stab(t,c){for(const m of c.a.slice(1,4))pluck(t,m+12,.035,.18,'sawtooth',2200,.3)}
+    function riser(t,dur){
+      const s=ctx.createBufferSource(),bf=ctx.createBiquadFilter(),g=ctx.createGain();
+      s.buffer=nb;s.loop=true;bf.type='bandpass';bf.Q.value=2;bf.frequency.setValueAtTime(400,t);bf.frequency.exponentialRampToValueAtTime(7000,t+dur);
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+dur);g.gain.linearRampToValueAtTime(0.0001,t+dur+.03);
+      s.connect(bf);bf.connect(g);g.connect(out);s.start(t);s.stop(t+dur+.05);
+    }
+    /* one 16th step of the 16-bar loop */
+    return function play(n,t){
+      const i=((n%LOOP)+LOOP)%LOOP,bar=Math.floor(i/BAR),s=i%BAR,c=CH[bar%4],B=bar>=8,last=bar===7||bar===15;
+      const beat=s%4===0;
+      /* drums */
+      if(beat&&!(last&&s===12&&!B))kick(t);
+      if(B&&s===14&&bar%2===1)kick(t,.6);
+      if(s===4||s===12)clap(t,B?1:.75);
+      if(s%4===2)hat(t,1);else if(B&&s%2===1)hat(t,.45);
+      if(last&&s>=12)clap(t,.25+(s-12)*.12);
+      if(bar===7&&s===0)riser(t,STEP*16);
+      if(bar===0&&s===0||bar===8&&s===0)noise(t,'highpass',3000,.5,.2,1.1);
+      /* bass: pumping octaves on the 8ths */
+      if(s%2===0)bass(t,c.r+(s%4===2?12:0),STEP*1.6);
+      /* arp */
+      pluck(t,c.a[ARP[s]]+12,B?.045:.06,STEP*1.4,'square',B?1800:2600,B?.12:.25);
+      /* chord stabs on the off-beats in A */
+      if(!B&&(s===6||s===14))stab(t,c);
+      /* lead in B */
+      const L=LEADAT[(bar-8)*BAR+s];if(B&&L)lead(t,L[2],L[3]*STEP);
+    };
+  }
+
+  let ctx=null,out=null,vol=null,play=null,on=false,shown=false,level=.6,timer=0,next=0,n=0,needTap=false;
+  try{const c=JSON.parse(localStorage.getItem(MK));if(c){on=!!c.on;if(c.vol>=0&&c.vol<=1)level=c.vol}}catch(e){}
+  const save=()=>{try{localStorage.setItem(MK,JSON.stringify({on,vol:level}))}catch(e){}};
+  const gainFor=v=>.95*Math.pow(v,1.5);
+  function ensure(){
+    if(ctx)return true;
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+    ctx=new AC();vol=ctx.createGain();vol.gain.value=0.0001;
+    const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.attack.value=.004;comp.release.value=.2;
+    out=ctx.createGain();out.gain.value=1;out.connect(comp);comp.connect(vol);vol.connect(ctx.destination);
+    play=makeSong(ctx,out);return true;
+  }
+  function tick(){
+    if(!ctx||ctx.state!=='running')return;
+    const now=ctx.currentTime;if(next<now-.25)next=now+.05;
+    while(next<now+.14){play(n,next);n++;next+=STEP}
+  }
+  function start(){
+    if(!ensure())return;
+    const go=()=>{if(!want()||ctx.state!=='running')return;needTap=false;ui();
+      if(!timer){next=ctx.currentTime+.08;timer=setInterval(tick,25);tick()}
+      const g=vol.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(Math.max(g.value,.0001),t);g.linearRampToValueAtTime(gainFor(level),t+.6)};
+    if(ctx.state==='running')go();
+    else{const p=ctx.resume();needTap=true;ui();if(p&&p.then)p.then(go,()=>{});setTimeout(()=>{if(ctx.state!=='running'&&want()){needTap=true;ui()}},400)}
+  }
+  function stop(){
+    if(timer){clearInterval(timer);timer=0}
+    if(!ctx)return;const g=vol.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.0001,t+.25);
+    const c=ctx;setTimeout(()=>{if(!want()&&c.state==='running')c.suspend().catch(()=>{})},320);
+  }
+  const want=()=>on&&shown&&!document.hidden;
+  function sync(){if(want())start();else{needTap=false;stop()}ui()}
+  function ui(){
+    const b=$('ofMusic');if(!b)return;
+    b.querySelector('use').setAttribute('href',on?'#ic-music':'#ic-music-off');
+    b.querySelector('span').textContent=on?'ปิดเพลง':'เปิดเพลง';b.setAttribute('aria-pressed',on);
+    const v=$('ofVolW');if(v)v.hidden=!on;
+    const h=$('ofTap');if(h)h.hidden=!(on&&needTap);
+  }
+  function init(){
+    const b=$('ofMusic');if(!b)return;
+    if(!(window.AudioContext||window.webkitAudioContext)){b.hidden=true;return}
+    const r=$('ofVol');r.value=Math.round(level*100);
+    b.addEventListener('click',()=>{on=!on;save();sync()});
+    r.addEventListener('input',()=>{level=r.value/100;save();if(ctx&&timer){const g=vol.gain,t=ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(gainFor(level),t+.08)}});
+    /* iPhone only lets sound start from a tap: any tap in the office wakes it */
+    const wake=()=>{if(want()&&(!ctx||ctx.state!=='running'||!timer))start()};
+    for(const ev of ['pointerdown','touchend','click'])$('v-office').addEventListener(ev,wake);
+    document.addEventListener('visibilitychange',sync);
+    window.addEventListener('pagehide',()=>{if(ctx&&ctx.state==='running')ctx.suspend().catch(()=>{})});
+    ui();
+  }
+  function show(v){shown=v;sync()}
+  return{init,show,makeSong,get on(){return on},get state(){return ctx?ctx.state:'none'},STEP,LOOP};
+})();
+
 /* ---------- render ---------- */
 function render(){
   const a=document.activeElement;
@@ -1262,7 +1422,7 @@ function toast(msg,undo){
 }
 
 /* ---------- events ---------- */
-function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';OF.show(v==='office')}
+function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';OF.show(v==='office');MU.show(v==='office')}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 $('fab').onclick=()=>{if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openForm(null,$('stockDlg').open?$('stockDlg').dataset.sym:'')};
 document.addEventListener('click',e=>{
@@ -1393,7 +1553,7 @@ $('pf').addEventListener('submit',async e=>{
 });
 document.addEventListener('focusout',()=>{setTimeout(()=>{if(pending)render()},0)});
 
-OF.init();window.__OF=OF;
+OF.init();window.__OF=OF;MU.init();
 render();
 boot();
 }
