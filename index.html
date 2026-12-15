@@ -199,6 +199,61 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 .shs{padding-left:22px;margin:0 0 12px}.shs li{margin:0 0 8px}
 .shp{white-space:pre;font:12px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;max-height:150px;overflow:auto;margin:8px 0 12px;user-select:all;-webkit-user-select:all}
 #shDlg label{display:block;font-weight:600;margin:0 0 8px}#shDlg input{width:100%;margin-top:6px}.shok{color:var(--up);font-weight:600;font-size:14px;margin:0 0 10px}
+
+.pcs{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+.pch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pch svg.i{width:20px;height:20px;color:var(--accent)}.pch span{font-size:13px;color:var(--soft)}
+.pth{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}.pth.sm{padding-top:6px}
+.ptl{flex:none;position:relative;width:104px;height:78px;padding:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#000;cursor:pointer}
+.pth.sm .ptl{width:84px;height:62px}
+.ptl img{width:100%;height:100%;object-fit:cover;display:block}
+.ptl span{position:absolute;left:0;right:0;bottom:0;padding:2px 6px;font-size:11.5px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));text-align:start}
+.ptl.big{width:100%;height:auto;aspect-ratio:4/3}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.pgi p{margin:4px 0 0;font-size:13px;line-height:1.4}.ptg{color:var(--accent);font-weight:600}.pnt{color:var(--soft);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pnt.big{color:var(--ink);display:block;-webkit-line-clamp:none;font-size:15px;margin:4px 0 0}
+.pps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pps div{border:1px solid var(--rule);border-radius:10px;padding:6px 8px;background:var(--card);line-height:1.3}.pps span{display:block;font-size:12px;color:var(--soft)}.pps b{font-size:15px}
+.ppst{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:8px 10px;border-radius:10px;font-size:14px;font-weight:600;line-height:1.4}
+.ppst svg.i{width:19px;height:19px;margin-top:1px}
+.ppst.ok{background:var(--upbg);color:var(--up)}.ppst.hi{background:var(--upbg);color:var(--up)}.ppst.lo{background:var(--dnbg);color:var(--dn)}
+.ppst.wn{background:light-dark(#fff3d6,#3a2c0d);color:light-dark(#8a5a00,#ffc857)}.ppst.nt{background:var(--card);color:var(--soft);font-weight:400}
+.pvw{overflow:auto;max-height:64dvh;border-radius:12px;background:#000;margin-top:4px;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+.pvw img{display:block;max-width:none;height:auto}
+.pvw[data-z="1"]{display:flex;justify-content:center}.pvw[data-z="1"] img{max-height:64dvh;object-fit:contain}
+.pvn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.pvn span{font-size:14px;color:var(--soft);font-weight:600}.pvn .btn{min-width:56px;justify-content:center}.pvn .btn:disabled{opacity:.35}
+.pcap{margin:8px 0 0;font-size:14px}.pthen{margin:4px 0 0;font-size:13px;color:var(--soft)}.pthen b{color:var(--ink)}
+.pvl{margin:12px 0 2px;font-weight:700;font-size:14px}
+#picDlg{width:min(760px,100%)}
+#paFile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px}
+.paPrev{display:flex;gap:8px;overflow-x:auto}.paPrev img{height:88px;width:auto;border-radius:8px;border:1px solid var(--rule)}
+.fpl{font-size:14px;font-weight:600;margin:0}.fpl span{font-weight:400;color:var(--soft)}
+#fPicWrap[hidden]{display:none}
+.fpw{display:grid;gap:8px}.fpw .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fpw .row small{color:var(--soft);font-size:13px}
+#fPics{display:flex;gap:8px;overflow-x:auto}#fPics:empty{display:none}
+.fpi{position:relative;flex:none}.fpi img{height:72px;width:auto;max-width:140px;object-fit:cover;border-radius:8px;border:1px solid var(--rule);display:block}
+.fpi .x{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg)}.fpi .x svg{width:16px;height:16px}
+
+/* trade-plan alerts */
+body{padding-top:var(--alh,0px)}.tabs{top:var(--alh,0px)}
+.alb{position:fixed;left:0;right:0;top:0;z-index:6;padding-top:env(safe-area-inset-top);background:var(--bg);box-shadow:0 2px 14px rgba(0,0,0,.2)}
+.alb[hidden]{display:none}
+.alw{padding-top:8px;padding-bottom:8px;display:grid;gap:6px}
+.alr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;border-radius:14px;padding:9px 10px 9px 12px;color:#fff}
+.alr.s{background:#c4232b}.alr.t{background:#0e7a3c}
+.alic{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.alt b{display:block;font-size:15px;line-height:1.3}.alt small{display:block;font-size:13px;line-height:1.35;opacity:.94}
+.ala{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}
+.ala button,.alf button{min-height:40px;border-radius:99px;padding:0 14px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ala button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.6);color:#fff}
+.ala svg.i,.alf svg.i{width:18px;height:18px}
+.alf{display:flex;flex-wrap:wrap;gap:8px}.alf:empty{display:none}
+.alf button{background:var(--card);border:1px solid var(--rule);color:var(--ink)}
+@media(min-width:600px){.alr{grid-template-columns:auto minmax(0,1fr) auto}.ala{grid-column:auto}}
+@media(prefers-reduced-motion:no-preference){.alr .alic{animation:alp 1.2s ease-in-out 3}@keyframes alp{50%{transform:scale(1.2)}}}
+.card.al-s{border:2px solid var(--dn);background:linear-gradient(180deg,var(--dnbg),var(--card) 160px)}
+.card.al-t{border:2px solid var(--up);background:linear-gradient(180deg,var(--upbg),var(--card) 160px)}
+.alrb{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:3px 12px 3px 8px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
+.al-s .alrb{background:#c4232b}.al-t .alrb{background:#0e7a3c}.alrb svg.i{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -237,9 +292,10 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 <symbol id="ic-out" viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="ic-div" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/></symbol>
 <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
-<symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="ic-pic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 7.5v9M12 9.5v8M16 6.5v7"/><rect x="6.8" y="9.5" width="2.4" height="4.5" rx=".5"/><rect x="10.8" y="12" width="2.4" height="3.5" rx=".5"/><rect x="14.8" y="8" width="2.4" height="3.5" rx=".5"/></symbol><symbol id="ic-picadd" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M7.5 10v7M11.5 12v6M15.5 14v3"/><rect x="6.3" y="12" width="2.4" height="3" rx=".5"/><rect x="10.3" y="13.5" width="2.4" height="2.5" rx=".5"/><path d="M19 2.5v6M16 5.5h6"/></symbol><symbol id="ic-cmp" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="7.5" rx="1.5"/><path d="M6 8l3-2 3 1 3-2.5 3 1.5M6 18.5l3-1 3 .8 3-3 3 1"/></symbol><symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></symbol><symbol id="ic-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol><symbol id="ic-al-up" viewBox="0 0 24 24"><path d="M3 20l5-5 4 3 4-6"/><path d="M16 12V3"/><path d="M16 3h5l-1.6 2.3L21 7.6h-5"/><path d="M3 21h18" opacity=".45"/></symbol><symbol id="ic-al-dn" viewBox="0 0 24 24"><path d="M2 10h3.5M8.5 10H12M15 10h3.5M21 10h1"/><path d="M3 4l5 3 3-2 6 13"/><path d="M13.5 17.6l3.6.9 1.4-3.5"/></symbol><symbol id="ic-al-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol><symbol id="ic-al-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ic-al-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></symbol><symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
 </svg>
 
+<div id="alBar" class="alb" hidden aria-live="polite"></div>
 <header class="band">
   <div class="wrap">
     <h1>ไดอารี่เทรดหุ้น</h1>
@@ -275,7 +331,7 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
       <p class="meta">พนักงานกระทิงกับหมี 6 คนเดินไปมาในออฟฟิศ แล้วพูดสรุปตัวเลขจริงจากไดอารี่นี้ ชุดเดียวกับแท็บหุ้นที่ถือ ช่วงเทศกาลออฟฟิศจะแต่งธีมให้เอง</p>
       <svg id="ofc" viewBox="0 0 380 296" role="img" aria-labelledby="ofcT"><title id="ofcT">มินิออฟฟิศ ห้องเทรด ห้องวิเคราะห์ และห้องเงินสด</title><defs><clipPath id="ofClip"><rect x="0" y="0" width="380" height="296" rx="14"/></clipPath></defs><g><rect x="0" y="0" width="380" height="296" rx="14" fill="#141B26"/><polygon points="26.51,171.35 208.37,276.35 208.37,269 26.51,164" fill="#1B2433" /><polygon points="353.86,192.35 208.37,276.35 208.37,269 353.86,185" fill="#151C28" /><polygon points="172,80 353.86,185 208.37,269 26.51,164" fill="#2A3547" /><g transform="matrix(18.19,10.5,-18.19,10.5,172,80)"><rect width="5" height="4" fill="#2B3A50"/><path d="M0.42 0V4M0.84 0V4M1.26 0V4M1.68 0V4M2.1 0V4M2.52 0V4M2.94 0V4M3.36 0V4M3.78 0V4M4.2 0V4M4.62 0V4" stroke="#33445C" stroke-width="0.04" fill="none"/></g><g transform="matrix(18.19,10.5,-18.19,10.5,262.93,132.5)"><rect width="5" height="4" fill="#24344A"/><path d="M0.8 0V4M1.6 0V4M2.4 0V4M3.2 0V4M4 0V4M4.8 0V4M0 0.8H5M0 1.6H5M0 2.4H5M0 3.2H5" stroke="#2E405A" stroke-width="0.03" fill="none"/></g><g transform="matrix(18.19,10.5,-18.19,10.5,99.26,122)"><rect width="4" height="4" fill="#2E3442"/><path d="M0.8 0V4M1.6 0V4M2.4 0V4M3.2 0V4M0 0.8H4M0 1.6H4M0 2.4H4M0 3.2H4" stroke="#3A4252" stroke-width="0.03" fill="none"/></g><g transform="matrix(18.19,10.5,-18.19,10.5,172,164)"><rect width="6" height="4" fill="#2F3E55"/><path d="M0.42 0V4M0.84 0V4M1.26 0V4M1.68 0V4M2.1 0V4M2.52 0V4M2.94 0V4M3.36 0V4M3.78 0V4M4.2 0V4M4.62 0V4M5.04 0V4M5.46 0V4M5.88 0V4" stroke="#33445C" stroke-width="0.04" fill="none"/></g><polygon points="21.97,161.38 26.51,164 26.51,101 21.97,98.38" fill="#253145" /><polygon points="176.55,77.38 26.51,164 26.51,101 176.55,14.38" fill="#2C394F" /><polygon points="172,11.75 176.55,14.38 26.51,101 21.97,98.38" fill="#3A4860" /><polygon points="172,80 353.86,185 353.86,122 172,17" fill="#2E3B52" /><polygon points="358.41,182.38 353.86,185 353.86,122 358.41,119.38" fill="#222D40" /><polygon points="176.55,14.38 358.41,119.38 353.86,122 172,17" fill="#3A4860" /><g transform="matrix(18.19,10.5,0,21,181.09,31.7)"><rect x="0" y="0" width="3.9" height="1.55" rx=".08" fill="#11161E"/><rect x=".1" y=".1" width="3.7" height="1.35" fill="#05080C"/><g transform="translate(.15 .18)"><line x1="0.18" y1="0.53" x2="0.18" y2="0.73" stroke="#FF5A5F" stroke-width="0.03"/><rect x="0.1" y="0.61" width="0.16" height="0.05" fill="#FF5A5F"/><line x1="0.43" y1="0.57" x2="0.43" y2="0.82" stroke="#FF5A5F" stroke-width="0.03"/><rect x="0.35" y="0.65" width="0.16" height="0.09" fill="#FF5A5F"/><line x1="0.69" y1="0.48" x2="0.69" y2="0.82" stroke="#3DDC84" stroke-width="0.03"/><rect x="0.61" y="0.55" width="0.16" height="0.19" fill="#3DDC84"/><line x1="0.94" y1="0.48" x2="0.94" y2="0.66" stroke="#FF5A5F" stroke-width="0.03"/><rect x="0.86" y="0.55" width="0.16" height="0.04" fill="#FF5A5F"/><line x1="1.2" y1="0.42" x2="1.2" y2="0.66" stroke="#3DDC84" stroke-width="0.03"/><rect x="1.12" y="0.5" width="0.16" height="0.08" fill="#3DDC84"/><line x1="1.45" y1="0.42" x2="1.45" y2="0.65" stroke="#FF5A5F" stroke-width="0.03"/><rect x="1.37" y="0.5" width="0.16" height="0.08" fill="#FF5A5F"/><line x1="1.71" y1="0.3" x2="1.71" y2="0.65" stroke="#3DDC84" stroke-width="0.03"/><rect x="1.63" y="0.38" width="0.16" height="0.2" fill="#3DDC84"/><line x1="1.96" y1="0.3" x2="1.96" y2="0.46" stroke="#FF5A5F" stroke-width="0.03"/><rect x="1.88" y="0.38" width="0.16" height="0.04" fill="#FF5A5F"/><line x1="2.22" y1="0.31" x2="2.22" y2="0.49" stroke="#FF5A5F" stroke-width="0.03"/><rect x="2.14" y="0.39" width="0.16" height="0.04" fill="#FF5A5F"/></g><rect x="2.6" y=".25" width="1.05" height=".18" rx=".04" fill="#3DDC84" opacity=".9"/><rect x="2.6" y=".55" width=".8" height=".18" rx=".04" fill="#FF5A5F" opacity=".9"/><rect x="2.6" y=".85" width=".95" height=".18" rx=".04" fill="#3DDC84" opacity=".9"/><rect x="2.6" y="1.15" width=".6" height=".18" rx=".04" fill="#3DDC84" opacity=".9"/></g><g transform="matrix(18.19,10.5,0,21,273.84,87.35)"><rect x="0" y="0" width="3.6" height="1.45" rx=".05" fill="#0E1724" stroke="#4C6A8A" stroke-width=".05"/><polyline points=".25,1.15 .7,.85 1.1,.95 1.5,.55 1.9,.65 2.1,.3" fill="none" stroke="#3DDC84" stroke-width=".07" stroke-linejoin="round"/><circle cx="2.85" cy=".72" r=".42" fill="#3DDC84"/><path d="M2.85 .72 L2.85 .3 A.42 .42 0 0 1 3.25 .85 Z" fill="#FFD666"/><path d="M2.85 .72 L3.25 .85 A.42 .42 0 0 1 2.6 1.06 Z" fill="#FF5A5F"/></g><g transform="matrix(-18.19,10.5,0,21,90.16,72.65)"><rect x="0" y="0" width="2.4" height="2.45" rx=".1" fill="#66707F"/><circle cx="1.2" cy="1.22" r="1.02" fill="#AEB8C6" stroke="#66707F" stroke-width=".08"/><circle cx="1.2" cy="1.22" r=".62" fill="none" stroke="#66707F" stroke-width=".06"/><circle cx="1.2" cy="1.22" r=".16" fill="#D9A93A"/><path d="M1.2 .62 V1.82 M.6 1.22 H1.8 M.78 .8 L1.62 1.64 M1.62 .8 L.78 1.64" stroke="#66707F" stroke-width=".08" stroke-linecap="round"/></g><g transform="matrix(-18.19,10.5,0,21,42.88,118.85)"><rect x="0" y="0" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.42" y="0" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.84" y="0" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0" y="0.42" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.42" y="0.42" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.84" y="0.42" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0" y="0.84" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.42" y="0.84" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/><rect x="0.84" y="0.84" width=".38" height=".38" fill="#4A5568" stroke="#2F3746" stroke-width=".03"/></g><text x="215.65" y="30.65" text-anchor="middle" font-size="11" font-weight="700" fill="#E9EEF5" font-family="Noto Sans Thai,sans-serif">ห้องเทรด</text><text x="215.65" y="40.65" text-anchor="middle" font-size="7.5" fill="#93A3BA" font-family="Inter,sans-serif" letter-spacing=".5">TRADING</text><text x="306.58" y="83.15" text-anchor="middle" font-size="11" font-weight="700" fill="#E9EEF5" font-family="Noto Sans Thai,sans-serif">ห้องวิเคราะห์</text><text x="306.58" y="93.15" text-anchor="middle" font-size="7.5" fill="#93A3BA" font-family="Inter,sans-serif" letter-spacing=".5">ANALYSIS</text><text x="59.25" y="69.5" text-anchor="middle" font-size="11" font-weight="700" fill="#E9EEF5" font-family="Noto Sans Thai,sans-serif">ห้องเงินสด</text><text x="59.25" y="79.5" text-anchor="middle" font-size="7.5" fill="#93A3BA" font-family="Inter,sans-serif" letter-spacing=".5">CASH VAULT</text></g><g id="ofThB"></g><g id="ofObj"><g data-b="0.6,0.9,1.7,0.75"><polygon points="152.9,103.63 183.82,121.47 183.82,109.92 152.9,92.08" fill="#34445C" /><polygon points="197.46,113.6 183.82,121.47 183.82,109.92 197.46,102.05" fill="#3E506A" /><polygon points="166.54,84.2 197.46,102.05 183.82,109.92 152.9,92.08" fill="#4B5D78" /><polygon points="167.27,87.98 178.55,94.49 178.55,85.67 167.27,79.16" fill="#0B0F15" /><polygon points="180,93.65 178.55,94.49 178.55,85.67 180,84.83" fill="#0E131A" /><polygon points="168.73,78.32 180,84.83 178.55,85.67 167.27,79.16" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,168,80.42)"><rect width=".54" height=".34" fill="#05080C"/><g transform="translate(.03 .03)"><line x1="0.07" y1="0.13" x2="0.07" y2="0.18" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.04" y="0.15" width="0.06" height="0.01" fill="#FF5A5F"/><line x1="0.16" y1="0.14" x2="0.16" y2="0.2" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.13" y="0.16" width="0.06" height="0.02" fill="#FF5A5F"/><line x1="0.26" y1="0.14" x2="0.26" y2="0.2" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.23" y="0.16" width="0.06" height="0.02" fill="#3DDC84"/><line x1="0.35" y1="0.14" x2="0.35" y2="0.2" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.32" y="0.16" width="0.06" height="0.02" fill="#FF5A5F"/><line x1="0.45" y1="0.13" x2="0.45" y2="0.2" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.42" y="0.15" width="0.06" height="0.03" fill="#3DDC84"/></g></g><polygon points="180.91,95.86 192.19,102.36 192.19,93.54 180.91,87.03" fill="#0B0F15" /><polygon points="193.64,101.52 192.19,102.36 192.19,93.54 193.64,92.7" fill="#0E131A" /><polygon points="182.37,86.19 193.64,92.7 192.19,93.54 180.91,87.03" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,181.64,88.3)"><rect width=".54" height=".34" fill="#05080C"/><polyline points=".05,.26 .15,.2 .25,.22 .35,.12 .47,.06" fill="none" stroke="#3DDC84" stroke-width=".03"/></g></g><g data-b="2.9,0.9,1.7,0.75"><polygon points="194.73,127.78 225.65,145.63 225.65,134.07 194.73,116.23" fill="#34445C" /><polygon points="239.29,137.75 225.65,145.63 225.65,134.07 239.29,126.2" fill="#3E506A" /><polygon points="208.37,108.35 239.29,126.2 225.65,134.07 194.73,116.23" fill="#4B5D78" /><polygon points="209.1,112.13 220.37,118.64 220.37,109.82 209.1,103.31" fill="#0B0F15" /><polygon points="221.83,117.8 220.37,118.64 220.37,109.82 221.83,108.98" fill="#0E131A" /><polygon points="210.55,102.47 221.83,108.98 220.37,109.82 209.1,103.31" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,209.83,104.57)"><rect width=".54" height=".34" fill="#05080C"/><g transform="translate(.03 .03)"><line x1="0.07" y1="0.13" x2="0.07" y2="0.22" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.04" y="0.15" width="0.06" height="0.04" fill="#FF5A5F"/><line x1="0.16" y1="0.15" x2="0.16" y2="0.22" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.13" y="0.17" width="0.06" height="0.02" fill="#3DDC84"/><line x1="0.26" y1="0.11" x2="0.26" y2="0.19" stroke="#3DDC84" stroke-width="0.01"/><rect x="0.23" y="0.13" width="0.06" height="0.04" fill="#3DDC84"/><line x1="0.35" y1="0.11" x2="0.35" y2="0.19" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.32" y="0.13" width="0.06" height="0.04" fill="#FF5A5F"/><line x1="0.45" y1="0.15" x2="0.45" y2="0.22" stroke="#FF5A5F" stroke-width="0.01"/><rect x="0.42" y="0.17" width="0.06" height="0.03" fill="#FF5A5F"/></g></g><polygon points="222.74,120.01 234.01,126.52 234.01,117.69 222.74,111.19" fill="#0B0F15" /><polygon points="235.47,125.67 234.01,126.52 234.01,117.69 235.47,116.85" fill="#0E131A" /><polygon points="224.19,110.34 235.47,116.85 234.01,117.69 222.74,111.19" fill="#11161E" /><g transform="matrix(18.19,10.5,0,21,223.47,112.44)"><rect width=".54" height=".34" fill="#05080C"/><polyline points=".05,.26 .15,.2 .25,.22 .35,.12 .47,.06" fill="none" stroke="#3DDC84" stroke-width=".03"/></g></g><g data-b="1.1,2.05,0.55,0.5"><polygon points="145.63,118.32 155.63,124.1 155.63,115.7 145.63,109.92" fill="#12171F" /><polygon points="164.73,118.85 155.63,124.1 155.63,115.7 164.73,110.45" fill="#161C25" /><polygon points="154.72,104.67 164.73,110.45 155.63,115.7 145.63,109.92" fill="#1A212C" /></g><g data-b="3.4,2.05,0.55,0.5"><polygon points="187.46,142.47 197.46,148.25 197.46,139.85 187.46,134.07" fill="#12171F" /><polygon points="206.55,143 197.46,148.25 197.46,139.85 206.55,134.6" fill="#161C25" /><polygon points="196.55,128.82 206.55,134.6 197.46,139.85 187.46,134.07" fill="#1A212C" /></g><g data-b="4.93,0,0.14,2.5"><polygon points="216.19,158.01 218.74,159.49 218.74,137.44 216.19,135.96" fill="#36506A" /><polygon points="264.2,133.23 218.74,159.49 218.74,137.44 264.2,111.18" fill="#2C445C" /><polygon points="261.66,109.71 264.2,111.18 218.74,137.44 216.19,135.96" fill="#4A5A75" /></g><g data-b="4.93,3.5,0.14,0.5"><polygon points="188.91,173.76 191.46,175.24 191.46,153.19 188.91,151.71" fill="#36506A" /><polygon points="200.55,169.99 191.46,175.24 191.46,153.19 200.55,147.94" fill="#2C445C" /><polygon points="198.01,146.46 200.55,147.94 191.46,153.19 188.91,151.71" fill="#4A5A75" /></g><g data-b="6.3,1.5,1.9,1.1"><polygon points="239.29,173.45 273.84,193.4 273.84,182.9 239.29,162.95" fill="#34445C" /><polygon points="293.85,181.85 273.84,193.4 273.84,182.9 293.85,171.35" fill="#3E506A" /><polygon points="259.29,151.4 293.85,171.35 273.84,182.9 239.29,162.95" fill="#4B5D78" /><polygon points="254.38,158.44 262.57,163.16 262.57,162.53 254.38,157.81" fill="#DDD" /><polygon points="268.39,159.8 262.57,163.16 262.57,162.53 268.39,159.17" fill="#EEE" /><polygon points="260.2,154.44 268.39,159.17 262.57,162.53 254.38,157.81" fill="#FFFFFF" /><polygon points="267.29,169.88 276.39,175.13 276.39,174.5 267.29,169.25" fill="#DDD" /><polygon points="282.93,171.35 276.39,175.13 276.39,174.5 282.93,170.72" fill="#EEE" /><polygon points="273.84,165.47 282.93,170.72 276.39,174.5 267.29,169.25" fill="#FFFFFF" /></g><g data-b="9.2,0.4,0.42,0.42"><polygon points="324.4,185.21 332.04,189.62 332.04,181.22 324.4,176.81" fill="#323D50" /><polygon points="339.67,185.21 332.04,189.62 332.04,181.22 339.67,176.81" fill="#3B475C" /><polygon points="332.04,172.4 339.67,176.81 332.04,181.22 324.4,176.81" fill="#46536A" /><circle cx="332.04" cy="169.81" r="7" fill="#3F8F57"/><circle cx="327.04" cy="173.81" r="4.5" fill="#3F8F57"/><circle cx="337.04" cy="172.81" r="5" fill="#3F8F57"/></g><g data-b="4.3,0.3,0.34,0.34"><polygon points="238.63,131.83 244.74,135.36 244.74,128.64 238.63,125.11" fill="#323D50" /><polygon points="250.85,131.83 244.74,135.36 244.74,128.64 250.85,125.11" fill="#3B475C" /><polygon points="244.74,121.58 250.85,125.11 244.74,128.64 238.63,125.11" fill="#46536A" /><circle cx="244.74" cy="119.51" r="5.6" fill="#3F8F57"/><circle cx="240.74" cy="122.71" r="3.6" fill="#3F8F57"/><circle cx="248.74" cy="121.91" r="4" fill="#3F8F57"/></g><g data-b="0,3.93,1.3,0.14"><polygon points="97.98,122.73 121.62,136.38 121.62,114.33 97.98,100.69" fill="#36506A" /><polygon points="124.17,134.92 121.62,136.38 121.62,114.33 124.17,112.87" fill="#2C445C" /><polygon points="100.53,99.22 124.17,112.87 121.62,114.33 97.98,100.69" fill="#4A5A75" /></g><g data-b="2.4,3.93,1.6,0.14"><polygon points="141.63,147.94 170.73,164.74 170.73,142.69 141.63,125.89" fill="#36506A" /><polygon points="173.27,163.26 170.73,164.74 170.73,142.69 173.27,141.21" fill="#2C445C" /><polygon points="144.18,124.42 173.27,141.21 170.73,142.69 141.63,125.89" fill="#4A5A75" /></g><g data-b="1.1,6.9,1.15,0.28"><polygon points="61.43,166.94 71.43,172.72 71.43,169.35 61.43,163.58" fill="#D9A93A" /><polygon points="76.52,169.78 71.43,172.72 71.43,169.35 76.52,166.41" fill="#ECBC45" /><polygon points="66.52,160.64 76.52,166.41 71.43,169.35 61.43,163.58" fill="#FFD666" /><polygon points="72.34,173.24 82.34,179.01 82.34,175.65 72.34,169.88" fill="#D9A93A" /><polygon points="87.44,176.07 82.34,179.01 82.34,175.65 87.44,172.71" fill="#ECBC45" /><polygon points="77.43,166.94 87.44,172.71 82.34,175.65 72.34,169.88" fill="#FFD666" /><polygon points="66.88,166.73 76.89,172.5 76.89,169.15 66.88,163.37" fill="#D9A93A" /><polygon points="81.98,169.56 76.89,172.5 76.89,169.15 81.98,166.21" fill="#ECBC45" /><polygon points="71.98,160.43 81.98,166.21 76.89,169.15 66.88,163.37" fill="#FFD666" /></g><g data-b="2.3,6.9,1.1,0.32"><polygon points="82.52,179.96 91.62,185.21 91.62,182.27 82.52,177.02" fill="#3E9A5D" /><polygon points="97.44,181.85 91.62,185.21 91.62,182.27 97.44,178.91" fill="#4BB06E" /><polygon points="88.34,173.66 97.44,178.91 91.62,182.27 82.52,177.02" fill="#5FCB82" /><polygon points="82.52,177.02 91.62,182.27 91.62,179.33 82.52,174.08" fill="#3E9A5D" /><polygon points="97.44,178.91 91.62,182.27 91.62,179.33 97.44,175.97" fill="#4BB06E" /><polygon points="88.34,170.72 97.44,175.97 91.62,179.33 82.52,174.08" fill="#5FCB82" /><polygon points="93.44,186.26 102.53,191.51 102.53,188.57 93.44,183.32" fill="#3E9A5D" /><polygon points="108.35,188.15 102.53,191.51 102.53,188.57 108.35,185.21" fill="#4BB06E" /><polygon points="99.26,179.96 108.35,185.21 102.53,188.57 93.44,183.32" fill="#5FCB82" /></g><g data-b="3.93,4,0.14,0.9"><polygon points="154.36,172.72 156.91,174.19 156.91,152.13 154.36,150.66" fill="#36506A" /><polygon points="173.27,164.74 156.91,174.19 156.91,152.13 173.27,142.69" fill="#2C445C" /><polygon points="170.73,141.21 173.27,142.69 156.91,152.13 154.36,150.66" fill="#4A5A75" /></g><g data-b="3.93,5.9,0.14,2.1"><polygon points="97.98,205.26 100.53,206.74 100.53,184.69 97.98,183.21" fill="#36506A" /><polygon points="138.72,184.69 100.53,206.74 100.53,184.69 138.72,162.63" fill="#2C445C" /><polygon points="136.17,161.16 138.72,162.63 100.53,184.69 97.98,183.21" fill="#4A5A75" /></g><g data-b="9.3,7.3,0.46,0.46"><polygon points="199.97,259.15 208.37,264 208.37,254.76 199.97,249.91" fill="#323D50" /><polygon points="216.77,259.15 208.37,264 208.37,254.76 216.77,249.91" fill="#3B475C" /><polygon points="208.37,245.06 216.77,249.91 208.37,254.76 199.97,249.91" fill="#46536A" /><circle cx="208.37" cy="242.21" r="7.7" fill="#3F8F57"/><circle cx="202.87" cy="246.61" r="4.95" fill="#3F8F57"/><circle cx="213.87" cy="245.51" r="5.5" fill="#3F8F57"/></g><g data-b="4.6,7.4,0.38,0.38"><polygon points="114.2,209.97 121.08,213.94 121.08,206.38 114.2,202.41" fill="#323D50" /><polygon points="127.95,209.97 121.08,213.94 121.08,206.38 127.95,202.41" fill="#3B475C" /><polygon points="121.08,198.44 127.95,202.41 121.08,206.38 114.2,202.41" fill="#46536A" /><circle cx="121.08" cy="196.11" r="6.3" fill="#3F8F57"/><circle cx="116.58" cy="199.71" r="4.05" fill="#3F8F57"/><circle cx="125.58" cy="198.81" r="4.5" fill="#3F8F57"/></g><g data-b="7.3,4.4,1.9,0.8"><polygon points="220.74,205.16 255.29,225.11 255.29,210.41 220.74,190.46" fill="#12171F" /><polygon points="259.29,222.8 255.29,225.11 255.29,210.41 259.29,208.1" fill="#161C25" /><polygon points="224.74,188.15 259.29,208.1 255.29,210.41 220.74,190.46" fill="#1A212C" /><polygon points="210.19,211.25 244.74,231.2 244.74,223.85 210.19,203.9" fill="#12171F" /><polygon points="255.66,224.9 244.74,231.2 244.74,223.85 255.66,217.55" fill="#161C25" /><polygon points="221.1,197.6 255.66,217.55 244.74,223.85 210.19,203.9" fill="#1A212C" /></g></g><g id="ofThF"></g><g id="ofBub"></g></svg>
       <div class="oth" id="ofTh" role="group" aria-label="ธีมออฟฟิศ"></div><p class="ofn" id="ofThNow" hidden></p>
-      <div class="ofb"><button class="btn pri" id="ofPause" aria-pressed="false"><svg class="i"><use href="#ic-pause"/></svg><span>หยุดเดิน</span></button><button class="btn" id="ofMusic" aria-pressed="false"><svg class="i"><use href="#ic-music-off"/></svg><span>เปิดเพลง</span></button></div>
+      <div class="ofb"><button class="btn pri" id="ofPause" aria-pressed="false"><svg class="i"><use href="#ic-pause"/></svg><span>หยุดเดิน</span></button><button class="btn" id="ofMusic" aria-pressed="false"><svg class="i"><use href="#ic-music-off"/></svg><span>เปิดเพลง</span></button><button class="btn" id="alSnd" aria-pressed="true"></button></div>
       <label class="ofv" id="ofVolW" hidden><svg class="i"><use href="#ic-vol"/></svg><span>ความดังเพลง</span><input type="range" id="ofVol" min="5" max="100" step="1" value="60"></label>
       <p class="ofn" id="ofTap" hidden>แตะที่ออฟฟิศหนึ่งครั้งเพื่อให้เพลงเริ่มดัง ถ้ายังเงียบ ลองเช็กปุ่มเสียงข้างเครื่อง</p>
     </div>
@@ -310,6 +366,9 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
     <label>ค่าธรรมเนียมไม้นี้ (<b class="cu">บาท</b>) <span>ค่าคอมมิชชั่นรวมภาษีตามที่โบรกเกอร์คิด ไม่มีให้เว้นว่าง</span><input id="fFee" inputmode="decimal" placeholder="0.00"></label>
     <div class="prev" id="fPrev" aria-live="polite"></div>
     <label><span id="whyLbl" style="color:inherit;font-weight:600">เหตุผลที่เข้าไม้</span><textarea id="fWhy" placeholder="เช่น ราคาลงมาที่แนวรับ ซื้อถัวเพิ่ม"></textarea></label>
+    <div class="fpw" id="fPicWrap"><p class="fpl">รูปกราฟของไม้นี้ <span>แคปหน้าจอกราฟที่ขีดเส้นแผนไว้ แนบเก็บไว้เปิดดูทีหลังว่าหลุดแผนหรือยัง</span></p>
+      <div id="fPics"></div>
+      <div class="row"><button type="button" class="btn" id="fPicAdd"><svg class="i"><use href="#ic-picadd"/></svg>แนบรูปกราฟ</button><small id="fPicN"></small></div></div>
     <label id="revWrap" hidden>บันทึกทบทวนหลังขาย <span>ทำอะไรถูก ทำอะไรผิด ครั้งหน้าจะทำอะไรต่างไป</span><textarea id="fRev"></textarea></label>
     <p class="err" id="fErr" role="alert" hidden></p>
     <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="submit" class="btn pri" id="fSave">บันทึกไม้นี้</button></div>
@@ -369,6 +428,27 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
     <p class="err" id="pErr" role="alert" hidden></p>
     <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="submit" class="btn pri">บันทึกแผน</button></div>
   </form>
+</dialog>
+
+<input type="file" id="paFile" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+<dialog id="paDlg" aria-labelledby="paT">
+  <div class="dh"><h3 id="paT">เพิ่มรูปกราฟ</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <form class="db f" id="paf" novalidate>
+    <div class="paPrev" id="paPrev"></div>
+    <div class="two">
+      <label>วันที่แคปรูป<input id="paDate" type="date"></label>
+      <label>ราคาตอนแคป (<b id="paCu">บาท</b>)<input id="paPx" inputmode="decimal" placeholder="เว้นว่างได้"></label>
+    </div>
+    <label>โน้ต <span>เช่น ดูว่ายืนแนวรับ 32 ได้ไหม หรือหลุดเส้นค่าเฉลี่ยหรือยัง</span><textarea id="paNote"></textarea></label>
+    <p class="sample" style="margin:0">รูปจะถูกย่อให้เล็กลง แล้วเก็บไว้ในมือถือเครื่องนี้เท่านั้น ไม่ขึ้นเว็บ บันทึกไฟล์สำรองไว้เสมอ รูปจะติดไปในไฟล์ด้วย</p>
+    <p class="err" id="paErr" role="alert" hidden></p>
+    <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="submit" class="btn pri" id="paSave">บันทึกรูป</button></div>
+  </form>
+</dialog>
+
+<dialog id="picDlg" aria-labelledby="picT">
+  <div class="dh"><h3 id="picT">รูปกราฟ</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="db" id="picBody"></div>
 </dialog>
 
 <dialog id="bakDlg" aria-labelledby="bakT">
@@ -676,8 +756,8 @@ if(!window.claude){DL={save:async({filename,data})=>{const u=URL.createObjectURL
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 document.addEventListener('change',e=>{if(e.target.id!=='bakFile')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
   if(!store||!ready){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
-  if(f.size>5e6){toast('ไฟล์ใหญ่เกินไป ไม่ใช่ไฟล์สำรองของไดอารี่');return}
-  f.text().then(openBak,()=>toast('อ่านไฟล์ไม่สำเร็จ'))});
+  if(f.size>3e8){toast('ไฟล์ใหญ่เกินไป ไม่ใช่ไฟล์สำรองของไดอารี่');return}
+  f.text().then(async t=>{try{await PIC.init()}catch(x){}openBak(t)},()=>toast('อ่านไฟล์ไม่สำเร็จ'))});
 async function boot(){
   try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{DL=x;renderBak()},()=>{})}catch(e){}
   const slow=setTimeout(()=>{if(!ready)$('status').textContent='ที่เก็บข้อมูลตอบช้า กำลังรออยู่…'},10000);
@@ -716,6 +796,7 @@ async function boot(){
   db.collection(base+'/lists/plans').onSnapshot(snap=>{const o={};for(const d of snap.docs){const x=d.data();if(x&&x.sym)o[x.sym]=x}plans=o;gotL=true;done();render()},fail);
 }
 
+const PIC_MEM=false;
 /* ---------- mini office ---------- */
 const OF=(()=>{
   const S0=21,OX=172,OY=80,K=.62,SPD=0.9;
@@ -862,7 +943,7 @@ const OF=(()=>{
   function say(s,text,now=performance.now(),dur=4600){
     if(s.talk){s.talk.g.remove();s.talk=null}
     const g=document.createElementNS(NS,'g');g.setAttribute('class','bub');
-    const wn=WARN.has(text),fe=!wn&&THT.has(text),bg=wn?'#FFE3A3':fe?'#FFF0F4':'#F7FAFF',bd=wn?'#D9901E':fe?'#E58FA8':'#9FB3CF';
+    const at=AL_TX.t.has(text),as=AL_TX.s.has(text),wn=at||as||WARN.has(text),fe=!wn&&THT.has(text),bg=at?'#DDF5E6':as?'#FFE1DE':wn?'#FFE3A3':fe?'#FFF0F4':'#F7FAFF',bd=at?'#2E9E5B':as?'#D2453A':wn?'#D9901E':fe?'#E58FA8':'#9FB3CF';
     const r=document.createElementNS(NS,'rect');r.setAttribute('height',22);r.setAttribute('rx',11);r.setAttribute('fill',bg);r.setAttribute('stroke',bd);r.setAttribute('stroke-width',wn?'1.2':'.8');
     const tl=document.createElementNS(NS,'path');tl.setAttribute('fill',bg);
     const ts=document.createElementNS(NS,'path');ts.setAttribute('fill','none');ts.setAttribute('stroke',bd);ts.setAttribute('stroke-width',wn?'1.2':'.8');
@@ -1386,7 +1467,9 @@ function render(){
 
   $('symList').innerHTML=syms.map(s=>`<option value="${esc(s)}">`).join('');
   if($('stockDlg').open)renderStock($('stockDlg').dataset.sym);
+  if($('picDlg').open&&$('pvPlan'))$('pvPlan').innerHTML=picPlan(pv.sym);
   if($('formDlg').open)preview();
+  AL.check();
 }
 function renderCash(){
   const list=Object.values(cash).sort((a,b)=>(a.at||0)-(b.at||0));
@@ -1526,7 +1609,7 @@ function holdCard(s){
     bar=`<div class="bar" aria-hidden="true">${pl.stop>0?`<i class="s" style="left:${pos(pl.stop)}%"></i>`:''}${pl.target>0?`<i class="t" style="left:${pos(pl.target)}%"></i>`:''}<i class="a" style="left:${pos(s.avg)}%"></i><i class="c" style="left:${pos(p)}%"></i></div>
     <div class="barl"><span>ต้นทุนเฉลี่ย ${nfp.format(s.avg)}</span><span style="color:var(--accent);font-weight:600">ราคาตอนนี้ ${nfp.format(p)}</span></div>`;
   }
-  return `<div class="card">
+  return `<div class="card${AL.cls(s,p)}">${AL.ribbon(s,p)}
     <div class="hd"><button class="sym" data-open="${esc(s.sym)}" aria-label="ดูทุกไม้ของ ${esc(s.sym)}">${esc(s.sym)}${icon('go')}</button>
     ${u?`<div class="plv ${cls(u.pl)}">${arrow(u.pl)}${sg(u.pl)} <span style="font-size:13px">${cu(s.cur)}</span><small>${pct(u.pct)}</small></div>`:'<div class="plv flat" style="font-size:14px;font-weight:600">กรอกราคาปัจจุบัน<small>เพื่อดูกำไรขาดทุน</small></div>'}</div>
     <p class="meta">ถือ <b>${nfq.format(s.qty)}</b> หุ้น · ต้นทุนเฉลี่ย <b>${nfp.format(s.avg)}</b> · ต้นทุนรวม <b>${m2(s.cost)}</b> ${cu(s.cur)}</p>
@@ -1534,7 +1617,7 @@ function holdCard(s){
     <div class="pxrow"><label for="px-${pid(s.sym)}">ราคาตอนนี้ (${cu(s.cur)})</label><input class="px" id="px-${pid(s.sym)}" data-px="${esc(s.sym)}" inputmode="decimal" placeholder="0.00" value="${p>0?p:''}">
     ${u?`<span class="meta" style="margin:0">มูลค่า <b>${m2(u.value)}</b> ${cu(s.cur)}${inTHB&&s.cur==='USD'?` ≈ <b>${m2(u.value*fxRate())}</b> บาท`:''}</span>`:''}</div>
     ${at&&p>0?`<p class="upd${old?' old':''}" style="margin:4px 0 0">${prices[s.sym]?.src==='sheet'?'ดึงราคาจากชีตเมื่อ':'ราคาอัปเดตเมื่อ'} ${ago(at)}${old?' · เกิน 1 วันแล้ว ลองกรอกราคาล่าสุด':''}</p>`:''}
-    ${bar}${alertHTML(s,p)}${planHTML(s,p)}</div>`;
+    ${bar}${alertHTML(s,p)}${planHTML(s,p)}${picCard(s)}</div>`;
 }
 const STOP=new Set(['และ','แต่','กับ','ที่','ไม่','ได้','ให้','จะ','เพราะ','ครั้งหน้า','ไม้นี้','ก็','ว่า','แล้ว','the','a','an','and','to','of','is','it','i']);
 function points(texts){
@@ -1564,6 +1647,7 @@ function renderBak(){
     <p>เก็บทุกอย่างในไดอารี่เป็นไฟล์ไว้ในเครื่อง ไว้โหลดกลับเมื่อเปลี่ยนบัญชีหรือข้อมูลหาย เอาไฟล์ไปฝาก Google Drive ต่อได้</p>
     <div class="bkb">${DL?'<button type="button" class="btn pri" id="bakSave"><svg class="i"><use href="#ic-save"/></svg>บันทึกไฟล์สำรอง</button>':'<button type="button" class="btn pri" id="bakCopy"><svg class="i"><use href="#ic-save"/></svg>คัดลอกข้อมูลสำรอง</button>'}
     <label class="btn"><svg class="i"><use href="#ic-load"/></svg>โหลดไฟล์สำรอง<input type="file" id="bakFile" accept=".json,application/json"></label></div>
+    ${DL&&PIC.ok&&PIC.n?`<label class="chk" style="margin-top:10px"><input type="checkbox" id="bakPics"${bakPics?' checked':''}>รวมรูปกราฟ ${PIC.n} รูป (ประมาณ ${mb(PIC.bytes()*1.37)}) ในไฟล์สำรอง</label>`:''}
     <p class="bkn">${b&&isFinite(b.at)?'สำรองล่าสุด '+esc(fdt(b.at)):'ยังไม่เคยสำรอง'}${DL?'':' · หน้านี้บันทึกไฟล์ไม่ได้ จึงให้คัดลอกข้อมูลไปวางเก็บไว้แทน'}</p>`;
 }
 function bakData(){
@@ -1580,7 +1664,8 @@ const BK=[
   ['prices','ราคาล่าสุด',x=>x&&okStr(x.sym)&&x.sym.length<=20&&okNum(+x.price),()=>new Set(Object.keys(prices)),x=>x.sym,x=>store.putPx(x)],
   ['plans','แผนเทรด',x=>x&&okStr(x.sym)&&x.sym.length<=20,()=>new Set(Object.keys(plans)),x=>x.sym,x=>store.putL(x.sym,x)],
   ['snaps','จุดบนกราฟพอร์ต',x=>x&&okId(x.id)&&Array.isArray(x.pts),()=>new Set(Object.keys(snaps)),x=>x.id,x=>store.putS(x)],
-  ['prefs','การตั้งค่า',x=>x&&okId(x.id)&&x.id!=='bak',()=>new Set(Object.keys(prefs)),x=>x.id,x=>store.putPref(x)]
+  ['prefs','การตั้งค่า',x=>x&&okId(x.id)&&x.id!=='bak',()=>new Set(Object.keys(prefs)),x=>x.id,x=>store.putPref(x)],
+  ['pics','รูปกราฟ',x=>PIC.ok&&x&&okId(x.id)&&typeof x.sym==='string'&&x.sym.length>0&&x.sym.length<=20&&isPic(x.img)&&isPic(x.th),()=>new Set(PIC.ids()),x=>x.id,x=>PIC.load(x)]
 ];
 let bakIn=null;
 function readBak(text){
@@ -1606,7 +1691,9 @@ async function goBak(){
 }
 async function saveBak(){
   if(!store||!ready){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
-  const json=JSON.stringify(bakData(),null,1);
+  const d=bakData();
+  if(DL&&PIC.ok&&PIC.n&&bakPics){toast('กำลังรวมรูปกราฟลงไฟล์…');try{d.pics=await PIC.dump()}catch(e){toast('อ่านรูปกราฟไม่สำเร็จ ยังไม่ได้บันทึกไฟล์สำรอง');return}}
+  const json=JSON.stringify(d,null,1);
   try{await DL.save({filename:'trade-diary-backup-'+ymd()+'.json',data:json});}
   catch(e){toast('ยังไม่ได้บันทึกไฟล์สำรอง');return}
   store.putPref({id:'bak',at:Date.now()}).catch(()=>{});toast('บันทึกไฟล์สำรองแล้ว');
@@ -1643,6 +1730,7 @@ function rowHTML(r,showSym){
     ${t.cashId&&!t.open?`<p class="meta" style="margin-top:2px">${sell?'เงินเข้า':'จ่ายจาก'} ${cash[t.cashId]?esc(cash[t.cashId].name):'บัญชีที่ลบไปแล้ว'} ${sell?'+':'−'}${m2(Math.abs(cashFx(t)))} ${c}</p>`:''}
     ${t.why?`<p class="why">เหตุผล: ${esc(t.why)}</p>`:''}
     ${sell?(t.review?`<p class="rev"><strong>ทบทวน:</strong> ${esc(t.review)}</p>`:`<p class="why">ยังไม่ได้เขียนทบทวนไม้นี้</p>`):''}
+    ${picRow(t)}
     <div class="acts"><button class="btn" data-edit="${esc(t.id)}">${icon(sell&&!t.review?'note':'pen')}${sell&&!t.review?'เขียนทบทวน':'แก้ไข'}</button><button class="btn del" data-del="${esc(t.id)}">${icon('bin')}ลบ</button></div>
   </div>`;
 }
@@ -1658,6 +1746,7 @@ function renderStock(sym){
     <div><span>ขายแล้ว (${cu(s.cur)})</span><b class="${cls(s.realized)}">${sg(s.realized)}</b></div></div>
     ${u?'<p class="sample" style="margin:0 0 8px">กำไรที่ยังไม่ขายยังไม่หักค่าธรรมเนียมตอนขาย</p>':''}
     ${(()=>{const dv=Object.values(flows).filter(f=>f.kind==='div'&&f.sym===sym);return dv.length?`<p class="meta" style="margin:0 0 8px">ปันผลที่ได้รับ <b class="up">+${m2(dv.reduce((v,f)=>v+(+f.amount||0),0))}</b> ${cu(s.cur)} จาก ${dv.length} ครั้ง</p>`:''})()}
+    ${picSection(sym)}
     <h2 style="margin-top:8px">ทุกไม้ของ ${esc(sym)}</h2>
     <div>${[...s.rows].reverse().map(r=>rowHTML(r,false)).join('')}</div>
     <div class="acts"><button class="btn pri" data-new="${esc(sym)}">${icon('plus')}จดไม้ ${esc(sym)} เพิ่ม</button></div>`;
@@ -1680,6 +1769,7 @@ function openForm(t,presetSym){
   const held=Object.values(S).filter(s=>s.qty>0).map(s=>s.sym);
   $('symChips').innerHTML=t?'':held.map(s=>`<button type="button" data-chip="${esc(s)}">${esc(s)}</button>`).join('');
   fillCash(t?(t.cashId||''):null);
+  FP.reset(t);
   sideUI();preview();
   $('formDlg').showModal();
   if(t&&t.side==='sell'&&!t.review)setTimeout(()=>$('fRev').focus(),50);
@@ -1756,7 +1846,7 @@ function toast(msg,undo){
 }
 
 /* ---------- events ---------- */
-function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';OF.show(v==='office');MU.show(v==='office')}
+function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';OF.show(v==='office');MU.show(v==='office');AL.office()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 $('fab').onclick=()=>{if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openForm(null,$('stockDlg').open?$('stockDlg').dataset.sym:'')};
 document.addEventListener('click',e=>{
@@ -1789,7 +1879,7 @@ function askDel(id){
   const t=trades.find(x=>x.id===id);if(!t)return;
   const rest=trades.filter(x=>x.id!==id),bad=calc(rest)[t.sym]?.rows.find(r=>r.err);
   delId=bad?null:id;
-  $('askMsg').textContent=`${t.side==='sell'?'ขาย':'ซื้อ'} ${t.sym} ${nfq.format(t.shares)} หุ้น วันที่ ${thDate(t.date)}`+(bad?` — ลบไม่ได้ เพราะไม้ขายวันที่ ${thDate(bad.t.date)} จะขายมากกว่าที่ถืออยู่ ลบหรือแก้ไม้ขายนั้นก่อน`:'');
+  $('askMsg').textContent=`${t.side==='sell'?'ขาย':'ซื้อ'} ${t.sym} ${nfq.format(t.shares)} หุ้น วันที่ ${thDate(t.date)}`+(!bad&&PIC.ok&&PIC.ofT(id).length?` · รูปกราฟของไม้นี้ยังเก็บไว้ในหน้าหุ้น ${t.sym}`:'')+(bad?` — ลบไม่ได้ เพราะไม้ขายวันที่ ${thDate(bad.t.date)} จะขายมากกว่าที่ถืออยู่ ลบหรือแก้ไม้ขายนั้นก่อน`:'');
   $('askYes').hidden=!!bad;$('askDlg').showModal();
 }
 $('askYes').onclick=async()=>{
@@ -1803,7 +1893,7 @@ $('tf').addEventListener('submit',async e=>{
   const t=readForm(),err=check(t);
   if(err){$('fErr').textContent=err;$('fErr').hidden=false;return}
   $('fSave').disabled=true;
-  try{await store.putT(t);lastCur=t.cur;if(t.cashId)lastCash=t.cashId;$('formDlg').close();toast(editId?'บันทึกการแก้ไขแล้ว':`จดไม้ ${t.sym} แล้ว`)}
+  try{await store.putT(t);await FP.commit(t);lastCur=t.cur;if(t.cashId)lastCash=t.cashId;$('formDlg').close();toast(editId?'บันทึกการแก้ไขแล้ว':`จดไม้ ${t.sym} แล้ว`)}
   catch(x){$('fErr').textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง';$('fErr').hidden=false}
   finally{$('fSave').disabled=false}
 });
@@ -1887,9 +1977,391 @@ $('pf').addEventListener('submit',async e=>{
 });
 document.addEventListener('focusout',()=>{setTimeout(()=>{if(pending)render()},0)});
 
+/* ---------- chart pictures: kept in IndexedDB on this phone (not in localStorage), resized before saving ---------- */
+const PIC=(()=>{
+  const DBN='tradeDiaryPics',MAX=2000,Q=.82,TMAX=480,TQ=.74;
+  let db=null,ok=false,readyP=null;const meta=new Map(),turl=new Map(),mem=new Map();
+  const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+  const done=tx=>new Promise((res,rej)=>{tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('abort'))});
+  function openDB(){return new Promise((res,rej)=>{let r;try{r=indexedDB.open(DBN,1)}catch(e){rej(e);return}
+    r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'id'});if(!d.objectStoreNames.contains('img'))d.createObjectStore('img')};
+    r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'))})}
+  function init(){
+    if(readyP)return readyP;
+    readyP=(async()=>{
+      if(window.indexedDB){try{db=await openDB();const all=await rq(db.transaction('meta').objectStore('meta').getAll());for(const m of all)if(m&&m.id&&m.th)meta.set(m.id,m);ok=true}catch(e){db=null}}
+      if(!ok&&PIC_MEM)ok=true;
+      return ok})();
+    return readyP;
+  }
+  /* resize: long side at most 2000 px, JPEG, plus a small copy for lists */
+  async function decode(file){
+    if(window.createImageBitmap){try{return await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){}}
+    return await new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image(),tm=setTimeout(()=>{URL.revokeObjectURL(u);rej(new Error('decode'))},20000);
+      im.onload=()=>{clearTimeout(tm);res(im);setTimeout(()=>URL.revokeObjectURL(u),2000)};im.onerror=()=>{clearTimeout(tm);URL.revokeObjectURL(u);rej(new Error('decode'))};im.src=u});
+  }
+  function enc(src,w0,h0,max,q){
+    const k=Math.min(1,max/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*k)),h=Math.max(1,Math.round(h0*k));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);
+    return new Promise((res,rej)=>c.toBlob(b=>{c.width=c.height=1;b?res({b,w,h}):rej(new Error('encode'))},'image/jpeg',q));
+  }
+  async function shrink(file){
+    const src=await decode(file),w0=src.width||src.naturalWidth,h0=src.height||src.naturalHeight;
+    if(!(w0>0&&h0>0))throw new Error('decode');
+    const f=await enc(src,w0,h0,MAX,Q),t=await enc(src,w0,h0,TMAX,TQ);try{src.close&&src.close()}catch(e){}
+    return{full:await f.b.arrayBuffer(),th:await t.b.arrayBuffer(),w:f.w,h:f.h};
+  }
+  const nid=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  async function put(m,full){
+    if(db){const tx=db.transaction(['meta','img'],'readwrite');tx.objectStore('img').put(full,m.id);tx.objectStore('meta').put(m);await done(tx)}
+    else if(PIC_MEM)mem.set(m.id,full);else throw new Error('nostore');
+    meta.set(m.id,m);
+  }
+  async function add(sh,o){
+    const m={id:nid(),sym:o.sym,tid:o.tid||'',date:o.date||today(),at:Date.now(),note:o.note||'',px:o.px>0?o.px:null,
+      plan:o.plan&&(o.plan.target>0||o.plan.stop>0)?{target:+o.plan.target||0,stop:+o.plan.stop||0}:null,w:sh.w,h:sh.h,size:sh.full.byteLength,th:sh.th};
+    await put(m,sh.full);return m;
+  }
+  async function patch(id,o){
+    const m={...meta.get(id),...o};if(!meta.has(id))return;
+    if(db){const tx=db.transaction('meta','readwrite');tx.objectStore('meta').put(m);await done(tx)}
+    meta.set(id,m);
+  }
+  async function full(id){
+    if(db){const ab=await rq(db.transaction('img').objectStore('img').get(id));return ab||null}
+    return mem.get(id)||null;
+  }
+  async function del(id){
+    const m=meta.get(id);if(!m)return null;const f=await full(id);
+    if(db){const tx=db.transaction(['meta','img'],'readwrite');tx.objectStore('img').delete(id);tx.objectStore('meta').delete(id);await done(tx)}else mem.delete(id);
+    meta.delete(id);const u=turl.get(id);if(u){turl.delete(id);setTimeout(()=>URL.revokeObjectURL(u),5000)}
+    return{m,f};
+  }
+  const restore=x=>x&&x.f?put(x.m,x.f):Promise.resolve();
+  function thumb(id){const m=meta.get(id);if(!m)return'';if(!turl.has(id))turl.set(id,URL.createObjectURL(new Blob([m.th],{type:'image/jpeg'})));return turl.get(id)}
+  const ord=(a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at-b.at;
+  const of=sym=>[...meta.values()].filter(m=>m.sym===sym).sort(ord);
+  const ofT=tid=>[...meta.values()].filter(m=>m.tid===tid).sort(ord);
+  const bytes=()=>[...meta.values()].reduce((v,m)=>v+(m.size||0)+(m.th?m.th.byteLength:0),0);
+  /* backup: pictures go into the file as text, and come back from it */
+  function b64(ab){const u=new Uint8Array(ab);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+  function unb64(s){const b=atob(s.slice(s.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
+  async function dump(){
+    const out=[];
+    for(const m of [...meta.values()].sort(ord)){const f=await full(m.id);if(!f)continue;
+      out.push({id:m.id,sym:m.sym,tid:m.tid||'',date:m.date,at:m.at,note:m.note||'',px:m.px??null,plan:m.plan||null,w:m.w,h:m.h,
+        img:'data:image/jpeg;base64,'+b64(f),th:'data:image/jpeg;base64,'+b64(m.th)})}
+    return out;
+  }
+  async function load(x){
+    const f=unb64(x.img),th=unb64(x.th);
+    const m={id:x.id,sym:String(x.sym),tid:okId(x.tid)?x.tid:'',date:/^\d{4}-\d\d-\d\d$/.test(x.date)?x.date:today(),at:okNum(x.at)?x.at:Date.now(),
+      note:typeof x.note==='string'?x.note.slice(0,2000):'',px:okNum(x.px)&&x.px>0?x.px:null,
+      plan:x.plan&&typeof x.plan==='object'?{target:okNum(+x.plan.target)?+x.plan.target:0,stop:okNum(+x.plan.stop)?+x.plan.stop:0}:null,
+      w:okNum(x.w)?x.w:0,h:okNum(x.h)?x.h:0,size:f.byteLength,th};
+    await put(m,f);
+  }
+  return{init,shrink,add,patch,full,del,restore,thumb,of,ofT,dump,load,bytes,get:id=>meta.get(id),ids:()=>[...meta.keys()],get ok(){return ok},get n(){return meta.size}};
+})();
+const isPic=v=>typeof v==='string'&&v.length<4e7&&/^data:image\/(jpeg|png|webp);base64,/.test(v);
+const mb=b=>nf2.format(b/1048576)+' MB';
+let bakPics=true;
+
+/* plan check shown above every picture */
+function picPlan(sym){
+  const s=S[sym],pl=plans[sym]||{},p=prices[sym]?.price,c=cu(s?.cur||trades.find(t=>t.sym===sym)?.cur);
+  const has=pl.target>0||pl.stop>0,st=planState(sym,p);
+  let k='nt',tx;
+  if(!has)tx=s&&s.qty>0?'ยังไม่ได้ตั้งแผนของหุ้นนี้ ตั้งเป้าขายและจุดตัดขาดทุนไว้ จะได้เทียบกับรูปได้':'หุ้นนี้ไม่มีแผนเทรดที่ตั้งไว้';
+  else if(!(p>0))tx='ใส่ราคาตอนนี้ในหน้าหุ้นที่ถืออยู่ เพื่อดูว่าหลุดแผนหรือยัง';
+  else if(st.s&&st.s.hit){k='lo';tx=`หลุดแผนแล้ว ราคาต่ำกว่าจุดตัดขาดทุน ${nf2.format(-st.s.d)}%`}
+  else if(st.t&&st.t.hit){k='hi';tx=`ถึงเป้าขายแล้ว ราคาเลยเป้ามา ${nf2.format(-st.t.d)}%`}
+  else{const a=[];if(st.s)a.push(`ห่างจุดตัดขาดทุน ${nf2.format(st.s.d)}%`);if(st.t)a.push(`ต้องขึ้นอีก ${nf2.format(st.t.d)}% ถึงเป้า`);
+    k=st.s&&st.s.near?'wn':'ok';tx=(st.s&&st.s.near?'ยังไม่หลุดแผน แต่ใกล้จุดตัดขาดทุนแล้ว':'ยังอยู่ในแผน')+(a.length?' · '+a.join(' · '):'')}
+  const v=(x,cl)=>x>0?`<b class="${cl||''}">${nfp.format(x)}</b>`:'<b class="flat">–</b>';
+  return `<div class="pps"><div><span>เป้าขาย</span>${v(pl.target,'up')}</div><div><span>จุดตัดขาดทุน</span>${v(pl.stop,'dn')}</div><div><span>ราคาตอนนี้ (${c})</span>${v(p)}</div></div>
+    <p class="ppst ${k}">${icon(k==='lo'||k==='wn'?'bell':k==='hi'?'target':'shield')}<span>${tx}</span></p>
+    ${!has&&s&&s.qty>0&&store?`<div class="acts" style="margin-top:0"><button class="btn" data-plan="${esc(sym)}">${icon('target')}ตั้งแผนเทรด</button></div>`:''}`;
+}
+/* what the plan and price were when the picture was taken, and how far the price moved since */
+function picThen(m){
+  const p=prices[m.sym]?.price,a=[];
+  if(m.px>0)a.push(`ราคาตอนแคป <b>${nfp.format(m.px)}</b>${p>0?` <span class="${cls(p-m.px)}">(${pct((p-m.px)/m.px*100)} ถึงตอนนี้)</span>`:''}`);
+  if(m.plan){const pl=plans[m.sym]||{},same=Math.abs((pl.target||0)-m.plan.target)<EPS&&Math.abs((pl.stop||0)-m.plan.stop)<EPS;
+    a.push(same?'แผนยังเหมือนตอนแคป':`แผนตอนแคป เป้า ${m.plan.target>0?nfp.format(m.plan.target):'–'} · ตัดขาดทุน ${m.plan.stop>0?nfp.format(m.plan.stop):'–'}`)}
+  return a.length?`<p class="pthen">${a.join(' · ')}</p>`:'';
+}
+const tLabel=m=>{const t=m.tid&&trades.find(x=>x.id===m.tid);return t?`${t.side==='sell'?'ไม้ขาย':t.open?'ยอดยกมา':'ไม้ซื้อ'} ${thDate(t.date)}`:''};
+const tile=(m,big)=>`<button type="button" class="ptl${big?' big':''}" data-pic="${esc(m.id)}" aria-label="ดูรูปกราฟ ${esc(m.sym)} วันที่ ${thDate(m.date)}"><img src="${PIC.thumb(m.id)}" alt="" loading="lazy"><span>${thDate(m.date)}</span></button>`;
+/* in the holding card */
+function picCard(s){
+  if(!PIC.ok)return'';const ps=PIC.of(s.sym),last=ps.slice(-3).reverse();
+  return `<div class="pcs"><div class="pch">${icon('pic')}<b>รูปกราฟ</b><span>${ps.length?`${ps.length} รูป · ล่าสุด ${thDate(ps[ps.length-1].date)}`:'ยังไม่มีรูป'}</span></div>
+    ${last.length?`<div class="pth">${last.map(m=>tile(m)).join('')}</div>`:''}
+    <div class="acts"><button type="button" class="btn" data-padd="${esc(s.sym)}">${icon('picadd')}เพิ่มรูปกราฟ</button>${ps.length>1?`<button type="button" class="btn" data-pcmp="${esc(s.sym)}">${icon('cmp')}เทียบรูป</button>`:''}</div></div>`;
+}
+/* in the stock page */
+function picSection(sym){
+  if(!PIC.ok)return'';const ps=PIC.of(sym).reverse();
+  return `<h2 style="margin-top:14px">รูปกราฟเทคนิค</h2>${picPlan(sym)}
+    ${ps.length?`<div class="pgrid">${ps.map(m=>`<div class="pgi">${tile(m,1)}${tLabel(m)?`<p class="ptg">${tLabel(m)}</p>`:''}${m.note?`<p class="pnt">${esc(m.note)}</p>`:''}</div>`).join('')}</div>`
+      :'<p class="meta" style="margin:8px 0 0">ยังไม่มีรูปกราฟ แคปหน้าจอกราฟที่ขีดเส้นแผนไว้ แล้วแนบเก็บไว้ เปิดดูทีหลังว่าราคาหลุดแผนหรือยัง</p>'}
+    <div class="acts"><button type="button" class="btn" data-padd="${esc(sym)}">${icon('picadd')}เพิ่มรูปกราฟ</button>${ps.length>1?`<button type="button" class="btn" data-pcmp="${esc(sym)}">${icon('cmp')}เทียบรูปแรกกับล่าสุด</button>`:''}</div>`;
+}
+/* under each trade in the history */
+function picRow(t){if(!PIC.ok)return'';const ps=PIC.ofT(t.id);return ps.length?`<div class="pth sm">${ps.map(m=>tile(m)).join('')}</div>`:''}
+
+/* ---------- add pictures: pick, resize, then date, price and a note ---------- */
+let paCtx=null,paBusy=false;
+function pickPics(ctx){
+  if(!PIC.ok){toast('มือถือเครื่องนี้เก็บรูปในหน้านี้ไม่ได้');return}
+  paCtx=ctx;const f=$('paFile');f.value='';f.click();
+}
+$('paFile').addEventListener('change',async e=>{
+  const fs=[...(e.target.files||[])].filter(f=>/^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name));e.target.value='';
+  const ctx=paCtx;if(!ctx||!fs.length){if(e.target.files&&e.target.files.length)toast('ไฟล์นี้ไม่ใช่รูป');return}
+  if(paBusy)return;paBusy=true;toast(fs.length>1?`กำลังย่อรูป ${fs.length} รูป…`:'กำลังย่อรูป…');
+  const out=[];let bad=0;
+  for(const f of fs.slice(0,10)){try{out.push(await PIC.shrink(f))}catch(x){bad++}}
+  paBusy=false;$('toast').hidden=true;
+  if(fs.length>10)toast('แนบได้ครั้งละ 10 รูป เลือกเฉพาะ 10 รูปแรก');
+  if(!out.length){toast('อ่านรูปไม่ได้ ลองแคปหน้าจอใหม่แล้วเลือกอีกครั้ง');return}
+  if(bad)toast(`อ่านไม่ได้ ${bad} รูป จะข้ามไป`);
+  if(ctx.form){FP.addShrunk(out);return}
+  openPa({sym:ctx.sym,list:out});
+});
+function openPa(o){
+  paCtx=o;const s=S[o.sym],c=cu(s?.cur||trades.find(t=>t.sym===o.sym)?.cur),m=o.edit?PIC.get(o.edit):null;
+  $('paT').textContent=(m?'แก้รายละเอียดรูป ':'เพิ่มรูปกราฟ ')+o.sym;$('paCu').textContent=c;
+  const urls=(o.list||[]).map(x=>URL.createObjectURL(new Blob([x.th],{type:'image/jpeg'})));o.urls=urls;
+  $('paPrev').innerHTML=m?`<img src="${PIC.thumb(m.id)}" alt="">`:urls.map(u=>`<img src="${u}" alt="">`).join('');
+  $('paDate').value=m?m.date:today();
+  const p=prices[o.sym]?.price;$('paPx').value=m?(m.px>0?m.px:''):(p>0?p:'');
+  $('paNote').value=m?m.note:'';$('paErr').hidden=true;
+  $('paSave').textContent=m?'บันทึก':urls.length>1?`บันทึก ${urls.length} รูป`:'บันทึกรูป';
+  $('paDlg').showModal();
+}
+$('paDlg').addEventListener('close',()=>{const o=paCtx;if(o&&o.urls)setTimeout(()=>o.urls.forEach(u=>URL.revokeObjectURL(u)),500);paCtx=null});
+$('paf').addEventListener('submit',async e=>{
+  e.preventDefault();const o=paCtx;if(!o)return;
+  const d=$('paDate').value,px=$('paPx').value.trim()===''?null:num($('paPx').value),note=$('paNote').value.trim();
+  const err=!d?'เลือกวันที่แคปรูป':px!==null&&!(px>0)?'ราคาตอนแคปต้องเป็นตัวเลขมากกว่า 0 หรือเว้นว่าง':'';
+  if(err){$('paErr').textContent=err;$('paErr').hidden=false;return}
+  $('paSave').disabled=true;
+  try{
+    if(o.edit){await PIC.patch(o.edit,{date:d,px,note});$('paDlg').close();toast('บันทึกแล้ว');render();if($('picDlg').open)showPic();return}
+    const pl=plans[o.sym];let n=0;
+    for(const x of o.list){await PIC.add(x,{sym:o.sym,date:d,px,note,plan:pl});n++}
+    $('paDlg').close();render();toast(n>1?`เก็บรูปกราฟ ${o.sym} ${n} รูปแล้ว`:`เก็บรูปกราฟ ${o.sym} แล้ว`);
+  }catch(x){$('paErr').textContent=/quota/i.test(String(x&&(x.name||x.message)))?'ที่เก็บในมือถือเต็ม ลองบันทึกไฟล์สำรองแล้วลบรูปเก่าบางรูป':'บันทึกรูปไม่สำเร็จ ลองอีกครั้ง';$('paErr').hidden=false;render()}
+  finally{$('paSave').disabled=false}
+});
+
+/* ---------- pictures inside the trade form ---------- */
+const FP=(()=>{
+  let add=[],drop=new Set(),tid=null;
+  function reset(t){for(const x of add)URL.revokeObjectURL(x.u);add=[];drop=new Set();tid=t?.id||null;
+    $('fPicWrap').hidden=!PIC.ok;draw()}
+  function addShrunk(list){for(const x of list)add.push({...x,k:Math.random().toString(36).slice(2),u:URL.createObjectURL(new Blob([x.th],{type:'image/jpeg'}))});draw()}
+  function draw(){
+    const have=tid?PIC.ofT(tid).filter(m=>!drop.has(m.id)):[];
+    $('fPics').innerHTML=have.map(m=>`<div class="fpi"><img src="${PIC.thumb(m.id)}" alt=""><button type="button" class="x" data-fpold="${esc(m.id)}" aria-label="เอารูปนี้ออก">${icon('x')}</button></div>`).join('')
+      +add.map(x=>`<div class="fpi"><img src="${x.u}" alt=""><button type="button" class="x" data-fpnew="${x.k}" aria-label="เอารูปนี้ออก">${icon('x')}</button></div>`).join('');
+    const n=have.length+add.length;$('fPicN').textContent=n?`แนบไว้ ${n} รูป`:'';
+  }
+  $('fPicAdd').addEventListener('click',()=>pickPics({form:true}));
+  $('fPics').addEventListener('click',e=>{const a=e.target.closest('[data-fpnew]');if(a){const x=add.find(y=>y.k===a.dataset.fpnew);if(x)URL.revokeObjectURL(x.u);add=add.filter(y=>y.k!==a.dataset.fpnew);draw();return}
+    const b=e.target.closest('[data-fpold]');if(b){drop.add(b.dataset.fpold);draw()}});
+  $('formDlg').addEventListener('close',()=>{setTimeout(()=>{if(!$('formDlg').open)reset(null)},0)});
+  /* after the trade itself is saved: store new pictures, drop removed ones, follow a renamed stock */
+  async function commit(t){
+    if(!PIC.ok)return;let fail=0,n=0;
+    try{for(const m of PIC.ofT(t.id))if(!drop.has(m.id)&&(m.sym!==t.sym))await PIC.patch(m.id,{sym:t.sym})}catch(x){fail++}
+    for(const x of add){try{await PIC.add(x,{sym:t.sym,tid:t.id,date:t.date,px:t.price,plan:plans[t.sym]});n++}catch(e){fail++}}
+    for(const id of drop){try{await PIC.del(id)}catch(e){fail++}}
+    for(const x of add)URL.revokeObjectURL(x.u);add=[];drop=new Set();
+    render();if(fail)setTimeout(()=>toast(`บันทึกไม้แล้ว แต่เก็บรูปไม่สำเร็จ ${fail} รูป ที่เก็บในมือถืออาจเต็ม`),400);
+  }
+  return{reset,addShrunk,commit,get count(){return add.length}};
+})();
+
+/* ---------- picture viewer and side by side compare ---------- */
+let pv={sym:'',id:'',z:1,cmp:false,a:''},pvUrl=[];
+function pvFree(){for(const u of pvUrl)URL.revokeObjectURL(u);pvUrl=[]}
+async function pvSrc(id){const ab=await PIC.full(id);if(!ab)return PIC.thumb(id);const u=URL.createObjectURL(new Blob([ab],{type:'image/jpeg'}));pvUrl.push(u);return u}
+function openPic(id){const m=PIC.get(id);if(!m)return;pv={sym:m.sym,id,z:1,cmp:false,a:''};showPic();if(!$('picDlg').open)$('picDlg').showModal()}
+function openCmp(sym){const ps=PIC.of(sym);if(ps.length<2)return;pv={sym,id:ps[ps.length-1].id,z:1,cmp:true,a:ps[0].id};showPic();if(!$('picDlg').open)$('picDlg').showModal()}
+async function showPic(){
+  const ps=PIC.of(pv.sym);if(!ps.length){$('picDlg').close();return}
+  if(!PIC.get(pv.id))pv.id=ps[ps.length-1].id;
+  if(pv.cmp&&(!PIC.get(pv.a)||pv.a===pv.id))pv.a=ps.find(m=>m.id!==pv.id)?.id||'';
+  if(pv.cmp&&!pv.a)pv.cmp=false;
+  const m=PIC.get(pv.id),i=ps.findIndex(x=>x.id===pv.id),tok={};pv.tok=tok;
+  $('picT').textContent=(pv.cmp?'เทียบรูปกราฟ ':'รูปกราฟ ')+pv.sym;
+  const cap=x=>`<p class="pcap"><b>${thDate(x.date)}</b>${tLabel(x)?` · ${tLabel(x)}`:''}</p>${x.note?`<p class="pnt big">${esc(x.note)}</p>`:''}${picThen(x)}`;
+  const frame=(x,k)=>`<div class="pvw" data-z="${pv.z}"><img id="pvImg${k}" src="${PIC.thumb(x.id)}" alt="รูปกราฟ ${esc(x.sym)} วันที่ ${thDate(x.date)}" style="width:${pv.z*100}%"></div>`;
+  let h=`<div id="pvPlan">${picPlan(pv.sym)}</div>`;
+  if(pv.cmp){const a=PIC.get(pv.a);
+    h+=`<p class="pvl">รูปก่อน</p><div class="chips scroll">${ps.filter(x=>x.id!==pv.id).map(x=>`<button type="button" data-pva="${esc(x.id)}" aria-pressed="${x.id===pv.a}">${thDate(x.date)}</button>`).join('')}</div>
+      ${frame(a,'A')}${cap(a)}<p class="pvl">รูปล่าสุด</p>${frame(m,'B')}${cap(m)}`;
+  }else{
+    h+=`${frame(m,'B')}<div class="pvn"><button type="button" class="btn" data-pvgo="-1" ${i>0?'':'disabled'} aria-label="รูปก่อนหน้า">${icon('back')}</button>
+      <span>${i+1} / ${ps.length}</span><button type="button" class="btn" data-pvgo="1" ${i<ps.length-1?'':'disabled'} aria-label="รูปถัดไป">${icon('go')}</button></div>${cap(m)}`;
+  }
+  h+=`<div class="acts"><button type="button" class="btn" data-pvz="1">${icon(pv.z>1?'zout':'zin')}${pv.z>1?'ย่อให้พอดีจอ':'ขยายรูป'}</button>
+    ${pv.cmp?`<button type="button" class="btn" data-pvone>${icon('pic')}ดูทีละรูป</button>`:`${ps.length>1?`<button type="button" class="btn" data-pcmp="${esc(pv.sym)}">${icon('cmp')}เทียบกับรูปก่อน</button>`:''}
+    <button type="button" class="btn" data-pvedit>${icon('pen')}แก้วันที่และโน้ต</button><button type="button" class="btn del" data-pvdel>${icon('bin')}ลบรูปนี้</button>`}</div>`;
+  $('picBody').innerHTML=h;
+  /* load the full size pictures after the small ones are on screen */
+  pvFree();
+  for(const [k,id] of pv.cmp?[['A',pv.a],['B',pv.id]]:[['B',pv.id]]){const u=await pvSrc(id);if(pv.tok!==tok)return;const im=$('pvImg'+k);if(im)im.src=u}
+}
+$('picDlg').addEventListener('close',()=>{pv.tok=null;pvFree()});
+$('picBody').addEventListener('click',async e=>{
+  const g=e.target.closest('[data-pvgo]');if(g){const ps=PIC.of(pv.sym),i=ps.findIndex(x=>x.id===pv.id)+(+g.dataset.pvgo);if(ps[i]){pv.id=ps[i].id;showPic()}return}
+  if(e.target.closest('[data-pvz]')){pv.z=pv.z>1?1:2.2;showPic();return}
+  const a=e.target.closest('[data-pva]');if(a){pv.a=a.dataset.pva;showPic();return}
+  if(e.target.closest('[data-pvone]')){pv.cmp=false;showPic();return}
+  if(e.target.closest('[data-pvedit]')){openPa({sym:pv.sym,edit:pv.id});return}
+  if(e.target.closest('[data-pvdel]')){const id=pv.id;try{const x=await PIC.del(id);render();showPic();toast('ลบรูปแล้ว',()=>PIC.restore(x).then(()=>{render();if($('picDlg').open)showPic()}))}catch(x){toast('ลบรูปไม่สำเร็จ')}return}
+});
+/* double tap a picture to zoom, swipe to move between pictures */
+{let lt=0,sx=0,sy=0;
+  $('picBody').addEventListener('click',e=>{if(!e.target.closest('.pvw img'))return;const n=Date.now();if(n-lt<320){pv.z=pv.z>1?1:2.2;showPic();lt=0}else lt=n});
+  $('picBody').addEventListener('touchstart',e=>{if(e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  $('picBody').addEventListener('touchend',e=>{if(pv.cmp||pv.z>1||!e.target.closest('.pvw'))return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){const ps=PIC.of(pv.sym),i=ps.findIndex(x=>x.id===pv.id)+(dx<0?1:-1);if(ps[i]){pv.id=ps[i].id;showPic()}}},{passive:true});}
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-pic]');if(p){openPic(p.dataset.pic);return}
+  const a=e.target.closest('[data-padd]');if(a){pickPics({sym:a.dataset.padd});return}
+  const c=e.target.closest('[data-pcmp]');if(c){openCmp(c.dataset.pcmp);return}
+});
+$('bakWrap').addEventListener('change',e=>{if(e.target.id==='bakPics')bakPics=e.target.checked});
+
+/* ---------- trade-plan alerts: a bar at the top, coloured cards, office lines and sound ---------- */
+const AL_TX={t:new Set(),s:new Set()};
+const AL=(()=>{
+  const K='tradeDiary.alerts',T0=Date.now();
+  let st={ack:{},snd:true};
+  try{const o=JSON.parse(localStorage.getItem(K));if(o&&typeof o==='object'){if(o.ack&&typeof o.ack==='object'&&!Array.isArray(o.ack))st.ack=o.ack;if(o.snd===false)st.snd=false}}catch(e){}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+  let items=[],seen=new Set(),first=true,queue=[],more=false,lastSnd=0;
+  /* which held stocks are past the target or the stop right now */
+  function list(){
+    const out=[];
+    for(const s of Object.values(S||{})){
+      if(!(s.qty>0))continue;const p=prices[s.sym]?.price,ps=planState(s.sym,p);if(!ps)continue;
+      if(ps.s&&ps.s.hit)out.push({k:'s',sym:s.sym,lv:ps.s.lv,p,d:-ps.s.d,cur:s.cur,key:`${s.sym}|s|${ps.s.lv}`});
+      if(ps.t&&ps.t.hit)out.push({k:'t',sym:s.sym,lv:ps.t.lv,p,d:-ps.t.d,cur:s.cur,key:`${s.sym}|t|${ps.t.lv}`});
+    }
+    return out.sort((a,b)=>a.k===b.k?(a.sym<b.sym?-1:1):a.k==='s'?-1:1);
+  }
+  /* an "I've seen it" lasts until the price is back inside the plan or the plan changes */
+  function prune(){
+    let ch=false;
+    for(const key of Object.keys(st.ack)){
+      const [sym,k,lv]=key.split('|'),pl=plans[sym],s=S[sym],lvl=pl?(k==='t'?pl.target:pl.stop):0;
+      let drop=!pl||!(lvl>0)||String(lvl)!==lv||!s||!(s.qty>0);
+      if(!drop){const ps=planState(sym,prices[sym]?.price);if(ps&&ps[k]&&!ps[k].hit)drop=true}
+      if(drop){delete st.ack[key];ch=true}
+    }
+    if(ch)save();
+  }
+  const cls=(s,p)=>{const ps=s&&s.qty>0?planState(s.sym,p):null;return !ps?'':ps.s&&ps.s.hit?' al-s':ps.t&&ps.t.hit?' al-t':''};
+  const ribbon=(s,p)=>{const c=cls(s,p);if(!c)return'';const t=c===' al-t';
+    return `<p class="alrb">${icon(t?'al-up':'al-dn')}<span>${t?'ถึงเป้าขายแล้ว':'หลุดจุดตัดขาดทุนแล้ว'}</span></p>`};
+  const line=n=>n.k==='t'?`${n.sym} ถึงเป้าขาย ${nfp.format(n.lv)} แล้ว ดูแผนขายกัน`:`${n.sym} หลุดจุดตัดขาดทุน ${nfp.format(n.lv)} แล้ว ดูแผนกัน`;
+
+  /* ---- sound: made in the page, plays only after the first tap (phones need one) ---- */
+  let ctx=null;
+  function ac(){if(ctx)return ctx;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{ctx=new A()}catch(e){ctx=null}return ctx}
+  function unlock(){if(!st.snd)return;const c=ac();if(!c)return;if(c.state!=='running'){const r=c.resume();if(r&&r.catch)r.catch(()=>{})}
+    try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}}
+  for(const ev of ['pointerdown','touchend','keydown'])document.addEventListener(ev,()=>{if(!ctx||ctx.state!=='running')unlock()},{passive:true,capture:true});
+  function tone(c,t,f,dur,type,peak,f2,cut){
+    const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.8);
+    let last=o;if(cut){const bf=c.createBiquadFilter();bf.type='lowpass';bf.frequency.value=cut;o.connect(bf);last=bf}
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    last.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.05);
+  }
+  const live=()=>st.snd&&ctx&&ctx.state==='running';
+  /* target: a bright rising chime. stop: a low two-tone warning, twice */
+  function chime(k){
+    if(!live())return false;const c=ctx,t=c.currentTime+.03;lastSnd=Date.now();
+    if(k==='t'){[784,1047,1319,1568].forEach((f,i)=>{tone(c,t+i*.09,f,.55,'triangle',.16);tone(c,t+i*.09,f*2,.3,'sine',.04)})}
+    else{for(let r=0;r<2;r++){const u=t+r*.46;tone(c,u,740,.2,'square',.09,0,1800);tone(c,u+.2,523,.24,'square',.09,0,1500)}}
+    return true;
+  }
+  /* office voice: short babble, the bull's goes up, the bear's goes down */
+  function voice(k,text,delay=0){
+    if(!live())return;const c=ctx,t=c.currentTime+.05+delay,n=Math.max(5,Math.min(10,Math.round([...text].length/5)));
+    for(let i=0;i<n;i++){const u=i/(n-1),f=k==='t'?260+u*140:250-u*110,j=1+(((i*37)%7)-3)/40;
+      tone(c,t+i*.085,f*j,.075,'square',.06,f*j*(k==='t'?1.12:.9),1300)}
+  }
+
+  /* ---- the bar at the top ---- */
+  function setH(){const el=$('alBar'),h=el&&!el.hidden?el.offsetHeight:0;document.documentElement.style.setProperty('--alh',h+'px')}
+  function row(i){const t=i.k==='t',c=cu(i.cur);
+    return `<div class="alr ${i.k}"><svg class="alic" aria-hidden="true"><use href="#ic-al-${t?'up':'dn'}"/></svg>
+      <div class="alt"><b>${esc(i.sym)} ${t?'ถึงเป้าขายแล้ว':'หลุดจุดตัดขาดทุนแล้ว'}</b><small>ราคาตอนนี้ ${nfp.format(i.p)} ${c} · ${t?'เป้าขาย':'จุดตัดขาดทุน'} ${nfp.format(i.lv)} · ${t?'เลยเป้ามา':'ต่ำกว่าจุดตัด'} ${nf2.format(Math.abs(i.d))}%</small></div>
+      <div class="ala"><button data-open="${esc(i.sym)}">ดูหุ้น</button><button data-alack="${esc(i.key)}" aria-label="รับทราบเรื่อง ${esc(i.sym)}">${icon('al-ok')}รับทราบ</button></div></div>`}
+  function bar(){
+    const el=$('alBar');if(!el)return;const vis=items.filter(i=>!st.ack[i.key]);
+    if(!vis.length){el.hidden=true;el.innerHTML='';more=false;setH();return}
+    const show=more?vis:vis.slice(0,3);
+    el.innerHTML=`<div class="wrap alw" role="group" aria-label="แจ้งเตือนแผนเทรด">${show.map(row).join('')}
+      <div class="alf">${vis.length>3?`<button data-almore>${more?'ย่อรายการ':`ดูอีก ${vis.length-3} เรื่อง`}</button>`:''}<button data-alsnd aria-pressed="${st.snd}">${icon(st.snd?'al-snd':'al-mute')}เสียงเตือน${st.snd?'เปิดอยู่':'ปิดอยู่'}</button>${vis.length>1?`<button data-alack="*">${icon('al-ok')}รับทราบทั้งหมด</button>`:''}</div></div>`;
+    el.hidden=false;setH();
+  }
+  function sndBtn(){const b=$('alSnd');if(!b)return;b.setAttribute('aria-pressed',st.snd);b.innerHTML=`${icon(st.snd?'al-snd':'al-mute')}<span>เสียงเตือน${st.snd?'เปิด':'ปิด'}</span>`}
+
+  /* ---- the office: the bull says a target, the bear says a stop ---- */
+  let otm=0;
+  function office(){
+    if(!queue.length||$('v-office').hidden)return;clearTimeout(otm);
+    otm=setTimeout(()=>{
+      if($('v-office').hidden)return;try{OF.place()}catch(e){}
+      const now=performance.now(),did={};let d=0;
+      for(const n of queue.splice(0)){
+        if(st.ack[n.key]||!items.some(i=>i.key===n.key))continue;
+        const role=n.k==='t'?'trade':'risk',kind=n.k==='t'?'bull':'bear';if(did[role])continue;
+        const s=OF.staff.find(x=>x.role===role)||OF.staff.find(x=>x.kind===kind);if(!s||!s.sx)continue;
+        const tx=line(n);AL_TX[n.k].add(tx);OF.say(s,tx,now,7500);did[role]=1;voice(n.k,tx,d);d+=.9;
+      }
+    },450);
+  }
+
+  /* runs at the end of every render */
+  function check(){
+    items=list();
+    if(!ready){bar();return}
+    prune();
+    const cur=new Set(items.map(i=>i.key)),fresh=items.filter(i=>!seen.has(i.key));
+    for(const k of [...seen])if(!cur.has(k))seen.delete(k);
+    const quiet=first||Date.now()-T0<4000;first=false;let rang=false;
+    for(const n of fresh){seen.add(n.key);if(st.ack[n.key])continue;queue.push(n);
+      if(!quiet&&!rang&&Date.now()-lastSnd>1500)rang=chime(n.k)}
+    if(fresh.length)more=false;
+    bar();office();
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('[data-alack]');
+    if(a){const k=a.dataset.alack;for(const i of items)if(k==='*'||i.key===k)st.ack[i.key]=1;save();bar();return}
+    if(e.target.closest('[data-almore]')){more=!more;bar();return}
+    const sb=e.target.closest('[data-alsnd],#alSnd');
+    if(sb){st.snd=!st.snd;save();if(st.snd){unlock();setTimeout(()=>chime(items[0]?.k||'t'),120)}bar();sndBtn();toast(st.snd?'เปิดเสียงเตือนแล้ว ถ้ายังเงียบ ลองเช็กปุ่มเสียงข้างเครื่อง':'ปิดเสียงเตือนแล้ว')}
+  });
+  if(window.ResizeObserver)new ResizeObserver(setH).observe($('alBar'));
+  window.addEventListener('resize',setH);
+  return{check,cls,ribbon,office,sndBtn,chime,voice,get items(){return items},get ack(){return st.ack},get snd(){return st.snd},get ctx(){return ctx},TX:AL_TX};
+})();
+AL.sndBtn();
+
 OF.init();window.__OF=OF;MU.init();
 render();
 boot();
+PIC.init().then(()=>render(),()=>{});
 }
 </script>
 </body>
