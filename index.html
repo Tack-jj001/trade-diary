@@ -201,7 +201,7 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 #shDlg label{display:block;font-weight:600;margin:0 0 8px}#shDlg input{width:100%;margin-top:6px}.shok{color:var(--up);font-weight:600;font-size:14px;margin:0 0 10px}
 
 .pcs{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
-.pch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pch svg.i{width:20px;height:20px;color:var(--accent)}.pch span{font-size:13px;color:var(--soft)}
+.pcx{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pcx svg.i{width:20px;height:20px;color:var(--accent)}.pcx span{font-size:13px;color:var(--soft)}
 .pth{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}.pth.sm{padding-top:6px}
 .ptl{flex:none;position:relative;width:104px;height:78px;padding:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#000;cursor:pointer}
 .pth.sm .ptl{width:84px;height:62px}
@@ -254,6 +254,19 @@ body{padding-top:var(--alh,0px)}.tabs{top:var(--alh,0px)}
 .card.al-t{border:2px solid var(--up);background:linear-gradient(180deg,var(--upbg),var(--card) 160px)}
 .alrb{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:3px 12px 3px 8px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
 .al-s .alrb{background:#c4232b}.al-t .alrb{background:#0e7a3c}.alrb svg.i{width:16px;height:16px}
+
+/* buy-and-keep stocks */
+#pf [hidden]{display:none!important}
+.seg input:checked+label.m{background:var(--accent);color:#fff}
+.alr.z{background:#0b6e75}.alr.r{background:#8c6200}
+.card.al-z{border:2px solid #1f8a94;background:linear-gradient(180deg,light-dark(#ddf2f4,#0f2f33),var(--card) 160px)}
+.card.al-r{border:2px solid #c9962b;background:linear-gradient(180deg,light-dark(#fff1cc,#3a2c0d),var(--card) 160px)}
+.alrw{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.alrw .alrb{margin:0}
+.alrb.s{background:#c4232b}.alrb.t{background:#0e7a3c}.alrb.z{background:#0b6e75}.alrb.r{background:#8c6200}
+.bar .z{background:#1f8a94}
+.plan .zn b,.pps b.zc{color:light-dark(#0b6e75,#5cc6cf)}.plan .rd b{color:light-dark(#8c6200,#ffc857)}
+.ppst.zn{background:light-dark(#ddf2f4,#0f2f33);color:light-dark(#0b6e75,#5cc6cf)}.ppst.rd{background:light-dark(#fff1cc,#3a2c0d);color:light-dark(#8c6200,#ffc857)}
+.pacc{display:grid;gap:12px}
 </style>
 </head>
 <body>
@@ -292,7 +305,7 @@ body{padding-top:var(--alh,0px)}.tabs{top:var(--alh,0px)}
 <symbol id="ic-out" viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="ic-div" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/></symbol>
 <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
-<symbol id="ic-pic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 7.5v9M12 9.5v8M16 6.5v7"/><rect x="6.8" y="9.5" width="2.4" height="4.5" rx=".5"/><rect x="10.8" y="12" width="2.4" height="3.5" rx=".5"/><rect x="14.8" y="8" width="2.4" height="3.5" rx=".5"/></symbol><symbol id="ic-picadd" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M7.5 10v7M11.5 12v6M15.5 14v3"/><rect x="6.3" y="12" width="2.4" height="3" rx=".5"/><rect x="10.3" y="13.5" width="2.4" height="2.5" rx=".5"/><path d="M19 2.5v6M16 5.5h6"/></symbol><symbol id="ic-cmp" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="7.5" rx="1.5"/><path d="M6 8l3-2 3 1 3-2.5 3 1.5M6 18.5l3-1 3 .8 3-3 3 1"/></symbol><symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></symbol><symbol id="ic-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol><symbol id="ic-al-up" viewBox="0 0 24 24"><path d="M3 20l5-5 4 3 4-6"/><path d="M16 12V3"/><path d="M16 3h5l-1.6 2.3L21 7.6h-5"/><path d="M3 21h18" opacity=".45"/></symbol><symbol id="ic-al-dn" viewBox="0 0 24 24"><path d="M2 10h3.5M8.5 10H12M15 10h3.5M21 10h1"/><path d="M3 4l5 3 3-2 6 13"/><path d="M13.5 17.6l3.6.9 1.4-3.5"/></symbol><symbol id="ic-al-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol><symbol id="ic-al-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ic-al-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></symbol><symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="ic-pic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 7.5v9M12 9.5v8M16 6.5v7"/><rect x="6.8" y="9.5" width="2.4" height="4.5" rx=".5"/><rect x="10.8" y="12" width="2.4" height="3.5" rx=".5"/><rect x="14.8" y="8" width="2.4" height="3.5" rx=".5"/></symbol><symbol id="ic-picadd" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M7.5 10v7M11.5 12v6M15.5 14v3"/><rect x="6.3" y="12" width="2.4" height="3" rx=".5"/><rect x="10.3" y="13.5" width="2.4" height="2.5" rx=".5"/><path d="M19 2.5v6M16 5.5h6"/></symbol><symbol id="ic-cmp" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="7.5" rx="1.5"/><path d="M6 8l3-2 3 1 3-2.5 3 1.5M6 18.5l3-1 3 .8 3-3 3 1"/></symbol><symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></symbol><symbol id="ic-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol><symbol id="ic-al-up" viewBox="0 0 24 24"><path d="M3 20l5-5 4 3 4-6"/><path d="M16 12V3"/><path d="M16 3h5l-1.6 2.3L21 7.6h-5"/><path d="M3 21h18" opacity=".45"/></symbol><symbol id="ic-al-dn" viewBox="0 0 24 24"><path d="M2 10h3.5M8.5 10H12M15 10h3.5M21 10h1"/><path d="M3 4l5 3 3-2 6 13"/><path d="M13.5 17.6l3.6.9 1.4-3.5"/></symbol><symbol id="ic-al-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol><symbol id="ic-al-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ic-al-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></symbol><symbol id="ic-acc" viewBox="0 0 24 24"><path d="M6.5 9.5h11v9.8a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M5 9.5h14"/><circle cx="12" cy="4.6" r="2.1"/><path d="M9.5 14h5M9.5 17.3h5"/></symbol><symbol id="ic-al-zone" viewBox="0 0 24 24"><path d="M2 14.5h2M7 14.5h2M12 14.5h2M17 14.5h2M22 14.5h0M2 20.5h20"/><path d="M3 4l5 3.5 3-2.2 5.6 10.2"/><path d="M13.7 15.6l3 .1.6-3"/></symbol><symbol id="ic-al-round" viewBox="0 0 24 24"><path d="M14.5 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6"/><path d="M3 10h16M7.5 3v4M14.5 3v4"/><circle cx="17.5" cy="16.5" r="4.5"/><path d="M17.5 14.3v4.4M16 15.6h2.4a.9.9 0 0 1 0 1.8h-1.8a.9.9 0 0 0 0 1.8H19"/></symbol><symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
 </svg>
 
 <div id="alBar" class="alb" hidden aria-live="polite"></div>
@@ -420,11 +433,27 @@ body{padding-top:var(--alh,0px)}.tabs{top:var(--alh,0px)}
   <div class="dh"><h3 id="planT">แผนเทรด</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
   <form class="db f" id="pf" novalidate>
     <p class="meta" id="pInfo" style="margin:0"></p>
-    <div class="two">
+    <div class="seg" role="radiogroup" aria-label="แบบของแผน">
+      <input type="radio" name="pmode" id="pmT" value="trade" checked><label for="pmT" class="m"><svg class="i"><use href="#ic-target"/></svg>แบบเทรด</label>
+      <input type="radio" name="pmode" id="pmA" value="acc"><label for="pmA" class="m"><svg class="i"><use href="#ic-acc"/></svg>แบบสะสม</label>
+    </div>
+    <div class="pacc" id="pAc" hidden>
+      <div class="two">
+        <label>ซื้อเมื่อราคาไม่เกิน (<b class="pcu">USD</b>)<input id="pZHi" inputmode="decimal" placeholder="ยังไม่ได้ตั้ง"></label>
+        <label>ขอบล่างของโซน (<b class="pcu">USD</b>)<input id="pZLo" inputmode="decimal" placeholder="ไม่ใส่ก็ได้"></label>
+      </div>
+      <div class="two">
+        <label>รอบซื้อ<select id="pEvery"><option value="">ไม่ตั้งรอบ</option><option value="m">ทุกเดือน</option><option value="w">ทุกสัปดาห์</option></select></label>
+        <label><span id="pDayL" style="color:inherit;font-weight:600">วันที่ซื้อ</span><select id="pDay"></select></label>
+      </div>
+      <label>เงินที่ตั้งใจซื้อต่อรอบ (<b class="pcu">USD</b>)<input id="pAmt" inputmode="decimal" placeholder="ไม่ใส่ก็ได้"></label>
+      <p class="sample" style="margin:0">หุ้นแบบสะสมจะไม่เตือนเป้าขายและจุดตัดขาดทุน แต่จะเตือนเมื่อราคาลงมาในโซนซื้อ และเมื่อถึงรอบซื้อแล้วยังไม่ได้จดไม้ซื้อ (จดไม้ซื้อภายใน 3 วันก่อนถึงรอบก็นับว่าซื้อรอบนั้นแล้ว)</p>
+    </div>
+    <div class="two" id="pTr2">
       <label>ราคาเป้าขาย (<b id="pCu1">USD</b>)<input id="pTgt" inputmode="decimal" placeholder="ยังไม่ได้ตั้ง"></label>
       <label>จุดตัดขาดทุน (<b id="pCu2">USD</b>)<input id="pStop" inputmode="decimal" placeholder="ยังไม่ได้ตั้ง"></label>
     </div>
-    <p class="sample" style="margin:0">เว้นว่างช่องที่ยังไม่อยากตั้ง พนักงานในออฟฟิศจะเตือนเมื่อราคาห่างจากเป้าหรือจุดตัดขาดทุนไม่ถึง 5% และเมื่อแตะหรือเลยไปแล้ว</p>
+    <p class="sample" style="margin:0" id="pTrN">เว้นว่างช่องที่ยังไม่อยากตั้ง พนักงานในออฟฟิศจะเตือนเมื่อราคาห่างจากเป้าหรือจุดตัดขาดทุนไม่ถึง 5% และเมื่อแตะหรือเลยไปแล้ว</p>
     <p class="err" id="pErr" role="alert" hidden></p>
     <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="submit" class="btn pri">บันทึกแผน</button></div>
   </form>
@@ -721,7 +750,7 @@ const flowFx=(id,skip)=>Object.values(flows).filter(f=>f.cashId===id&&f.id!==ski
 const cashBal=(c,list=trades,skip)=>links(c.id,list).filter(t=>(t.cur||'THB')===(c.cur||'THB')).reduce((v,t)=>v+cashFx(t),(+c.amount||0)+flowFx(c.id,skip));
 /* trade plan: distance from the current price to the target and the stop */
 function planState(sym,p){
-  const pl=plans[sym];if(!pl||!(p>0))return null;const o={};
+  const pl=plans[sym];if(!pl||pl.mode==='acc'||!(p>0))return null;const o={};
   if(pl.target>0){const d=(pl.target-p)/p*100;o.t={lv:pl.target,d,hit:p>=pl.target-EPS,near:p<pl.target-EPS&&d<=NEAR}}
   if(pl.stop>0){const d=(p-pl.stop)/p*100;o.s={lv:pl.stop,d,hit:p<=pl.stop+EPS,near:p>pl.stop+EPS&&d<=NEAR}}
   return o;
@@ -943,7 +972,7 @@ const OF=(()=>{
   function say(s,text,now=performance.now(),dur=4600){
     if(s.talk){s.talk.g.remove();s.talk=null}
     const g=document.createElementNS(NS,'g');g.setAttribute('class','bub');
-    const at=AL_TX.t.has(text),as=AL_TX.s.has(text),wn=at||as||WARN.has(text),fe=!wn&&THT.has(text),bg=at?'#DDF5E6':as?'#FFE1DE':wn?'#FFE3A3':fe?'#FFF0F4':'#F7FAFF',bd=at?'#2E9E5B':as?'#D2453A':wn?'#D9901E':fe?'#E58FA8':'#9FB3CF';
+    const at=AL_TX.t.has(text),as=AL_TX.s.has(text),az=AL_TX.z.has(text),ar=AL_TX.r.has(text),wn=at||as||az||ar||WARN.has(text),fe=!wn&&THT.has(text),bg=at?'#DDF5E6':as?'#FFE1DE':az?'#DDF2F4':ar?'#FFF1CC':wn?'#FFE3A3':fe?'#FFF0F4':'#F7FAFF',bd=at?'#2E9E5B':as?'#D2453A':az?'#1F8A94':ar?'#C9962B':wn?'#D9901E':fe?'#E58FA8':'#9FB3CF';
     const r=document.createElementNS(NS,'rect');r.setAttribute('height',22);r.setAttribute('rx',11);r.setAttribute('fill',bg);r.setAttribute('stroke',bd);r.setAttribute('stroke-width',wn?'1.2':'.8');
     const tl=document.createElementNS(NS,'path');tl.setAttribute('fill',bg);
     const ts=document.createElementNS(NS,'path');ts.setAttribute('fill','none');ts.setAttribute('stroke',bd);ts.setAttribute('stroke-width',wn?'1.2':'.8');
@@ -1227,7 +1256,7 @@ const OF=(()=>{
       const lt=[...trades].sort(order).pop();if(lt)M.coach.push(`ไม้ล่าสุด ${lt.side==='buy'?'ซื้อ':'ขาย'} ${lt.sym} ${thDate(lt.date)}`);
     }else M.coach.push('จดทุกไม้ไว้ ย้อนดูได้ง่าย');
     /* risk: holdings without a stop */
-    if(held.length){const ns=held.filter(h=>!(plans[h.s.sym]&&plans[h.s.sym].stop>0)).length;
+    if(held.length){const ns=held.filter(h=>!(plans[h.s.sym]&&(plans[h.s.sym].stop>0||plans[h.s.sym].mode==='acc'))).length;
       M.risk.unshift(ns?`ยังไม่ตั้งจุดตัดขาดทุน ${ns} ตัว`:'ทุกตัวตั้งจุดตัดขาดทุนแล้ว')}
     if(!M.risk.length)M.risk.push('ซื้อเมื่อไหร่ ตั้งจุดตัดขาดทุนด้วยนะ');
     /* trade-plan warnings: the trading desk says them between its usual lines, so they come round more often */
@@ -1486,8 +1515,9 @@ function renderCash(){
     ${flowHTML()}`;
 }
 function planHTML(s,p){
+  if(isAcc(plans[s.sym]))return accPlanHTML(s,p);
   const pl=plans[s.sym],st=planState(s.sym,p),c=cu(s.cur);
-  const btn=`<div class="act"><button class="btn" data-plan="${esc(s.sym)}">${icon('target')}${pl?'แก้แผนเทรด':'ตั้งเป้าขายและจุดตัดขาดทุน'}</button></div>`;
+  const btn=`<div class="act"><button class="btn" data-plan="${esc(s.sym)}">${icon('target')}${pl?'แก้แผนเทรด':'ตั้งแผนเทรดหรือแผนสะสม'}</button></div>`;
   if(!pl)return `<div class="plan">${btn}</div>`;
   const tg=pl.target>0?`<div class="tg"><span>เป้าขาย</span><b>${nfp.format(pl.target)}</b> <small>${c}</small><em>${st?.t?(st.t.hit?`เลยเป้ามาแล้ว ${nf2.format(-st.t.d)}%`:`ต้องขึ้นอีก ${nf2.format(st.t.d)}%`):'ใส่ราคาตอนนี้เพื่อดูระยะห่าง'}</em></div>`:`<div><span>เป้าขาย</span><b class="flat">ยังไม่ได้ตั้ง</b></div>`;
   const sl=pl.stop>0?`<div class="sl"><span>จุดตัดขาดทุน</span><b>${nfp.format(pl.stop)}</b> <small>${c}</small><em>${st?.s?(st.s.hit?`หลุดมาแล้ว ${nf2.format(-st.s.d)}%`:`ห่างอีก ${nf2.format(st.s.d)}%`):'ใส่ราคาตอนนี้เพื่อดูระยะห่าง'}</em></div>`:`<div><span>จุดตัดขาดทุน</span><b class="flat">ยังไม่ได้ตั้ง</b></div>`;
@@ -1602,11 +1632,11 @@ function paint(hover){
     <text x="${L}" y="${H-4}">${fd(pts[0][0])===fd(tb)?new Date(pts[0][0]).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):fd(pts[0][0])}</text><text x="${R}" y="${H-4}" text-anchor="end">${pts.length<2||fd(pts[0][0])===fd(tb)?'วันนี้':fd(tb)}</text>${h}`;
 }
 function holdCard(s){
-  const p=prices[s.sym]?.price,u=unreal(s,p),at=prices[s.sym]?.at,old=at&&Date.now()-at>DAY,pl=plans[s.sym]||{};
+  const p=prices[s.sym]?.price,u=unreal(s,p),at=prices[s.sym]?.at,old=at&&Date.now()-at>DAY,ac=isAcc(plans[s.sym]),pl=ac?{}:plans[s.sym]||{},zh=ac?plans[s.sym].zHi:0;
   let bar='';
   if(p>0){
-    const vs=[s.avg,p,pl.target,pl.stop].filter(v=>v>0),lo=Math.min(...vs)*0.9,hi=Math.max(...vs)*1.1||1,pos=v=>((v-lo)/(hi-lo)*100).toFixed(1);
-    bar=`<div class="bar" aria-hidden="true">${pl.stop>0?`<i class="s" style="left:${pos(pl.stop)}%"></i>`:''}${pl.target>0?`<i class="t" style="left:${pos(pl.target)}%"></i>`:''}<i class="a" style="left:${pos(s.avg)}%"></i><i class="c" style="left:${pos(p)}%"></i></div>
+    const vs=[s.avg,p,pl.target,pl.stop,zh].filter(v=>v>0),lo=Math.min(...vs)*0.9,hi=Math.max(...vs)*1.1||1,pos=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+    bar=`<div class="bar" aria-hidden="true">${zh>0?`<i class="z" style="left:${pos(zh)}%"></i>`:''}${pl.stop>0?`<i class="s" style="left:${pos(pl.stop)}%"></i>`:''}${pl.target>0?`<i class="t" style="left:${pos(pl.target)}%"></i>`:''}<i class="a" style="left:${pos(s.avg)}%"></i><i class="c" style="left:${pos(p)}%"></i></div>
     <div class="barl"><span>ต้นทุนเฉลี่ย ${nfp.format(s.avg)}</span><span style="color:var(--accent);font-weight:600">ราคาตอนนี้ ${nfp.format(p)}</span></div>`;
   }
   return `<div class="card${AL.cls(s,p)}">${AL.ribbon(s,p)}
@@ -1963,11 +1993,31 @@ function openPlan(sym){
   $('planT').textContent='แผนเทรด '+sym;$('pCu1').textContent=c;$('pCu2').textContent=c;
   $('pInfo').innerHTML=`ต้นทุนเฉลี่ย <b>${nfp.format(s.avg)}</b>${p>0?` · ราคาตอนนี้ <b>${nfp.format(p)}</b>`:''} ${c}`;
   $('pTgt').value=pl.target>0?pl.target:'';$('pStop').value=pl.stop>0?pl.stop:'';$('pErr').hidden=true;
+  document.querySelectorAll('#pf .pcu').forEach(b=>b.textContent=c);
+  const ac=isAcc(pl);$(ac?'pmA':'pmT').checked=true;
+  $('pZHi').value=ac&&pl.zHi>0?pl.zHi:'';$('pZLo').value=ac&&pl.zLo>0?pl.zLo:'';$('pAmt').value=ac&&pl.amt>0?pl.amt:'';
+  $('pEvery').value=ac&&(pl.every==='m'||pl.every==='w')?pl.every:'';pDays(ac?pl.day:null);pMode();
   $('planDlg').showModal();
 }
 $('pf').addEventListener('input',()=>{$('pErr').hidden=true});
+function pMode(){const a=$('pmA').checked;$('pAc').hidden=!a;$('pTr2').hidden=a;$('pTrN').hidden=a;$('planT').textContent=(a?'แผนซื้อสะสม ':'แผนเทรด ')+planSym}
+function pDays(keep){const e=$('pEvery').value,d=$('pDay'),v=keep!=null?String(keep):d.value;
+  $('pDayL').textContent=e==='w'?'ซื้อทุกวัน':'วันที่ซื้อ';d.disabled=!e;
+  d.innerHTML=e==='w'?DOW.map((n,i)=>`<option value="${i}">${n}</option>`).join(''):Array.from({length:28},(_,i)=>`<option value="${i+1}">${e?'วันที่ '+(i+1):'–'}</option>`).join('');
+  if([...d.options].some(o=>o.value===v))d.value=v;else d.value=e==='w'?'1':String(Math.min(28,new Date().getDate()))}
+$('pmT').addEventListener('change',pMode);$('pmA').addEventListener('change',pMode);$('pEvery').addEventListener('change',()=>pDays());
 $('pf').addEventListener('submit',async e=>{
   e.preventDefault();
+  if($('pmA').checked){
+    const rd=id=>{const v=$(id).value.trim();return v===''?null:num(v)},zh=rd('pZHi'),zl=rd('pZLo'),am=rd('pAmt'),ev=$('pEvery').value,dy=ev?+$('pDay').value:0;
+    const err=zh!==null&&!(zh>0)?'ราคาซื้อเมื่อไม่เกินต้องเป็นตัวเลขมากกว่า 0':zl!==null&&!(zl>0)?'ขอบล่างของโซนต้องเป็นตัวเลขมากกว่า 0':zl&&!zh?'ใส่ราคาซื้อเมื่อไม่เกินก่อน แล้วค่อยใส่ขอบล่าง':zl&&zh&&!(zh>zl)?'ราคาซื้อเมื่อไม่เกินต้องสูงกว่าขอบล่างของโซน':am!==null&&!(am>0)?'เงินต่อรอบต้องเป็นตัวเลขมากกว่า 0':!zh&&!ev?'ตั้งโซนซื้อหรือรอบซื้ออย่างน้อยหนึ่งอย่าง':'';
+    if(err){$('pErr').textContent=err;$('pErr').hidden=false;return}
+    const sym=planSym,old=plans[sym]||null,same=old&&old.mode==='acc'&&old.every===ev&&+old.day===dy&&old.since;
+    const o={sym,mode:'acc',target:old&&old.target>0?old.target:0,stop:old&&old.stop>0?old.stop:0,zLo:zl||0,zHi:zh||0,every:ev,day:dy,amt:am||0,since:same?old.since:today(),at:Date.now()};
+    try{await store.putL(sym,o);$('planDlg').close();toast(`บันทึกแผนซื้อสะสม ${sym} แล้ว`,()=>store.putL(sym,old))}
+    catch(x){$('pErr').textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง';$('pErr').hidden=false}
+    return;
+  }
   const tx=$('pTgt').value.trim(),sx=$('pStop').value.trim(),tg=tx===''?null:num(tx),st=sx===''?null:num(sx);
   const err=tg!==null&&!(tg>0)?'ราคาเป้าขายต้องเป็นตัวเลขมากกว่า 0':st!==null&&!(st>0)?'จุดตัดขาดทุนต้องเป็นตัวเลขมากกว่า 0':tg&&st&&!(tg>st)?'ราคาเป้าขายต้องสูงกว่าจุดตัดขาดทุน':'';
   if(err){$('pErr').textContent=err;$('pErr').hidden=false;return}
@@ -2020,7 +2070,7 @@ const PIC=(()=>{
   }
   async function add(sh,o){
     const m={id:nid(),sym:o.sym,tid:o.tid||'',date:o.date||today(),at:Date.now(),note:o.note||'',px:o.px>0?o.px:null,
-      plan:o.plan&&(o.plan.target>0||o.plan.stop>0)?{target:+o.plan.target||0,stop:+o.plan.stop||0}:null,w:sh.w,h:sh.h,size:sh.full.byteLength,th:sh.th};
+      plan:o.plan&&o.plan.mode==='acc'?(o.plan.zHi>0?{mode:'acc',zHi:+o.plan.zHi,zLo:+o.plan.zLo||0}:null):o.plan&&(o.plan.target>0||o.plan.stop>0)?{target:+o.plan.target||0,stop:+o.plan.stop||0}:null,w:sh.w,h:sh.h,size:sh.full.byteLength,th:sh.th};
     await put(m,sh.full);return m;
   }
   async function patch(id,o){
@@ -2071,6 +2121,14 @@ let bakPics=true;
 /* plan check shown above every picture */
 function picPlan(sym){
   const s=S[sym],pl=plans[sym]||{},p=prices[sym]?.price,c=cu(s?.cur||trades.find(t=>t.sym===sym)?.cur);
+  if(isAcc(pl)){const z=zoneState(sym,p),r=accDue(sym),w=x=>`<b class="flat">${x}</b>`;let k='nt',tx;
+    if(!(pl.zHi>0))tx='หุ้นนี้ตั้งเป็นแบบสะสม แต่ยังไม่ได้ตั้งโซนซื้อ';
+    else if(!(p>0))tx='ใส่ราคาตอนนี้ในหน้าหุ้นที่ถืออยู่ เพื่อดูว่าเข้าโซนซื้อหรือยัง';
+    else if(z.in){k='zn';tx=z.below?'ราคาต่ำกว่าโซนซื้อสะสมแล้ว':'ราคาอยู่ในโซนซื้อสะสมแล้ว'}
+    else{k='ok';tx=`ยังไม่เข้าโซนซื้อ ต้องลงอีก ${nf2.format(z.d)}%`}
+    if(r&&r.todo){tx+=` · ถึงรอบซื้อ ${thDate(r.due)} แล้ว`;if(k!=='zn')k='rd'}
+    return `<div class="pps"><div><span>โซนซื้อ (${c})</span>${pl.zHi>0?`<b class="zc">${zoneTxt(pl)}</b>`:w('–')}</div><div><span>รอบซื้อ</span>${w(evTxt(pl)||'–')}</div><div><span>ราคาตอนนี้ (${c})</span>${p>0?`<b>${nfp.format(p)}</b>`:w('–')}</div></div>
+    <p class="ppst ${k}">${icon(k==='zn'?'al-zone':k==='rd'?'al-round':'acc')}<span>${tx}</span></p>`}
   const has=pl.target>0||pl.stop>0,st=planState(sym,p);
   let k='nt',tx;
   if(!has)tx=s&&s.qty>0?'ยังไม่ได้ตั้งแผนของหุ้นนี้ ตั้งเป้าขายและจุดตัดขาดทุนไว้ จะได้เทียบกับรูปได้':'หุ้นนี้ไม่มีแผนเทรดที่ตั้งไว้';
@@ -2088,7 +2146,8 @@ function picPlan(sym){
 function picThen(m){
   const p=prices[m.sym]?.price,a=[];
   if(m.px>0)a.push(`ราคาตอนแคป <b>${nfp.format(m.px)}</b>${p>0?` <span class="${cls(p-m.px)}">(${pct((p-m.px)/m.px*100)} ถึงตอนนี้)</span>`:''}`);
-  if(m.plan){const pl=plans[m.sym]||{},same=Math.abs((pl.target||0)-m.plan.target)<EPS&&Math.abs((pl.stop||0)-m.plan.stop)<EPS;
+  if(m.plan&&m.plan.mode==='acc'){const pl=plans[m.sym]||{};a.push(isAcc(pl)&&Math.abs((pl.zHi||0)-m.plan.zHi)<EPS&&Math.abs((pl.zLo||0)-(m.plan.zLo||0))<EPS?'โซนซื้อยังเหมือนตอนแคป':`โซนซื้อตอนแคป ${zoneTxt(m.plan)}`)}
+  else if(m.plan){const pl=plans[m.sym]||{},same=Math.abs((pl.target||0)-m.plan.target)<EPS&&Math.abs((pl.stop||0)-m.plan.stop)<EPS;
     a.push(same?'แผนยังเหมือนตอนแคป':`แผนตอนแคป เป้า ${m.plan.target>0?nfp.format(m.plan.target):'–'} · ตัดขาดทุน ${m.plan.stop>0?nfp.format(m.plan.stop):'–'}`)}
   return a.length?`<p class="pthen">${a.join(' · ')}</p>`:'';
 }
@@ -2097,7 +2156,7 @@ const tile=(m,big)=>`<button type="button" class="ptl${big?' big':''}" data-pic=
 /* in the holding card */
 function picCard(s){
   if(!PIC.ok)return'';const ps=PIC.of(s.sym),last=ps.slice(-3).reverse();
-  return `<div class="pcs"><div class="pch">${icon('pic')}<b>รูปกราฟ</b><span>${ps.length?`${ps.length} รูป · ล่าสุด ${thDate(ps[ps.length-1].date)}`:'ยังไม่มีรูป'}</span></div>
+  return `<div class="pcs"><div class="pcx">${icon('pic')}<b>รูปกราฟ</b><span>${ps.length?`${ps.length} รูป · ล่าสุด ${thDate(ps[ps.length-1].date)}`:'ยังไม่มีรูป'}</span></div>
     ${last.length?`<div class="pth">${last.map(m=>tile(m)).join('')}</div>`:''}
     <div class="acts"><button type="button" class="btn" data-padd="${esc(s.sym)}">${icon('picadd')}เพิ่มรูปกราฟ</button>${ps.length>1?`<button type="button" class="btn" data-pcmp="${esc(s.sym)}">${icon('cmp')}เทียบรูป</button>`:''}</div></div>`;
 }
@@ -2240,7 +2299,33 @@ document.addEventListener('click',e=>{
 $('bakWrap').addEventListener('change',e=>{if(e.target.id==='bakPics')bakPics=e.target.checked});
 
 /* ---------- trade-plan alerts: a bar at the top, coloured cards, office lines and sound ---------- */
-const AL_TX={t:new Set(),s:new Set()};
+const AL_TX={t:new Set(),s:new Set(),z:new Set(),r:new Set()};
+/* ---------- buy-and-keep stocks: a buy zone and a buying round instead of a target and a stop ---------- */
+const isAcc=pl=>!!(pl&&pl.mode==='acc');
+const DOW=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const evTxt=pl=>pl.every==='m'?`ทุกเดือน วันที่ ${Math.min(28,Math.max(1,+pl.day||1))}`:pl.every==='w'?`ทุกวัน${DOW[((+pl.day||0)%7+7)%7]}`:'';
+/* the latest round on or before today, the one after it, and whether a buy is still to record for it */
+function accDue(sym,now=new Date()){
+  const pl=plans[sym];if(!isAcc(pl)||(pl.every!=='m'&&pl.every!=='w'))return null;
+  const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());let d,nx;
+  if(pl.every==='m'){const day=Math.min(28,Math.max(1,+pl.day||1));d=new Date(t0.getFullYear(),t0.getMonth(),day);if(d>t0)d=new Date(t0.getFullYear(),t0.getMonth()-1,day);nx=new Date(d.getFullYear(),d.getMonth()+1,day)}
+  else{const w=((+pl.day||0)%7+7)%7;d=new Date(t0);d.setDate(d.getDate()-((d.getDay()-w+7)%7));nx=new Date(d);nx.setDate(nx.getDate()+7)}
+  const due=isoD(d),next=isoD(nx);
+  if(pl.since&&due<pl.since)return{due,next,todo:false};
+  const f=new Date(d);f.setDate(f.getDate()-3);const from=isoD(f);
+  return{due,next,todo:!trades.some(t=>t.sym===sym&&t.side==='buy'&&!t.open&&t.date>=from)};
+}
+/* where the price sits against the buy zone */
+function zoneState(sym,p){const pl=plans[sym];if(!isAcc(pl)||!(pl.zHi>0)||!(p>0))return null;
+  return{hi:pl.zHi,lo:pl.zLo>0?pl.zLo:0,in:p<=pl.zHi+EPS,below:pl.zLo>0&&p<pl.zLo-EPS,d:(p-pl.zHi)/p*100}}
+const zoneTxt=pl=>pl.zLo>0?`${nfp.format(pl.zLo)} – ${nfp.format(pl.zHi)}`:`ไม่เกิน ${nfp.format(pl.zHi)}`;
+function accPlanHTML(s,p){
+  const pl=plans[s.sym],c=cu(s.cur),z=zoneState(s.sym,p),r=accDue(s.sym);
+  const zone=pl.zHi>0?`<div class="zn"><span>โซนซื้อ</span><b>${zoneTxt(pl)}</b> <small>${c}</small><em>${z?(z.in?(z.below?'ต่ำกว่าโซนซื้อแล้ว':'อยู่ในโซนซื้อแล้ว'):`ต้องลงอีก ${nf2.format(z.d)}%`):'ใส่ราคาตอนนี้เพื่อดูระยะห่าง'}</em></div>`:`<div><span>โซนซื้อ</span><b class="flat">ยังไม่ได้ตั้ง</b></div>`;
+  const rnd=r?`<div class="rd"><span>รอบซื้อ</span><b>${evTxt(pl)}</b>${pl.amt>0?` <small>${m2(pl.amt)} ${c}</small>`:''}<em>${r.todo?`ถึงรอบ ${thDate(r.due)} แล้ว ยังไม่ได้จดไม้ซื้อ`:`รอบถัดไป ${thDate(r.next)}`}</em></div>`:`<div><span>รอบซื้อ</span><b class="flat">ยังไม่ได้ตั้ง</b></div>`;
+  return `<div class="plan acc">${zone}${rnd}<div class="act"><button class="btn" data-plan="${esc(s.sym)}">${icon('acc')}แก้แผนซื้อสะสม</button></div></div>`;
+}
 const AL=(()=>{
   const K='tradeDiary.alerts',T0=Date.now();
   let st={ack:{},snd:true};
@@ -2251,27 +2336,42 @@ const AL=(()=>{
   function list(){
     const out=[];
     for(const s of Object.values(S||{})){
-      if(!(s.qty>0))continue;const p=prices[s.sym]?.price,ps=planState(s.sym,p);if(!ps)continue;
+      if(!(s.qty>0)||isAcc(plans[s.sym]))continue;const p=prices[s.sym]?.price,ps=planState(s.sym,p);if(!ps)continue;
       if(ps.s&&ps.s.hit)out.push({k:'s',sym:s.sym,lv:ps.s.lv,p,d:-ps.s.d,cur:s.cur,key:`${s.sym}|s|${ps.s.lv}`});
       if(ps.t&&ps.t.hit)out.push({k:'t',sym:s.sym,lv:ps.t.lv,p,d:-ps.t.d,cur:s.cur,key:`${s.sym}|t|${ps.t.lv}`});
     }
-    return out.sort((a,b)=>a.k===b.k?(a.sym<b.sym?-1:1):a.k==='s'?-1:1);
+    for(const s of Object.values(S||{})){
+      if(!(s.qty>0)||!isAcc(plans[s.sym]))continue;const pl=plans[s.sym],p=prices[s.sym]?.price,z=zoneState(s.sym,p),r=accDue(s.sym);
+      if(z&&z.in)out.push({k:'z',sym:s.sym,lv:z.hi,lo:z.lo,below:z.below,p,cur:s.cur,key:`${s.sym}|z|${z.hi}`});
+      if(r&&r.todo)out.push({k:'r',sym:s.sym,lv:r.due,amt:pl.amt>0?pl.amt:0,cur:s.cur,key:`${s.sym}|r|${r.due}`});
+    }
+    const O={s:0,t:1,z:2,r:3};
+    return out.sort((a,b)=>a.k===b.k?(a.sym<b.sym?-1:1):O[a.k]-O[b.k]);
   }
   /* an "I've seen it" lasts until the price is back inside the plan or the plan changes */
   function prune(){
     let ch=false;
     for(const key of Object.keys(st.ack)){
-      const [sym,k,lv]=key.split('|'),pl=plans[sym],s=S[sym],lvl=pl?(k==='t'?pl.target:pl.stop):0;
-      let drop=!pl||!(lvl>0)||String(lvl)!==lv||!s||!(s.qty>0);
-      if(!drop){const ps=planState(sym,prices[sym]?.price);if(ps&&ps[k]&&!ps[k].hit)drop=true}
+      const [sym,k,lv]=key.split('|'),pl=plans[sym],s=S[sym];let drop=!pl||!s||!(s.qty>0);
+      if(!drop&&(k==='t'||k==='s')){const lvl=k==='t'?pl.target:pl.stop;drop=isAcc(pl)||!(lvl>0)||String(lvl)!==lv;
+        if(!drop){const ps=planState(sym,prices[sym]?.price);if(ps&&ps[k]&&!ps[k].hit)drop=true}}
+      else if(!drop&&k==='z'){drop=!isAcc(pl)||String(pl.zHi)!==lv;if(!drop){const z=zoneState(sym,prices[sym]?.price);if(z&&!z.in)drop=true}}
+      else if(!drop&&k==='r'){const r=accDue(sym);drop=!r||r.due!==lv||!r.todo}
+      else if(!drop)drop=true;
       if(drop){delete st.ack[key];ch=true}
     }
     if(ch)save();
   }
-  const cls=(s,p)=>{const ps=s&&s.qty>0?planState(s.sym,p):null;return !ps?'':ps.s&&ps.s.hit?' al-s':ps.t&&ps.t.hit?' al-t':''};
-  const ribbon=(s,p)=>{const c=cls(s,p);if(!c)return'';const t=c===' al-t';
-    return `<p class="alrb">${icon(t?'al-up':'al-dn')}<span>${t?'ถึงเป้าขายแล้ว':'หลุดจุดตัดขาดทุนแล้ว'}</span></p>`};
-  const line=n=>n.k==='t'?`${n.sym} ถึงเป้าขาย ${nfp.format(n.lv)} แล้ว ดูแผนขายกัน`:`${n.sym} หลุดจุดตัดขาดทุน ${nfp.format(n.lv)} แล้ว ดูแผนกัน`;
+  function marks(s,p){
+    if(!s||!(s.qty>0))return[];
+    if(isAcc(plans[s.sym])){const z=zoneState(s.sym,p),r=accDue(s.sym),m=[];if(z&&z.in)m.push(['z',z.below?'ต่ำกว่าโซนซื้อแล้ว':'อยู่ในโซนซื้อสะสม']);if(r&&r.todo)m.push(['r','ถึงรอบซื้อสะสม']);return m}
+    const ps=planState(s.sym,p);return !ps?[]:ps.s&&ps.s.hit?[['s','หลุดจุดตัดขาดทุนแล้ว']]:ps.t&&ps.t.hit?[['t','ถึงเป้าขายแล้ว']]:[];
+  }
+  const IC={t:'al-up',s:'al-dn',z:'al-zone',r:'al-round'};
+  const cls=(s,p)=>{const m=marks(s,p);return m.length?' al-'+m[0][0]:''};
+  const ribbon=(s,p)=>{const m=marks(s,p);return m.length?`<div class="alrw">${m.map(([k,t])=>`<p class="alrb ${k}">${icon(IC[k])}<span>${t}</span></p>`).join('')}</div>`:''};
+  const line=n=>n.k==='t'?`${n.sym} ถึงเป้าขาย ${nfp.format(n.lv)} แล้ว ดูแผนขายกัน`:n.k==='s'?`${n.sym} หลุดจุดตัดขาดทุน ${nfp.format(n.lv)} แล้ว ดูแผนกัน`
+    :n.k==='z'?`${n.sym} ลงมาในโซนซื้อสะสมแล้ว`:`ถึงรอบซื้อสะสม ${n.sym}${n.amt?` ${m2(n.amt)} ${cu(n.cur)}`:''} แล้ว`;
 
   /* ---- sound: made in the page, plays only after the first tap (phones need one) ---- */
   let ctx=null;
@@ -2290,7 +2390,9 @@ const AL=(()=>{
   function chime(k){
     if(!live())return false;const c=ctx,t=c.currentTime+.03;lastSnd=Date.now();
     if(k==='t'){[784,1047,1319,1568].forEach((f,i)=>{tone(c,t+i*.09,f,.55,'triangle',.16);tone(c,t+i*.09,f*2,.3,'sine',.04)})}
-    else{for(let r=0;r<2;r++){const u=t+r*.46;tone(c,u,740,.2,'square',.09,0,1800);tone(c,u+.2,523,.24,'square',.09,0,1500)}}
+    else if(k==='s'){for(let r=0;r<2;r++){const u=t+r*.46;tone(c,u,740,.2,'square',.09,0,1800);tone(c,u+.2,523,.24,'square',.09,0,1500)}}
+    else if(k==='z'){[659,988,659,988].forEach((f,i)=>tone(c,t+i*.16,f,.5,'sine',.15))}
+    else{tone(c,t,988,.12,'square',.07,0,3200);tone(c,t+.1,1319,.45,'square',.07,0,3200);tone(c,t+.5,988,.12,'square',.06,0,3200);tone(c,t+.6,1319,.4,'square',.06,0,3200)}
     return true;
   }
   /* office voice: short babble, the bull's goes up, the bear's goes down */
@@ -2302,10 +2404,13 @@ const AL=(()=>{
 
   /* ---- the bar at the top ---- */
   function setH(){const el=$('alBar'),h=el&&!el.hidden?el.offsetHeight:0;document.documentElement.style.setProperty('--alh',h+'px')}
-  function row(i){const t=i.k==='t',c=cu(i.cur);
-    return `<div class="alr ${i.k}"><svg class="alic" aria-hidden="true"><use href="#ic-al-${t?'up':'dn'}"/></svg>
-      <div class="alt"><b>${esc(i.sym)} ${t?'ถึงเป้าขายแล้ว':'หลุดจุดตัดขาดทุนแล้ว'}</b><small>ราคาตอนนี้ ${nfp.format(i.p)} ${c} · ${t?'เป้าขาย':'จุดตัดขาดทุน'} ${nfp.format(i.lv)} · ${t?'เลยเป้ามา':'ต่ำกว่าจุดตัด'} ${nf2.format(Math.abs(i.d))}%</small></div>
-      <div class="ala"><button data-open="${esc(i.sym)}">ดูหุ้น</button><button data-alack="${esc(i.key)}" aria-label="รับทราบเรื่อง ${esc(i.sym)}">${icon('al-ok')}รับทราบ</button></div></div>`}
+  function row(i){const t=i.k==='t',c=cu(i.cur),y=esc(i.sym);let b,sm;
+    if(i.k==='z'){b=`${y} ${i.below?'ต่ำกว่าโซนซื้อสะสมแล้ว':'ลงมาในโซนซื้อสะสมแล้ว'}`;sm=`ราคาตอนนี้ ${nfp.format(i.p)} ${c} · โซนซื้อ ${zoneTxt({zLo:i.lo,zHi:i.lv})}`}
+    else if(i.k==='r'){b=`ถึงรอบซื้อสะสม ${y}`;sm=`รอบ ${thDate(i.lv)}${i.amt?` · ตั้งไว้ ${m2(i.amt)} ${c}`:''} · ยังไม่ได้จดไม้ซื้อรอบนี้`}
+    else{b=`${y} ${t?'ถึงเป้าขายแล้ว':'หลุดจุดตัดขาดทุนแล้ว'}`;sm=`ราคาตอนนี้ ${nfp.format(i.p)} ${c} · ${t?'เป้าขาย':'จุดตัดขาดทุน'} ${nfp.format(i.lv)} · ${t?'เลยเป้ามา':'ต่ำกว่าจุดตัด'} ${nf2.format(Math.abs(i.d))}%`}
+    return `<div class="alr ${i.k}"><svg class="alic" aria-hidden="true"><use href="#ic-${IC[i.k]}"/></svg>
+      <div class="alt"><b>${b}</b><small>${sm}</small></div>
+      <div class="ala">${i.k==='r'?`<button data-alrec="${y}">${icon('plus')}จดไม้ซื้อ</button>`:`<button data-open="${y}">ดูหุ้น</button>`}<button data-alack="${esc(i.key)}" aria-label="รับทราบเรื่อง ${y}">${icon('al-ok')}รับทราบ</button></div></div>`}
   function bar(){
     const el=$('alBar');if(!el)return;const vis=items.filter(i=>!st.ack[i.key]);
     if(!vis.length){el.hidden=true;el.innerHTML='';more=false;setH();return}
@@ -2325,9 +2430,9 @@ const AL=(()=>{
       const now=performance.now(),did={};let d=0;
       for(const n of queue.splice(0)){
         if(st.ack[n.key]||!items.some(i=>i.key===n.key))continue;
-        const role=n.k==='t'?'trade':'risk',kind=n.k==='t'?'bull':'bear';if(did[role])continue;
+        const role={t:'trade',s:'risk',z:'analyst',r:'vault'}[n.k],kind=n.k==='t'||n.k==='r'?'bull':'bear';if(did[role])continue;
         const s=OF.staff.find(x=>x.role===role)||OF.staff.find(x=>x.kind===kind);if(!s||!s.sx)continue;
-        const tx=line(n);AL_TX[n.k].add(tx);OF.say(s,tx,now,7500);did[role]=1;voice(n.k,tx,d);d+=.9;
+        const tx=line(n);AL_TX[n.k].add(tx);OF.say(s,tx,now,7500);did[role]=1;voice(kind==='bull'?'t':'s',tx,d);d+=.9;
       }
     },450);
   }
@@ -2349,6 +2454,8 @@ const AL=(()=>{
     const a=e.target.closest('[data-alack]');
     if(a){const k=a.dataset.alack;for(const i of items)if(k==='*'||i.key===k)st.ack[i.key]=1;save();bar();return}
     if(e.target.closest('[data-almore]')){more=!more;bar();return}
+    const rb=e.target.closest('[data-alrec]');
+    if(rb){if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openForm(null,rb.dataset.alrec);return}
     const sb=e.target.closest('[data-alsnd],#alSnd');
     if(sb){st.snd=!st.snd;save();if(st.snd){unlock();setTimeout(()=>chime(items[0]?.k||'t'),120)}bar();sndBtn();toast(st.snd?'เปิดเสียงเตือนแล้ว ถ้ายังเงียบ ลองเช็กปุ่มเสียงข้างเครื่อง':'ปิดเสียงเตือนแล้ว')}
   });
