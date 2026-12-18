@@ -267,12 +267,48 @@ body{padding-top:var(--alh,0px)}.tabs{top:var(--alh,0px)}
 .plan .zn b,.pps b.zc{color:light-dark(#0b6e75,#5cc6cf)}.plan .rd b{color:light-dark(#8c6200,#ffc857)}
 .ppst.zn{background:light-dark(#ddf2f4,#0f2f33);color:light-dark(#0b6e75,#5cc6cf)}.ppst.rd{background:light-dark(#fff1cc,#3a2c0d);color:light-dark(#8c6200,#ffc857)}
 .pacc{display:grid;gap:12px}
+
+/* stock scan tab */
+@media(max-width:430px){.tabs{gap:6px}.tabs button{flex-direction:column;gap:2px;font-size:13px;min-height:56px;padding:4px 2px;line-height:1.2}}
+.sch{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.sch svg.i{width:22px;height:22px}
+.scs{font-weight:700;font-size:15px;margin:16px 0 8px}
+.scg label{font-size:14px;line-height:1.3;padding:6px 8px;text-align:center}
+.scl2{display:grid;gap:8px;margin-top:10px}
+a.btn{text-decoration:none;color:inherit;justify-content:center}
+a.btn.pri{color:#fff}
+.scadd{display:flex;gap:8px}
+.scadd input{flex:1;min-width:0;width:auto;text-align:start}
+.scadd .btn{flex:none}
+.scr{margin-top:12px;font-size:14px}
+.scr summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:36px;display:flex;align-items:center}
+.scr ul{margin:6px 0 0;padding-left:20px;line-height:1.5}
+.scr p{margin:8px 0 0;color:var(--soft)}
+.scc.ok{border-color:var(--up)}
+.sct{display:flex;align-items:center;gap:8px}
+.sct strong{font:700 20px/1.2 var(--serif)}
+.scb{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--soft);display:inline-flex;gap:4px;align-items:center}
+.scb svg.i{width:14px;height:14px;color:inherit}
+.scb.g{background:var(--upbg);color:var(--up);border-color:transparent}
+.scx{margin-left:auto;width:40px;height:40px;border-radius:12px;border:0;background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--soft)}
+.scl{margin-top:10px;border-top:1px solid var(--rule);padding-top:6px}
+.scl .scs{margin:6px 0 2px;display:flex;align-items:center;gap:6px}
+.scl .chk{font-weight:500;font-size:14px;align-items:flex-start;gap:10px;min-height:40px;line-height:1.45;padding:5px 0;margin:0}
+.scl .chk input{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--teal)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.three label{font-size:13px}
+.three input{width:100%;text-align:end;padding:8px 10px}
+.scm{font-size:14px;margin:8px 0 0;color:var(--soft)}
+.scm b{color:var(--ink)}
+.scn{margin-top:10px}
+.scn input{width:100%;text-align:start}
+.scc .acts .btn{flex:1 1 140px}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="ic-hold" viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/><circle cx="16" cy="8" r="1.4"/></symbol>
+<symbol id="ic-scan" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6L21 21"/><path d="M6.6 12.6l2.4-2.5 1.9 1.7 3-3.4"/></symbol><symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol><symbol id="ic-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.4-5.6"/></symbol><symbol id="ic-hold" viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/><circle cx="16" cy="8" r="1.4"/></symbol>
 <symbol id="ic-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol>
 <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="ic-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
@@ -320,6 +356,7 @@ body{padding-top:var(--alh,0px)}.tabs{top:var(--alh,0px)}
 
 <nav class="wrap tabs" aria-label="มุมมอง">
   <button id="tb-hold" data-v="hold" aria-selected="true"><svg class="i"><use href="#ic-hold"/></svg>หุ้นที่ถือ</button>
+  <button id="tb-scan" data-v="scan" aria-selected="false"><svg class="i"><use href="#ic-scan"/></svg>คัดหุ้น</button>
   <button id="tb-hist" data-v="hist" aria-selected="false"><svg class="i"><use href="#ic-book"/></svg>ประวัติไม้</button>
   <button id="tb-office" data-v="office" aria-selected="false"><svg class="i"><use href="#ic-office"/></svg>ออฟฟิศ</button>
 </nav>
@@ -331,6 +368,10 @@ body{padding-top:var(--alh,0px)}.tabs{top:var(--alh,0px)}
     <div id="holdList"></div>
     <div id="cashWrap"></div>
     <div id="closedWrap"></div>
+  </section>
+  <section id="v-scan" hidden>
+    <div id="scanTop"></div>
+    <div id="scanList"></div>
   </section>
   <section id="v-hist" hidden>
     <div class="card" id="monWrap"></div>
@@ -1498,6 +1539,7 @@ function render(){
   if($('stockDlg').open)renderStock($('stockDlg').dataset.sym);
   if($('picDlg').open&&$('pvPlan'))$('pvPlan').innerHTML=picPlan(pv.sym);
   if($('formDlg').open)preview();
+  try{SCAN.render()}catch(e){}
   AL.check();
 }
 function renderCash(){
@@ -1876,7 +1918,7 @@ function toast(msg,undo){
 }
 
 /* ---------- events ---------- */
-function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';OF.show(v==='office');MU.show(v==='office');AL.office()}
+function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';$('v-scan').hidden=v!=='scan';OF.show(v==='office');MU.show(v==='office');AL.office()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 $('fab').onclick=()=>{if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openForm(null,$('stockDlg').open?$('stockDlg').dataset.sym:'')};
 document.addEventListener('click',e=>{
@@ -2465,6 +2507,119 @@ const AL=(()=>{
 })();
 AL.sndBtn();
 
+
+/* ---------- stock scan: Minervini Trend Template via Finviz (US stocks) ---------- */
+const SCAN=(()=>{
+  const FV='https://finviz.com/screener.ashx';
+  const BASE=['ind_stocksonly','sh_avgvol_o200','sh_price_o5','ta_sma50_pa','ta_sma200_sb50'];
+  const SETS={low:'ta_highlow52w_a30h',high:'ta_highlow52w_b0to10h'};
+  const url=(set,v)=>`${FV}?v=${v}&f=${BASE.concat(SETS[set]||SETS.low).join(',')}&o=-perf52w`;
+  const CHK=[['c150','ราคาและเส้น 50 วันอยู่เหนือเส้น 150 วัน และเส้น 150 วันอยู่เหนือเส้น 200 วัน'],
+    ['c200','เส้น 200 วันชี้ขึ้นมาอย่างน้อย 1 เดือน'],
+    ['c52','ราคาสูงกว่าจุดต่ำสุด 52 สัปดาห์อย่างน้อย 30% และห่างจุดสูงสุดไม่เกิน 25%']];
+  const MAX=80,enc=encodeURIComponent;
+  let top='',draft='';
+  const data=()=>{const p=prefs.scan;return p&&Array.isArray(p.items)?p:{id:'scan',items:[],set:'low'}};
+  const items=()=>data().items.filter(x=>x&&typeof x.sym==='string');
+  const setOf=()=>data().set==='high'?'high':'low';
+  const okSym=s=>/^[A-Z][A-Z0-9.\-]{0,9}$/.test(s);
+  const put=(list,set)=>store.putPref({id:'scan',items:list.slice(0,MAX),set:set||setOf(),at:Date.now()});
+  const nums=x=>({e:+x.entry>0?+x.entry:0,st:+x.stop>0?+x.stop:0,tg:+x.target>0?+x.target:0});
+  function topHTML(set){
+    return `<div class="card">
+      <h2 class="sch">${icon('scan')}คัดหุ้นด้วย Trend Template</h2>
+      <p class="meta">สแกนหุ้นอเมริกาทั้งตลาดฟรีด้วย Finviz ตามเกณฑ์ของ Mark Minervini แล้วเลือกตัวที่ชอบมาวางแผนเทรดต่อที่นี่</p>
+      <p class="scs">1. เลือกชุดตัวกรอง แล้วเปิด Finviz</p>
+      <div class="seg scg" role="radiogroup" aria-label="ชุดตัวกรอง">
+        <input type="radio" name="scset" id="scLow" value="low"${set==='low'?' checked':''}><label for="scLow">สูงกว่าจุดต่ำสุด 30% ขึ้นไป</label>
+        <input type="radio" name="scset" id="scHigh" value="high"${set==='high'?' checked':''}><label for="scHigh">ใกล้จุดสูงสุด ไม่เกิน 10%</label>
+      </div>
+      <div class="scl2"><a class="btn pri" id="scGo" href="${esc(url(set,171))}" target="_blank" rel="noopener">${icon('ext')}เปิดผลคัดหุ้นใน Finviz</a>
+        <a class="btn" id="scGoT" href="${esc(url(set,411))}" target="_blank" rel="noopener">${icon('copy')}เปิดเป็นรายชื่อล้วน ไว้คัดลอก</a></div>
+      <details class="scr"><summary>Finviz กรองอะไรให้บ้าง</summary>
+        <ul><li>ราคาอยู่เหนือเส้นค่าเฉลี่ย 50 วัน</li>
+        <li>เส้น 50 วันอยู่เหนือเส้น 200 วัน ราคาจึงอยู่เหนือเส้น 200 วันด้วย</li>
+        <li>${set==='high'?'ราคาห่างจุดสูงสุด 52 สัปดาห์ไม่เกิน 10%':'ราคาสูงกว่าจุดต่ำสุด 52 สัปดาห์ 30% ขึ้นไป'}</li>
+        <li>เรียงหุ้นที่ขึ้นแรงที่สุดในรอบ 1 ปีไว้บนสุด แทนคะแนนความแข็งแรง RS</li>
+        <li>ตัดกองทุน ETF หุ้นราคาต่ำกว่า $5 และหุ้นที่ซื้อขายเฉลี่ยไม่ถึง 200,000 หุ้นต่อวันออก</li></ul>
+        <p>อีก 3 ข้อต้องดูเองบนกราฟ เพราะ Finviz ไม่มีเส้น 150 วัน และไม่ได้ดูว่าเส้น 200 วันชี้ขึ้นหรือไม่ ปรับตัวกรองเพิ่มเองในหน้า Finviz ได้เลย</p></details>
+      <p class="scs">2. วางชื่อหุ้นที่สนใจ</p>
+      <div class="scadd"><input id="scIn" class="px" placeholder="เช่น NVDA, PLTR หรือวางทั้งรายการ" autocapitalize="characters" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="btn pri" id="scAdd">${icon('plus')}เพิ่ม</button></div>
+      <p class="err" id="scErr" role="alert" hidden></p>
+    </div>`;
+  }
+  function cardHTML(x){
+    const sym=x.sym,s=S[sym],held=!!(s&&s.qty>0),done=CHK.filter(([k])=>x[k]).length,all=done===CHK.length;
+    const {e,st,tg}=nums(x),risk=e&&st&&st<e?(e-st)/e*100:null,gain=e&&tg&&tg>e?(tg-e)/e*100:null;
+    const sum=risk!=null||gain!=null?`<p class="scm">${risk!=null?`เสี่ยง <b class="dn">${nf2.format(risk)}%</b>`:''}${risk!=null&&gain!=null?' · ':''}${gain!=null?`กำไรถึงเป้า <b class="up">${nf2.format(gain)}%</b>`:''}${risk&&gain?` · ได้ <b>${nf2.format(gain/risk)}</b> เท่าของความเสี่ยง`:''}</p>`:'';
+    const bad=e&&st&&st>=e?'จุดตัดขาดทุนต้องต่ำกว่าจุดซื้อ':e&&tg&&tg<=e?'เป้าขายต้องสูงกว่าจุดซื้อ':'';
+    const warn=bad?`<p class="alert lo">${icon('bell')}<span>${bad}</span></p>`:risk>8?`<p class="alert lo">${icon('bell')}<span>Minervini ให้ตัดขาดทุนไม่เกิน 7 ถึง 8% จากจุดซื้อ แผนนี้เสี่ยง ${nf2.format(risk)}%</span></p>`:'';
+    const mv=held&&!plans[sym]&&(st||tg)&&!bad;
+    return `<div class="card scc${all?' ok':''}">
+      <div class="sct"><strong>${esc(sym)}</strong><span class="scb${all?' g':''}">${all?icon('ok')+'ผ่านครบ 8 ข้อ':'ดูเองอีก '+(CHK.length-done)+' ข้อ'}</span><button class="scx" data-scdel="${esc(sym)}" aria-label="ลบ ${esc(sym)} ออกจากรายการ"><svg class="i"><use href="#ic-bin"/></svg></button></div>
+      <p class="meta">เพิ่มเมื่อ ${esc(thDate(/^\d{4}-\d\d-\d\d$/.test(x.added)?x.added:today()))}${held?' · ถืออยู่แล้ว':''}</p>
+      <div class="acts"><a class="btn" href="https://finviz.com/quote.ashx?t=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}ตัวเลขใน Finviz</a><a class="btn" href="https://www.tradingview.com/chart/?symbol=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}กราฟใน TradingView</a></div>
+      <div class="scl"><p class="scs">${icon('eye')}ดูเองบนกราฟ</p>${CHK.map(([k,t])=>`<label class="chk"><input type="checkbox" data-scchk="${k}" data-sym="${esc(sym)}"${x[k]?' checked':''}><span>${t}</span></label>`).join('')}</div>
+      <p class="scs">แผนเทรด (USD)</p>
+      <div class="three">
+        <label>จุดซื้อ<input class="px" inputmode="decimal" data-scf="entry" data-sym="${esc(sym)}" value="${e||''}" placeholder="0.00"></label>
+        <label>ตัดขาดทุน<input class="px" inputmode="decimal" data-scf="stop" data-sym="${esc(sym)}" value="${st||''}" placeholder="0.00"></label>
+        <label>เป้าขาย<input class="px" inputmode="decimal" data-scf="target" data-sym="${esc(sym)}" value="${tg||''}" placeholder="0.00"></label>
+      </div>${sum}${warn}
+      <label class="scn">บันทึกสั้นๆ<input class="px" data-scf="note" data-sym="${esc(sym)}" value="${esc(x.note||'')}" maxlength="300" placeholder="เช่น ฐานราคาแคบลง วอลุ่มแห้ง"></label>
+      <div class="acts"><button class="btn pri" data-scbuy="${esc(sym)}">${icon('upa')}จดไม้ซื้อ</button>${mv?`<button class="btn" data-scmove="${esc(sym)}">${icon('target')}ใช้แผนนี้กับหุ้นที่ถือ</button>`:''}</div>
+    </div>`;
+  }
+  function render(){
+    const t=$('scanTop'),l=$('scanList');if(!t||!l)return;
+    const set=setOf();
+    if(top!==set){const keep=$('scIn')?$('scIn').value:draft;t.innerHTML=topHTML(set);$('scIn').value=keep;top=set}
+    const list=items().slice().sort((a,b)=>{const da=CHK.every(([k])=>a[k]),db=CHK.every(([k])=>b[k]);return da!==db?(da?-1:1):(b.at||0)-(a.at||0)});
+    l.innerHTML=`<h2>หุ้นที่กำลังดู${list.length?' ('+list.length+')':''}</h2>`+(list.length?list.map(cardHTML).join(''):'<div class="empty">ยังไม่มีหุ้นในรายการ เปิด Finviz แล้ววางชื่อหุ้นที่สนใจด้านบน</div>');
+  }
+  const err=m=>{const el=$('scErr');if(!el)return;el.textContent=m||'';el.hidden=!m};
+  async function add(){
+    if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
+    const raw=$('scIn').value,words=raw.toUpperCase().split(/[\s,;|]+/).map(w=>w.replace(/^\$/,'').replace(/^[A-Z]+:/,'')).filter(Boolean);
+    if(!words.length){err('พิมพ์หรือวางชื่อหุ้นก่อน');return}
+    const list=items(),have=new Set(list.map(x=>x.sym)),bad=[],added=[];
+    for(const w of words){if(!okSym(w)){bad.push(w);continue}if(have.has(w)||added.includes(w))continue;added.push(w)}
+    if(!added.length){err(bad.length?'อ่านชื่อหุ้นไม่ได้: '+bad.slice(0,5).join(' '):'หุ้นทุกตัวมีในรายการแล้ว');return}
+    if(list.length+added.length>MAX){err(`รายการเก็บได้ไม่เกิน ${MAX} ตัว ลบตัวที่ไม่ดูแล้วออกก่อน`);return}
+    const now=Date.now(),fresh=added.map((sym,i)=>({sym,added:today(),at:now-i}));
+    try{await put(fresh.concat(list));$('scIn').value='';draft='';err(bad.length?'ข้ามชื่อที่อ่านไม่ได้: '+bad.slice(0,5).join(' '):'');toast(`เพิ่ม ${added.length} ตัวเข้ารายการแล้ว`)}
+    catch(x){err('บันทึกไม่สำเร็จ ลองอีกครั้ง')}
+  }
+  const edit=async(sym,f)=>{const list=items().map(x=>x.sym===sym?f({...x}):x);try{await put(list)}catch(x){toast('บันทึกไม่สำเร็จ ลองอีกครั้ง')}};
+  document.addEventListener('click',async e=>{
+    if(e.target.closest('#scAdd')){add();return}
+    const d=e.target.closest('[data-scdel]');
+    if(d&&store){const sym=d.dataset.scdel,old=items();try{await put(old.filter(x=>x.sym!==sym));toast(`ลบ ${sym} ออกจากรายการแล้ว`,()=>put(old))}catch(x){toast('ลบไม่สำเร็จ ลองอีกครั้ง')}return}
+    const b=e.target.closest('[data-scbuy]');
+    if(b){if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
+      const x=items().find(i=>i.sym===b.dataset.scbuy);if(!x)return;const {e:en,st,tg}=nums(x);
+      openForm(null,x.sym);setCur('USD');fillCash();if(en)$('fPx').value=en;
+      $('fWhy').value=['ผ่าน Trend Template',st?'ตัดขาดทุน '+st:'',tg?'เป้าขาย '+tg:'',x.note||''].filter(Boolean).join(' · ');preview();return}
+    const m=e.target.closest('[data-scmove]');
+    if(m&&store){const x=items().find(i=>i.sym===m.dataset.scmove);if(!x)return;const sym=x.sym;
+      if(plans[sym]){toast(`${sym} มีแผนเทรดอยู่แล้ว แก้ได้ที่แท็บหุ้นที่ถือ`);return}
+      const {st,tg}=nums(x);try{await store.putL(sym,{sym,target:tg,stop:st,at:Date.now()});toast(`ตั้งแผนเทรด ${sym} ในหุ้นที่ถือแล้ว`,()=>store.putL(sym,null))}catch(y){toast('บันทึกไม่สำเร็จ ลองอีกครั้ง')}return}
+  });
+  document.addEventListener('keydown',e=>{if(e.target.id==='scIn'&&e.key==='Enter'){e.preventDefault();add()}});
+  document.addEventListener('input',e=>{if(e.target.id==='scIn'){draft=e.target.value;err('')}});
+  document.addEventListener('change',e=>{
+    const r=e.target.name==='scset'?e.target:null;
+    if(r&&store){put(items(),r.value==='high'?'high':'low').catch(()=>toast('บันทึกไม่สำเร็จ ลองอีกครั้ง'));return}
+    const c=e.target.closest('[data-scchk]');
+    if(c&&store){const k=c.dataset.scchk,v=c.checked;edit(c.dataset.sym,x=>{x[k]=v;return x});return}
+    const f=e.target.closest('[data-scf]');
+    if(f&&store){const k=f.dataset.scf,raw=f.value.trim();
+      if(k==='note'){edit(f.dataset.sym,x=>{x.note=raw.slice(0,300);return x});return}
+      const v=raw===''?0:num(raw);if(!(v>=0)){toast('ใส่ราคาเป็นตัวเลข เช่น 125.50');f.value='';return}
+      edit(f.dataset.sym,x=>{x[k]=v;return x})}
+  });
+  return{render};
+})();
 OF.init();window.__OF=OF;MU.init();
 render();
 boot();
