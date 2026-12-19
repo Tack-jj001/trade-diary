@@ -332,7 +332,9 @@ a.btn.pri{color:#fff}
 .satg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .satl{align-self:center;font-size:13.5px;color:var(--soft)}
 .sapn{margin:8px 0 0}
-.scpt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.scpt{display:grid;gap:8px;margin-top:8px}
+.scnw{white-space:nowrap}
+.scnw b.dn{color:var(--dn)}.scnw b.up{color:var(--up)}
 .scpt .btn{justify-content:center}
 .sabh{margin-top:14px}
 .sal{margin-top:6px}
@@ -2687,7 +2689,7 @@ const RISK=(()=>{
     const z=size(e,st);
     if(z&&z.none)out.push('<p class="scm">ตั้งงบต่อไม้ด้านบน แล้วจะคำนวณจำนวนหุ้นที่ซื้อได้ให้</p>');
     else if(z&&z.n<1)out.push('<p class="scm">งบหรือยอดขาดทุนที่ตั้งไว้ ไม่พอซื้อแม้ 1 หุ้น</p>');
-    else if(z)out.push(`<p class="scm">ซื้อได้ <b>${z.n.toLocaleString('th-TH')} หุ้น</b> · ใช้เงิน <b>${usd(z.cost)}</b> · ถ้าโดนตัดขาดทุนเสีย <b class="dn">${usd(z.loss)}</b>${tg>e?` · ถ้าถึงเป้าได้ <b class="up">${usd(z.n*(tg-e))}</b>`:''}${z.by==='loss'?' · จำกัดด้วยยอดขาดทุนสูงสุด':''}</p>`);
+    else if(z)out.push(`<p class="scm">ซื้อได้ <b>${z.n.toLocaleString('th-TH')} หุ้น</b> · ใช้เงิน <b>${usd(z.cost)}</b><br><span class="scnw">ถ้าโดนตัดขาดทุนเสีย <b class="dn">${usd(z.loss)}</b></span>${tg>e?` · <span class="scnw">ถ้าถึงเป้าได้ <b class="up">${usd(z.n*(tg-e))}</b></span>`:''}${z.by==='loss'?' · จำกัดด้วยยอดขาดทุนสูงสุด':''}</p>`);
     return out.join('');
   }
   let k='';
