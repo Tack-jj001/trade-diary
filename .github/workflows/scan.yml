@@ -2,9 +2,8 @@ name: Daily stock scan
 
 # Runs after the US market closes, Monday to Friday (22:30 UTC, about 5:30 AM in Bangkok).
 # GitHub may start scheduled runs late. "Run workflow" on the Actions page runs it now.
+# Backup only: run it by hand from the Actions page. The daily scan is scan-massive.yml.
 on:
-  schedule:
-    - cron: '30 22 * * 1-5'
   workflow_dispatch:
 
 permissions:

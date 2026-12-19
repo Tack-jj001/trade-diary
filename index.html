@@ -2690,8 +2690,17 @@ const RISK=(()=>{
   return{plan,size,cardBits,render};
 })();
 const AUTO=(()=>{
-  const SRC='data/scan.json',PAGE=20,okSym=s=>/^[A-Z][A-Z0-9.\-]{0,9}$/.test(s);
-  let st='idle',d=null,shown=PAGE,q='',k1='',k2='',loadedAt=0;
+  const SRC='data/scan.json',ENC='data/scan.enc.json',PK='tradeDiary.scanPass',PAGE=20,okSym=s=>/^[A-Z][A-Z0-9.\-]{0,9}$/.test(s);
+  let st='idle',d=null,shown=PAGE,q='',k1='',k2='',loadedAt=0,box=null,bad=false,busy=false;
+  const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+  async function unlockWith(pw,j){
+    const it=Number(j.iter);if(!(it>=1e5&&it<=5e6))throw 0;
+    const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},key,b64(j.data));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+  const getPw=()=>{try{return localStorage.getItem(PK)||''}catch(e){return ''}};
   const fin=x=>typeof x==='number'&&isFinite(x);
   function clean(j){
     if(!j||j.v!==1||!Array.isArray(j.stocks))return null;
@@ -2699,15 +2708,25 @@ const AUTO=(()=>{
       sym:x.sym,name:typeof x.name==='string'?x.name.slice(0,60):'',rs:Math.round(x.rs),px:x.px,
       chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null}));
     const day=typeof j.asOf==='string'&&/^\d{4}-\d\d-\d\d$/.test(j.asOf)?j.asOf:'';
-    return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.length,stocks};
+    return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.length,stocks,src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
   }
   async function load(){
     st='loading';k1='';render();
     try{
-      const r=await fetch(SRC+'?t='+Date.now(),{cache:'no-store'});
-      if(r.status===404){st='none';d=null}
-      else if(!r.ok)throw 0;
-      else{d=clean(await r.json());st=d?'ok':'err'}
+      const e=await fetch(ENC+'?t='+Date.now(),{cache:'no-store'});
+      if(e.ok){
+        const j=await e.json();if(!j||j.v!==2||typeof j.data!=='string')throw 0;
+        box=j;const pw=getPw();
+        if(!pw){st='lock';d=null}
+        else{try{d=clean(await unlockWith(pw,j));st=d?'ok':'err'}catch(x){st='lock';bad=true;d=null}}
+      }else if(e.status!==404)throw 0;
+      else{
+        box=null;
+        const r=await fetch(SRC+'?t='+Date.now(),{cache:'no-store'});
+        if(r.status===404){st='none';d=null}
+        else if(!r.ok)throw 0;
+        else{d=clean(await r.json());st=d?'ok':'err'}
+      }
     }catch(e){st='err'}
     loadedAt=Date.now();k1='';render();
   }
@@ -2716,13 +2735,16 @@ const AUTO=(()=>{
   function head(){
     let body;
     if(st==='loading'||st==='idle')body='<div class="empty">กำลังโหลดผลสแกน</div>';
-    else if(st==='none')body='<p class="meta saw">ยังไม่มีผลสแกน ระบบจะสแกนหุ้นอเมริกาทั้งตลาดให้ทุกวันหลังตลาดปิด ผลจะขึ้นราว 6 ถึง 7 โมงเช้าเวลาไทย</p>';
+    else if(st==='none')body='<p class="meta saw">ยังไม่มีผลสแกน ระบบจะสแกนหุ้นอเมริกาทั้งตลาดให้ทุกวันหลังตลาดปิด ผลจะขึ้นราว 8 โมงครึ่งเวลาไทย</p>';
+    else if(st==='lock')body=`<p class="meta saw">${bad?'รหัสไม่ถูก หรือรหัสใน GitHub ถูกเปลี่ยน ลองใส่ใหม่อีกครั้ง':'ผลสแกนล็อกไว้ด้วยรหัสที่คุณตั้งใน GitHub ชื่อ SCAN_PASSWORD ใส่ครั้งเดียว เครื่องนี้จะจำไว้'}</p>
+      <label class="saf">รหัสเปิดผลสแกน<input class="px" id="saPw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></label>
+      <div class="sam"><button class="btn" id="saOpen"${busy?' disabled':''}>${icon('ok')}${busy?'กำลังเปิด':'เปิดผลสแกน'}</button></div>`;
     else if(st==='err')body='<p class="meta saw">โหลดผลสแกนไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่</p><div class="sam"><button class="btn" id="saRetry">'+icon('sync')+'ลองใหม่</button></div>';
     else body=`<p class="meta">ราคาปิดวันที่ ${d.day?esc(thDate(d.day)):'ไม่ทราบ'} ตามเวลาอเมริกา · ผ่านครบ 8 ข้อ ${d.count.toLocaleString('th-TH')} ตัว จากที่อ่านได้ ${d.read.toLocaleString('th-TH')} ตัว</p>`+
       (old(d.day)?`<p class="alert lo saw">${icon('bell')}<span>ผลสแกนนี้เก่ากว่าปกติ ระบบสแกนรายวันอาจหยุดทำงาน</span></p>`:'')+
       (d.stocks.length?`<label class="saf">ค้นหาในผลสแกน<input class="px" id="saQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><div id="saList" class="sal"></div>`:'<div class="empty">วันนี้ไม่มีหุ้นที่ผ่านครบ 8 ข้อ</div>');
     return `<div class="card"><h2 class="sah">${icon('scan')}ผลสแกนทั้งตลาดวันนี้</h2>
-      <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ เรียงตามความแข็งแรง RS จากมากไปน้อย ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้</p>${body}</div>`;
+      <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ เรียงตามความแข็งแรง RS จากมากไปน้อย ${d&&d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}</div>`;
   }
   function rowHTML(x,inList){
     const chg=x.chg==null?'':` <span class="${x.chg>0?'up':x.chg<0?'dn':'flat'}">${x.chg>0?'+':''}${nf2.format(x.chg)}%</span>`;
@@ -2740,7 +2762,7 @@ const AUTO=(()=>{
   function render(){
     const t=$('scanAuto');if(!t)return;
     if(view==='scan'&&(st==='idle'||(st!=='loading'&&Date.now()-loadedAt>30*60e3))){load();return}
-    const key=st+'|'+(d?d.day+d.count:'');
+    const key=st+'|'+bad+'|'+busy+'|'+(d?d.day+d.count+d.src:'');
     if(key!==k1){t.innerHTML=head();k1=key;k2='';const i=$('saQ');if(i)i.value=q}
     list();
   }
@@ -2758,7 +2780,16 @@ const AUTO=(()=>{
     const a=e.target.closest('[data-scauto]');if(a){add(a.dataset.scauto);return}
     if(e.target.closest('#saMore')){shown+=PAGE;list();return}
     if(e.target.closest('#saRetry')){load();return}
+    if(e.target.closest('#saOpen'))open();
   });
+  document.addEventListener('keydown',e=>{if(e.target.id==='saPw'&&e.key==='Enter'){e.preventDefault();open()}});
+  async function open(){
+    const i=$('saPw'),pw=i?i.value:'';if(!pw||!box||busy)return;
+    busy=true;render();
+    try{const j=clean(await unlockWith(pw,box));if(!j)throw 0;d=j;st='ok';bad=false;try{localStorage.setItem(PK,pw)}catch(e){}toast('เปิดผลสแกนแล้ว เครื่องนี้จะจำรหัสไว้')}
+    catch(e){bad=true;st='lock'}
+    busy=false;k1='';render();
+  }
   document.addEventListener('input',e=>{if(e.target.id==='saQ'){q=e.target.value;shown=PAGE;list()}});
   return{render};
 })();

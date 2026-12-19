@@ -36,7 +36,9 @@ def get(url, tries=5):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*'})
             with urllib.request.urlopen(req, timeout=20) as r:
-                return r.read()
+                data = r.read()
+            THROTTLE.fast()
+            return data
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
@@ -52,9 +54,10 @@ def get(url, tries=5):
 
 
 class Throttle:
-    """Spaces requests out; backs off for everyone after a 429."""
+    """Spaces requests out; backs off for everyone after a 429, then speeds up again."""
     def __init__(self, rate):
-        self.gap, self.lock, self.next = 1.0 / rate, threading.Lock(), 0.0
+        self.base = self.gap = 1.0 / rate
+        self.lock, self.next = threading.Lock(), 0.0
     def wait(self):
         with self.lock:
             now = time.monotonic()
@@ -62,6 +65,10 @@ class Throttle:
             self.next = t + self.gap
         if t > now:
             time.sleep(t - now)
+    def fast(self):
+        """After a request goes through, creep back toward the normal rate."""
+        with self.lock:
+            self.gap = max(self.base, self.gap * 0.97)
     def slow(self):
         with self.lock:
             self.gap = min(self.gap * 1.5, 2.0)
@@ -177,6 +184,14 @@ def main(dst):
         print(f'Only {read} of {len(syms)} stocks could be read. Keeping the previous results.', file=sys.stderr)
         sys.exit(1)
 
+    asof = max(dates, key=dates.get) if dates else ''
+    out = build(uni, len(syms), got, read, asof, 'Nasdaq Trader symbol lists, Yahoo Finance daily prices')
+    write_json(dst, out)
+    print(f"Read {read}/{len(syms)} stocks, {out['liquid']} liquid, {out['count']} pass, in {int(time.time() - t0)}s")
+
+
+def build(uni, universe_count, got, read, asof, source):
+    """Rank RS among liquid stocks and keep those that pass all 8 rules."""
     liquid = {s: m for s, m in got.items() if m['px'] >= MIN_PRICE and (m['v50'] or 0) >= MIN_VOL50}
     order = sorted(liquid, key=lambda s: liquid[s]['score'])
     n = len(order)
@@ -195,20 +210,22 @@ def main(dst):
                 'pivot': round(m['pivot'], 2), 'ext': round((m['px'] / m['pivot'] - 1) * 100, 1),
             })
     passed.sort(key=lambda x: (-x['rs'], x['fromHi'], x['sym']))
-    out = {
+    return {
         'v': 1, 'at': datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
-        'asOf': max(dates, key=dates.get) if dates else '',
-        'universe': len(syms), 'read': read, 'liquid': n, 'count': len(passed),
+        'asOf': asof,
+        'universe': universe_count, 'read': read, 'liquid': n, 'count': len(passed),
         'rules': {'minPrice': MIN_PRICE, 'minVol50': MIN_VOL50, 'minRS': MIN_RS},
-        'source': 'Nasdaq Trader symbol lists, Yahoo Finance daily prices',
+        'source': source,
         'stocks': passed[:MAX_OUT],
     }
+
+
+def write_json(dst, obj):
     os.makedirs(os.path.dirname(dst) or '.', exist_ok=True)
     tmp = dst + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
-        json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
     os.replace(tmp, dst)
-    print(f"Read {read}/{len(syms)} stocks, {n} liquid, {len(passed)} pass, in {int(time.time() - t0)}s")
 
 
 if __name__ == '__main__':
