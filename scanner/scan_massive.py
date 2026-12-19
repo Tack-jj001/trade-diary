@@ -168,10 +168,39 @@ def fetch_days(api, hist, uni, today, t0):
             for r in j.get('results') or []:
                 t = r.get('T')
                 if t in uni and isinstance(r.get('c'), (int, float)):
-                    rows[t] = [r.get('h'), r.get('l'), r['c'], r.get('v') or 0]
+                    rows[t] = day_row(r)
         hist.put(day, today.isoformat(), rows)  # an empty day is a market holiday
         got += 1
+    add_open(api, hist, uni, today)
     return got
+
+
+def day_row(r):
+    o = r.get('o')
+    return [r.get('h'), r.get('l'), r['c'], r.get('v') or 0, o if isinstance(o, (int, float)) else None]
+
+
+def add_open(api, hist, uni, today):
+    """Days stored before the open was kept have 4 values per row. The Hammer check
+    only needs the open of the latest trading day, so fetch that one day again (1 request)."""
+    for day in reversed(hist.days()):
+        rec = hist.get(day)
+        rows = rec['rows']
+        if not rows:
+            continue  # holiday
+        if any(len(v) >= 5 for v in rows.values()):
+            return
+        status, j = api.get(f'/v2/aggs/grouped/locale/us/market/stocks/{day}', {'adjusted': 'true'})
+        if status != 200 or not j:
+            print(f'Could not read the open prices for {day} (HTTP {status}); the Hammer check waits for the next run.')
+            return
+        for r in j.get('results') or []:
+            t = r.get('T')
+            if t in rows and isinstance(r.get('c'), (int, float)):
+                rows[t] = day_row(r)
+        hist.put(day, rec['fetched'], rows)
+        print(f'Added open prices for {day}.')
+        return
 
 
 def fetch_splits(api, hist, today):
@@ -204,7 +233,7 @@ def fetch_splits(api, hist, today):
 
 
 def series(hist, uni):
-    """Build per-symbol bars [(c, h, l, v)], oldest first, with stored splits applied."""
+    """Build per-symbol bars [(c, h, l, v, o)], oldest first, with stored splits applied."""
     splits = {}
     for sym, ex, ratio in hist.state.get('splits', []):
         splits.setdefault(sym, []).append((ex, ratio))
@@ -215,14 +244,16 @@ def series(hist, uni):
         if not rows:
             continue
         trading.append(day)
-        for sym, (h, l, c, v) in rows.items():
+        for sym, row in rows.items():
+            h, l, c, v = row[:4]
+            o = row[4] if len(row) > 4 else None
             k = 1.0
             for ex, ratio in splits.get(sym, ()):
                 if day < ex and fetched < ex:
                     k *= ratio
             if k != 1.0:
-                h, l, c, v = (h * k if h else h), (l * k if l else l), c * k, (v / k if v else v)
-            bars.setdefault(sym, []).append((c, h, l, v))
+                h, l, c, v, o = (h * k if h else h), (l * k if l else l), c * k, (v / k if v else v), (o * k if o else o)
+            bars.setdefault(sym, []).append((c, h, l, v, o))
     return bars, trading
 
 

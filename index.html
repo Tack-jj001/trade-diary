@@ -331,6 +331,11 @@ a.btn.pri{color:#fff}
 .satg label:has(input:checked) svg{opacity:1}
 .satg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .satl{align-self:center;font-size:13.5px;color:var(--soft)}
+.sapn{margin:8px 0 0}
+.scpt{display:grid;gap:8px;margin-top:8px}
+.scnw{white-space:nowrap}
+.scnw b.dn{color:var(--dn)}.scnw b.up{color:var(--up)}
+.scpt .btn{justify-content:center}
 .sabh{margin-top:14px}
 .sal{margin-top:6px}
 .rk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:10px}
@@ -2548,6 +2553,10 @@ const SCAN=(()=>{
   const BASE=['ind_stocksonly','sh_avgvol_o200','sh_price_o5','ta_sma50_pa','ta_sma200_sb50'];
   const SETS={low:'ta_highlow52w_a30h',high:'ta_highlow52w_b0to10h'};
   const url=(set,v)=>`${FV}?v=${v}&f=${BASE.concat(SETS[set]||SETS.low).join(',')}&o=-perf52w`;
+  const PRE=[['bo','Breakout ใกล้จุดสูงสุด','ห่างจุดสูงสุด 52 สัปดาห์ไม่เกิน 3% และวอลลุ่มวันนี้มากกว่าค่าเฉลี่ย 1.5 เท่า เรียงวอลลุ่มมากสุดก่อน',['ta_highlow52w_b0to3h','sh_relvol_o1.5'],'-relativevolume'],
+    ['pb','ย่อในขาขึ้น','ราคาย่อลงมาใต้เส้น 20 วัน แต่ยังอยู่เหนือเส้น 50 วัน เรียงหุ้นที่ขึ้นแรงสุดในรอบ 6 เดือนก่อน',['ta_sma20_pb'],'-perf26w'],
+    ['rs','แข็งกว่าตลาด','ราคาอยู่เหนือเส้น 20 วัน และห่างจุดสูงสุดไม่เกิน 10% เรียงหุ้นที่ขึ้นแรงสุดในรอบ 3 เดือนก่อน',['ta_sma20_pa','ta_highlow52w_b0to10h'],'-perf13w']];
+  const purl=p=>`${FV}?v=171&f=${BASE.concat(p[3]).join(',')}&o=${p[4]}`;
   const CHK=[['c150','ราคาและเส้น 50 วันอยู่เหนือเส้น 150 วัน และเส้น 150 วันอยู่เหนือเส้น 200 วัน'],
     ['c200','เส้น 200 วันชี้ขึ้นมาอย่างน้อย 1 เดือน'],
     ['c52','ราคาสูงกว่าจุดต่ำสุด 52 สัปดาห์อย่างน้อย 30% และห่างจุดสูงสุดไม่เกิน 25%']];
@@ -2570,6 +2579,11 @@ const SCAN=(()=>{
       </div>
       <div class="scl2"><a class="btn pri" id="scGo" href="${esc(url(set,171))}" target="_blank" rel="noopener">${icon('ext')}เปิดผลคัดหุ้นใน Finviz</a>
         <a class="btn" id="scGoT" href="${esc(url(set,411))}" target="_blank" rel="noopener">${icon('copy')}เปิดเป็นรายชื่อล้วน ไว้คัดลอก</a></div>
+      <p class="scs">หรือเปิดตามแพทเทิร์น</p>
+      <div class="scpt">${PRE.map(p=>`<a class="btn" data-scpre="${p[0]}" href="${esc(purl(p))}" target="_blank" rel="noopener">${icon('ext')}${p[1]}</a>`).join('')}</div>
+      <details class="scr"><summary>แต่ละแพทเทิร์นกรองอะไร</summary>
+        <ul>${PRE.map(p=>`<li><b>${p[1]}:</b> ${p[2]}</li>`).join('')}</ul>
+        <p>ทุกปุ่มยังกรองพื้นฐานเหมือนด้านบน คือราคาเหนือเส้น 50 วัน เส้น 50 วันเหนือเส้น 200 วัน ราคา $5 ขึ้นไป และวอลลุ่มเฉลี่ย 200,000 หุ้นขึ้นไป</p></details>
       <details class="scr"><summary>Finviz กรองอะไรให้บ้าง</summary>
         <ul><li>ราคาอยู่เหนือเส้นค่าเฉลี่ย 50 วัน</li>
         <li>เส้น 50 วันอยู่เหนือเส้น 200 วัน ราคาจึงอยู่เหนือเส้น 200 วันด้วย</li>
@@ -2675,7 +2689,7 @@ const RISK=(()=>{
     const z=size(e,st);
     if(z&&z.none)out.push('<p class="scm">ตั้งงบต่อไม้ด้านบน แล้วจะคำนวณจำนวนหุ้นที่ซื้อได้ให้</p>');
     else if(z&&z.n<1)out.push('<p class="scm">งบหรือยอดขาดทุนที่ตั้งไว้ ไม่พอซื้อแม้ 1 หุ้น</p>');
-    else if(z)out.push(`<p class="scm">ซื้อได้ <b>${z.n.toLocaleString('th-TH')} หุ้น</b> · ใช้เงิน <b>${usd(z.cost)}</b> · ถ้าโดนตัดขาดทุนเสีย <b class="dn">${usd(z.loss)}</b>${z.by==='loss'?' · จำกัดด้วยยอดขาดทุนสูงสุด':''}</p>`);
+    else if(z)out.push(`<p class="scm">ซื้อได้ <b>${z.n.toLocaleString('th-TH')} หุ้น</b> · ใช้เงิน <b>${usd(z.cost)}</b><br><span class="scnw">ถ้าโดนตัดขาดทุนเสีย <b class="dn">${usd(z.loss)}</b></span>${tg>e?` · <span class="scnw">ถ้าถึงเป้าได้ <b class="up">${usd(z.n*(tg-e))}</b></span>`:''}${z.by==='loss'?' · จำกัดด้วยยอดขาดทุนสูงสุด':''}</p>`);
     return out.join('');
   }
   let k='';
@@ -2721,7 +2735,7 @@ const AUTO=(()=>{
     if(!j||j.v!==1||!Array.isArray(j.stocks))return null;
     const stocks=j.stocks.filter(x=>x&&typeof x.sym==='string'&&okSym(x.sym)&&fin(x.px)&&fin(x.rs)).slice(0,2000).map(x=>({
       sym:x.sym,name:typeof x.name==='string'?x.name.slice(0,60):'',rs:Math.round(x.rs),px:x.px,
-      chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null,s20:fin(x.s20)&&x.s20>0?x.s20:null,s50:fin(x.s50)&&x.s50>0?x.s50:null,s100:fin(x.s100)&&x.s100>0?x.s100:null,u50:x.u50===true}));
+      chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null,s20:fin(x.s20)&&x.s20>0?x.s20:null,s50:fin(x.s50)&&x.s50>0?x.s50:null,s100:fin(x.s100)&&x.s100>0?x.s100:null,s200:fin(x.s200)&&x.s200>0?x.s200:null,rsi:fin(x.rsi)?x.rsi:null,rv:fin(x.rv)?x.rv:null,ham:x.ham===1?1:x.ham===0?0:null,u50:x.u50===true}));
     const day=typeof j.asOf==='string'&&/^\d{4}-\d\d-\d\d$/.test(j.asOf)?j.asOf:'';
     return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.filter(x=>!x.u50).length,below50:stocks.filter(x=>x.u50).length,stocks,src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
   }
@@ -2748,24 +2762,30 @@ const AUTO=(()=>{
   const FL={all:'ทั้งหมด',near:'ใกล้จุดสูงสุด ไม่เกิน 10%',pull:'ย่อจากจุดสูงสุด 15-40%'};
   const TG={rs:'RS 90 ขึ้นไป',ent:'ใกล้จุดเข้า ไม่เกิน 5%',nm:'ใกล้เส้นค่าเฉลี่ย ไม่เกิน 3%',u50:'ยอมให้ราคาอยู่ใต้เส้น 50 วัน'};
   const MD={brk:'ซื้อตอนทะลุจุดสูงสุด',pb:'ซื้อตอนย่อใกล้เส้นค่าเฉลี่ย'},MAS=[20,50,100];
+  // chart patterns from the daily scan; each one ticked must pass (AND)
+  const PT={bo:'ใกล้จุดสูงสุด 3% + วอลลุ่ม 1.5 เท่า',tr:'เส้น 20 > 50 > 200 วัน',hm:'แท่ง Hammer',os:'RSI ต่ำกว่า 30 เหนือเส้น 200 วัน'};
+  const ptOk=(x,k)=>k==='bo'?x.fromHi!=null&&x.fromHi<=3&&x.rv!=null&&x.rv>=1.5:k==='tr'?x.s20>0&&x.s50>0&&x.s200>0&&x.s20>x.s50&&x.s50>x.s200:k==='hm'?x.ham===1:k==='os'?x.rsi!=null&&x.rsi<30&&x.s200>0&&x.px>x.s200:true;
   let fo='',to=null,mo='',mo2=null;
   const filt=()=>{if(FL[fo])return fo;const p=prefs.scanAuto;return p&&FL[p.f]?p.f:'all'};
-  const tog=()=>{if(to)return to;const p=prefs.scanAuto;return{rs:!!(p&&p.rs===true),ent:!!(p&&p.ent===true),nm:!!(p&&p.nm===true),u50:!!(p&&p.u50===true)}};
+  const tog=()=>{if(to)return to;const p=prefs.scanAuto,o={rs:!!(p&&p.rs===true),ent:!!(p&&p.ent===true),nm:!!(p&&p.nm===true),u50:!!(p&&p.u50===true)};for(const k in PT)o[k]=!!(p&&p[k]===true);return o};
   const mode=()=>{if(MD[mo])return mo;const p=prefs.scanAuto;return p&&MD[p.mode]?p.mode:'brk'};
   const mas=()=>{if(mo2)return mo2;const p=prefs.scanAuto,a=p&&Array.isArray(p.mas)?MAS.filter(n=>p.mas.includes(n)):[];return a.length?a:MAS.slice()};
   // the chosen moving average closest to the price: the suggested pullback entry
   const nearMA=(x,ms)=>{let b=null;for(const n of ms){const v=x['s'+n];if(!(v>0))continue;const g=(x.px/v-1)*100;if(!b||Math.abs(g)<Math.abs(b.gap))b={n,v,gap:g}}return b};
-  const tgOn=(t,m)=>Object.keys(TG).filter(k=>t[k]&&(k==='rs'||(m==='pb'?k==='nm'||k==='u50':k==='ent')));
+  const tgOn=(t,m)=>Object.keys(TG).filter(k=>t[k]&&(k==='rs'||(m==='pb'?k==='nm'||k==='u50':k==='ent'))).concat(Object.keys(PT).filter(k=>t[k]));
   // breakout mode always uses the strict list; the pullback mode can add stocks just under the 50-day line
   const base=(t,m)=>d.stocks.filter(x=>!x.u50||(m==='pb'&&t.u50));
   const pass=(x,f,t,m,ms)=>(!x.u50||(m==='pb'&&t.u50))&&(f==='near'?x.fromHi!=null&&x.fromHi<=10:f==='pull'?x.fromHi!=null&&x.fromHi>=15&&x.fromHi<=40:true)
     &&(!t.rs||x.rs>=90)
-    &&(m==='pb'?(!t.nm||(()=>{const b=nearMA(x,ms);return!!b&&Math.abs(b.gap)<=3})()):(!t.ent||(x.pivot!=null&&x.ext!=null&&x.ext>=-5&&x.ext<=5)));
+    &&(m==='pb'?(!t.nm||(()=>{const b=nearMA(x,ms);return!!b&&Math.abs(b.gap)<=3})()):(!t.ent||(x.pivot!=null&&x.ext!=null&&x.ext>=-5&&x.ext<=5)))
+    &&Object.keys(PT).every(k=>!t[k]||ptOk(x,k));
   function segHTML(){const f=filt(),m=mode(),t=tog(),ms=mas();
     return `<p class="scs sabh">วิธีซื้อ</p><div class="seg scg" role="radiogroup" aria-label="วิธีซื้อ">${Object.keys(MD).map((k,i)=>`<input type="radio" name="samode" id="saM${i}" value="${k}"${m===k?' checked':''}><label for="saM${i}">${MD[k]}</label>`).join('')}</div>
       ${m==='pb'?`<div class="satg" role="group" aria-label="เส้นค่าเฉลี่ยที่รอให้ราคาย่อมาหา"><span class="satl">เส้นค่าเฉลี่ย</span>${MAS.map(n=>`<label><input type="checkbox" name="sama" value="${n}"${ms.includes(n)?' checked':''}>${icon('ok')}${n} วัน</label>`).join('')}</div>`:''}
       <p class="scs sabh">ตัวกรอง</p><div class="seg seg3 scg" role="radiogroup" aria-label="ตัวกรองผลสแกน">${Object.keys(FL).map((k,i)=>`<input type="radio" name="safilt" id="saF${i}" value="${k}"${f===k?' checked':''}><label for="saF${i}">${FL[k]}</label>`).join('')}</div>
       <div class="satg" role="group" aria-label="ตัวกรองเพิ่ม">${(m==='pb'?['rs','nm','u50']:['rs','ent']).map(k=>`<label><input type="checkbox" name="satg" value="${k}"${t[k]?' checked':''}>${icon('ok')}${TG[k]}</label>`).join('')}</div>
+      <p class="scs sabh">แพทเทิร์น</p><div class="satg" role="group" aria-label="แพทเทิร์นกราฟ">${Object.keys(PT).map(k=>`<label><input type="checkbox" name="sapt" value="${k}"${t[k]?' checked':''}>${icon('ok')}${PT[k]}</label>`).join('')}</div>
+      <p class="meta sapn">ติ๊กหลายอัน หุ้นต้องเข้าทุกอันที่ติ๊ก · ไม่มีแพทเทิร์นกระโดดเปิดสูงพร้อมข่าว เพราะต้องใช้ราคาระหว่างวัน</p>
       <p class="saon">${icon('ok')}สูงกว่าจุดต่ำสุด 30% ขึ้นไป · ทุกตัวผ่านข้อนี้แล้ว</p>`}
   const watch=()=>{const p=prefs.scan;return new Set(p&&Array.isArray(p.items)?p.items.map(x=>x&&x.sym):[])};
   const old=day=>{if(!day)return false;const [y,m,dd]=day.split('-').map(Number);return (Date.now()-new Date(y,m-1,dd).getTime())/864e5>4};
@@ -2787,16 +2807,16 @@ const AUTO=(()=>{
     const b=m==='pb'?nearMA(x,ms):null,sg=v=>(v>0?'+':'')+nf2.format(v)+'%';
     const buy=m==='pb'?(b?`จุดซื้อ $${nf2.format(b.v)} เส้น ${b.n} วัน (ราคาห่างเส้น ${sg(b.gap)})`:'ยังไม่มีค่าเส้นค่าเฉลี่ย รอผลสแกนรอบหน้า'):(x.pivot?'จุดซื้อ $'+nf2.format(x.pivot)+(x.ext>0?' (เลยมาแล้ว '+nf2.format(x.ext)+'%)':''):'');
     const chg=x.chg==null?'':` <span class="${x.chg>0?'up':x.chg<0?'dn':'flat'}">${x.chg>0?'+':''}${nf2.format(x.chg)}%</span>`;
-    const bits=[x.name?esc(x.name):'',buy,x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':''].filter(Boolean).join(' · ');
-    return `<div class="sar"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
+    const bits=[x.name?esc(x.name):'',buy,x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':'',x.rsi!=null?'RSI '+Math.round(x.rsi):'',x.rv!=null?'วอลลุ่ม '+nf2.format(x.rv)+' เท่าของค่าเฉลี่ย':''].filter(Boolean).join(' · ');
+    return `<div class="sar"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
       <p class="meta">${bits}</p>
       <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a></div></div>`;
   }
   function list(){
     const el=$('saList');if(!el||!d)return;
     const w=watch(),qq=q.trim().toUpperCase(),f=filt(),t=tog(),m=mode(),ms=mas(),inF=d.stocks.filter(x=>pass(x,f,t,m,ms)),all=qq?inF.filter(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq)):inF;
-    const key=[f,t.rs,t.ent,t.nm,t.u50,m,ms.join('-'),qq,shown,all.length,[...w].join(',')].join('|');if(key===k2&&el.childElementCount)return;k2=key;
-    const c=$('saCount');if(c){const on=[f!=='all'?FL[f]:''].concat(tgOn(t,m).map(k=>k==='nm'?TG.nm.replace('เส้นค่าเฉลี่ย','เส้น '+ms.join('/')+' วัน'):TG[k])).filter(Boolean);
+    const key=[f,t.rs,t.ent,t.nm,t.u50,Object.keys(PT).map(k=>t[k]?1:0).join(''),m,ms.join('-'),qq,shown,all.length,[...w].join(',')].join('|');if(key===k2&&el.childElementCount)return;k2=key;
+    const c=$('saCount');if(c){const on=[f!=='all'?FL[f]:''].concat(tgOn(t,m).map(k=>k==='nm'?TG.nm.replace('เส้นค่าเฉลี่ย','เส้น '+ms.join('/')+' วัน'):TG[k]||PT[k])).filter(Boolean);
       c.textContent=on.length?`เหลือ ${inF.length.toLocaleString('th-TH')} ตัว จาก ${base(t,m).length.toLocaleString('th-TH')} ตัว (${on.join(' + ')})`:`แสดงทั้งหมด ${inF.length.toLocaleString('th-TH')} ตัว`}
     el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym),m,ms)).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):`<div class="empty">${qq?'ไม่พบหุ้นนี้ในผลสแกนวันนี้':'วันนี้ไม่มีหุ้นที่เข้าตัวกรองนี้'}</div>`;
   }
@@ -2835,7 +2855,7 @@ const AUTO=(()=>{
   }
   document.addEventListener('change',e=>{
     if(e.target.name==='safilt'&&FL[e.target.value])fo=e.target.value;
-    else if(e.target.name==='satg'&&TG[e.target.value])to={...tog(),[e.target.value]:e.target.checked};
+    else if((e.target.name==='satg'&&TG[e.target.value])||(e.target.name==='sapt'&&PT[e.target.value]))to={...tog(),[e.target.value]:e.target.checked};
     else if(e.target.name==='samode'&&MD[e.target.value]){mo=e.target.value;k1='';shown=PAGE;save();render();return}
     else if(e.target.name==='sama'&&MAS.includes(+e.target.value)){
       const n=+e.target.value,cur=mas(),nx=e.target.checked?MAS.filter(v=>v===n||cur.includes(v)):cur.filter(v=>v!==n);

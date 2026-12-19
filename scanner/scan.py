@@ -137,8 +137,44 @@ def measure(rows):
         's200m': sma(c, 200, len(c) - 21), 'hi': max(hi), 'lo': min(lo), 'v50': sma(vol, 50),
         'pivot': max(hi[-31:-1]) if len(hi) > 31 else max(hi[:-1]),
         'p12': perf(252), 'score': 0.4 * perf(63) + 0.2 * perf(126) + 0.2 * perf(189) + 0.2 * perf(252),
+        'rsi': rsi(c), 'rv': (vol[-1] / sma(vol, 50, len(vol) - 1)) if (sma(vol, 50, len(vol) - 1) or 0) > 0 else None,
+        'ham': hammer(rows[-1]),
     }
     return m
+
+
+def rsi(c, n=14):
+    """RSI(14) with Wilder smoothing over the whole stored series."""
+    if len(c) <= n:
+        return None
+    gain = loss = 0.0
+    for i in range(1, n + 1):
+        d = c[i] - c[i - 1]
+        gain += max(d, 0)
+        loss += max(-d, 0)
+    gain, loss = gain / n, loss / n
+    for i in range(n + 1, len(c)):
+        d = c[i] - c[i - 1]
+        gain = (gain * (n - 1) + max(d, 0)) / n
+        loss = (loss * (n - 1) + max(-d, 0)) / n
+    if loss == 0:
+        return 100.0
+    return 100 - 100 / (1 + gain / loss)
+
+
+def hammer(bar):
+    """Hammer candle on the last bar: long lower shadow, small body near the top.
+    Bars are (c, h, l, v) or (c, h, l, v, o); without the open it is unknown (None)."""
+    if len(bar) < 5 or bar[4] is None or bar[1] is None or bar[2] is None:
+        return None
+    c, h, l, o = bar[0], bar[1], bar[2], bar[4]
+    rng = h - l
+    if rng <= 0:
+        return False
+    body = abs(c - o)
+    lower = min(o, c) - l
+    upper = h - max(o, c)
+    return lower >= 0.6 * rng and lower >= 2 * body and upper <= 0.15 * rng
 
 
 def template(m, skip5=False):
@@ -213,6 +249,12 @@ def build(uni, universe_count, got, read, asof, source):
                 'v50': int(m['v50']),
                 'pivot': round(m['pivot'], 2), 'ext': round((m['px'] / m['pivot'] - 1) * 100, 1),
             })
+            if m.get('rsi') is not None:
+                passed[-1]['rsi'] = round(m['rsi'], 1)
+            if m.get('rv') is not None:
+                passed[-1]['rv'] = round(m['rv'], 2)
+            if m.get('ham') is not None:
+                passed[-1]['ham'] = 1 if m['ham'] else 0
             if loose:
                 passed[-1]['u50'] = True
     passed.sort(key=lambda x: (-x['rs'], x['fromHi'], x['sym']))
