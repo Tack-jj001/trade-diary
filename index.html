@@ -341,6 +341,17 @@ a.btn.pri{color:#fff}
 .rk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:10px}
 .rk2 label{font-size:13px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
 .rk2 input{width:100%;text-align:end}
+.mkt{margin:12px 0 4px;padding:10px 12px;border-radius:14px;border:1px solid transparent}
+.mkt p{margin:0}.mkt .mk1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px}
+.mkt .mk1 svg.i{width:20px;height:20px}.mkt .mk1 span{font-size:13px;font-weight:600;opacity:.85}
+.mkt .mk2{margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--ink)}.mkt .mk3{margin-top:4px;font-size:12.5px;color:var(--soft)}
+.mkt.g{background:var(--upbg)}.mkt.g .mk1{color:var(--up)}
+.mkt.r{background:var(--dnbg)}.mkt.r .mk1{color:var(--dn)}
+.mkt.w{background:light-dark(#fbf3de,#33290f)}.mkt.w .mk1{color:light-dark(#8c6200,#f0c04a)}
+.mkn{margin-top:10px}
+.ckr{padding:10px 0;border-top:1px solid var(--rule)}.ckr:first-of-type{margin-top:8px}
+.ckr .alrb{margin:0 0 6px}.ckt{margin:0;font-size:14px;line-height:1.5}.ckt .scb{vertical-align:1px}
+.ckn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -372,7 +383,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
 <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12h6"/></symbol>
 <symbol id="ic-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></symbol>
-<symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="ic-mkt" viewBox="0 0 24 24"><path d="M3 20.5h18" opacity=".45"/><path d="M3 16c2.6-.4 3.6-4.6 6.4-4.6 2.4 0 3 2.8 5 1.6S17 6.5 21 4.5"/><path d="M3 18c5.5-.8 11-3.6 18-7.2" stroke-dasharray="1.6 2.6"/></symbol><symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
 <symbol id="ic-save" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></symbol>
 <symbol id="ic-load" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3-3 3 3"/></symbol>
 <symbol id="ic-in" viewBox="0 0 24 24"><path d="M12 3v11M7 9l5 5 5-5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
@@ -409,6 +420,7 @@ a.btn.pri{color:#fff}
   </section>
   <section id="v-scan" hidden>
     <div id="scanAuto"></div>
+    <div id="scanChk"></div>
     <div id="scanTop"></div>
     <div id="scanRisk"></div><div id="scanList"></div>
   </section>
@@ -2605,7 +2617,7 @@ const SCAN=(()=>{
     const mv=held&&!plans[sym]&&(st||tg)&&!bad;
     return `<div class="card scc${all&&!x.u50?' ok':''}">
       <div class="sct"><strong>${esc(sym)}</strong><span class="scb${all&&!x.u50?' g':''}">${all&&x.u50?'ราคาอยู่ใต้เส้น 50 วัน':all?icon('ok')+'ผ่านครบ 8 ข้อ':'ดูเองอีก '+(CHK.length-done)+' ข้อ'}</span><button class="scx" data-scdel="${esc(sym)}" aria-label="ลบ ${esc(sym)} ออกจากรายการ"><svg class="i"><use href="#ic-bin"/></svg></button></div>
-      <p class="meta">เพิ่มเมื่อ ${esc(thDate(/^\d{4}-\d\d-\d\d$/.test(x.added)?x.added:today()))}${held?' · ถืออยู่แล้ว':''}</p>
+      ${(()=>{try{return AUTO.mark(x)}catch(e){return ''}})()}<p class="meta">เพิ่มเมื่อ ${esc(thDate(/^\d{4}-\d\d-\d\d$/.test(x.added)?x.added:today()))}${held?' · ถืออยู่แล้ว':''}</p>
       <div class="acts"><a class="btn" href="https://finviz.com/quote.ashx?t=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}ตัวเลขใน Finviz</a><a class="btn" href="https://www.tradingview.com/chart/?symbol=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}กราฟใน TradingView</a></div>
       <div class="scl"><p class="scs">${icon('eye')}ดูเองบนกราฟ</p>${CHK.map(([k,t])=>`<label class="chk"><input type="checkbox" data-scchk="${k}" data-sym="${esc(sym)}"${x[k]?' checked':''}><span>${t}</span></label>`).join('')}</div>
       <p class="scs">แผนเทรด (USD)</p>
@@ -2731,13 +2743,19 @@ const AUTO=(()=>{
   }
   const getPw=()=>{try{return localStorage.getItem(PK)||''}catch(e){return ''}};
   const fin=x=>typeof x==='number'&&isFinite(x);
+  // S&P 500 fund against its 50- and 200-day lines, from the daily scan
+  function mk(m){if(!m||!fin(m.c)||!fin(m.s50)||!fin(m.s200)||!(m.c>0&&m.s50>0&&m.s200>0))return null;
+    return{day:typeof m.day==='string'&&/^\d{4}-\d\d-\d\d$/.test(m.day)?m.day:'',c:m.c,s50:m.s50,s200:m.s200,up:m.s200up===true}}
+  // last close of every listed stock, for checking the user's own plans on this device
+  function cls(o){const m=new Map();if(!o||typeof o!=='object'||Array.isArray(o))return m;let n=0;
+    for(const k in o){if(n>=15000)break;const v=o[k];if(okSym(k)&&fin(v)&&v>0){m.set(k,v);n++}}return m}
   function clean(j){
     if(!j||j.v!==1||!Array.isArray(j.stocks))return null;
     const stocks=j.stocks.filter(x=>x&&typeof x.sym==='string'&&okSym(x.sym)&&fin(x.px)&&fin(x.rs)).slice(0,2000).map(x=>({
       sym:x.sym,name:typeof x.name==='string'?x.name.slice(0,60):'',rs:Math.round(x.rs),px:x.px,
       chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null,s20:fin(x.s20)&&x.s20>0?x.s20:null,s50:fin(x.s50)&&x.s50>0?x.s50:null,s100:fin(x.s100)&&x.s100>0?x.s100:null,s200:fin(x.s200)&&x.s200>0?x.s200:null,rsi:fin(x.rsi)?x.rsi:null,rv:fin(x.rv)?x.rv:null,ham:x.ham===1?1:x.ham===0?0:null,u50:x.u50===true}));
     const day=typeof j.asOf==='string'&&/^\d{4}-\d\d-\d\d$/.test(j.asOf)?j.asOf:'';
-    return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.filter(x=>!x.u50).length,below50:stocks.filter(x=>x.u50).length,stocks,src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
+    return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.filter(x=>!x.u50).length,below50:stocks.filter(x=>x.u50).length,stocks,mkt:mk(j.mkt),cl:cls(j.close),src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
   }
   async function load(){
     st='loading';k1='';render();
@@ -2757,7 +2775,7 @@ const AUTO=(()=>{
         else{d=clean(await r.json());st=d?'ok':'err'}
       }
     }catch(e){st='err'}
-    loadedAt=Date.now();k1='';render();
+    loadedAt=Date.now();k1='';render();try{SCAN.render()}catch(e){}
   }
   const FL={all:'ทั้งหมด',near:'ใกล้จุดสูงสุด ไม่เกิน 10%',pull:'ย่อจากจุดสูงสุด 15-40%'};
   const TG={rs:'RS 90 ขึ้นไป',ent:'ใกล้จุดเข้า ไม่เกิน 5%',nm:'ใกล้เส้นค่าเฉลี่ย ไม่เกิน 3%',u50:'ยอมให้ราคาอยู่ใต้เส้น 50 วัน'};
@@ -2797,12 +2815,68 @@ const AUTO=(()=>{
       <label class="saf">รหัสเปิดผลสแกน<input class="px" id="saPw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></label>
       <div class="sam"><button class="btn" id="saOpen"${busy?' disabled':''}>${icon('ok')}${busy?'กำลังเปิด':'เปิดผลสแกน'}</button></div>`;
     else if(st==='err')body='<p class="meta saw">โหลดผลสแกนไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่</p><div class="sam"><button class="btn" id="saRetry">'+icon('sync')+'ลองใหม่</button></div>';
-    else body=`<p class="meta">ราคาปิดวันที่ ${d.day?esc(thDate(d.day)):'ไม่ทราบ'} ตามเวลาอเมริกา · ผ่านครบ 8 ข้อ ${d.count.toLocaleString('th-TH')} ตัว จากที่อ่านได้ ${d.read.toLocaleString('th-TH')} ตัว${d.below50?` · อีก ${d.below50.toLocaleString('th-TH')} ตัวราคาอยู่ใต้เส้น 50 วัน ดูได้ในโหมดซื้อตอนย่อ`:''}</p>`+
+    else body=mktHTML()+`<p class="meta">ราคาปิดวันที่ ${d.day?esc(thDate(d.day)):'ไม่ทราบ'} ตามเวลาอเมริกา · ผ่านครบ 8 ข้อ ${d.count.toLocaleString('th-TH')} ตัว จากที่อ่านได้ ${d.read.toLocaleString('th-TH')} ตัว${d.below50?` · อีก ${d.below50.toLocaleString('th-TH')} ตัวราคาอยู่ใต้เส้น 50 วัน ดูได้ในโหมดซื้อตอนย่อ`:''}</p>`+
       (old(d.day)?`<p class="alert lo saw">${icon('bell')}<span>ผลสแกนนี้เก่ากว่าปกติ ระบบสแกนรายวันอาจหยุดทำงาน</span></p>`:'')+
       (d.stocks.length?segHTML()+`<p class="meta sac" id="saCount"></p><label class="saf">ค้นหาในผลสแกน<input class="px" id="saQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><div id="saList" class="sal"></div>`:'<div class="empty">วันนี้ไม่มีหุ้นที่ผ่านครบ 8 ข้อ</div>');
     return `<div class="card"><h2 class="sah">${icon('scan')}ผลสแกนทั้งตลาดวันนี้</h2>
       <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ โดยผ่อนข้อห่างจุดสูงสุดเป็นไม่เกิน 40% เรียงตามความแข็งแรง RS จากมากไปน้อย ${!d||d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}</div>`;
   }
+  const pc=v=>(v>0?'+':'')+nf2.format(v)+'%',usd2=v=>'$'+nf2.format(v);
+  function mktHTML(){
+    const m=d&&d.mkt;if(!m)return '<p class="meta mkn">ยังไม่มีข้อมูลสภาพตลาด จะขึ้นหลังสแกนรอบหน้า</p>';
+    const a50=m.c>m.s50,a200=m.c>m.s200,g50=(m.c/m.s50-1)*100,g200=(m.c/m.s200-1)*100;
+    const [k,t,tip]=a50&&a200?['g','ตลาดเป็นขาขึ้น','ราคาปิดอยู่เหนือเส้น 50 วันและ 200 วัน ช่วงที่ Minervini เปิดไม้ใหม่ได้ตามแผน']
+      :a200?['w','ตลาดกำลังย่อตัว','ปิดใต้เส้น 50 วัน แต่ยังเหนือเส้น 200 วัน ช่วงนี้ Minervini ลดขนาดไม้ และเลือกเฉพาะตัวที่แข็งมาก']
+      :a50?['w','ตลาดเริ่มฟื้น','ปิดเหนือเส้น 50 วัน แต่ยังใต้เส้น 200 วัน Minervini รอให้ยืนเหนือเส้น 200 วันก่อน']
+      :['r','ตลาดเป็นขาลง','ปิดใต้เส้น 50 วันและ 200 วัน ช่วงนี้ Minervini พักการเปิดไม้ใหม่'];
+    return `<div class="mkt ${k}"><p class="mk1">${icon('mkt')}<b>${t}</b><span>S&amp;P 500 (SPY) ${usd2(m.c)}</span></p>
+      <p class="mk2">${tip}</p>
+      <p class="mk3">เส้น 50 วัน ${usd2(m.s50)} (${pc(g50)}) · เส้น 200 วัน ${usd2(m.s200)} (${pc(g200)})${m.up?'':' · เส้น 200 วันกำลังชี้ลง'}${m.day&&m.day!==d.day?' · ราคาปิด '+esc(thDate(m.day)):''}</p></div>`;
+  }
+  // the user's watched plans and held US stocks against the last close
+  const ICK={s:'al-dn',t:'al-up',e:'al-up',z:'al-zone'},LCK={s:'หลุดจุดตัดขาดทุน',t:'ถึงเป้าขาย',e:'ทะลุจุดซื้อ',z:'ย่อถึงจุดซื้อ'},OCK={s:0,t:1,e:2,z:3};
+  function checks(){
+    if(st!=='ok'||!d||!d.cl||!d.cl.size)return null;
+    const p=prefs.scan,items=p&&Array.isArray(p.items)?p.items.filter(i=>i&&typeof i.sym==='string'):[],out=[],miss=[],seen=new Set();let n=0;
+    const num=v=>+v>0?+v:0;
+    for(const s of Object.values(S||{})){
+      if(!(s.qty>0)||s.cur!=='USD')continue;const pl=plans[s.sym];if(!pl||pl.mode==='acc'||!(pl.stop>0||pl.target>0))continue;
+      seen.add(s.sym);const c=d.cl.get(s.sym);if(c==null){miss.push(s.sym);continue}n++;
+      if(pl.stop>0&&c<=pl.stop+EPS)out.push({k:'s',sym:s.sym,c,lv:pl.stop,held:true});
+      else if(pl.target>0&&c>=pl.target-EPS)out.push({k:'t',sym:s.sym,c,lv:pl.target,held:true});
+    }
+    for(const x of items){
+      if(seen.has(x.sym))continue;const e=num(x.entry),st2=num(x.stop),tg=num(x.target);if(!e&&!st2&&!tg)continue;
+      const h=S[x.sym],held=!!(h&&h.qty>0);seen.add(x.sym);const c=d.cl.get(x.sym);if(c==null){miss.push(x.sym);continue}n++;
+      if(st2&&c<=st2+EPS)out.push({k:'s',sym:x.sym,c,lv:st2,held});
+      else if(tg&&c>=tg-EPS)out.push({k:'t',sym:x.sym,c,lv:tg,held});
+      else if(e&&!held&&x.ma>0&&c<=e+EPS)out.push({k:'z',sym:x.sym,c,lv:e,ma:x.ma});
+      else if(e&&!held&&!(x.ma>0)&&c>=e-EPS)out.push({k:'e',sym:x.sym,c,lv:e,ext:(c/e-1)*100});
+    }
+    out.sort((a,b)=>OCK[a.k]-OCK[b.k]||(a.sym<b.sym?-1:1));
+    return{out,miss,n};
+  }
+  function ckLine(r){
+    const lv=r.k==='s'?'จุดตัดขาดทุน':r.k==='t'?'เป้าขาย':'จุดซื้อ';
+    const more=r.k==='e'&&r.ext>5?` · เลยจุดซื้อไปแล้ว ${nf2.format(r.ext)}% Minervini ไม่ไล่ซื้อเมื่อเลยเกิน 5%`:r.k==='z'?` · ราคาย่อมาถึงเส้น ${r.ma} วันแล้ว`:'';
+    return `<div class="ckr ${r.k}"><p class="alrb ${r.k==='s'?'s':r.k==='t'?'t':'z'}">${icon(ICK[r.k])}<span>${LCK[r.k]}</span></p>
+      <p class="ckt"><b>${esc(r.sym)}</b>${r.held?' <span class="scb">ถืออยู่</span>':''} ปิด ${usd2(r.c)} · ${lv} ${usd2(r.lv)}${more}</p></div>`;
+  }
+  let k3='';
+  function chk(){
+    const el=$('scanChk');if(!el)return;const r=checks();
+    let h='';
+    if(r){
+      const p=prefs.scan,any=r.n||r.miss.length;
+      h=`<div class="card"><h2 class="sah">${icon('bell')}เช็กไม้จากราคาปิด</h2>
+        <p class="meta">ราคาปิดวันที่ ${d.day?esc(thDate(d.day)):'ไม่ทราบ'} ตามเวลาอเมริกา เทียบกับแผนในรายการหุ้นที่กำลังดู และแผนของหุ้นอเมริกาที่ถืออยู่ ไม่ใช่ราคาสด</p>`+
+        (r.out.length?r.out.map(ckLine).join(''):`<p class="meta ckn">${any?`เช็กแล้ว ${r.n} ตัว ยังไม่มีตัวไหนถึงจุดซื้อ จุดตัดขาดทุน หรือเป้าขาย`:'ใส่จุดซื้อ ตัดขาดทุน หรือเป้าขาย ในรายการหุ้นที่กำลังดูด้านล่าง แล้วระบบจะเช็กจากราคาปิดให้ทุกเช้า'}</p>`)+
+        (r.miss.length?`<p class="meta ckn">ไม่มีราคาปิดของ ${r.miss.slice(0,8).map(esc).join(', ')}${r.miss.length>8?` และอีก ${r.miss.length-8} ตัว`:''} อาจพิมพ์ชื่อผิด เป็นกองทุน หรือหยุดซื้อขาย</p>`:'')+'</div>';
+    }
+    if(h!==k3){el.innerHTML=h;k3=h}
+  }
+  // ribbon on a watched stock's own card
+  function mark(x){const r=checks();if(!r)return '';const m=r.out.find(o=>o.sym===x.sym);return m?`<div class="alrw">${`<p class="alrb ${m.k==='s'?'s':m.k==='t'?'t':'z'}">${icon(ICK[m.k])}<span>ราคาปิด${LCK[m.k]}แล้ว</span></p>`}</div>`:''}
   function rowHTML(x,inList,m,ms){
     const b=m==='pb'?nearMA(x,ms):null,sg=v=>(v>0?'+':'')+nf2.format(v)+'%';
     const buy=m==='pb'?(b?`จุดซื้อ $${nf2.format(b.v)} เส้น ${b.n} วัน (ราคาห่างเส้น ${sg(b.gap)})`:'ยังไม่มีค่าเส้นค่าเฉลี่ย รอผลสแกนรอบหน้า'):(x.pivot?'จุดซื้อ $'+nf2.format(x.pivot)+(x.ext>0?' (เลยมาแล้ว '+nf2.format(x.ext)+'%)':''):'');
@@ -2825,7 +2899,7 @@ const AUTO=(()=>{
     if(view==='scan'&&(st==='idle'||(st!=='loading'&&Date.now()-loadedAt>30*60e3))){load();return}
     const key=st+'|'+bad+'|'+busy+'|'+(d?d.day+d.count+d.src:'');
     if(key!==k1){t.innerHTML=head();k1=key;k2='';const i=$('saQ');if(i)i.value=q}
-    list();
+    list();chk();
   }
   async function add(sym){
     if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
@@ -2851,7 +2925,7 @@ const AUTO=(()=>{
     busy=true;render();
     try{const j=clean(await unlockWith(pw,box));if(!j)throw 0;d=j;st='ok';bad=false;try{localStorage.setItem(PK,pw)}catch(e){}toast('เปิดผลสแกนแล้ว เครื่องนี้จะจำรหัสไว้')}
     catch(e){bad=true;st='lock'}
-    busy=false;k1='';render();
+    busy=false;k1='';render();try{SCAN.render()}catch(e){}
   }
   document.addEventListener('change',e=>{
     if(e.target.name==='safilt'&&FL[e.target.value])fo=e.target.value;
@@ -2865,7 +2939,7 @@ const AUTO=(()=>{
     shown=PAGE;list();save()});
   const save=()=>{if(store)store.putPref({id:'scanAuto',f:filt(),...tog(),mode:mode(),mas:mas(),at:Date.now()}).catch(()=>{})};
   document.addEventListener('input',e=>{if(e.target.id==='saQ'){q=e.target.value;shown=PAGE;list()}});
-  return{render};
+  return{render,mark};
 })();
 OF.init();window.__OF=OF;MU.init();
 render();

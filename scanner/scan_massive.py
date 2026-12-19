@@ -257,6 +257,37 @@ def series(hist, uni):
     return bars, trading
 
 
+def market(api, today, last):
+    """S&P 500 through the SPY fund: its close against the 50- and 200-day lines on the
+    scan's last trading day. One request; None when Massive does not answer."""
+    start = (today - datetime.timedelta(days=420)).isoformat()
+    status, j = api.get(f'/v2/aggs/ticker/SPY/range/1/day/{start}/{today.isoformat()}',
+                        {'adjusted': 'true', 'sort': 'asc', 'limit': 5000})
+    if status != 200 or not j:
+        print(f'Could not read the S&P 500 fund this run (HTTP {status}).')
+        return None
+    days = {}
+    for r in j.get('results') or []:
+        t, c = r.get('t'), r.get('c')
+        if isinstance(t, (int, float)) and isinstance(c, (int, float)) and c > 0:
+            days[datetime.datetime.fromtimestamp(t / 1000, NY).date().isoformat()] = c
+    cl = [days[d] for d in sorted(days) if d <= last]
+    if len(cl) < 221:
+        print('Not enough S&P 500 fund history this run.')
+        return None
+    s50, s200, s200m = scan.sma(cl, 50), scan.sma(cl, 200), scan.sma(cl, 200, len(cl) - 20)
+    day = max(d for d in days if d <= last)
+    return {'sym': 'SPY', 'day': day, 'c': round(cl[-1], 2), 's50': round(s50, 2), 's200': round(s200, 2),
+            's200up': s200 > s200m}
+
+
+def closes(hist, uni, last):
+    """Last close of every listed stock, so the diary can check the user's own plans
+    (entry, stop, target) on the device. Encrypted with the rest."""
+    rows = hist.get(last)['rows']
+    return {s: round(r[2], 4) for s, r in rows.items() if s in uni and isinstance(r[2], (int, float)) and r[2] > 0}
+
+
 def main(dst):
     t0 = time.time()
     key, password = os.environ.get('MASSIVE_API_KEY', '').strip(), os.environ.get('SCAN_PASSWORD', '')
@@ -284,6 +315,10 @@ def main(dst):
             got[sym] = m
     current = sum(1 for s in bars if s in uni)
     out = scan.build(uni, len(uni), got, len(got), last, 'Nasdaq Trader symbol lists, Massive daily market summary')
+    mkt = market(api, today, last)
+    if mkt:
+        out['mkt'] = mkt
+    out['close'] = closes(hist, uni, last)
     salt = os.urandom(16)
     k = kdf(password, salt)
     iv = os.urandom(12)
@@ -292,7 +327,8 @@ def main(dst):
     scan.write_json(dst, {'v': 2, 'enc': 'AES-GCM', 'kdf': 'PBKDF2-SHA256', 'iter': ITER, 'at': out['at'],
                           'salt': b64(salt), 'iv': b64(iv), 'data': b64(ct)})
     print(f"Scan for the last trading day: {len(got)} stocks measured out of {current} listed in history, "
-          f"{out['liquid']} liquid, {out['count']} pass, {out.get('below50', 0)} more just under the 50-day line, in {int(time.time() - t0)}s")
+          f"{out['liquid']} liquid, {out['count']} pass, {out.get('below50', 0)} more just under the 50-day line, "
+          f"{len(out['close'])} closes kept, market check {'done' if mkt else 'missing'}, in {int(time.time() - t0)}s")
 
 
 if __name__ == '__main__':
