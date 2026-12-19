@@ -261,7 +261,7 @@ def main(dst):
     scan.write_json(dst, {'v': 2, 'enc': 'AES-GCM', 'kdf': 'PBKDF2-SHA256', 'iter': ITER, 'at': out['at'],
                           'salt': b64(salt), 'iv': b64(iv), 'data': b64(ct)})
     print(f"Scan for the last trading day: {len(got)} stocks measured out of {current} listed in history, "
-          f"{out['liquid']} liquid, {out['count']} pass, in {int(time.time() - t0)}s")
+          f"{out['liquid']} liquid, {out['count']} pass, {out.get('below50', 0)} more just under the 50-day line, in {int(time.time() - t0)}s")
 
 
 if __name__ == '__main__':
