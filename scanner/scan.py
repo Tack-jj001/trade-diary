@@ -133,7 +133,7 @@ def measure(rows):
     px = c[-1]
     perf = lambda n: c[-1] / c[max(0, len(c) - 1 - n)] - 1
     m = {
-        'px': px, 'prev': c[-2], 's50': sma(c, 50), 's150': sma(c, 150), 's200': sma(c, 200),
+        'px': px, 'prev': c[-2], 's20': sma(c, 20), 's50': sma(c, 50), 's100': sma(c, 100), 's150': sma(c, 150), 's200': sma(c, 200),
         's200m': sma(c, 200, len(c) - 21), 'hi': max(hi), 'lo': min(lo), 'v50': sma(vol, 50),
         'pivot': max(hi[-31:-1]) if len(hi) > 31 else max(hi[:-1]),
         'p12': perf(252), 'score': 0.4 * perf(63) + 0.2 * perf(126) + 0.2 * perf(189) + 0.2 * perf(252),
@@ -205,7 +205,7 @@ def build(uni, universe_count, got, read, asof, source):
                 'sym': s, 'name': uni[s]['name'], 'ex': uni[s]['ex'], 'rs': m['rs'],
                 'px': round(m['px'], 2), 'chg': round((m['px'] / m['prev'] - 1) * 100, 2),
                 'fromHi': round((1 - m['px'] / m['hi']) * 100, 1), 'aboveLo': round((m['px'] / m['lo'] - 1) * 100, 1),
-                'p12': round(m['p12'] * 100, 1), 's50': round(m['s50'], 2), 's150': round(m['s150'], 2), 's200': round(m['s200'], 2),
+                'p12': round(m['p12'] * 100, 1), 's20': round(m['s20'], 2), 's50': round(m['s50'], 2), 's100': round(m['s100'], 2), 's150': round(m['s150'], 2), 's200': round(m['s200'], 2),
                 'v50': int(m['v50']),
                 'pivot': round(m['pivot'], 2), 'ext': round((m['px'] / m['pivot'] - 1) * 100, 1),
             })

@@ -330,6 +330,8 @@ a.btn.pri{color:#fff}
 .satg label:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}
 .satg label:has(input:checked) svg{opacity:1}
 .satg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.satl{align-self:center;font-size:13.5px;color:var(--soft)}
+.sabh{margin-top:14px}
 .sal{margin-top:6px}
 .rk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:10px}
 .rk2 label{font-size:13px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
@@ -2666,6 +2668,7 @@ const RISK=(()=>{
   const usd=v=>'$'+nf2.format(v);
   function cardBits(x){
     const e=+x.entry>0?+x.entry:0,st=+x.stop>0?+x.stop:0,tg=+x.target>0?+x.target:0,g=get(),out=[];
+    if(+x.ma>0&&+x.maVal>0)out.push(`<p class="scm">จุดซื้อแนะนำ <b>${usd(+x.maVal)}</b> คือเส้นค่าเฉลี่ย ${+x.ma} วัน ซื้อเมื่อราคาย่อลงมาใกล้เส้น${x.scanDay?' (จากผลสแกน '+esc(thDate(x.scanDay))+')':''}</p>`);
     if(+x.pivot>0)out.push(`<p class="scm">จุดซื้อแนะนำ <b>${usd(+x.pivot)}</b> คือจุดสูงสุดล่าสุด ซื้อเมื่อราคาทะลุขึ้นไป${x.scanDay?' (จากผลสแกน '+esc(thDate(x.scanDay))+')':''}</p>`);
     if(+x.ext>5)out.push(`<p class="alert lo">${icon('bell')}<span>ตอนสแกน ราคาเลยจุดซื้อไปแล้ว ${nf2.format(+x.ext)}% Minervini ไม่ไล่ซื้อเมื่อเลยเกิน 5%</span></p>`);
     if(e&&!st&&!tg)out.push(`<div class="acts"><button class="btn" data-scdef="${esc(x.sym)}">${icon('target')}ตั้งตัดขาดทุน ${nf2.format(g.stopPct)}% เป้า ${nf2.format(g.rr)} เท่า</button></div>`);
@@ -2718,7 +2721,7 @@ const AUTO=(()=>{
     if(!j||j.v!==1||!Array.isArray(j.stocks))return null;
     const stocks=j.stocks.filter(x=>x&&typeof x.sym==='string'&&okSym(x.sym)&&fin(x.px)&&fin(x.rs)).slice(0,1000).map(x=>({
       sym:x.sym,name:typeof x.name==='string'?x.name.slice(0,60):'',rs:Math.round(x.rs),px:x.px,
-      chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null}));
+      chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null,s20:fin(x.s20)&&x.s20>0?x.s20:null,s50:fin(x.s50)&&x.s50>0?x.s50:null,s100:fin(x.s100)&&x.s100>0?x.s100:null}));
     const day=typeof j.asOf==='string'&&/^\d{4}-\d\d-\d\d$/.test(j.asOf)?j.asOf:'';
     return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.length,stocks,src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
   }
@@ -2743,15 +2746,24 @@ const AUTO=(()=>{
     loadedAt=Date.now();k1='';render();
   }
   const FL={all:'ทั้งหมด',near:'ใกล้จุดสูงสุด ไม่เกิน 10%',pull:'ย่อจากจุดสูงสุด 15-40%'};
-  const TG={rs:'RS 90 ขึ้นไป',ent:'ใกล้จุดเข้า ไม่เกิน 5%'};
-  let fo='',to=null;
+  const TG={rs:'RS 90 ขึ้นไป',ent:'ใกล้จุดเข้า ไม่เกิน 5%',nm:'ใกล้เส้นค่าเฉลี่ย ไม่เกิน 3%'};
+  const MD={brk:'ซื้อตอนทะลุจุดสูงสุด',pb:'ซื้อตอนย่อใกล้เส้นค่าเฉลี่ย'},MAS=[20,50,100];
+  let fo='',to=null,mo='',mo2=null;
   const filt=()=>{if(FL[fo])return fo;const p=prefs.scanAuto;return p&&FL[p.f]?p.f:'all'};
-  const tog=()=>{if(to)return to;const p=prefs.scanAuto;return{rs:!!(p&&p.rs===true),ent:!!(p&&p.ent===true)}};
-  const pass=(x,f,t)=>(f==='near'?x.fromHi!=null&&x.fromHi<=10:f==='pull'?x.fromHi!=null&&x.fromHi>=15&&x.fromHi<=40:true)
-    &&(!t.rs||x.rs>=90)&&(!t.ent||(x.pivot!=null&&x.ext!=null&&x.ext>=-5&&x.ext<=5));
-  function segHTML(){const f=filt();
-    return `<div class="seg seg3 scg saseg" role="radiogroup" aria-label="ตัวกรองผลสแกน">${Object.keys(FL).map((k,i)=>`<input type="radio" name="safilt" id="saF${i}" value="${k}"${f===k?' checked':''}><label for="saF${i}">${FL[k]}</label>`).join('')}</div>
-      <div class="satg" role="group" aria-label="ตัวกรองเพิ่ม">${Object.keys(TG).map(k=>`<label><input type="checkbox" name="satg" value="${k}"${tog()[k]?' checked':''}>${icon('ok')}${TG[k]}</label>`).join('')}</div>
+  const tog=()=>{if(to)return to;const p=prefs.scanAuto;return{rs:!!(p&&p.rs===true),ent:!!(p&&p.ent===true),nm:!!(p&&p.nm===true)}};
+  const mode=()=>{if(MD[mo])return mo;const p=prefs.scanAuto;return p&&MD[p.mode]?p.mode:'brk'};
+  const mas=()=>{if(mo2)return mo2;const p=prefs.scanAuto,a=p&&Array.isArray(p.mas)?MAS.filter(n=>p.mas.includes(n)):[];return a.length?a:MAS.slice()};
+  // the chosen moving average closest to the price: the suggested pullback entry
+  const nearMA=(x,ms)=>{let b=null;for(const n of ms){const v=x['s'+n];if(!(v>0))continue;const g=(x.px/v-1)*100;if(!b||Math.abs(g)<Math.abs(b.gap))b={n,v,gap:g}}return b};
+  const tgOn=(t,m)=>Object.keys(TG).filter(k=>t[k]&&(k==='rs'||(m==='pb'?k==='nm':k==='ent')));
+  const pass=(x,f,t,m,ms)=>(f==='near'?x.fromHi!=null&&x.fromHi<=10:f==='pull'?x.fromHi!=null&&x.fromHi>=15&&x.fromHi<=40:true)
+    &&(!t.rs||x.rs>=90)
+    &&(m==='pb'?(!t.nm||(()=>{const b=nearMA(x,ms);return!!b&&Math.abs(b.gap)<=3})()):(!t.ent||(x.pivot!=null&&x.ext!=null&&x.ext>=-5&&x.ext<=5)));
+  function segHTML(){const f=filt(),m=mode(),t=tog(),ms=mas();
+    return `<p class="scs sabh">วิธีซื้อ</p><div class="seg scg" role="radiogroup" aria-label="วิธีซื้อ">${Object.keys(MD).map((k,i)=>`<input type="radio" name="samode" id="saM${i}" value="${k}"${m===k?' checked':''}><label for="saM${i}">${MD[k]}</label>`).join('')}</div>
+      ${m==='pb'?`<div class="satg" role="group" aria-label="เส้นค่าเฉลี่ยที่รอให้ราคาย่อมาหา"><span class="satl">เส้นค่าเฉลี่ย</span>${MAS.map(n=>`<label><input type="checkbox" name="sama" value="${n}"${ms.includes(n)?' checked':''}>${icon('ok')}${n} วัน</label>`).join('')}</div>`:''}
+      <p class="scs sabh">ตัวกรอง</p><div class="seg seg3 scg" role="radiogroup" aria-label="ตัวกรองผลสแกน">${Object.keys(FL).map((k,i)=>`<input type="radio" name="safilt" id="saF${i}" value="${k}"${f===k?' checked':''}><label for="saF${i}">${FL[k]}</label>`).join('')}</div>
+      <div class="satg" role="group" aria-label="ตัวกรองเพิ่ม">${['rs',m==='pb'?'nm':'ent'].map(k=>`<label><input type="checkbox" name="satg" value="${k}"${t[k]?' checked':''}>${icon('ok')}${TG[k]}</label>`).join('')}</div>
       <p class="saon">${icon('ok')}สูงกว่าจุดต่ำสุด 30% ขึ้นไป · ทุกตัวผ่านข้อนี้แล้ว</p>`}
   const watch=()=>{const p=prefs.scan;return new Set(p&&Array.isArray(p.items)?p.items.map(x=>x&&x.sym):[])};
   const old=day=>{if(!day)return false;const [y,m,dd]=day.split('-').map(Number);return (Date.now()-new Date(y,m-1,dd).getTime())/864e5>4};
@@ -2769,20 +2781,22 @@ const AUTO=(()=>{
     return `<div class="card"><h2 class="sah">${icon('scan')}ผลสแกนทั้งตลาดวันนี้</h2>
       <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ โดยผ่อนข้อห่างจุดสูงสุดเป็นไม่เกิน 40% เรียงตามความแข็งแรง RS จากมากไปน้อย ${d&&d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}</div>`;
   }
-  function rowHTML(x,inList){
+  function rowHTML(x,inList,m,ms){
+    const b=m==='pb'?nearMA(x,ms):null,sg=v=>(v>0?'+':'')+nf2.format(v)+'%';
+    const buy=m==='pb'?(b?`จุดซื้อ $${nf2.format(b.v)} เส้น ${b.n} วัน (ราคาห่างเส้น ${sg(b.gap)})`:'ยังไม่มีค่าเส้นค่าเฉลี่ย รอผลสแกนรอบหน้า'):(x.pivot?'จุดซื้อ $'+nf2.format(x.pivot)+(x.ext>0?' (เลยมาแล้ว '+nf2.format(x.ext)+'%)':''):'');
     const chg=x.chg==null?'':` <span class="${x.chg>0?'up':x.chg<0?'dn':'flat'}">${x.chg>0?'+':''}${nf2.format(x.chg)}%</span>`;
-    const bits=[x.name?esc(x.name):'',x.pivot?'จุดซื้อ $'+nf2.format(x.pivot)+(x.ext>0?' (เลยมาแล้ว '+nf2.format(x.ext)+'%)':''):'',x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':''].filter(Boolean).join(' · ');
+    const bits=[x.name?esc(x.name):'',buy,x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':''].filter(Boolean).join(' · ');
     return `<div class="sar"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span><span>$${nf2.format(x.px)}${chg}</span></div>
       <p class="meta">${bits}</p>
       <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a></div></div>`;
   }
   function list(){
     const el=$('saList');if(!el||!d)return;
-    const w=watch(),qq=q.trim().toUpperCase(),f=filt(),t=tog(),inF=d.stocks.filter(x=>pass(x,f,t)),all=qq?inF.filter(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq)):inF;
-    const key=[f,t.rs,t.ent,qq,shown,all.length,[...w].join(',')].join('|');if(key===k2&&el.childElementCount)return;k2=key;
-    const c=$('saCount');if(c){const on=[f!=='all'?FL[f]:''].concat(Object.keys(TG).filter(k=>t[k]).map(k=>TG[k])).filter(Boolean);
+    const w=watch(),qq=q.trim().toUpperCase(),f=filt(),t=tog(),m=mode(),ms=mas(),inF=d.stocks.filter(x=>pass(x,f,t,m,ms)),all=qq?inF.filter(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq)):inF;
+    const key=[f,t.rs,t.ent,t.nm,m,ms.join('-'),qq,shown,all.length,[...w].join(',')].join('|');if(key===k2&&el.childElementCount)return;k2=key;
+    const c=$('saCount');if(c){const on=[f!=='all'?FL[f]:''].concat(tgOn(t,m).map(k=>k==='nm'?TG.nm.replace('เส้นค่าเฉลี่ย','เส้น '+ms.join('/')+' วัน'):TG[k])).filter(Boolean);
       c.textContent=on.length?`เหลือ ${inF.length.toLocaleString('th-TH')} ตัว จาก ${d.stocks.length.toLocaleString('th-TH')} ตัว (${on.join(' + ')})`:`แสดงทั้งหมด ${inF.length.toLocaleString('th-TH')} ตัว`}
-    el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym))).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):`<div class="empty">${qq?'ไม่พบหุ้นนี้ในผลสแกนวันนี้':'วันนี้ไม่มีหุ้นที่เข้าตัวกรองนี้'}</div>`;
+    el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym),m,ms)).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):`<div class="empty">${qq?'ไม่พบหุ้นนี้ในผลสแกนวันนี้':'วันนี้ไม่มีหุ้นที่เข้าตัวกรองนี้'}</div>`;
   }
   function render(){
     const t=$('scanAuto');if(!t)return;
@@ -2797,7 +2811,9 @@ const AUTO=(()=>{
     const p=prefs.scan,items=p&&Array.isArray(p.items)?p.items.filter(i=>i&&typeof i.sym==='string'):[];
     if(items.some(i=>i.sym===sym)){toast(`${sym} อยู่ในรายการแล้ว`);return}
     if(items.length>=80){toast('รายการเก็บได้ไม่เกิน 80 ตัว ลบตัวที่ไม่ดูแล้วออกก่อน');return}
-    const it={sym,added:today(),at:Date.now(),c150:true,c200:true,c52:x.fromHi!=null&&x.fromHi<=25,...(x.pivot?RISK.plan(x.pivot):{}),pivot:x.pivot||0,ext:x.ext,scanDay:d.day,note:`สแกนพบ ${d.day?thDate(d.day):''} RS ${x.rs}`.replace(/\s+/g,' ').trim()};
+    const b=mode()==='pb'?nearMA(x,mas()):null;
+    const it=b?{sym,added:today(),at:Date.now(),c150:true,c200:true,c52:x.fromHi!=null&&x.fromHi<=25,...RISK.plan(b.v),pivot:0,ma:b.n,maVal:Math.round(b.v*100)/100,maGap:Math.round(b.gap*10)/10,scanDay:d.day,note:`สแกนพบ ${d.day?thDate(d.day):''} RS ${x.rs} ซื้อตอนย่อเส้น ${b.n} วัน`.replace(/\s+/g,' ').trim()}
+      :{sym,added:today(),at:Date.now(),c150:true,c200:true,c52:x.fromHi!=null&&x.fromHi<=25,...(x.pivot?RISK.plan(x.pivot):{}),pivot:x.pivot||0,ext:x.ext,scanDay:d.day,note:`สแกนพบ ${d.day?thDate(d.day):''} RS ${x.rs}`.replace(/\s+/g,' ').trim()};
     try{await store.putPref({id:'scan',items:[it].concat(items).slice(0,80),set:p&&p.set==='high'?'high':'low',at:Date.now()});toast(`เพิ่ม ${sym} เข้ารายการแล้ว ใส่แผนเทรดได้ด้านล่าง`)}
     catch(e){toast('บันทึกไม่สำเร็จ ลองอีกครั้ง')}
   }
@@ -2818,9 +2834,14 @@ const AUTO=(()=>{
   document.addEventListener('change',e=>{
     if(e.target.name==='safilt'&&FL[e.target.value])fo=e.target.value;
     else if(e.target.name==='satg'&&TG[e.target.value])to={...tog(),[e.target.value]:e.target.checked};
+    else if(e.target.name==='samode'&&MD[e.target.value]){mo=e.target.value;k1='';shown=PAGE;save();render();return}
+    else if(e.target.name==='sama'&&MAS.includes(+e.target.value)){
+      const n=+e.target.value,cur=mas(),nx=e.target.checked?MAS.filter(v=>v===n||cur.includes(v)):cur.filter(v=>v!==n);
+      if(!nx.length){e.target.checked=true;toast('เลือกไว้อย่างน้อย 1 เส้น');return}
+      mo2=nx}
     else return;
-    shown=PAGE;list();
-    if(store)store.putPref({id:'scanAuto',f:filt(),...tog(),at:Date.now()}).catch(()=>{})});
+    shown=PAGE;list();save()});
+  const save=()=>{if(store)store.putPref({id:'scanAuto',f:filt(),...tog(),mode:mode(),mas:mas(),at:Date.now()}).catch(()=>{})};
   document.addEventListener('input',e=>{if(e.target.id==='saQ'){q=e.target.value;shown=PAGE;list()}});
   return{render};
 })();
