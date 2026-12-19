@@ -1,0 +1,33 @@
+name: Daily stock scan
+
+# Runs after the US market closes, Monday to Friday (22:30 UTC, about 5:30 AM in Bangkok).
+# GitHub may start scheduled runs late. "Run workflow" on the Actions page runs it now.
+on:
+  schedule:
+    - cron: '30 22 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan US stocks with the Trend Template
+        run: python3 scanner/scan.py data/scan.json
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/scan.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Daily scan $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push
