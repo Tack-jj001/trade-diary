@@ -24,7 +24,7 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 WORKERS = int(os.environ.get('SCAN_WORKERS', '4'))
 RATE = float(os.environ.get('SCAN_RATE', '6'))          # requests per second, all workers together
 MAX_SYMBOLS = int(os.environ.get('SCAN_MAX', '0'))      # 0 means no limit (for testing)
-MIN_PRICE, MIN_VOL50, MIN_RS, MAX_OUT = 5.0, 200_000, 70, 1000
+MIN_PRICE, MIN_VOL50, MIN_RS, MAX_OUT = 5.0, 200_000, 70, 2000
 # 'pivot' is the highest high of the 30 trading days before the last bar: a buy point when price breaks above it.
 SKIP_NAME = re.compile(r'\b(warrants?|units?|rights?|preferred|notes?|debentures?|subordinated|depositary shares? representing)\b', re.I)
 
@@ -141,13 +141,14 @@ def measure(rows):
     return m
 
 
-def template(m):
-    """Rules 1 to 7 of the Trend Template. Rule 8 (RS) is ranked afterwards."""
+def template(m, skip5=False):
+    """Rules 1 to 7 of the Trend Template. Rule 8 (RS) is ranked afterwards.
+    skip5 drops rule 5 (price above the 50-day average), for the pullback mode."""
     return (m['px'] > m['s150'] and m['px'] > m['s200']          # 1
             and m['s150'] > m['s200']                           # 2
             and m['s200'] > m['s200m']                          # 3
             and m['s50'] > m['s150'] and m['s50'] > m['s200']    # 4
-            and m['px'] > m['s50']                              # 5
+            and (skip5 or m['px'] > m['s50'])                   # 5
             and m['px'] >= 1.30 * m['lo']                       # 6
             and m['px'] >= 0.60 * m['hi'])                      # 7 (loosened from 25% to 40% below the high, user's choice)
 
@@ -200,7 +201,10 @@ def build(uni, universe_count, got, read, asof, source):
 
     passed = []
     for s, m in liquid.items():
-        if m['rs'] >= MIN_RS and template(m):
+        strict = m['rs'] >= MIN_RS and template(m)
+        # Stocks that fail only rule 5 (price dipped under the 50-day average) are kept for the pullback mode, marked u50.
+        loose = not strict and m['rs'] >= MIN_RS and template(m, skip5=True)
+        if strict or loose:
             passed.append({
                 'sym': s, 'name': uni[s]['name'], 'ex': uni[s]['ex'], 'rs': m['rs'],
                 'px': round(m['px'], 2), 'chg': round((m['px'] / m['prev'] - 1) * 100, 2),
@@ -209,11 +213,13 @@ def build(uni, universe_count, got, read, asof, source):
                 'v50': int(m['v50']),
                 'pivot': round(m['pivot'], 2), 'ext': round((m['px'] / m['pivot'] - 1) * 100, 1),
             })
+            if loose:
+                passed[-1]['u50'] = True
     passed.sort(key=lambda x: (-x['rs'], x['fromHi'], x['sym']))
     return {
         'v': 1, 'at': datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
         'asOf': asof,
-        'universe': universe_count, 'read': read, 'liquid': n, 'count': len(passed),
+        'universe': universe_count, 'read': read, 'liquid': n, 'count': sum(1 for x in passed if not x.get('u50')), 'below50': sum(1 for x in passed if x.get('u50')),
         'rules': {'minPrice': MIN_PRICE, 'minVol50': MIN_VOL50, 'minRS': MIN_RS},
         'source': source,
         'stocks': passed[:MAX_OUT],
