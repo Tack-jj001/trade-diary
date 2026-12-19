@@ -315,9 +315,21 @@ a.btn.pri{color:#fff}
 .sa1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .sa1 strong{font:700 18px/1.2 var(--serif)}
 .sar .meta{grid-column:1;margin:0;font-size:13.5px}
-.sar .btn{grid-column:2;grid-row:1/span 2;padding:0 12px}
+.sab{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.sab .btn{padding:0 12px;min-height:40px;justify-content:center}
 .sar .btn:disabled{opacity:.55;cursor:default}
 .sam{display:flex;justify-content:center;margin-top:8px}
+.saseg{margin-top:12px}
+.saon{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;font-size:13.5px;color:var(--soft)}
+.saon svg{width:16px;height:16px;color:var(--teal)}
+.sac{margin:10px 0 0;font-size:13.5px}
+.satg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.satg label{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;font-size:14px;cursor:pointer}
+.satg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.satg label svg{width:16px;height:16px;opacity:.35}
+.satg label:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}
+.satg label:has(input:checked) svg{opacity:1}
+.satg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .sal{margin-top:6px}
 .rk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:10px}
 .rk2 label{font-size:13px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
@@ -2704,7 +2716,7 @@ const AUTO=(()=>{
   const fin=x=>typeof x==='number'&&isFinite(x);
   function clean(j){
     if(!j||j.v!==1||!Array.isArray(j.stocks))return null;
-    const stocks=j.stocks.filter(x=>x&&typeof x.sym==='string'&&okSym(x.sym)&&fin(x.px)&&fin(x.rs)).slice(0,400).map(x=>({
+    const stocks=j.stocks.filter(x=>x&&typeof x.sym==='string'&&okSym(x.sym)&&fin(x.px)&&fin(x.rs)).slice(0,1000).map(x=>({
       sym:x.sym,name:typeof x.name==='string'?x.name.slice(0,60):'',rs:Math.round(x.rs),px:x.px,
       chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null}));
     const day=typeof j.asOf==='string'&&/^\d{4}-\d\d-\d\d$/.test(j.asOf)?j.asOf:'';
@@ -2730,6 +2742,17 @@ const AUTO=(()=>{
     }catch(e){st='err'}
     loadedAt=Date.now();k1='';render();
   }
+  const FL={all:'ทั้งหมด',near:'ใกล้จุดสูงสุด ไม่เกิน 10%',pull:'ย่อจากจุดสูงสุด 15-40%'};
+  const TG={rs:'RS 90 ขึ้นไป',ent:'ใกล้จุดเข้า ไม่เกิน 5%'};
+  let fo='',to=null;
+  const filt=()=>{if(FL[fo])return fo;const p=prefs.scanAuto;return p&&FL[p.f]?p.f:'all'};
+  const tog=()=>{if(to)return to;const p=prefs.scanAuto;return{rs:!!(p&&p.rs===true),ent:!!(p&&p.ent===true)}};
+  const pass=(x,f,t)=>(f==='near'?x.fromHi!=null&&x.fromHi<=10:f==='pull'?x.fromHi!=null&&x.fromHi>=15&&x.fromHi<=40:true)
+    &&(!t.rs||x.rs>=90)&&(!t.ent||(x.pivot!=null&&x.ext!=null&&x.ext>=-5&&x.ext<=5));
+  function segHTML(){const f=filt();
+    return `<div class="seg seg3 scg saseg" role="radiogroup" aria-label="ตัวกรองผลสแกน">${Object.keys(FL).map((k,i)=>`<input type="radio" name="safilt" id="saF${i}" value="${k}"${f===k?' checked':''}><label for="saF${i}">${FL[k]}</label>`).join('')}</div>
+      <div class="satg" role="group" aria-label="ตัวกรองเพิ่ม">${Object.keys(TG).map(k=>`<label><input type="checkbox" name="satg" value="${k}"${tog()[k]?' checked':''}>${icon('ok')}${TG[k]}</label>`).join('')}</div>
+      <p class="saon">${icon('ok')}สูงกว่าจุดต่ำสุด 30% ขึ้นไป · ทุกตัวผ่านข้อนี้แล้ว</p>`}
   const watch=()=>{const p=prefs.scan;return new Set(p&&Array.isArray(p.items)?p.items.map(x=>x&&x.sym):[])};
   const old=day=>{if(!day)return false;const [y,m,dd]=day.split('-').map(Number);return (Date.now()-new Date(y,m-1,dd).getTime())/864e5>4};
   function head(){
@@ -2742,22 +2765,24 @@ const AUTO=(()=>{
     else if(st==='err')body='<p class="meta saw">โหลดผลสแกนไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่</p><div class="sam"><button class="btn" id="saRetry">'+icon('sync')+'ลองใหม่</button></div>';
     else body=`<p class="meta">ราคาปิดวันที่ ${d.day?esc(thDate(d.day)):'ไม่ทราบ'} ตามเวลาอเมริกา · ผ่านครบ 8 ข้อ ${d.count.toLocaleString('th-TH')} ตัว จากที่อ่านได้ ${d.read.toLocaleString('th-TH')} ตัว</p>`+
       (old(d.day)?`<p class="alert lo saw">${icon('bell')}<span>ผลสแกนนี้เก่ากว่าปกติ ระบบสแกนรายวันอาจหยุดทำงาน</span></p>`:'')+
-      (d.stocks.length?`<label class="saf">ค้นหาในผลสแกน<input class="px" id="saQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><div id="saList" class="sal"></div>`:'<div class="empty">วันนี้ไม่มีหุ้นที่ผ่านครบ 8 ข้อ</div>');
+      (d.stocks.length?segHTML()+`<p class="meta sac" id="saCount"></p><label class="saf">ค้นหาในผลสแกน<input class="px" id="saQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><div id="saList" class="sal"></div>`:'<div class="empty">วันนี้ไม่มีหุ้นที่ผ่านครบ 8 ข้อ</div>');
     return `<div class="card"><h2 class="sah">${icon('scan')}ผลสแกนทั้งตลาดวันนี้</h2>
-      <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ เรียงตามความแข็งแรง RS จากมากไปน้อย ${d&&d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}</div>`;
+      <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ โดยผ่อนข้อห่างจุดสูงสุดเป็นไม่เกิน 40% เรียงตามความแข็งแรง RS จากมากไปน้อย ${d&&d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}</div>`;
   }
   function rowHTML(x,inList){
     const chg=x.chg==null?'':` <span class="${x.chg>0?'up':x.chg<0?'dn':'flat'}">${x.chg>0?'+':''}${nf2.format(x.chg)}%</span>`;
     const bits=[x.name?esc(x.name):'',x.pivot?'จุดซื้อ $'+nf2.format(x.pivot)+(x.ext>0?' (เลยมาแล้ว '+nf2.format(x.ext)+'%)':''):'',x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':''].filter(Boolean).join(' · ');
     return `<div class="sar"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span><span>$${nf2.format(x.px)}${chg}</span></div>
       <p class="meta">${bits}</p>
-      ${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}</div>`;
+      <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a></div></div>`;
   }
   function list(){
     const el=$('saList');if(!el||!d)return;
-    const w=watch(),qq=q.trim().toUpperCase(),all=qq?d.stocks.filter(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq)):d.stocks;
-    const key=[qq,shown,all.length,[...w].join(',')].join('|');if(key===k2&&el.childElementCount)return;k2=key;
-    el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym))).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):'<div class="empty">ไม่พบหุ้นนี้ในผลสแกนวันนี้</div>';
+    const w=watch(),qq=q.trim().toUpperCase(),f=filt(),t=tog(),inF=d.stocks.filter(x=>pass(x,f,t)),all=qq?inF.filter(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq)):inF;
+    const key=[f,t.rs,t.ent,qq,shown,all.length,[...w].join(',')].join('|');if(key===k2&&el.childElementCount)return;k2=key;
+    const c=$('saCount');if(c){const on=[f!=='all'?FL[f]:''].concat(Object.keys(TG).filter(k=>t[k]).map(k=>TG[k])).filter(Boolean);
+      c.textContent=on.length?`เหลือ ${inF.length.toLocaleString('th-TH')} ตัว จาก ${d.stocks.length.toLocaleString('th-TH')} ตัว (${on.join(' + ')})`:`แสดงทั้งหมด ${inF.length.toLocaleString('th-TH')} ตัว`}
+    el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym))).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):`<div class="empty">${qq?'ไม่พบหุ้นนี้ในผลสแกนวันนี้':'วันนี้ไม่มีหุ้นที่เข้าตัวกรองนี้'}</div>`;
   }
   function render(){
     const t=$('scanAuto');if(!t)return;
@@ -2772,7 +2797,7 @@ const AUTO=(()=>{
     const p=prefs.scan,items=p&&Array.isArray(p.items)?p.items.filter(i=>i&&typeof i.sym==='string'):[];
     if(items.some(i=>i.sym===sym)){toast(`${sym} อยู่ในรายการแล้ว`);return}
     if(items.length>=80){toast('รายการเก็บได้ไม่เกิน 80 ตัว ลบตัวที่ไม่ดูแล้วออกก่อน');return}
-    const it={sym,added:today(),at:Date.now(),c150:true,c200:true,c52:true,...(x.pivot?RISK.plan(x.pivot):{}),pivot:x.pivot||0,ext:x.ext,scanDay:d.day,note:`สแกนพบ ${d.day?thDate(d.day):''} RS ${x.rs}`.replace(/\s+/g,' ').trim()};
+    const it={sym,added:today(),at:Date.now(),c150:true,c200:true,c52:x.fromHi!=null&&x.fromHi<=25,...(x.pivot?RISK.plan(x.pivot):{}),pivot:x.pivot||0,ext:x.ext,scanDay:d.day,note:`สแกนพบ ${d.day?thDate(d.day):''} RS ${x.rs}`.replace(/\s+/g,' ').trim()};
     try{await store.putPref({id:'scan',items:[it].concat(items).slice(0,80),set:p&&p.set==='high'?'high':'low',at:Date.now()});toast(`เพิ่ม ${sym} เข้ารายการแล้ว ใส่แผนเทรดได้ด้านล่าง`)}
     catch(e){toast('บันทึกไม่สำเร็จ ลองอีกครั้ง')}
   }
@@ -2790,6 +2815,12 @@ const AUTO=(()=>{
     catch(e){bad=true;st='lock'}
     busy=false;k1='';render();
   }
+  document.addEventListener('change',e=>{
+    if(e.target.name==='safilt'&&FL[e.target.value])fo=e.target.value;
+    else if(e.target.name==='satg'&&TG[e.target.value])to={...tog(),[e.target.value]:e.target.checked};
+    else return;
+    shown=PAGE;list();
+    if(store)store.putPref({id:'scanAuto',f:filt(),...tog(),at:Date.now()}).catch(()=>{})});
   document.addEventListener('input',e=>{if(e.target.id==='saQ'){q=e.target.value;shown=PAGE;list()}});
   return{render};
 })();

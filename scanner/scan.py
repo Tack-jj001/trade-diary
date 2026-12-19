@@ -24,7 +24,7 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 WORKERS = int(os.environ.get('SCAN_WORKERS', '4'))
 RATE = float(os.environ.get('SCAN_RATE', '6'))          # requests per second, all workers together
 MAX_SYMBOLS = int(os.environ.get('SCAN_MAX', '0'))      # 0 means no limit (for testing)
-MIN_PRICE, MIN_VOL50, MIN_RS, MAX_OUT = 5.0, 200_000, 70, 400
+MIN_PRICE, MIN_VOL50, MIN_RS, MAX_OUT = 5.0, 200_000, 70, 1000
 # 'pivot' is the highest high of the 30 trading days before the last bar: a buy point when price breaks above it.
 SKIP_NAME = re.compile(r'\b(warrants?|units?|rights?|preferred|notes?|debentures?|subordinated|depositary shares? representing)\b', re.I)
 
@@ -149,7 +149,7 @@ def template(m):
             and m['s50'] > m['s150'] and m['s50'] > m['s200']    # 4
             and m['px'] > m['s50']                              # 5
             and m['px'] >= 1.30 * m['lo']                       # 6
-            and m['px'] >= 0.75 * m['hi'])                      # 7
+            and m['px'] >= 0.60 * m['hi'])                      # 7 (loosened from 25% to 40% below the high, user's choice)
 
 
 def main(dst):
