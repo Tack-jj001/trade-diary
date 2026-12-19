@@ -1667,7 +1667,7 @@ const PAL=['#0B7A75','#E0A43A','#4F7CC9','#C8553D','#7D5BBE','#5BA55B','#D06C9F'
 /* ---------- total risk: what is lost if every held position hits its stop ---------- */
 const FXV=(()=>{
   const BASE='fx/',NAMES=['bull','bear'],RM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-  let el=null,st='even',cur=null,vids={},gl=null,tex=null,raf=0,seen=true,lastT=-1,failed=false;
+  let el=null,st='even',cur=null,vids={},gl=null,tex=null,c2=null,oc=null,img2=null,raf=0,seen=true,lastT=-1,failed=false;
   function build(){
     el=document.createElement('div');el.className='fxv';el.id='arena';el.setAttribute('role','img');
     el.innerHTML='<canvas width="560" height="288" aria-hidden="true"></canvas><img class="fxs" alt="" aria-hidden="true" draggable="false" decoding="async">';
@@ -1676,10 +1676,10 @@ const FXV=(()=>{
     if(window.matchMedia){const m=matchMedia('(prefers-reduced-motion: reduce)');m.addEventListener&&m.addEventListener('change',run)}
     return el}
   function initGL(){
-    if(gl)return true;if(failed)return false;
+    if(gl||c2)return true;if(failed)return false;
     const c=el.querySelector('canvas');let g=null;
     try{g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:false})}catch(e){}
-    if(!g){failed=true;return false}
+    if(!g){try{const o=document.createElement('canvas');o.width=560;o.height=576;oc=o.getContext('2d',{willReadFrequently:true});c2=c.getContext('2d');img2=c2.createImageData(560,288)}catch(e){}if(!c2||!oc){c2=null;failed=true;return false}return true}
     const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o};
     const p=g.createProgram();
     g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
@@ -1704,8 +1704,9 @@ const FXV=(()=>{
   function stopAll(){cancelAnimationFrame(raf);raf=0;for(const v of Object.values(vids))v.pause()}
   function toStill(){stopAll();el.classList.remove('live')}
   function draw(){
-    raf=requestAnimationFrame(draw);const v=cur;if(!v||!gl||v.readyState<2)return;
+    raf=requestAnimationFrame(draw);const v=cur;if(!v||!(gl||c2)||v.readyState<2)return;
     if(v.currentTime===lastT&&el.classList.contains('live'))return;lastT=v.currentTime;
+    if(c2){try{oc.drawImage(v,0,0,560,576);const d=oc.getImageData(0,0,560,576).data,o=img2.data,N=560*288*4;for(let i=0;i<N;i+=4){const ar=d[N+i];let a=(ar-7.65)/239.7;if(a<=0){o[i+3]=0;continue}if(a>1)a=1;const k=255/Math.max(ar,1);o[i]=Math.min(255,d[i]*k);o[i+1]=Math.min(255,d[i+1]*k);o[i+2]=Math.min(255,d[i+2]*k);o[i+3]=a*255}c2.putImageData(img2,0,0)}catch(e){failed=true;toStill();return}el.classList.add('live');return}
     gl.bindTexture(gl.TEXTURE_2D,tex);
     try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){failed=true;toStill();return}
     gl.viewport(0,0,560,288);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);el.classList.add('live')}
