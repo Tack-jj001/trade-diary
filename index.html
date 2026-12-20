@@ -355,6 +355,7 @@ a.btn.pri{color:#fff}
 .scnw{white-space:nowrap}
 .scnw b.dn{color:var(--dn)}.scnw b.up{color:var(--up)}
 .scpt .btn{justify-content:center}
+.scpl{margin:10px 0 6px;font-weight:600}
 .sabh{margin-top:14px}
 .sal{margin-top:6px}
 .rk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:10px}
@@ -2733,6 +2734,22 @@ const SCAN=(()=>{
     ['pb','ย่อในขาขึ้น','ราคาย่อลงมาใต้เส้น 20 วัน แต่ยังอยู่เหนือเส้น 50 วัน เรียงหุ้นที่ขึ้นแรงสุดในรอบ 6 เดือนก่อน',['ta_sma20_pb'],'-perf26w'],
     ['rs','แข็งกว่าตลาด','ราคาอยู่เหนือเส้น 20 วัน และห่างจุดสูงสุดไม่เกิน 10% เรียงหุ้นที่ขึ้นแรงสุดในรอบ 3 เดือนก่อน',['ta_sma20_pa','ta_highlow52w_b0to10h'],'-perf13w']];
   const purl=p=>`${FV}?v=171&f=${BASE.concat(p[3]).join(',')}&o=${p[4]}`;
+  /* low P/E with the price just above a moving average: Finviz has 20, 50 and 200-day lines only */
+  const PEK='tradeDiary.scanPe',PES=[15,20,25],MAS=[20,50,200];
+  let pe={pe:20,ma:50};
+  try{const o=JSON.parse(localStorage.getItem(PEK));if(o&&PES.includes(o.pe))pe.pe=o.pe;if(o&&MAS.includes(o.ma))pe.ma=o.ma}catch(e){}
+  const peurl=v=>{const f=['ind_stocksonly','sh_avgvol_o200','sh_price_o5','fa_pe_u'+pe.pe].concat(pe.ma===200?['ta_sma200_pa']:pe.ma===20?['ta_sma50_pa','ta_sma200_sb50','ta_sma20_pa']:['ta_sma50_pa','ta_sma200_sb50']);return `${FV}?v=${v}&f=${f.join(',')}&o=sma${pe.ma}`};
+  const peLbl=()=>`เปิดหุ้น PE ไม่เกิน ${pe.pe} ใกล้เส้น ${pe.ma} วัน`;
+  function peHTML(){
+    return `<p class="scs">หรือหาหุ้น PE ต่ำ ราคาใกล้เส้นค่าเฉลี่ย</p>
+      <p class="meta scpl">PE ไม่เกิน</p>
+      <div class="seg seg3 scg" role="radiogroup" aria-label="PE ไม่เกิน">${PES.map(v=>`<input type="radio" name="scpe" id="scPe${v}" value="${v}"${pe.pe===v?' checked':''}><label for="scPe${v}">${v}</label>`).join('')}</div>
+      <p class="meta scpl">ราคาใกล้เส้นค่าเฉลี่ย</p>
+      <div class="seg seg3 scg" role="radiogroup" aria-label="ราคาใกล้เส้นค่าเฉลี่ย">${MAS.map(v=>`<input type="radio" name="scma" id="scMa${v}" value="${v}"${pe.ma===v?' checked':''}><label for="scMa${v}">${v} วัน</label>`).join('')}</div>
+      <div class="scl2"><a class="btn pri" id="scPeGo" href="${esc(peurl(171))}" target="_blank" rel="noopener">${icon('ext')}<span id="scPeL">${peLbl()}</span></a>
+        <a class="btn" id="scPeGoT" href="${esc(peurl(411))}" target="_blank" rel="noopener">${icon('copy')}เปิดเป็นรายชื่อล้วน ไว้คัดลอก</a></div>
+      <p class="meta">ราคาต้องอยู่เหนือเส้นที่เลือก เรียงตัวที่ราคาใกล้เส้นที่สุดไว้บนสุด หุ้นที่ขาดทุนไม่มีค่า PE จึงไม่ขึ้น เส้น 20 และ 50 วันยังกรองขาขึ้นเหมือนปุ่มด้านบน Finviz ไม่มีเส้น 100 วัน จึงให้เลือกเส้น 200 วันแทน</p>`;
+  }
   const CHK=[['c150','ราคาและเส้น 50 วันอยู่เหนือเส้น 150 วัน และเส้น 150 วันอยู่เหนือเส้น 200 วัน'],
     ['c200','เส้น 200 วันชี้ขึ้นมาอย่างน้อย 1 เดือน'],
     ['c52','ราคาสูงกว่าจุดต่ำสุด 52 สัปดาห์อย่างน้อย 30% และห่างจุดสูงสุดไม่เกิน 25%']];
@@ -2757,6 +2774,7 @@ const SCAN=(()=>{
         <a class="btn" id="scGoT" href="${esc(url(set,411))}" target="_blank" rel="noopener">${icon('copy')}เปิดเป็นรายชื่อล้วน ไว้คัดลอก</a></div>
       <p class="scs">หรือเปิดตามแพทเทิร์น</p>
       <div class="scpt">${PRE.map(p=>`<a class="btn" data-scpre="${p[0]}" href="${esc(purl(p))}" target="_blank" rel="noopener">${icon('ext')}${p[1]}</a>`).join('')}</div>
+      ${peHTML()}
       <details class="scr"><summary>แต่ละแพทเทิร์นกรองอะไร</summary>
         <ul>${PRE.map(p=>`<li><b>${p[1]}:</b> ${p[2]}</li>`).join('')}</ul>
         <p>ทุกปุ่มยังกรองพื้นฐานเหมือนด้านบน คือราคาเหนือเส้น 50 วัน เส้น 50 วันเหนือเส้น 200 วัน ราคา $5 ขึ้นไป และวอลลุ่มเฉลี่ย 200,000 หุ้นขึ้นไป</p></details>
@@ -2832,6 +2850,10 @@ const SCAN=(()=>{
   document.addEventListener('keydown',e=>{if(e.target.id==='scIn'&&e.key==='Enter'){e.preventDefault();add()}});
   document.addEventListener('input',e=>{if(e.target.id==='scIn'){draft=e.target.value;err('')}});
   document.addEventListener('change',e=>{
+    if(e.target.name==='scpe'||e.target.name==='scma'){
+      const v=+e.target.value;if(e.target.name==='scpe'&&PES.includes(v))pe.pe=v;if(e.target.name==='scma'&&MAS.includes(v))pe.ma=v;
+      try{localStorage.setItem(PEK,JSON.stringify(pe))}catch(x){}
+      const a=$('scPeGo'),b=$('scPeGoT'),l=$('scPeL');if(a)a.href=peurl(171);if(b)b.href=peurl(411);if(l)l.textContent=peLbl();return}
     const r=e.target.name==='scset'?e.target:null;
     if(r&&store){put(items(),r.value==='high'?'high':'low').catch(()=>toast('บันทึกไม่สำเร็จ ลองอีกครั้ง'));return}
     const c=e.target.closest('[data-scchk]');
