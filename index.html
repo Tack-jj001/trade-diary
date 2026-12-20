@@ -342,6 +342,8 @@ a.btn.pri{color:#fff}
 .saon{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;font-size:13.5px;color:var(--soft)}
 .saon svg{width:16px;height:16px;color:var(--teal)}
 .sac{margin:10px 0 0;font-size:13.5px}
+.saclr{background:none;border:0;padding:0 2px;min-height:32px;color:var(--teal);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.saclrb{margin-top:12px}
 .satg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .satg label{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;font-size:14px;cursor:pointer}
 .satg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
@@ -3080,8 +3082,8 @@ const AUTO=(()=>{
     const w=watch(),qq=q.trim().toUpperCase(),f=filt(),t=tog(),m=mode(),ms=mas(),inF=d.stocks.filter(x=>pass(x,f,t,m,ms)),all=qq?inF.filter(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq)):inF;
     const key=[f,t.rs,t.ent,t.nm,t.u50,Object.keys(PT).map(k=>t[k]?1:0).join(''),m,ms.join('-'),qq,shown,all.length,[...w].join(',')].join('|');if(key===k2&&el.childElementCount)return;k2=key;
     const c=$('saCount');if(c){const on=[f!=='all'?FL[f]:''].concat(tgOn(t,m).map(k=>k==='nm'?TG.nm.replace('เส้นค่าเฉลี่ย','เส้น '+ms.join('/')+' วัน'):TG[k]||PT[k])).filter(Boolean);
-      c.textContent=on.length?`เหลือ ${inF.length.toLocaleString('th-TH')} ตัว จาก ${base(t,m).length.toLocaleString('th-TH')} ตัว (${on.join(' + ')})`:`แสดงทั้งหมด ${inF.length.toLocaleString('th-TH')} ตัว`}
-    el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym),m,ms)).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):`<div class="empty">${qq?'ไม่พบหุ้นนี้ในผลสแกนชุดนี้':'ไม่มีหุ้นในผลสแกนชุดนี้ที่เข้าตัวกรองนี้'}</div>`;
+      c.innerHTML=on.length?`เหลือ ${inF.length.toLocaleString('th-TH')} ตัว จาก ${base(t,m).length.toLocaleString('th-TH')} ตัว (${esc(on.join(' + '))})${f!=='all'||tgOn(t,m).some(k=>k!=='u50')?' <button class="saclr" type="button" data-saclr>ล้างตัวกรอง</button>':''}`:`แสดงทั้งหมด ${inF.length.toLocaleString('th-TH')} ตัว`}
+    el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym),m,ms)).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):`<div class="empty">${qq?'ไม่พบหุ้นนี้ในผลสแกนชุดนี้':`ไม่มีหุ้นในผลสแกนชุดนี้ที่ผ่านตัวกรองที่ติ๊กไว้ครบทุกข้อ ลองเอาบางข้อออก${inF.length||!(f!=='all'||tgOn(t,m).some(k=>k!=='u50'))?'':`<br><button class="btn saclrb" type="button" data-saclr>${icon('x')}ล้างตัวกรองทั้งหมด</button>`}`}</div>`;
   }
   function render(){
     const t=$('scanAuto');if(!t)return;
@@ -3106,6 +3108,7 @@ const AUTO=(()=>{
     const a=e.target.closest('[data-scauto]');if(a){add(a.dataset.scauto);return}
     if(e.target.closest('#saMore')){shown+=PAGE;list();return}
     if(e.target.closest('#saRetry')){load();return}
+    if(e.target.closest('[data-saclr]')){fo='all';const t=tog();to={};for(const k in t)to[k]=k==='u50'?t.u50:false;q='';k1='';shown=PAGE;save();render();toast('ล้างตัวกรองแล้ว แสดงผลสแกนทั้งหมด');return}
     if(e.target.closest('#saOpen'))open();
   });
   document.addEventListener('keydown',e=>{if(e.target.id==='saPw'&&e.key==='Enter'){e.preventDefault();open()}});
