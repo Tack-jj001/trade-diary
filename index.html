@@ -60,6 +60,7 @@ h2{font:700 20px/1.2 var(--serif);margin:22px 0 10px}
 .plv small{display:block;font-size:13px;font-weight:600}
 .meta{color:var(--soft);font-size:14px;margin:4px 0 0}
 .meta b{color:var(--ink);font-weight:600}
+.meta.sad{color:var(--ink)}
 .pxrow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .pxrow label{font-size:14px;color:var(--soft)}
 input,textarea,select{font-size:16px;border:1px solid var(--rule);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
@@ -2969,7 +2970,10 @@ const AUTO=(()=>{
       <p class="meta sapn">ติ๊กหลายอัน หุ้นต้องเข้าทุกอันที่ติ๊ก · ไม่มีแพทเทิร์นกระโดดเปิดสูงพร้อมข่าว เพราะต้องใช้ราคาระหว่างวัน</p>
       <p class="saon">${icon('ok')}สูงกว่าจุดต่ำสุด 30% ขึ้นไป · ทุกตัวผ่านข้อนี้แล้ว</p>`}
   const watch=()=>{const p=prefs.scan;return new Set(p&&Array.isArray(p.items)?p.items.map(x=>x&&x.sym):[])};
-  const old=day=>{if(!day)return false;const [y,m,dd]=day.split('-').map(Number);return (Date.now()-new Date(y,m-1,dd).getTime())/864e5>4};
+  const nextRun=t=>{const x=new Date(t);x.setUTCHours(1,30,0,0);if(x.getTime()<=t)x.setUTCDate(x.getUTCDate()+1);while(x.getUTCDay()<2)x.setUTCDate(x.getUTCDate()+1);return x};
+  const old=day=>{if(!day)return false;const [y,m,dd]=day.split('-').map(Number);const n=new Date(Date.UTC(y,m-1,dd));for(let k=0;k<2;k++){n.setUTCDate(n.getUTCDate()+1);while(n.getUTCDay()%6===0)n.setUTCDate(n.getUTCDate()+1)}n.setUTCDate(n.getUTCDate()+1);n.setUTCHours(1,30);return Date.now()>n.getTime()+6*36e5};
+  const thDay=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'short',year:'numeric'})};
+  const nextTxt=()=>nextRun(Date.now()).toLocaleString('th-TH',{weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
   function head(){
     let body;
     if(st==='loading'||st==='idle')body='<div class="empty">กำลังโหลดผลสแกน</div>';
@@ -2978,10 +2982,10 @@ const AUTO=(()=>{
       <label class="saf">รหัสเปิดผลสแกน<input class="px" id="saPw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></label>
       <div class="sam"><button class="btn" id="saOpen"${busy?' disabled':''}>${icon('ok')}${busy?'กำลังเปิด':'เปิดผลสแกน'}</button></div>`;
     else if(st==='err')body='<p class="meta saw">โหลดผลสแกนไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่</p><div class="sam"><button class="btn" id="saRetry">'+icon('sync')+'ลองใหม่</button></div>';
-    else body=mktHTML()+`<p class="meta">ราคาปิดวันที่ ${d.day?esc(thDate(d.day)):'ไม่ทราบ'} ตามเวลาอเมริกา · ผ่านครบ 8 ข้อ ${d.count.toLocaleString('th-TH')} ตัว จากที่อ่านได้ ${d.read.toLocaleString('th-TH')} ตัว${d.below50?` · อีก ${d.below50.toLocaleString('th-TH')} ตัวราคาอยู่ใต้เส้น 50 วัน ดูได้ในโหมดซื้อตอนย่อ`:''}</p>`+
+    else body=mktHTML()+`<p class="meta sad">ผลสแกนจากราคาปิด${d.day?esc(thDay(d.day)):'วันที่ไม่ทราบ'} ตามเวลาอเมริกา ผลชุดนี้ค้างไว้ให้ดูจนสแกนรอบถัดไป ${esc(nextTxt())} น.</p><p class="meta">ผ่านครบ 8 ข้อ ${d.count.toLocaleString('th-TH')} ตัว จากที่อ่านได้ ${d.read.toLocaleString('th-TH')} ตัว${d.below50?` · อีก ${d.below50.toLocaleString('th-TH')} ตัวราคาอยู่ใต้เส้น 50 วัน ดูได้ในโหมดซื้อตอนย่อ`:''}</p>`+
       (old(d.day)?`<p class="alert lo saw">${icon('bell')}<span>ผลสแกนนี้เก่ากว่าปกติ ระบบสแกนรายวันอาจหยุดทำงาน</span></p>`:'')+
-      (d.stocks.length?segHTML()+`<p class="meta sac" id="saCount"></p><label class="saf">ค้นหาในผลสแกน<input class="px" id="saQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><div id="saList" class="sal"></div>`:'<div class="empty">วันนี้ไม่มีหุ้นที่ผ่านครบ 8 ข้อ</div>');
-    return `<div class="card"><h2 class="sah">${icon('scan')}ผลสแกนทั้งตลาดวันนี้</h2>
+      (d.stocks.length?segHTML()+`<p class="meta sac" id="saCount"></p><label class="saf">ค้นหาในผลสแกน<input class="px" id="saQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><div id="saList" class="sal"></div>`:'<div class="empty">ผลสแกนชุดนี้ไม่มีหุ้นที่ผ่านครบ 8 ข้อ</div>');
+    return `<div class="card"><h2 class="sah">${icon('scan')}ผลสแกนทั้งตลาดล่าสุด</h2>
       <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ โดยผ่อนข้อห่างจุดสูงสุดเป็นไม่เกิน 40% เรียงตามความแข็งแรง RS จากมากไปน้อย ${!d||d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}</div>`;
   }
   const pc=v=>(v>0?'+':'')+nf2.format(v)+'%',usd2=v=>'$'+nf2.format(v);
@@ -3055,7 +3059,7 @@ const AUTO=(()=>{
     const key=[f,t.rs,t.ent,t.nm,t.u50,Object.keys(PT).map(k=>t[k]?1:0).join(''),m,ms.join('-'),qq,shown,all.length,[...w].join(',')].join('|');if(key===k2&&el.childElementCount)return;k2=key;
     const c=$('saCount');if(c){const on=[f!=='all'?FL[f]:''].concat(tgOn(t,m).map(k=>k==='nm'?TG.nm.replace('เส้นค่าเฉลี่ย','เส้น '+ms.join('/')+' วัน'):TG[k]||PT[k])).filter(Boolean);
       c.textContent=on.length?`เหลือ ${inF.length.toLocaleString('th-TH')} ตัว จาก ${base(t,m).length.toLocaleString('th-TH')} ตัว (${on.join(' + ')})`:`แสดงทั้งหมด ${inF.length.toLocaleString('th-TH')} ตัว`}
-    el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym),m,ms)).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):`<div class="empty">${qq?'ไม่พบหุ้นนี้ในผลสแกนวันนี้':'วันนี้ไม่มีหุ้นที่เข้าตัวกรองนี้'}</div>`;
+    el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym),m,ms)).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):`<div class="empty">${qq?'ไม่พบหุ้นนี้ในผลสแกนชุดนี้':'ไม่มีหุ้นในผลสแกนชุดนี้ที่เข้าตัวกรองนี้'}</div>`;
   }
   function render(){
     const t=$('scanAuto');if(!t)return;
