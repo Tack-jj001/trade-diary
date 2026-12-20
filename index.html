@@ -1666,7 +1666,7 @@ function renderFx(has,fx){
 const PAL=['#0B7A75','#E0A43A','#4F7CC9','#C8553D','#7D5BBE','#5BA55B','#D06C9F','#8C7A4B','#3CA3B5','#B5652E'];
 /* ---------- total risk: what is lost if every held position hits its stop ---------- */
 const FXV=(()=>{
-  const BASE='fx/',NAMES=['bull','bear'],RM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const BASE='fx/',VER='?v=2',NAMES=['bull','bear'],RM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
   let el=null,st='even',cur=null,vids={},gl=null,tex=null,c2=null,oc=null,img2=null,raf=0,seen=true,lastT=-1,failed=false;
   function build(){
     el=document.createElement('div');el.className='fxv';el.id='arena';el.setAttribute('role','img');
@@ -1696,7 +1696,7 @@ const FXV=(()=>{
     if(vids[n])return vids[n];
     const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;
     v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('aria-hidden','true');
-    v.preload='auto';v.disablePictureInPicture=true;v.src=BASE+n+(v.canPlayType&&v.canPlayType('video/mp4; codecs="avc1.4D401E"')?'.mp4':'.webm');
+    v.preload='auto';v.disablePictureInPicture=true;v.src=BASE+n+(v.canPlayType&&v.canPlayType('video/mp4; codecs="avc1.4D401E"')?'.mp4':'.webm')+VER;
     v.addEventListener('ended',()=>{if(st==='even'&&cur===v){const o=vid(n==='bull'?'bear':'bull');o.currentTime=0;cur=o;tryPlay(o)}});
     el.appendChild(v);return vids[n]=v}
   function want(){return st==='bear'?'bear':st==='bull'?'bull':(cur&&cur===vids.bear?'bear':'bull')}
@@ -1711,7 +1711,7 @@ const FXV=(()=>{
     try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){failed=true;toStill();return}
     gl.viewport(0,0,560,288);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);el.classList.add('live')}
   function run(){
-    if(!el)return;const n=want();el.querySelector('.fxs').src=BASE+n+'_still.webp';
+    if(!el)return;const n=want();el.querySelector('.fxs').src=BASE+n+'_still.webp'+VER;
     const go=el.isConnected&&seen&&!document.hidden&&!RM()&&'IntersectionObserver' in window&&!failed;
     if(!go||!initGL()){toStill();return}
     const v=vid(n);for(const [k,o] of Object.entries(vids)){o.loop=st!=='even';if(o!==v){o.pause();if(st!=='even'){o.removeAttribute('src');try{o.load()}catch(e){}o.remove();delete vids[k]}}}
