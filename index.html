@@ -1700,7 +1700,7 @@ const FXV=(()=>{
     v.addEventListener('ended',()=>{if(st==='even'&&cur===v){const o=vid(n==='bull'?'bear':'bull');o.currentTime=0;cur=o;tryPlay(o)}});
     el.appendChild(v);return vids[n]=v}
   function want(){return st==='bear'?'bear':st==='bull'?'bull':(cur&&cur===vids.bear?'bear':'bull')}
-  function tryPlay(v){const q=v.play();if(q&&q.catch)q.catch(()=>{toStill();document.addEventListener('pointerdown',()=>{failed=false;run()},{once:true})})}
+  function tryPlay(v){const q=v.play();if(q&&q.catch)q.catch(e=>{if((e&&e.name==='AbortError')||cur!==v||!v.paused)return;toStill();document.addEventListener('pointerdown',()=>{failed=false;run()},{once:true})})}
   function stopAll(){cancelAnimationFrame(raf);raf=0;for(const v of Object.values(vids))v.pause()}
   function toStill(){stopAll();el.classList.remove('live')}
   function draw(){
