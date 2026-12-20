@@ -342,6 +342,8 @@ a.btn.pri{color:#fff}
 .saon{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;font-size:13.5px;color:var(--soft)}
 .saon svg{width:16px;height:16px;color:var(--teal)}
 .sac{margin:10px 0 0;font-size:13.5px}
+.sarun{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.sarun .btn{width:100%;justify-content:center}
 .saclr{background:none;border:0;padding:0 2px;min-height:32px;color:var(--teal);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .saclrb{margin-top:12px}
 .satg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -2998,6 +3000,13 @@ const AUTO=(()=>{
   const old=day=>{if(!day)return false;const [y,m,dd]=day.split('-').map(Number);const n=new Date(Date.UTC(y,m-1,dd));for(let k=0;k<2;k++){n.setUTCDate(n.getUTCDate()+1);while(n.getUTCDay()%6===0)n.setUTCDate(n.getUTCDate()+1)}n.setUTCDate(n.getUTCDate()+1);n.setUTCHours(1,30);return Date.now()>n.getTime()+6*36e5};
   const thDay=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'short',year:'numeric'})};
   const nextTxt=()=>nextRun(Date.now()).toLocaleString('th-TH',{weekday:'long',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+  const RUNURL=(()=>{const h=location.hostname,m=h.match(/^([a-z0-9-]+)\.github\.io$/i),r=location.pathname.split('/')[1];return 'https://github.com/'+(m&&r?m[1]+'/'+r:'Tack-jj001/trade-diary')+'/actions/workflows/scan-massive.yml'})();
+  let runAt=0;
+  const runHTML=()=>`<div class="sarun"><a class="btn" id="saRun" href="${RUNURL}" target="_blank" rel="noopener">${icon('sync')}สแกนใหม่บน GitHub</a>
+    <p class="meta">ใช้ตอนรอบอัตโนมัติไม่มา ในหน้า GitHub ล็อกอินแล้วกด Run workflow จากนั้นกดปุ่มสีเขียว Run workflow อีกครั้ง ผลจะขึ้นในราว 5 ถึง 10 นาที กลับมาที่ไดอารี่แล้วผลจะโหลดใหม่ให้เอง</p>
+    <p class="meta">ใช้ราคาปิดของวันทำการล่าสุดในอเมริกา ไม่ใช่ราคาสด ถ้ายังไม่มีวันใหม่ หุ้นจะเป็นชุดเดิม</p></div>`;
+  document.addEventListener('click',e=>{if(e.target.closest('#saRun'))runAt=Date.now()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!runAt||view!=='scan'||st==='loading')return;const g=Date.now()-runAt;if(g>45e3&&g<40*60e3)load();if(g>=40*60e3)runAt=0});
   function head(){
     let body;
     if(st==='loading'||st==='idle')body='<div class="empty">กำลังโหลดผลสแกน</div>';
@@ -3010,7 +3019,7 @@ const AUTO=(()=>{
       (old(d.day)?`<p class="alert lo saw">${icon('bell')}<span>ผลสแกนนี้เก่ากว่าปกติ ระบบสแกนรายวันอาจหยุดทำงาน</span></p>`:'')+
       (d.stocks.length?segHTML()+`<p class="meta sac" id="saCount"></p><label class="saf">ค้นหาในผลสแกน<input class="px" id="saQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><div id="saList" class="sal"></div>`:'<div class="empty">ผลสแกนชุดนี้ไม่มีหุ้นที่ผ่านครบ 8 ข้อ</div>');
     return `<div class="card"><h2 class="sah">${icon('scan')}ผลสแกนทั้งตลาดล่าสุด</h2>
-      <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ โดยผ่อนข้อห่างจุดสูงสุดเป็นไม่เกิน 40% เรียงตามความแข็งแรง RS จากมากไปน้อย ${!d||d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}</div>`;
+      <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ โดยผ่อนข้อห่างจุดสูงสุดเป็นไม่เกิน 40% เรียงตามความแข็งแรง RS จากมากไปน้อย ${!d||d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}${st==='loading'||st==='idle'?'':runHTML()}</div>`;
   }
   const pc=v=>(v>0?'+':'')+nf2.format(v)+'%',usd2=v=>'$'+nf2.format(v);
   function mktHTML(){
