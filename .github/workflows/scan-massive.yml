@@ -2,11 +2,15 @@ name: Daily stock scan (Massive)
 
 # Massive's free plan publishes each trading day after 8:15 PM New York time.
 # 01:30 UTC, Tuesday to Saturday, is after that all year (about 8:30 AM in Bangkok).
-# GitHub may start scheduled runs late. "Run workflow" on the Actions page runs it now.
+# GitHub sometimes skips a scheduled run, so backup runs follow the same day and on
+# Sunday and Monday. A backup run that finds the day already scanned ends without a commit.
+# "Run workflow" on the Actions page runs it now.
 # Needs two repository secrets: MASSIVE_API_KEY and SCAN_PASSWORD.
 on:
   schedule:
     - cron: '30 1 * * 2-6'
+    - cron: '17 4,9,14 * * 2-6'
+    - cron: '17 2,12 * * 0,1'
   workflow_dispatch:
 
 permissions:

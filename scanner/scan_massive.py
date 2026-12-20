@@ -288,6 +288,18 @@ def closes(hist, uni, last):
     return {s: round(r[2], 4) for s, r in rows.items() if s in uni and isinstance(r[2], (int, float)) and r[2] > 0}
 
 
+def saved_day(dst, password):
+    """Trading day of the results already in dst, or None. Lets the backup runs skip
+    without a new commit when an earlier run that day already saved the scan."""
+    try:
+        f = json.load(open(dst, encoding='utf-8'))
+        k = kdf(password, base64.b64decode(f['salt']))
+        d = json.loads(AESGCM(k).decrypt(base64.b64decode(f['iv']), base64.b64decode(f['data']), None))
+        return d.get('asOf')
+    except Exception:
+        return None
+
+
 def main(dst):
     t0 = time.time()
     key, password = os.environ.get('MASSIVE_API_KEY', '').strip(), os.environ.get('SCAN_PASSWORD', '')
@@ -306,6 +318,9 @@ def main(dst):
     if len(trading) < MIN_TRADING_DAYS:
         raise Stop(f'Only {len(trading)} trading days stored so far; {MIN_TRADING_DAYS} are needed. Run the workflow again to continue.')
     last = trading[-1]
+    if new == 0 and saved_day(dst, password) == last and not os.environ.get('SCAN_FORCE'):
+        print(f'The results for the last trading day are already saved; nothing new to scan.')
+        return
     got = {}
     for sym, rows in bars.items():
         if sym not in uni or len(rows) < MIN_TRADING_DAYS:
