@@ -314,44 +314,55 @@ def market(api, today, last, prev=None):
     return out
 
 
-INDEX_URL = os.environ.get('SCAN_INDEX_URL', 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500')
+INDEX_URL = os.environ.get('SCAN_INDEX_URL', 'https://api.stlouisfed.org/fred/series/observations')
 # The S&P 500 index never closed above this before 2017 (its 2015 peak was about 2,131), so the
 # highest close in FRED's ten years is its all-time closing high once it is above this.
 SPX_BEFORE, SPX_PRIOR_MAX = '2017-01-03', 2500.0
 
 
+def fred_key():
+    return os.environ.get('FRED_API_KEY', '').strip()
+
+
 def index_market(last):
     """The S&P 500 index itself (SPX), from FRED's free daily series (the St. Louis Fed;
-    closing values only, about ten years): its close against the 50- and 200-day lines on
+    closing values only, about ten years; needs a free FRED API key): its close against the 50- and 200-day lines on
     the scan's last trading day, and how far it sits below its all-time closing high.
     Massive's free plans do not carry SPX. None when FRED does not answer, so the SPY
     check is used instead."""
-    text = None
+    key = fred_key()
+    if not key:
+        print('FRED_API_KEY is not set, so the S&P 500 index is skipped and SPY is used.')
+        return None
+    url = INDEX_URL + '?' + urllib.parse.urlencode({'series_id': 'SP500', 'api_key': key, 'file_type': 'json'})
+    j = None
     for attempt in range(3):
         try:
-            req = urllib.request.Request(INDEX_URL, headers={'User-Agent': 'trade-diary-scan/1', 'Accept': 'text/csv,*/*'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'trade-diary-scan/1', 'Accept': 'application/json'})
             with urllib.request.urlopen(req, timeout=60) as r:
-                text = r.read().decode('utf-8', 'replace')
+                j = json.loads(r.read())
             break
         except urllib.error.HTTPError as e:
             print(f'Could not read the S&P 500 index from FRED (try {attempt + 1}: HTTP {e.code}).')
+            if e.code in (400, 401, 403):
+                break  # a wrong or missing key; trying again will not help
         except Exception as e:
             print(f'Could not read the S&P 500 index from FRED (try {attempt + 1}: {type(e).__name__}).')
         time.sleep(5 * (attempt + 1))
-    if text is None:
+    if not isinstance(j, dict) or not isinstance(j.get('observations'), list):
         return None
     days = {}
-    for line in text.splitlines()[1:]:
-        p = line.strip().split(',')
-        if len(p) != 2 or len(p[0]) != 10:
+    for o in j['observations']:
+        d, v = (o.get('date'), o.get('value')) if isinstance(o, dict) else (None, None)
+        if not isinstance(d, str) or len(d) != 10 or not isinstance(v, str):
             continue
         try:
-            datetime.date.fromisoformat(p[0])
-            c = float(p[1])
+            datetime.date.fromisoformat(d)
+            c = float(v)
         except ValueError:
-            continue  # FRED writes '.' or nothing for market holidays
+            continue  # FRED writes '.' for market holidays
         if c > 0:
-            days[p[0]] = c
+            days[d] = c
     seq = [d for d in sorted(days) if d <= last]
     if len(seq) < 1000 or seq[0] > SPX_BEFORE:
         print(f'The S&P 500 index history from FRED was too short this run ({len(seq)} days).')
@@ -412,7 +423,9 @@ def main(dst):
     pm = prev.get('mkt') if isinstance(prev.get('mkt'), dict) else {}
     # results saved before the S&P 500 index check from FRED (hv 3, or ixv 3 when FRED did
     # not answer and SPY was used) are scanned once more
-    stale = bool(pm) and pm.get('hv') != 3 and pm.get('ixv') != 3
+    # not answer and SPY was used) are scanned once more, and so are SPY results saved before
+    # a FRED key was added
+    stale = bool(pm) and pm.get('hv') != 3 and (pm.get('ixv') != 3 or (not pm.get('ixk') and fred_key()))
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         return
@@ -429,7 +442,7 @@ def main(dst):
     if not mkt:
         mkt = market(api, today, last, pm if pm.get('sym') == 'SPY' else None)
         if mkt:
-            mkt['ixv'] = 3
+            mkt['ixv'], mkt['ixk'] = 3, bool(fred_key())
     if mkt:
         out['mkt'] = mkt
     out['close'] = closes(hist, uni, last)

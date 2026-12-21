@@ -5,7 +5,8 @@ name: Daily stock scan (Massive)
 # GitHub sometimes skips a scheduled run, so backup runs follow the same day and on
 # Sunday and Monday. A backup run that finds the day already scanned ends without a commit.
 # "Run workflow" on the Actions page runs it now.
-# Needs two repository secrets: MASSIVE_API_KEY and SCAN_PASSWORD.
+# Needs two repository secrets: MASSIVE_API_KEY and SCAN_PASSWORD. FRED_API_KEY (free, from
+# fred.stlouisfed.org) is optional: with it the market box shows the S&P 500 index, without it SPY.
 on:
   schedule:
     - cron: '30 1 * * 2-6'
@@ -41,6 +42,7 @@ jobs:
         env:
           MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
           SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scanner/scan_massive.py data/scan.enc.json
       - name: Keep price history for the next run, even after a partial run
         if: always() && hashFiles('.scan-history/salt') != ''
