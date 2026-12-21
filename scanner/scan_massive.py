@@ -322,19 +322,24 @@ def index_market(last):
     decades: its close against the 50- and 200-day lines on the scan's last trading day, and
     how far it sits below its all-time intraday high. Massive's free plans do not carry SPX.
     None when Yahoo does not answer, so the SPY check is used instead."""
-    url = INDEX_URL + '?' + urllib.parse.urlencode({'period1': 0, 'period2': int(time.time()) + 86400,
-                                                     'interval': '1d', 'includePrePost': 'false'})
-    for attempt in range(3):
+    q1 = urllib.parse.urlencode({'period1': 0, 'period2': int(time.time()) + 86400, 'interval': '1d'})
+    q2 = urllib.parse.urlencode({'range': 'max', 'interval': '1d'})
+    urls = [INDEX_URL + '?' + q1, INDEX_URL.replace('query1.', 'query2.') + '?' + q1, INDEX_URL + '?' + q2]
+    j = None
+    for n, url in enumerate(urls):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': scan.UA, 'Accept': 'application/json'})
+            req = urllib.request.Request(url, headers={'User-Agent': scan.UA, 'Accept': 'application/json,text/plain,*/*',
+                                                       'Accept-Language': 'en-US,en;q=0.9'})
             with urllib.request.urlopen(req, timeout=60) as r:
                 j = json.loads(r.read())
             break
+        except urllib.error.HTTPError as e:
+            print(f'Could not read the S&P 500 index from Yahoo Finance (way {n + 1}: HTTP {e.code}).')
         except Exception as e:
-            print(f'Could not read the S&P 500 index from Yahoo Finance (try {attempt + 1}: {type(e).__name__}).')
-            if attempt == 2:
-                return None
-            time.sleep(5 * (attempt + 1))
+            print(f'Could not read the S&P 500 index from Yahoo Finance (way {n + 1}: {type(e).__name__}).')
+        time.sleep(3)
+    if j is None:
+        return None
     try:
         res = j['chart']['result'][0]
         if res.get('meta', {}).get('dataGranularity', '1d') != '1d':
