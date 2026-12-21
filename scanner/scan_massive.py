@@ -314,57 +314,59 @@ def market(api, today, last, prev=None):
     return out
 
 
-INDEX_URL = os.environ.get('SCAN_INDEX_URL', 'https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC')
+INDEX_URL = os.environ.get('SCAN_INDEX_URL', 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500')
+# The S&P 500 index never closed above this before 2017 (its 2015 peak was about 2,131), so the
+# highest close in FRED's ten years is its all-time closing high once it is above this.
+SPX_BEFORE, SPX_PRIOR_MAX = '2017-01-03', 2500.0
 
 
 def index_market(last):
-    """The S&P 500 index itself (SPX), from Yahoo Finance's free daily chart, which goes back
-    decades: its close against the 50- and 200-day lines on the scan's last trading day, and
-    how far it sits below its all-time intraday high. Massive's free plans do not carry SPX.
-    None when Yahoo does not answer, so the SPY check is used instead."""
-    q1 = urllib.parse.urlencode({'period1': 0, 'period2': int(time.time()) + 86400, 'interval': '1d'})
-    q2 = urllib.parse.urlencode({'range': 'max', 'interval': '1d'})
-    urls = [INDEX_URL + '?' + q1, INDEX_URL.replace('query1.', 'query2.') + '?' + q1, INDEX_URL + '?' + q2]
-    j = None
-    for n, url in enumerate(urls):
+    """The S&P 500 index itself (SPX), from FRED's free daily series (the St. Louis Fed;
+    closing values only, about ten years): its close against the 50- and 200-day lines on
+    the scan's last trading day, and how far it sits below its all-time closing high.
+    Massive's free plans do not carry SPX. None when FRED does not answer, so the SPY
+    check is used instead."""
+    text = None
+    for attempt in range(3):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': scan.UA, 'Accept': 'application/json,text/plain,*/*',
-                                                       'Accept-Language': 'en-US,en;q=0.9'})
+            req = urllib.request.Request(INDEX_URL, headers={'User-Agent': 'trade-diary-scan/1', 'Accept': 'text/csv,*/*'})
             with urllib.request.urlopen(req, timeout=60) as r:
-                j = json.loads(r.read())
+                text = r.read().decode('utf-8', 'replace')
             break
         except urllib.error.HTTPError as e:
-            print(f'Could not read the S&P 500 index from Yahoo Finance (way {n + 1}: HTTP {e.code}).')
+            print(f'Could not read the S&P 500 index from FRED (try {attempt + 1}: HTTP {e.code}).')
         except Exception as e:
-            print(f'Could not read the S&P 500 index from Yahoo Finance (way {n + 1}: {type(e).__name__}).')
-        time.sleep(3)
-    if j is None:
+            print(f'Could not read the S&P 500 index from FRED (try {attempt + 1}: {type(e).__name__}).')
+        time.sleep(5 * (attempt + 1))
+    if text is None:
         return None
-    try:
-        res = j['chart']['result'][0]
-        if res.get('meta', {}).get('dataGranularity', '1d') != '1d':
-            raise ValueError('not daily bars')
-        q = res['indicators']['quote'][0]
-        days = {}
-        for t, c, h in zip(res['timestamp'], q['close'], q['high']):
-            if isinstance(t, (int, float)) and isinstance(c, (int, float)) and c > 0:
-                d = datetime.datetime.fromtimestamp(t, NY).date().isoformat()
-                days[d] = (c, h if isinstance(h, (int, float)) and h >= c else c)
-    except Exception as e:
-        print(f'The S&P 500 index data from Yahoo Finance was not readable ({type(e).__name__}).')
-        return None
+    days = {}
+    for line in text.splitlines()[1:]:
+        p = line.strip().split(',')
+        if len(p) != 2 or len(p[0]) != 10:
+            continue
+        try:
+            datetime.date.fromisoformat(p[0])
+            c = float(p[1])
+        except ValueError:
+            continue  # FRED writes '.' or nothing for market holidays
+        if c > 0:
+            days[p[0]] = c
     seq = [d for d in sorted(days) if d <= last]
-    if len(seq) < 2000 or seq[0] > '2000-01-03':
-        print('The S&P 500 index history from Yahoo Finance was too short this run.')
+    if len(seq) < 1000 or seq[0] > SPX_BEFORE:
+        print(f'The S&P 500 index history from FRED was too short this run ({len(seq)} days).')
         return None
-    cl = [days[d][0] for d in seq]
+    cl = [days[d] for d in seq]
     s50, s200, s200m = scan.sma(cl, 50), scan.sma(cl, 200), scan.sma(cl, 200, len(cl) - 20)
-    hd = max(reversed(seq), key=lambda d: days[d][1])
-    hi = days[hd][1]
-    print(f'S&P 500 index: close {cl[-1]:.2f} on {seq[-1]}, all-time high {hi:.2f} on {hd}, '
+    hd = max(reversed(seq), key=lambda d: days[d])
+    hi = days[hd]
+    if hi <= SPX_PRIOR_MAX:
+        print('Could not confirm the S&P 500 index all-time closing high this run.')
+        return None
+    print(f'S&P 500 index: close {cl[-1]:.2f} on {seq[-1]}, all-time closing high {hi:.2f} on {hd}, '
           f'{(cl[-1] / hi - 1) * 100:.2f}% from it, history from {seq[0]}.')
     return {'sym': 'SPX', 'day': seq[-1], 'c': round(cl[-1], 2), 's50': round(s50, 2), 's200': round(s200, 2),
-            's200up': s200 > s200m, 'hv': 2, 'ath': round(hi, 2), 'athDay': hd,
+            's200up': s200 > s200m, 'hv': 3, 'hc': True, 'ath': round(hi, 2), 'athDay': hd,
             'off': round((cl[-1] / hi - 1) * 100, 2)}
 
 
@@ -408,8 +410,9 @@ def main(dst):
     last = trading[-1]
     prev = saved(dst, password)
     pm = prev.get('mkt') if isinstance(prev.get('mkt'), dict) else {}
-    # results saved before the all-time high was added (no 'hv') are scanned once more
-    stale = bool(pm) and pm.get('hv') not in (1, 2)
+    # results saved before the S&P 500 index check from FRED (hv 3, or ixv 3 when FRED did
+    # not answer and SPY was used) are scanned once more
+    stale = bool(pm) and pm.get('hv') != 3 and pm.get('ixv') != 3
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         return
@@ -422,7 +425,11 @@ def main(dst):
             got[sym] = m
     current = sum(1 for s in bars if s in uni)
     out = scan.build(uni, len(uni), got, len(got), last, 'Nasdaq Trader symbol lists, Massive daily market summary')
-    mkt = index_market(last) or market(api, today, last, pm if pm.get('sym') == 'SPY' else None)
+    mkt = index_market(last)
+    if not mkt:
+        mkt = market(api, today, last, pm if pm.get('sym') == 'SPY' else None)
+        if mkt:
+            mkt['ixv'] = 3
     if mkt:
         out['mkt'] = mkt
     out['close'] = closes(hist, uni, last)
