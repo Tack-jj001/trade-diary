@@ -87,7 +87,6 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 .steps{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none;text-align:start}
 .steps li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;color:var(--ink)}
 .steps b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:14px}
-.cpend{margin:12px 0 0;padding:10px 12px;border:1px solid var(--rule);border-radius:12px}.cpend ul{margin:6px 0 0;padding:0;list-style:none}.cpend li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}.cpend li b{font-variant-numeric:tabular-nums;white-space:nowrap}.cpend .acts{margin-top:8px}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) 9em 44px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}.crow:first-child{border-top:0;padding-top:0}.crow label{display:grid;line-height:1.3}.crow label span{font-size:13px;color:var(--soft)}.crow .px{width:100%;text-align:end}.crow.tot{grid-template-columns:1fr auto;font-size:17px}.crow .x svg{width:20px;height:20px}
 .chips{display:flex;gap:8px;padding:4px 0 8px}
 .chips button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--rule);background:var(--card);font-weight:600;cursor:pointer}
@@ -577,8 +576,7 @@ a.btn.pri{color:#fff}
     </div>
     <div class="fsu" id="suWrap"><p>วิธีเข้าไม้ <span>ใช้ทำสถิติว่าแบบไหนได้ผลดีกว่า</span></p><div class="seg su3" role="radiogroup" aria-label="วิธีเข้าไม้"><input type="radio" name="setup" id="suN" value="" checked><label for="suN">ไม่ระบุ</label><input type="radio" name="setup" id="suB" value="bo"><label for="suB">ทะลุจุดสูงสุด</label><input type="radio" name="setup" id="suP" value="pb"><label for="suP">ซื้อตอนย่อ</label></div></div>
     <label class="chk" id="openWrap"><input type="checkbox" id="fOpen">เป็นยอดยกมา (หุ้นที่ถือไว้ก่อนเริ่มจด)</label>
-    <p class="sample" id="openHint" style="margin:-4px 0 0" hidden>ยอดยกมาไม่หักเงินสด ถ้าเป็นไม้ที่เพิ่งซื้อ ไม่ต้องติ๊กช่องนี้</p>
-    <label id="fCashWrap" hidden><span id="fCashLbl" style="color:inherit;font-weight:600">จ่ายจากบัญชีเงินสด</span><select id="fCash"></select></label>
+    <label id="fCashWrap"><span id="fCashLbl" style="color:inherit;font-weight:600">จ่ายจากบัญชีเงินสด</span><select id="fCash"></select></label>
     <label>ค่าธรรมเนียมไม้นี้ (<b class="cu">บาท</b>) <span>ค่าคอมมิชชั่นรวมภาษีตามที่โบรกเกอร์คิด ไม่มีให้เว้นว่าง</span><input id="fFee" inputmode="decimal" placeholder="0.00"></label>
     <div class="prev" id="fPrev" aria-live="polite"></div>
     <label><span id="whyLbl" style="color:inherit;font-weight:600">เหตุผลที่เข้าไม้</span><textarea id="fWhy" placeholder="เช่น ราคาลงมาที่แนวรับ ซื้อถัวเพิ่ม"></textarea></label>
@@ -597,18 +595,18 @@ a.btn.pri{color:#fff}
 </dialog>
 
 <dialog id="cashDlg" aria-labelledby="cashT">
-  <div class="dh"><h3 id="cashT">เพิ่มเงินสด</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="dh"><h3 id="cashT">เพิ่มบัญชีเงินสด</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
   <form class="db f" id="cf" novalidate>
+    <label>ชื่อบัญชี<input id="cName" placeholder="เช่น ชื่อบัญชีในแอปโบรกเกอร์" autocomplete="off"></label>
     <div class="seg" role="radiogroup" aria-label="สกุลเงิน">
       <input type="radio" name="ccur" id="ccUSD" value="USD" checked><label for="ccUSD">USD</label>
       <input type="radio" name="ccur" id="ccTHB" value="THB"><label for="ccTHB">บาท</label>
     </div>
-    <label>ยอดเงินสดตอนนี้ <span>ดูจากแอปโบรกเกอร์</span><input id="cAmt" inputmode="decimal" placeholder="0.00"></label>
+    <label>ยอดเงินที่พร้อมซื้อ<input id="cAmt" inputmode="decimal" placeholder="0.00"></label>
     <p class="err" id="cErr" role="alert" hidden></p>
     <div class="fbtn"><button type="button" class="btn" data-close>ยกเลิก</button><button type="submit" class="btn pri">บันทึก</button></div>
   </form>
 </dialog>
-
 
 <dialog id="flowDlg" aria-labelledby="flowT">
   <div class="dh"><h3 id="flowT">ฝากหรือถอนเงินสด</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
@@ -619,7 +617,7 @@ a.btn.pri{color:#fff}
       <input type="radio" name="fk" id="fkDiv" value="div"><label for="fkDiv" class="d"><svg class="i"><use href="#ic-div"/></svg>ปันผล</label>
     </div>
     <label id="flSymW" hidden>หุ้นที่จ่ายปันผล<select id="flSym"></select></label>
-    <label><span id="flAccL" style="color:inherit;font-weight:600">เงินสด</span><select id="flAcc"></select></label>
+    <label><span id="flAccL" style="color:inherit;font-weight:600">บัญชีเงินสด</span><select id="flAcc"></select></label>
     <div class="two">
       <label>วันที่<input id="flDate" type="date"></label>
       <label><span id="flAmtL" style="color:inherit;font-weight:600">จำนวนเงิน</span><input id="flAmt" inputmode="decimal" placeholder="0.00"></label>
@@ -950,19 +948,7 @@ const divCur=f=>f.cur||S[f.sym]?.cur||cash[f.cashId]?.cur||'USD';
 const cashFx=t=>{const q=+t.shares,p=+t.price,f=+t.fee||0;return t.side==='sell'?q*p-f:-(q*p+f)};
 const links=(id,list=trades)=>list.filter(t=>t.cashId===id&&!t.open);
 const flowFx=(id,skip)=>Object.values(flows).filter(f=>f.cashId===id&&f.id!==skip).reduce((v,f)=>v+(f.kind==='out'?-1:1)*(+f.amount||0),0);
-/* trades recorded on or after the day the first cash account of their currency was added, that move no cash yet */
-const dayOf=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-/* cash is shown as one balance per currency; older data may hold several records of one currency, which are added together */
-const cLbl=k=>'เงินสกุล '+cu(k);
-const accsOf=k=>Object.values(cash).filter(c=>(c.cur||'THB')===k).sort((a,b)=>(a.at||0)-(b.at||0));
-const cursOf=()=>[...new Set(Object.values(cash).map(c=>c.cur||'THB'))].sort((a,b)=>a===b?0:a==='USD'?-1:b==='USD'?1:a<b?-1:1);
-function payAcct(cur){return accsOf(cur)[0]||null}
-function isPend(t){if(t.cashId&&cash[t.cashId]&&!t.open)return false;const k=t.cur||'THB';let d=null;
-  for(const c of Object.values(cash))if((c.cur||'THB')===k&&+c.at>0){const x=dayOf(+c.at);if(d===null||x<d)d=x}
-  return d!==null&&typeof t.date==='string'&&t.date>=d}
-const pendList=()=>trades.filter(isPend).sort((a,b)=>-order(a,b));
 const cashBal=(c,list=trades,skip)=>links(c.id,list).filter(t=>(t.cur||'THB')===(c.cur||'THB')).reduce((v,t)=>v+cashFx(t),(+c.amount||0)+flowFx(c.id,skip));
-const curBal=(k,list=trades,skip)=>accsOf(k).reduce((v,c)=>v+cashBal(c,list,skip),0);
 /* trade plan: distance from the current price to the target and the stop */
 function planState(sym,p){
   const pl=plans[sym];if(!pl||pl.mode==='acc'||!(p>0))return null;const o={};
@@ -1716,26 +1702,18 @@ function render(){
   try{RISK.render()}catch(e){}try{SCAN.render()}catch(e){}try{AUTO.render()}catch(e){}try{DASH.render()}catch(e){}
   AL.check();
 }
-function pendHTML(){
-  const pd=pendList();if(!pd.length)return'';
-  const sells=pd.filter(t=>t.side==='sell').length;
-  return `<div class="cpend"><strong>มี ${pd.length} ไม้ที่ยังไม่หักเงินสด</strong>
-    <ul>${pd.slice(0,6).map(t=>`<li><span>${esc(t.sym)} ${t.side==='sell'?'ขาย':'ซื้อ'} ${thDate(t.date)}${t.open?' · จดเป็นยอดยกมา':''}</span><b class="${t.side==='sell'?'up':'dn'}">${t.side==='sell'?'+':'−'}${m2(Math.abs(cashFx(t)))} ${cu(t.cur||'THB')}</b></li>`).join('')}</ul>
-    ${pd.length>6?`<p class="sample" style="margin:2px 0 0">และอีก ${pd.length-6} ไม้ ดูได้ในแท็บประวัติไม้</p>`:''}
-    <p class="sample" style="margin:6px 0 0">ถ้ายอดเงินสดที่กรอกไว้หักค่าหุ้นเหล่านี้ไปแล้ว ไม่ต้องกด</p>
-    <div class="acts"><button class="btn pri" data-payall>${icon('out')}${pd.length>1?`${sells?'คิดเงินสด':'หักเงินสด'}ทั้ง ${pd.length} ไม้`:sells?'เพิ่มเงินขายเข้าเงินสด':'หักเงินสดไม้นี้'}</button></div></div>`;
-}
 function renderCash(){
-  const curs=cursOf();
+  const list=Object.values(cash).sort((a,b)=>(a.at||0)-(b.at||0));
+  const tot={};for(const c of list)tot[c.cur]=(tot[c.cur]||0)+cashBal(c);
   $('cashWrap').innerHTML=`<h2>เงินสดรอซื้อ</h2><div class="card">
-    ${curs.length?curs.map(k=>{const n=accsOf(k).reduce((v,c)=>v+links(c.id).length,0);return `<div class="crow">
-      <label for="ca-${esc(k)}"><strong>${cLbl(k)}</strong><span>${n?`คิดรวมไม้ซื้อขายแล้ว ${n} ไม้`:''}</span></label>
-      <input class="px" id="ca-${esc(k)}" data-ccur="${esc(k)}" inputmode="decimal" value="${curBal(k).toFixed(2)}">
-      <button class="x" data-ccdel="${esc(k)}" aria-label="ลบ${cLbl(k)}">${icon('bin')}</button></div>`}).join('')
+    ${list.length?list.map(c=>`<div class="crow">
+      <label for="ca-${esc(c.id)}"><strong>${esc(c.name)}</strong><span>${cu(c.cur)}${links(c.id).length?` · ผูกกับ ${links(c.id).length} ไม้`:''}</span></label>
+      <input class="px" id="ca-${esc(c.id)}" data-cash="${esc(c.id)}" inputmode="decimal" value="${cashBal(c).toFixed(2)}">
+      <button class="x" data-cdel="${esc(c.id)}" aria-label="ลบบัญชี ${esc(c.name)}">${icon('bin')}</button></div>`).join('')
+      +Object.entries(tot).map(([k,v])=>`<div class="crow tot"><strong>รวมเงินสด</strong><b>${m2(v)} ${cu(k)}</b></div>`).join('')
       :'<p class="meta" style="margin:0">ยังไม่มีเงินสดที่จดไว้</p>'}
-    ${pendHTML()}
-    <p class="sample" style="margin:10px 0 0">ไม้ซื้อหักเงินสดสกุลเดียวกันให้เอง ไม้ขายเพิ่มเงินเข้าให้เอง ยอดยกมาไม่หักเงินสด แตะตัวเลขเพื่อแก้ให้ตรงกับแอปโบรกเกอร์ได้ทุกเมื่อ เงินสดไม่ถูกนับในกำไรขาดทุนของหุ้น</p>
-    <div class="acts w">${curs.length?`<button class="btn" data-flow="in">${icon('in')}ฝากเงินเข้า</button><button class="btn" data-flow="out">${icon('out')}ถอนเงินออก</button>`:''}${trades.length?`<button class="btn" data-flow="div">${icon('div')}จดปันผล</button>`:''}${curs.length<2?`<button class="btn" id="cAdd">${icon('plus')}${curs.length?'เพิ่มเงินสดสกุลอื่น':'เพิ่มเงินสด'}</button>`:''}</div></div>
+    <p class="sample" style="margin:10px 0 0">ฝากหรือถอนเงินด้วยปุ่มด้านล่าง ไม้ซื้อที่เลือกบัญชีนี้จะหักเงินออก ไม้ขายจะเพิ่มเงินเข้าให้เอง ยอดยกมาไม่หักเงินสด แตะตัวเลขเพื่อแก้ให้ตรงกับแอปโบรกเกอร์ได้ทุกเมื่อ เงินสดไม่ถูกนับในกำไรขาดทุนของหุ้น</p>
+    <div class="acts w">${list.length?`<button class="btn" data-flow="in">${icon('in')}ฝากเงินเข้า</button><button class="btn" data-flow="out">${icon('out')}ถอนเงินออก</button>`:''}${trades.length?`<button class="btn" data-flow="div">${icon('div')}จดปันผล</button>`:''}<button class="btn" id="cAdd">${icon('plus')}เพิ่มบัญชีเงินสด</button></div></div>
     ${flowHTML()}`;
 }
 function planHTML(s,p){
@@ -1760,7 +1738,7 @@ function flowHTML(){
   const sum={};for(const f of fl){const c=f.kind==='div'?divCur(f):cash[f.cashId]?.cur||'USD',o=sum[c]||(sum[c]={i:0,o:0,d:0});o[f.kind==='out'?'o':f.kind==='div'?'d':'i']+=+f.amount||0}
   return `<h2>ประวัติฝากถอนและปันผล</h2><div class="card">
     ${Object.entries(sum).map(([c,v])=>`<p class="meta" style="margin:0 0 6px">ฝากเข้ารวม <b>${m2(v.i)}</b> · ถอนออกรวม <b>${m2(v.o)}</b>${v.d?` · ปันผลรวม <b>${m2(v.d)}</b>`:''} ${cu(c)}</p>`).join('')}
-    ${fl.map(f=>{const c=cash[f.cashId],out=f.kind==='out',dv=f.kind==='div';return `<div class="flw"><div><strong>${out?'ถอนเงินออก':dv?'ปันผล '+esc(f.sym):'ฝากเงินเข้า'}</strong><small>${thDate(f.date)} · ${c?cLbl(c.cur||'THB'):dv?'ไม่เข้าเงินสด':'เงินสดที่ลบไปแล้ว'}${f.note?' · '+esc(f.note):''}</small></div>
+    ${fl.map(f=>{const c=cash[f.cashId],out=f.kind==='out',dv=f.kind==='div';return `<div class="flw"><div><strong>${out?'ถอนเงินออก':dv?'ปันผล '+esc(f.sym):'ฝากเงินเข้า'}</strong><small>${thDate(f.date)} · ${c?esc(c.name):dv?'ไม่ผูกกับเงินสด':'บัญชีที่ลบไปแล้ว'}${f.note?' · '+esc(f.note):''}</small></div>
       <b class="${out?'dn':'up'}">${out?'−':'+'}${m2(+f.amount||0)} ${cu(dv?divCur(f):c?.cur||'USD')}</b>
       <button class="x" data-fdel="${esc(f.id)}" aria-label="ลบรายการนี้">${icon('bin')}</button></div>`}).join('')}</div>`;
 }
@@ -2140,12 +2118,11 @@ function rowHTML(r,showSym){
     ${sell?`<p>กำไร/ขาดทุนไม้นี้ <strong class="${cls(r.pl)}">${sg(r.pl)} ${c} (${pct(r.plPct)})</strong></p>`:''}
     <p class="meta" style="margin-top:2px">${r.qtyAfter>0?`หลังไม้นี้ ถือ ${nfq.format(r.qtyAfter)} หุ้น ต้นทุนเฉลี่ย ${nfp.format(r.avgAfter)}`:'หลังไม้นี้ ขายหมดแล้ว'}</p>
     ${r.err?`<p class="err">ขายเกินจำนวนที่ถือ ณ วันนั้น (ถือ ${nfq.format(r.held)} หุ้น)</p>`:''}
-    ${t.cashId&&!t.open?`<p class="meta" style="margin-top:2px">${sell?'เงินเข้า':'หักจาก'}${cash[t.cashId]?cLbl(cash[t.cashId].cur||'THB'):'เงินสดที่ลบไปแล้ว'} ${sell?'+':'−'}${m2(Math.abs(cashFx(t)))} ${c}</p>`:''}
+    ${t.cashId&&!t.open?`<p class="meta" style="margin-top:2px">${sell?'เงินเข้า':'จ่ายจาก'} ${cash[t.cashId]?esc(cash[t.cashId].name):'บัญชีที่ลบไปแล้ว'} ${sell?'+':'−'}${m2(Math.abs(cashFx(t)))} ${c}</p>`:''}
     ${t.why?`<p class="why">เหตุผล: ${esc(t.why)}</p>`:''}
     ${sell?(t.review?`<p class="rev"><strong>ทบทวน:</strong> ${esc(t.review)}</p>`:`<p class="why">ยังไม่ได้เขียนทบทวนไม้นี้</p>`):''}
     ${picRow(t)}
-    ${isPend(t)?`<p class="meta" style="margin-top:2px">ไม้นี้ยังไม่${sell?'เพิ่มเงินเข้า':'หัก'}เงินสด${t.open?' เพราะจดเป็นยอดยกมา':''}</p>`:''}
-    <div class="acts"><button class="btn" data-edit="${esc(t.id)}">${icon(sell&&!t.review?'note':'pen')}${sell&&!t.review?'เขียนทบทวน':'แก้ไข'}</button>${isPend(t)&&payAcct(t.cur||'THB')?`<button class="btn" data-pay="${esc(t.id)}">${icon(sell?'in':'out')}${sell?'เพิ่มเข้าเงินสด':'หักเงินสด'}</button>`:''}<button class="btn del" data-del="${esc(t.id)}">${icon('bin')}ลบ</button></div>
+    <div class="acts"><button class="btn" data-edit="${esc(t.id)}">${icon(sell&&!t.review?'note':'pen')}${sell&&!t.review?'เขียนทบทวน':'แก้ไข'}</button><button class="btn del" data-del="${esc(t.id)}">${icon('bin')}ลบ</button></div>
   </div>`;
 }
 function renderStock(sym){
@@ -2190,16 +2167,14 @@ function openForm(t,presetSym){
 }
 let lastCur='THB',lastCash='';
 function fillCash(keep){
-  /* new trades always use the cash of their currency; an edited trade keeps what it had */
-  const c=$('cUSD').checked?'USD':'THB',p=payAcct(c),sel=$('fCash');
-  const cur=keep!==undefined&&keep!==null?keep:(editId?sel.value:null),ok=cur&&cash[cur]&&(cash[cur].cur||'THB')===c;
-  const ids=[...new Set([p?.id,ok?cur:null].filter(Boolean))];
-  sel.innerHTML=ids.map(id=>`<option value="${esc(id)}">${cLbl(c)}</option>`).join('')+'<option value="">ไม่หักเงินสด</option>';
-  sel.value=cur===''||ok?cur:(p?.id||'');
+  const c=$('cUSD').checked?'USD':'THB',list=Object.values(cash).filter(x=>(x.cur||'THB')===c).sort((a,b)=>(a.at||0)-(b.at||0));
+  const sel=$('fCash'),cur=keep!==undefined?keep:sel.value;
+  sel.innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} (${m2(cashBal(x))} ${cu(c)})</option>`).join('')+'<option value="">ไม่ผูกกับเงินสด</option>';
+  sel.value=list.some(x=>x.id===cur)||cur===''?cur:(list.some(x=>x.id===lastCash)?lastCash:(list[0]?.id||''));
   cashUI();
 }
-function cashUI(){const sell=$('sSell').checked,op=!sell&&$('fOpen').checked;
-  $('fCashWrap').hidden=true;$('openHint').hidden=!op||!Object.keys(cash).length}
+function cashUI(){const sell=$('sSell').checked,op=!sell&&$('fOpen').checked,none=$('fCash').options.length<2;
+  $('fCashWrap').hidden=op||none;$('fCashLbl').textContent=sell?'เงินที่ขายได้เข้าบัญชีเงินสด':'จ่ายจากบัญชีเงินสด'}
 function setCur(c){$(c==='USD'?'cUSD':'cTHB').checked=true;curUI()}
 function curUI(){const c=$('cUSD').checked?'USD':'THB';for(const b of document.querySelectorAll('.cu'))b.textContent=cu(c)}
 function sideUI(){const sell=$('sSell').checked;$('revWrap').hidden=!sell;$('suWrap').hidden=sell;$('openWrap').hidden=sell;$('whyLbl').textContent=sell?'เหตุผลที่ขาย':'เหตุผลที่เข้าไม้';cashUI()}
@@ -2207,7 +2182,7 @@ function readForm(){
   return{id:editId||('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),
     sym:$('fSym').value.trim().toUpperCase(),date:$('fDate').value,side:$('sSell').checked?'sell':'buy',cur:$('cUSD').checked?'USD':'THB',open:!$('sSell').checked&&$('fOpen').checked,
     shares:num($('fQty').value),price:num($('fPx').value),fee:$('fFee').value.trim()===''?0:num($('fFee').value),
-    cashId:!$('sSell').checked&&$('fOpen').checked?'':$('fCash').value,
+    cashId:(!$('sSell').checked&&$('fOpen').checked)||$('fCashWrap').hidden?'':$('fCash').value,
     why:$('fWhy').value.trim(),review:$('sSell').checked?$('fRev').value.trim():'',
     at:editId?(trades.find(x=>x.id===editId)?.at||Date.now()):Date.now(),...(()=>{const v=$('sSell').checked?'':(document.querySelector('input[name=setup]:checked')||{}).value;return v==='bo'||v==='pb'?{setup:v}:{}})()};
 }
@@ -2230,8 +2205,8 @@ function check(t){
 }
 function cashLine(t){
   const c=cash[t.cashId];if(!c)return'';
-  const k=c.cur||'THB',was=curBal(k,trades.filter(x=>x.id!==t.id)),now=was+cashFx(t);
-  return `<br>${cLbl(k)}: ${m2(was)} → <strong>${m2(now)}</strong> ${cu(c.cur)}${now<-0.004?' <span class="err">เงินสดไม่พอ ตรวจยอดในแอปโบรกเกอร์</span>':''}`;
+  const was=cashBal(c,trades.filter(x=>x.id!==t.id)),now=was+cashFx(t);
+  return `<br>${esc(c.name)}: ${m2(was)} → <strong>${m2(now)}</strong> ${cu(c.cur)}${now<-0.004?' <span class="err">เงินสดไม่พอ ตรวจยอดในแอปโบรกเกอร์</span>':''}`;
 }
 function preview(){
   const t=readForm(),el=$('fPrev');
@@ -2448,11 +2423,10 @@ document.addEventListener('click',e=>{
   const rb=e.target.closest('[data-rng]');if(rb){rng=rb.dataset.rng;render();return}
   const vb=e.target.closest('[data-view]');if(vb){inTHB=vb.dataset.view==='THB';try{localStorage.setItem('tradeDiary.view',inTHB?'THB':'USD')}catch(x){}render();return}
   const fb=e.target.closest('[data-flow]');if(fb&&store){openFlow(fb.dataset.flow);return}
-  const fx=e.target.closest('[data-fdel]');if(fx){const f=flows[fx.dataset.fdel];if(f){const c=cash[f.cashId];if(c&&f.kind!=='out'&&curBal(c.cur||'THB',trades,f.id)<-0.004){toast('ลบไม่ได้ เพราะยอดเงินสดจะติดลบ');return}store.delF(f.id).then(()=>toast('ลบรายการแล้ว',()=>store.putF(f))).catch(()=>toast('ลบไม่สำเร็จ'))}return}
+  const fx=e.target.closest('[data-fdel]');if(fx){const f=flows[fx.dataset.fdel];if(f){const c=cash[f.cashId];if(c&&f.kind!=='out'&&cashBal(c,trades,f.id)<-0.004){toast('ลบไม่ได้ เพราะยอดเงินสดจะติดลบ');return}store.delF(f.id).then(()=>toast('ลบรายการแล้ว',()=>store.putF(f))).catch(()=>toast('ลบไม่สำเร็จ'))}return}
   const d=e.target.closest('[data-del]');if(d){askDel(d.dataset.del);return}
-  const pa=e.target.closest('[data-pay],[data-payall]');if(pa){if(!store)return;const l=pa.dataset.pay?trades.filter(t=>t.id===pa.dataset.pay&&isPend(t)):pendList();payTrades(l);return}
-  if(e.target.closest('#cAdd')){if(!store)return;$(cursOf().includes('USD')?'ccTHB':'ccUSD').checked=true;$('cAmt').value='';$('cErr').hidden=true;$('cashDlg').showModal();return}
-  const cd=e.target.closest('[data-ccdel]');if(cd){const k=cd.dataset.ccdel,l=accsOf(k).map(c=>({...c}));if(l.length)(async()=>{try{for(const c of l)await store.delC(c.id)}catch(x){toast('ลบไม่สำเร็จ');return}toast(`ลบ${cLbl(k)} แล้ว`,async()=>{for(const c of l)await store.putC(c)})})();return}
+  if(e.target.closest('#cAdd')){if(!store)return;$('cName').value='';$('cAmt').value='';$('cErr').hidden=true;$('cashDlg').showModal();return}
+  const cd=e.target.closest('[data-cdel]');if(cd){const c=cash[cd.dataset.cdel];if(c){store.delC(c.id).then(()=>toast(`ลบ ${c.name} แล้ว`,()=>store.putC(c))).catch(()=>toast('ลบไม่สำเร็จ'))}return}
 });
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d)d.close()});
 let delId=null;
@@ -2479,10 +2453,10 @@ $('tf').addEventListener('submit',async e=>{
   finally{$('fSave').disabled=false}
 });
 document.addEventListener('change',async e=>{
-  const ci=e.target.closest('[data-ccur]');
-  if(ci&&store){const k=ci.dataset.ccur,c=payAcct(k),v=num(ci.value);if(!c)return;
+  const ci=e.target.closest('[data-cash]');
+  if(ci&&store){const c=cash[ci.dataset.cash],v=num(ci.value);if(!c)return;
     if(!(v>=0)){toast('ยอดเงินต้องเป็นตัวเลข 0 ขึ้นไป');return}
-    ci.blur();await store.putC({...c,amount:(+c.amount||0)+(v-curBal(k)),at:c.at||Date.now(),upd:Date.now()}).catch(()=>toast('บันทึกยอดเงินไม่สำเร็จ'));return}
+    ci.blur();await store.putC({...c,amount:v-(cashBal(c)-(+c.amount||0)),at:c.at||Date.now(),upd:Date.now()}).catch(()=>toast('บันทึกยอดเงินไม่สำเร็จ'));return}
   const fi=e.target.closest('[data-fx]');
   if(fi&&store){const v=num(fi.value);if(!(v>0)){toast('อัตราแลกเปลี่ยนต้องเป็นตัวเลขมากกว่า 0');return}fi.blur();await store.putPref({id:'fx',rate:v,at:Date.now()}).catch(()=>toast('บันทึกอัตราแลกเปลี่ยนไม่สำเร็จ'));return}
   const i=e.target.closest('[data-px]');if(!i||!store)return;
@@ -2491,22 +2465,15 @@ document.addEventListener('change',async e=>{
   if(!(v>0)){toast('ราคาต้องเป็นตัวเลขมากกว่า 0');return}
   i.blur();await store.putP(sym,v).catch(()=>toast('บันทึกราคาไม่สำเร็จ'));
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-px],[data-ccur],[data-fx]'))e.target.blur()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-px],[data-cash],[data-fx]'))e.target.blur()});
 $('cf').addEventListener('submit',async e=>{
   e.preventDefault();
-  const cur=$('ccUSD').checked?'USD':'THB',name=cLbl(cur),v=num($('cAmt').value);
-  const err=accsOf(cur).length?`มี${name} อยู่แล้ว แตะตัวเลขในหน้าหลักเพื่อแก้ยอด`:!(v>=0)?'กรอกยอดเงินเป็นตัวเลข':'';
+  const name=$('cName').value.trim(),v=num($('cAmt').value);
+  const err=!name?'กรอกชื่อบัญชี':!(v>=0)?'กรอกยอดเงินเป็นตัวเลข':'';
   if(err){$('cErr').textContent=err;$('cErr').hidden=false;return}
-  const c={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,cur,amount:v,at:Date.now()};
-  try{await store.putC(c);$('cashDlg').close();toast(`เพิ่ม${name} แล้ว`)}catch(x){$('cErr').textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง';$('cErr').hidden=false}
+  const c={id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,cur:$('ccUSD').checked?'USD':'THB',amount:v,at:Date.now()};
+  try{await store.putC(c);$('cashDlg').close();toast(`เพิ่ม ${name} แล้ว`)}catch(x){$('cErr').textContent='บันทึกไม่สำเร็จ ลองอีกครั้ง';$('cErr').hidden=false}
 });
-async function payTrades(list){
-  const done=[];
-  try{for(const t of list){const c=payAcct(t.cur||'THB');if(!c)continue;const o={...t};const n={...t,cashId:c.id,open:false};await store.putT(n);done.push(o)}}
-  catch(x){toast('บันทึกไม่สำเร็จ ลองอีกครั้ง');return}
-  if(!done.length)return;
-  toast(done.length>1?`หักเงินสด ${done.length} ไม้แล้ว`:`${done[0].side==='sell'?'เพิ่มเงินขาย':'หักเงินค่า'} ${done[0].sym} แล้ว`,async()=>{for(const o of done)await store.putT(o)});
-}
 function openFlow(k){
   $(k==='out'?'fkOut':k==='div'?'fkDiv':'fkIn').checked=true;
   const syms=Object.values(S).sort((a,b)=>(b.qty>0)-(a.qty>0)||(a.sym<b.sym?-1:1));
@@ -2514,25 +2481,25 @@ function openFlow(k){
   $('flDate').value=today();$('flAmt').value='';$('flNote').value='';$('flErr').hidden=true;flowAcc(true);$('flowDlg').showModal();
 }
 function flowAcc(first){
-  const dv=$('fkDiv').checked,sc=S[$('flSym').value]?.cur||'USD',prev=$('flAcc').value;
-  const list=cursOf().filter(k=>!dv||k===sc).map(payAcct).filter(Boolean);
-  $('flAcc').innerHTML=list.map(x=>{const k=x.cur||'THB';return `<option value="${esc(x.id)}">${cLbl(k)} (${m2(curBal(k))} ${cu(k)})</option>`}).join('')+(dv?'<option value="">ไม่เข้าเงินสด</option>':'');
-  $('flAcc').value=!first&&(list.some(x=>x.id===prev)||(dv&&prev===''))?prev:(list[0]?.id||'');
+  const dv=$('fkDiv').checked,sc=S[$('flSym').value]?.cur||'USD',prev=first?lastCash:$('flAcc').value;
+  const list=Object.values(cash).filter(x=>!dv||(x.cur||'THB')===sc).sort((a,b)=>(a.at||0)-(b.at||0));
+  $('flAcc').innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} (${m2(cashBal(x))} ${cu(x.cur)})</option>`).join('')+(dv?'<option value="">ไม่ผูกกับเงินสด</option>':'');
+  $('flAcc').value=list.some(x=>x.id===prev)||(dv&&prev===''&&!first)?prev:(list[0]?.id||'');
   flowUI();
 }
 function readFlow(){const dv=$('fkDiv').checked;return{kind:$('fkOut').checked?'out':dv?'div':'in',cashId:$('flAcc').value,date:$('flDate').value,amount:num($('flAmt').value),note:$('flNote').value.trim(),...(dv?{sym:$('flSym').value,cur:S[$('flSym').value]?.cur||'USD'}:{})}}
 function flowUI(){
   const f=readFlow(),c=cash[f.cashId],dv=f.kind==='div';
   $('flowT').textContent=f.kind==='out'?'ถอนเงินออก':dv?'จดเงินปันผล':'ฝากเงินเข้า';$('flSymW').hidden=!dv;
-  $('flAccL').textContent=dv?'เงินปันผลเข้า':'เงินสด';$('flAmtL').textContent=dv?'ปันผลที่ได้รับจริง (หลังหักภาษี)':'จำนวนเงิน';
-  $('flHint').textContent=dv?'ปันผลแสดงแยกจากกำไรขาดทุนจากราคาหุ้น ถ้าเลือกให้เข้าเงินสด ยอดเงินสดจะเพิ่มตามด้วย':'เงินที่ฝากหรือถอนไม่ถูกนับเป็นกำไรขาดทุนของหุ้น พอร์ตรวมจะเพิ่มหรือลดตามเงินสดเท่านั้น';
-  const k=c?.cur||'THB';$('flPrev').innerHTML=c&&f.amount>0?`${cLbl(k)}: ${m2(curBal(k))} → <strong>${m2(curBal(k)+(f.kind==='out'?-1:1)*f.amount)}</strong> ${cu(k)}`:'';
+  $('flAccL').textContent=dv?'เงินปันผลเข้าบัญชีเงินสด':'บัญชีเงินสด';$('flAmtL').textContent=dv?'ปันผลที่ได้รับจริง (หลังหักภาษี)':'จำนวนเงิน';
+  $('flHint').textContent=dv?'ปันผลแสดงแยกจากกำไรขาดทุนจากราคาหุ้น ถ้าเลือกบัญชีเงินสด ยอดเงินสดจะเพิ่มตามด้วย':'เงินที่ฝากหรือถอนไม่ถูกนับเป็นกำไรขาดทุนของหุ้น พอร์ตรวมจะเพิ่มหรือลดตามเงินสดเท่านั้น';
+  $('flPrev').innerHTML=c&&f.amount>0?`${esc(c.name)}: ${m2(cashBal(c))} → <strong>${m2(cashBal(c)+(f.kind==='out'?-1:1)*f.amount)}</strong> ${cu(c.cur)}`:'';
 }
 $('ff').addEventListener('input',()=>{$('flErr').hidden=true;flowUI()});
 $('ff').addEventListener('change',e=>{if(e.target.name==='fk'||e.target.id==='flSym')flowAcc();else flowUI()});
 $('ff').addEventListener('submit',async e=>{
   e.preventDefault();const f=readFlow(),c=cash[f.cashId];
-  const err=f.kind==='div'&&!f.sym?'เลือกหุ้นที่จ่ายปันผล':!c&&f.kind!=='div'?'เพิ่มเงินสดก่อน':!f.date?'เลือกวันที่':!(f.amount>0)?'กรอกจำนวนเงินเป็นตัวเลขมากกว่า 0':f.kind==='out'&&f.amount>curBal(c.cur||'THB')+0.004?`ถอนได้ไม่เกิน ${m2(curBal(c.cur||'THB'))} ${cu(c.cur)}`:'';
+  const err=f.kind==='div'&&!f.sym?'เลือกหุ้นที่จ่ายปันผล':!c&&f.kind!=='div'?'เลือกบัญชีเงินสด':!f.date?'เลือกวันที่':!(f.amount>0)?'กรอกจำนวนเงินเป็นตัวเลขมากกว่า 0':f.kind==='out'&&f.amount>cashBal(c)+0.004?`ถอนได้ไม่เกิน ${m2(cashBal(c))} ${cu(c.cur)}`:'';
   if(err){$('flErr').textContent=err;$('flErr').hidden=false;return}
   const o={...f,id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now()};
   $('flSave').disabled=true;
