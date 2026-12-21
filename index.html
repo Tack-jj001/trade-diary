@@ -71,6 +71,18 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 .bar i{position:absolute;top:-4px;width:3px;height:18px;border-radius:2px}
 .bar .a{background:var(--soft)}.bar .c{background:var(--accent)}
 .barl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
+.pbar{margin-top:8px}.pbar .bar{margin-top:0}
+.pbu,.pbd{position:relative}.pbu{height:38px}.pbd{height:44px}
+.pl{position:absolute;z-index:1;white-space:nowrap;text-align:center;line-height:1.15;transform:translateX(-50%);padding:1px 4px;border-radius:6px;background:var(--card)}
+.pl em{display:block;font-style:normal;font-size:11.5px;font-weight:500}
+.pl b{display:block;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.pbu .pl{bottom:6px}.pbd .pl{top:10px}
+.pg{position:absolute;top:0;width:1.5px;height:9px;margin-left:.75px;border-radius:1px;opacity:.6}
+.pl.a,.pl.a em{color:var(--soft)}.pg.a{background:var(--soft)}
+.pl.s{color:var(--dn)}.pg.s{background:var(--dn)}
+.pl.t{color:var(--up)}.pg.t{background:var(--up)}
+.pl.z{color:#1f8a94}.pg.z{background:#1f8a94}
+.pl.c{color:var(--ink)}.pl.c em{color:var(--soft)}.pbar .bar .c{width:4px;top:-5px;height:20px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
 .empty{text-align:center;padding:24px 12px;color:var(--soft)}
 .steps{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none;text-align:start}
 .steps li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;color:var(--ink)}
@@ -1667,7 +1679,7 @@ function render(){
         <li><b>4</b><span>ตอนขาย ระบบคิดกำไรขาดทุนของไม้นั้นให้ แล้วเขียนทบทวนสั้นๆ ไว้อ่านทีหลัง</span></li>
       </ol></div>`:`<div class="empty">กำลังโหลด…</div>`;
   }else{
-    $('holdList').innerHTML=(open.length?`<h2>หุ้นที่ถืออยู่ (${open.length})</h2>`:'<h2>ตอนนี้ไม่ได้ถือหุ้นตัวไหน</h2>')+open.map(holdCard).join('');
+    $('holdList').innerHTML=(open.length?`<h2>หุ้นที่ถืออยู่ (${open.length})</h2>`:'<h2>ตอนนี้ไม่ได้ถือหุ้นตัวไหน</h2>')+open.map(holdCard).join('');layBars($('holdList'));
   }
   renderCash();
   $('closedWrap').innerHTML=closed.length?`<h2>ขายหมดแล้ว (${closed.length})</h2>`+closed.map(s=>`
@@ -1961,13 +1973,32 @@ function paint(hover){
     <circle cx="${last[0]}" cy="${last[1]}" r="7" fill="${lv<-0.004?'#FF8A80':'#7DF0B0'}" opacity=".25"/><circle cx="${last[0]}" cy="${last[1]}" r="3.6" fill="${lv<-0.004?'#FF8A80':'#7DF0B0'}"/>
     <text x="${L}" y="${H-4}">${fd(pts[0][0])===fd(tb)?new Date(pts[0][0]).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):fd(pts[0][0])}</text><text x="${R}" y="${H-4}" text-anchor="end">${pts.length<2||fd(pts[0][0])===fd(tb)?'วันนี้':fd(tb)}</text>${h}`;
 }
+// spreads the labels under each price bar into rows so none overlap; a thin line in the
+// label's colour runs from the bar to a label that had to drop to a lower row
+function layBars(root){
+  for(const el of (root||document).querySelectorAll('.pbar')){
+    const W=el.querySelector('.bar').clientWidth;if(!W)continue;
+    const put=(l,lanes)=>{const w=l.offsetWidth,cx=+l.dataset.x/100*W,left=Math.max(0,Math.min(W-w,cx-w/2));
+      l.style.transform='none';l.style.left=left+'px';if(!lanes)return;
+      let k=lanes.findIndex(e=>left>=e+6);if(k<0){k=lanes.length;lanes.push(0)}lanes[k]=left+w;return k};
+    put(el.querySelector('.pbu .pl'));
+    const ls=[...el.querySelectorAll('.pbd .pl')].sort((a,b)=>a.dataset.x-b.dataset.x),lanes=[],R=36;
+    for(const l of ls){const k=put(l,lanes);l.style.top=(10+k*R)+'px';l.previousElementSibling.style.height=(9+k*R)+'px'}
+    el.querySelector('.pbd').style.height=(44+(Math.max(1,lanes.length)-1)*R)+'px';
+  }
+}
 function holdCard(s){
   const p=prices[s.sym]?.price,u=unreal(s,p),at=prices[s.sym]?.at,old=at&&Date.now()-at>DAY,ac=isAcc(plans[s.sym]),pl=ac?{}:plans[s.sym]||{},zh=ac?plans[s.sym].zHi:0;
   let bar='';
   if(p>0){
     const vs=[s.avg,p,pl.target,pl.stop,zh].filter(v=>v>0),lo=Math.min(...vs)*0.9,hi=Math.max(...vs)*1.1||1,pos=v=>((v-lo)/(hi-lo)*100).toFixed(1);
-    bar=`<div class="bar" aria-hidden="true">${zh>0?`<i class="z" style="left:${pos(zh)}%"></i>`:''}${pl.stop>0?`<i class="s" style="left:${pos(pl.stop)}%"></i>`:''}${pl.target>0?`<i class="t" style="left:${pos(pl.target)}%"></i>`:''}<i class="a" style="left:${pos(s.avg)}%"></i><i class="c" style="left:${pos(p)}%"></i></div>
-    <div class="barl"><span>ต้นทุนเฉลี่ย ${nfp.format(s.avg)}</span><span style="color:var(--accent);font-weight:600">ราคาตอนนี้ ${nfp.format(p)}</span></div>`;
+    // every line gets its own name and number at its own spot; layBars() moves labels apart
+    const mk=[[zh,'z','ซื้อไม่เกิน'],[pl.stop,'s','ตัดขาดทุน'],[pl.target,'t','เป้าขาย'],[s.avg,'a','ต้นทุนเฉลี่ย']].filter(m=>m[0]>0);
+    const lab=(v,k,t)=>`<span class="pl ${k}" data-x="${pos(v)}" style="left:${pos(v)}%"><em>${t}</em><b>${nfp.format(v)}</b></span>`;
+    bar=`<div class="pbar" role="img" aria-label="${[['ราคาตอนนี้',p],...mk.map(m=>[m[2],m[0]])].map(m=>m[0]+' '+nfp.format(m[1])).join(', ')}">
+      <div class="pbu" aria-hidden="true">${lab(p,'c','ราคาตอนนี้')}</div>
+      <div class="bar" aria-hidden="true">${mk.map(m=>`<i class="${m[1]}" style="left:${pos(m[0])}%"></i>`).join('')}<i class="c" style="left:${pos(p)}%"></i></div>
+      <div class="pbd" aria-hidden="true">${mk.map(m=>`<i class="pg ${m[1]}" style="left:${pos(m[0])}%"></i>${lab(...m)}`).join('')}</div></div>`;
   }
   return `<div class="card${AL.cls(s,p)}">${AL.ribbon(s,p)}
     <div class="hd"><button class="sym" data-open="${esc(s.sym)}" aria-label="ดูทุกไม้ของ ${esc(s.sym)}">${esc(s.sym)}${icon('go')}</button>
@@ -2481,6 +2512,7 @@ document.addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.c
 document.addEventListener('pointerdown',e=>{const s=e.target.closest&&e.target.closest('#pcs');if(!s||!chartPts)return;const r=s.getBoundingClientRect();paint(near(e.clientX-r.left))});
 document.addEventListener('pointerout',e=>{if(e.target.closest&&e.target.closest('#pcs'))paint()});
 if(window.ResizeObserver){const pcRO=new ResizeObserver(()=>paint());pcRO.observe($('sumWrap'))}
+if(window.ResizeObserver)new ResizeObserver(()=>layBars($('holdList'))).observe($('holdList'));else window.addEventListener('resize',()=>layBars($('holdList')));
 let planSym='';
 function openPlan(sym){
   const s=S[sym];if(!s)return;planSym=sym;const pl=plans[sym]||{},p=prices[sym]?.price,c=cu(s.cur);
