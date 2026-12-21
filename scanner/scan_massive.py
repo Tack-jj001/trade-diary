@@ -314,71 +314,61 @@ def market(api, today, last, prev=None):
     return out
 
 
-INDEX_URL = os.environ.get('SCAN_INDEX_URL', 'https://api.stlouisfed.org/fred/series/observations')
-# The S&P 500 index never closed above this before 2017 (its 2015 peak was about 2,131), so the
-# highest close in FRED's ten years is its all-time closing high once it is above this.
-SPX_BEFORE, SPX_PRIOR_MAX = '2017-01-03', 2500.0
+INDEX_TICKER = os.environ.get('SCAN_INDEX_TICKER', 'I:COMP')
+# The Nasdaq Composite never traded above this before 2025 (its 2024 peak was about 20,205 on
+# Dec 16, 2024). Once the data starts no later than IX_BEFORE and its highest bar is above this,
+# that bar is the index's all-time high.
+IX_BEFORE, IX_PRIOR_MAX = '2025-01-02', 20500.0
 
 
-def fred_key():
-    return os.environ.get('FRED_API_KEY', '').strip()
-
-
-def index_market(last):
-    """The S&P 500 index itself (SPX), from FRED's free daily series (the St. Louis Fed;
-    closing values only, about ten years; needs a free FRED API key): its close against the 50- and 200-day lines on
-    the scan's last trading day, and how far it sits below its all-time closing high.
-    Massive's free plans do not carry SPX. None when FRED does not answer, so the SPY
-    check is used instead."""
-    key = fred_key()
-    if not key:
-        print('FRED_API_KEY is not set, so the S&P 500 index is skipped and SPY is used.')
-        return None
-    url = INDEX_URL + '?' + urllib.parse.urlencode({'series_id': 'SP500', 'api_key': key, 'file_type': 'json'})
-    j = None
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'trade-diary-scan/1', 'Accept': 'application/json'})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                j = json.loads(r.read())
-            break
-        except urllib.error.HTTPError as e:
-            print(f'Could not read the S&P 500 index from FRED (try {attempt + 1}: HTTP {e.code}).')
-            if e.code in (400, 401, 403):
-                break  # a wrong or missing key; trying again will not help
-        except Exception as e:
-            print(f'Could not read the S&P 500 index from FRED (try {attempt + 1}: {type(e).__name__}).')
-        time.sleep(5 * (attempt + 1))
-    if not isinstance(j, dict) or not isinstance(j.get('observations'), list):
-        return None
+def index_bars(api, frm, today):
+    status, j = api.get(f'/v2/aggs/ticker/{INDEX_TICKER}/range/1/day/{frm}/{today.isoformat()}',
+                        {'sort': 'asc', 'limit': 50000})
+    if status != 200 or not j:
+        return status, {}
     days = {}
-    for o in j['observations']:
-        d, v = (o.get('date'), o.get('value')) if isinstance(o, dict) else (None, None)
-        if not isinstance(d, str) or len(d) != 10 or not isinstance(v, str):
-            continue
-        try:
-            datetime.date.fromisoformat(d)
-            c = float(v)
-        except ValueError:
-            continue  # FRED writes '.' for market holidays
-        if c > 0:
-            days[d] = c
+    for r in j.get('results') or []:
+        t, c, h = r.get('t'), r.get('c'), r.get('h')
+        if isinstance(t, (int, float)) and isinstance(c, (int, float)) and c > 0:
+            hi = h if isinstance(h, (int, float)) and h >= c else c
+            days[datetime.datetime.fromtimestamp(t / 1000, NY).date().isoformat()] = (c, hi)
+    return status, days
+
+
+def index_market(api, today, last, prev=None):
+    """The Nasdaq Composite index itself (IXIC; I:COMP at Massive, in its free Indices plan,
+    same key): its close against the 50- and 200-day lines on the scan's last trading day,
+    and how far it sits below its all-time high (intraday). None when Massive does not
+    answer, so the SPY check is used instead. prev is the market block saved by an earlier
+    run, so a high found then is kept even after it drops out of the history window."""
+    status, days = index_bars(api, (today - datetime.timedelta(days=729)).isoformat(), today)
+    if not days:
+        status, days = index_bars(api, (today - datetime.timedelta(days=400)).isoformat(), today)
+    if not days:
+        print(f'Could not read the Nasdaq Composite ({INDEX_TICKER}) this run (HTTP {status}).')
+        return None
     seq = [d for d in sorted(days) if d <= last]
-    if len(seq) < 1000 or seq[0] > SPX_BEFORE:
-        print(f'The S&P 500 index history from FRED was too short this run ({len(seq)} days).')
+    cl = [days[d][0] for d in seq]
+    if len(cl) < 221:
+        print(f'Not enough Nasdaq Composite history this run ({len(cl)} days).')
         return None
-    cl = [days[d] for d in seq]
     s50, s200, s200m = scan.sma(cl, 50), scan.sma(cl, 200), scan.sma(cl, 200, len(cl) - 20)
-    hd = max(reversed(seq), key=lambda d: days[d])
-    hi = days[hd]
-    if hi <= SPX_PRIOR_MAX:
-        print('Could not confirm the S&P 500 index all-time closing high this run.')
-        return None
-    print(f'S&P 500 index: close {cl[-1]:.2f} on {seq[-1]}, all-time closing high {hi:.2f} on {hd}, '
-          f'{(cl[-1] / hi - 1) * 100:.2f}% from it, history from {seq[0]}.')
-    return {'sym': 'SPX', 'day': seq[-1], 'c': round(cl[-1], 2), 's50': round(s50, 2), 's200': round(s200, 2),
-            's200up': s200 > s200m, 'hv': 3, 'hc': True, 'ath': round(hi, 2), 'athDay': hd,
-            'off': round((cl[-1] / hi - 1) * 100, 2)}
+    out = {'sym': 'IXIC', 'day': seq[-1], 'c': round(cl[-1], 2), 's50': round(s50, 2), 's200': round(s200, 2),
+           's200up': s200 > s200m, 'hv': 4}
+    hd = max(reversed(seq), key=lambda d: days[d][1])
+    hi = days[hd][1]
+    print(f'Nasdaq Composite: {len(seq)} days from {seq[0]} to {seq[-1]}, close {cl[-1]:.2f}, '
+          f'highest {hi:.2f} on {hd}, {(cl[-1] / hi - 1) * 100:.2f}% from it.')
+    old = prev if isinstance(prev, dict) else {}
+    known = isinstance(old.get('ath'), (int, float)) and old['ath'] > IX_PRIOR_MAX \
+        and isinstance(old.get('athDay'), str) and old['athDay'] <= last
+    if known and old['ath'] > hi:
+        hi, hd = float(old['ath']), old['athDay']
+    if known or (seq[0] <= IX_BEFORE and hi > IX_PRIOR_MAX):
+        out.update({'ath': round(hi, 2), 'athDay': hd, 'off': round((cl[-1] / hi - 1) * 100, 2)})
+    else:
+        print('Could not confirm the Nasdaq Composite all-time high this run: the history does not reach back far enough.')
+    return out
 
 
 def closes(hist, uni, last):
@@ -390,7 +380,7 @@ def closes(hist, uni, last):
 
 def saved(dst, password):
     """The results already in dst, decrypted, or {}. Lets the backup runs skip without a
-    new commit when an earlier run that day already saved the scan, and keeps SPY's
+    new commit when an earlier run that day already saved the scan, and keeps the
     all-time high from earlier runs."""
     try:
         f = json.load(open(dst, encoding='utf-8'))
@@ -421,11 +411,9 @@ def main(dst):
     last = trading[-1]
     prev = saved(dst, password)
     pm = prev.get('mkt') if isinstance(prev.get('mkt'), dict) else {}
-    # results saved before the S&P 500 index check from FRED (hv 3, or ixv 3 when FRED did
-    # not answer and SPY was used) are scanned once more
-    # not answer and SPY was used) are scanned once more, and so are SPY results saved before
-    # a FRED key was added
-    stale = bool(pm) and pm.get('hv') != 3 and (pm.get('ixv') != 3 or (not pm.get('ixk') and fred_key()))
+    # results saved before the Nasdaq Composite check (hv 4, or ixv 4 when Massive did not
+    # answer for the index and SPY was used) are scanned once more
+    stale = bool(pm) and pm.get('hv') != 4 and pm.get('ixv') != 4
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         return
@@ -438,11 +426,11 @@ def main(dst):
             got[sym] = m
     current = sum(1 for s in bars if s in uni)
     out = scan.build(uni, len(uni), got, len(got), last, 'Nasdaq Trader symbol lists, Massive daily market summary')
-    mkt = index_market(last)
+    mkt = index_market(api, today, last, pm if pm.get('sym') == 'IXIC' else None)
     if not mkt:
         mkt = market(api, today, last, pm if pm.get('sym') == 'SPY' else None)
         if mkt:
-            mkt['ixv'], mkt['ixk'] = 3, bool(fred_key())
+            mkt['ixv'] = 4
     if mkt:
         out['mkt'] = mkt
     out['close'] = closes(hist, uni, last)

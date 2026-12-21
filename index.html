@@ -3168,7 +3168,7 @@ const AUTO=(()=>{
   // S&P 500 fund against its 50- and 200-day lines, from the daily scan
   function mk(m){if(!m||!fin(m.c)||!fin(m.s50)||!fin(m.s200)||!(m.c>0&&m.s50>0&&m.s200>0))return null;
     const dt=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)?v:'';
-    return{sym:m.sym==='SPX'?'SPX':'SPY',day:dt(m.day),c:m.c,s50:m.s50,s200:m.s200,up:m.s200up===true,ath:fin(m.ath)&&m.ath>0?Math.max(m.ath,m.c):null,athDay:fin(m.ath)&&m.ath>0&&m.ath<m.c?dt(m.day):dt(m.athDay),hc:m.hc===true}}
+    return{sym:m.sym==='IXIC'||m.sym==='SPX'?m.sym:'SPY',day:dt(m.day),c:m.c,s50:m.s50,s200:m.s200,up:m.s200up===true,ath:fin(m.ath)&&m.ath>0?Math.max(m.ath,m.c):null,athDay:fin(m.ath)&&m.ath>0&&m.ath<m.c?dt(m.day):dt(m.athDay),hc:m.hc===true}}
   // last close of every listed stock, for checking the user's own plans on this device
   function cls(o){const m=new Map();if(!o||typeof o!=='object'||Array.isArray(o))return m;let n=0;
     for(const k in o){if(n>=15000)break;const v=o[k];if(okSym(k)&&fin(v)&&v>0){m.set(k,v);n++}}return m}
@@ -3255,9 +3255,9 @@ const AUTO=(()=>{
       <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ โดยผ่อนข้อห่างจุดสูงสุดเป็นไม่เกิน 40% เรียงตามความแข็งแรง RS จากมากไปน้อย ${!d||d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}${st==='loading'||st==='idle'?'':runHTML()}</div>`;
   }
   const pc=v=>(v>0?'+':'')+nf2.format(v)+'%',usd2=v=>'$'+nf2.format(v);
-  // the S&P 500 index has points, its SPY fund has dollars
-  const mpx=m=>m.sym==='SPX'?(v=>nf2.format(v)):usd2;
-  // how far the S&P 500 close sits below its all-time high
+  // an index has points, the SPY fund has dollars
+  const mpx=m=>m.sym==='SPY'?usd2:(v=>nf2.format(v));
+  // how far the market's close sits below its all-time high
   function athHTML(m){
     if(!m.ath)return '<p class="mk4 mk4n">ระยะห่างจากจุดสูงสุดตลอดกาลจะขึ้นหลังสแกนรอบหน้า</p>';
     const off=(m.c/m.ath-1)*100,when=(m.athDay?' เมื่อ '+esc(thDate(m.athDay)):'')+(m.hc?' · วัดจากราคาปิด':''),v=mpx(m);
@@ -3271,10 +3271,10 @@ const AUTO=(()=>{
       :a200?['w','ตลาดกำลังย่อตัว','ปิดใต้เส้น 50 วัน แต่ยังเหนือเส้น 200 วัน ช่วงนี้ Minervini ลดขนาดไม้ และเลือกเฉพาะตัวที่แข็งมาก']
       :a50?['w','ตลาดเริ่มฟื้น','ปิดเหนือเส้น 50 วัน แต่ยังใต้เส้น 200 วัน Minervini รอให้ยืนเหนือเส้น 200 วันก่อน']
       :['r','ตลาดเป็นขาลง','ปิดใต้เส้น 50 วันและ 200 วัน ช่วงนี้ Minervini พักการเปิดไม้ใหม่'];
-    return `<div class="mkt ${k}"><p class="mk1">${icon('mkt')}<b>${t}</b><span>${m.sym==='SPX'?'ดัชนี S&amp;P 500 (SPX)':'S&amp;P 500 (SPY)'} ${mpx(m)(m.c)}</span></p>
+    return `<div class="mkt ${k}"><p class="mk1">${icon('mkt')}<b>${t}</b><span>${m.sym==='IXIC'?'ดัชนี Nasdaq Composite (IXIC)':m.sym==='SPX'?'ดัชนี S&amp;P 500 (SPX)':'S&amp;P 500 (SPY)'} ${mpx(m)(m.c)}</span></p>
       <p class="mk2">${tip}</p>
       ${athHTML(m)}
-      <p class="mk3">เส้น 50 วัน ${mpx(m)(m.s50)} (${pc(g50)}) · เส้น 200 วัน ${mpx(m)(m.s200)} (${pc(g200)})${m.up?'':' · เส้น 200 วันกำลังชี้ลง'}${m.day&&m.day!==d.day?' · ราคาปิด '+esc(thDate(m.day)):''}${m.sym==='SPX'?' · ข้อมูลดัชนีจาก FRED':''}</p></div>`;
+      <p class="mk3">เส้น 50 วัน ${mpx(m)(m.s50)} (${pc(g50)}) · เส้น 200 วัน ${mpx(m)(m.s200)} (${pc(g200)})${m.up?'':' · เส้น 200 วันกำลังชี้ลง'}${m.day&&m.day!==d.day?' · ราคาปิด '+esc(thDate(m.day)):''}</p></div>`;
   }
   // the user's watched plans and held US stocks against the last close
   const ICK={s:'al-dn',t:'al-up',e:'al-up',z:'al-zone'},LCK={s:'หลุดจุดตัดขาดทุน',t:'ถึงเป้าขาย',e:'ทะลุจุดซื้อ',z:'ย่อถึงจุดซื้อ'},OCK={s:0,t:1,e:2,z:3};
