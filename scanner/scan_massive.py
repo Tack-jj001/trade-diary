@@ -408,8 +408,8 @@ def main(dst):
     last = trading[-1]
     prev = saved(dst, password)
     pm = prev.get('mkt') if isinstance(prev.get('mkt'), dict) else {}
-    # results saved before the S&P 500 index check (no 'hv' 2) are scanned once more
-    stale = bool(pm) and pm.get('hv') != 2
+    # results saved before the all-time high was added (no 'hv') are scanned once more
+    stale = bool(pm) and pm.get('hv') not in (1, 2)
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         return
