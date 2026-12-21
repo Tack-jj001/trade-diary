@@ -376,6 +376,67 @@ a.btn.pri{color:#fff}
 .ckr{padding:10px 0;border-top:1px solid var(--rule)}.ckr:first-of-type{margin-top:8px}
 .ckr .alrb{margin:0 0 6px}.ckt{margin:0;font-size:14px;line-height:1.5}.ckt .scb{vertical-align:1px}
 .ckn{margin-top:8px}
+/* ---------- dashboard tab (always dark panels) ---------- */
+@media(max-width:560px){.tabs{gap:5px}.tabs button{flex-direction:column;gap:2px;min-height:54px;padding:4px 2px;font-size:12.5px;line-height:1.15}.tabs button svg.i{width:20px;height:20px}}
+.dk{--k-bg:#0e1628;--k-ln:#1f2b44;--k-in:#e6ecf5;--k-so:#8c9ab4;--k-gr:#1b263c;--k-bl:#3b82f6;--k-up:#2fd17a;--k-dn:#f05252;display:grid;gap:12px;margin:12px 0 0}
+.dkp{background:var(--k-bg);border:1px solid var(--k-ln);border-radius:16px;padding:14px;color:var(--k-in)}
+.dkp h3{font:700 17px/1.3 var(--sans);margin:0;color:var(--k-in)}
+.dkp .dsub{font-size:12.5px;color:var(--k-so);margin:2px 0 8px;line-height:1.45}
+.dkp .up{color:var(--k-up)}.dkp .dn{color:var(--k-dn)}.dkp .flat{color:var(--k-so)}
+.dkl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--k-so);margin:2px 0 6px}
+.dkl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:0}
+.dkl i.sq{border-radius:2px;background:rgba(240,82,82,.35)}
+.dkc{display:block;width:100%;height:auto;touch-action:manipulation}
+.dkc text{font:11px Inter,"Noto Sans Thai",sans-serif;fill:var(--k-so)}
+.dkc .lv{font-weight:700;fill:var(--k-in);font-size:12px}
+.dkc .hit{cursor:pointer}
+.dki{min-height:22px;font-size:13px;color:var(--k-so);margin:4px 0 0}
+.dki b{color:var(--k-in)}
+.dkem{color:var(--k-so);font-size:14px;text-align:center;padding:22px 8px;margin:0}
+.dkcur{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dkcur span{font-size:13px;color:var(--soft);font-weight:600;margin-inline-end:4px}
+.dkcur button,.dkt button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--k-ln);background:var(--k-bg);color:var(--k-so);font-weight:600;font-size:13.5px;cursor:pointer}
+.dkcur button[aria-pressed=true],.dkt button[aria-pressed=true]{background:var(--k-bl);border-color:var(--k-bl);color:#fff}
+.dkt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.dkcap{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:6px 10px;align-items:center}
+.dkcap label{font-size:14px;font-weight:600}
+.dkcap input{background:#0a1120;border-color:var(--k-ln);color:var(--k-in);text-align:end;min-height:44px}
+.dkcap p{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--k-so);line-height:1.45}
+.dkm{display:flex;align-items:center;justify-content:space-between;margin:2px 0 8px}
+.dkm b{font-size:16px}
+.dkm button{width:44px;height:40px;border-radius:10px;border:1px solid var(--k-ln);background:transparent;color:var(--k-in);display:grid;place-items:center;cursor:pointer}
+.dkm button:disabled{opacity:.3;cursor:default}
+.dkm button svg{width:18px;height:18px}.dkm .bk svg{transform:scaleX(-1)}
+.dkg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dkg .wd{text-align:center;font-size:12px;color:var(--k-so);padding:2px 0}
+.dkg button{all:unset;box-sizing:border-box;min-height:48px;border-radius:8px;background:#141e33;padding:4px 3px 3px;display:flex;flex-direction:column;justify-content:space-between;cursor:default;overflow:hidden}
+.dkg button.has{cursor:pointer}
+.dkg button:focus-visible{outline:2px solid var(--k-bl);outline-offset:1px}
+.dkg button.sel{box-shadow:inset 0 0 0 2px #fff}
+.dkg .dn0{font-size:11.5px;color:var(--k-so);line-height:1.1}
+.dkg .dv{font-size:11px;font-weight:700;line-height:1.15;color:#fff;white-space:nowrap;letter-spacing:-.03em}
+@media(max-width:380px){.dkg .dv{font-size:10.5px}.dkg{gap:3px}}
+.dkg .tdy .dn0{color:#fff;font-weight:700}
+.dkg .pad{visibility:hidden}
+.dkmt{font-size:13px;color:var(--k-so);margin:10px 0 0;line-height:1.5}
+.dkmt b{color:var(--k-in)}
+.dkday{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#141e33;font-size:13.5px}
+.dkday p{margin:2px 0;display:flex;justify-content:space-between;gap:8px}
+.dks{overflow-x:auto;margin:0 -14px;padding:0 14px;-webkit-overflow-scrolling:touch}
+.dktb{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.dktb th{font-weight:600;color:var(--k-so);text-align:end;padding:6px 8px;border-bottom:1px solid var(--k-ln);white-space:nowrap}
+.dktb td{text-align:end;padding:8px;border-bottom:1px solid var(--k-gr);white-space:nowrap}
+.dktb th:first-child,.dktb td:first-child{text-align:start;position:sticky;left:0;background:var(--k-bg);padding-inline-start:0}
+.dktb.wide{min-width:640px}
+.dkmore{margin:10px 0 0;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--k-ln);background:transparent;color:var(--k-in);font-weight:600;cursor:pointer}
+.dkb{display:grid;gap:8px;margin:4px 0 14px}
+.dkb .row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 6.2em;gap:8px;align-items:center;font-size:13px}
+.dkb .lb{color:var(--k-so);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dkb .tk{position:relative;height:16px}
+.dkb .tk i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:3px}
+.dkb .tk em{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--k-ln)}
+.dkb .vl{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.dknote{font-size:12.5px;color:var(--k-so);margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -415,6 +476,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-div" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/></symbol>
 <symbol id="ic-risk" viewBox="0 0 24 24"><path d="M3 5l5 6 4-3 6 7"/><path d="M15 15h3v-3"/><path d="M3 20h18" stroke-dasharray="2.5 2.5"/></symbol>
 <symbol id="ic-bars" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20v-7M11 20V6M16 20v-9M20 20v-5"/></symbol>
+<symbol id="ic-dash" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6.5 16l3.5-4.2 3 2.6 4.5-5.6"/><path d="M15 8.8h2.5v2.5"/></symbol>
 <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
 <symbol id="ic-pic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 7.5v9M12 9.5v8M16 6.5v7"/><rect x="6.8" y="9.5" width="2.4" height="4.5" rx=".5"/><rect x="10.8" y="12" width="2.4" height="3.5" rx=".5"/><rect x="14.8" y="8" width="2.4" height="3.5" rx=".5"/></symbol><symbol id="ic-picadd" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M7.5 10v7M11.5 12v6M15.5 14v3"/><rect x="6.3" y="12" width="2.4" height="3" rx=".5"/><rect x="10.3" y="13.5" width="2.4" height="2.5" rx=".5"/><path d="M19 2.5v6M16 5.5h6"/></symbol><symbol id="ic-cmp" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="7.5" rx="1.5"/><path d="M6 8l3-2 3 1 3-2.5 3 1.5M6 18.5l3-1 3 .8 3-3 3 1"/></symbol><symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></symbol><symbol id="ic-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol><symbol id="ic-al-up" viewBox="0 0 24 24"><path d="M3 20l5-5 4 3 4-6"/><path d="M16 12V3"/><path d="M16 3h5l-1.6 2.3L21 7.6h-5"/><path d="M3 21h18" opacity=".45"/></symbol><symbol id="ic-al-dn" viewBox="0 0 24 24"><path d="M2 10h3.5M8.5 10H12M15 10h3.5M21 10h1"/><path d="M3 4l5 3 3-2 6 13"/><path d="M13.5 17.6l3.6.9 1.4-3.5"/></symbol><symbol id="ic-al-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol><symbol id="ic-al-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ic-al-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></symbol><symbol id="ic-acc" viewBox="0 0 24 24"><path d="M6.5 9.5h11v9.8a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M5 9.5h14"/><circle cx="12" cy="4.6" r="2.1"/><path d="M9.5 14h5M9.5 17.3h5"/></symbol><symbol id="ic-al-zone" viewBox="0 0 24 24"><path d="M2 14.5h2M7 14.5h2M12 14.5h2M17 14.5h2M22 14.5h0M2 20.5h20"/><path d="M3 4l5 3.5 3-2.2 5.6 10.2"/><path d="M13.7 15.6l3 .1.6-3"/></symbol><symbol id="ic-al-round" viewBox="0 0 24 24"><path d="M14.5 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6"/><path d="M3 10h16M7.5 3v4M14.5 3v4"/><circle cx="17.5" cy="16.5" r="4.5"/><path d="M17.5 14.3v4.4M16 15.6h2.4a.9.9 0 0 1 0 1.8h-1.8a.9.9 0 0 0 0 1.8H19"/></symbol><symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
 </svg>
@@ -433,6 +495,7 @@ a.btn.pri{color:#fff}
   <button id="tb-hold" data-v="hold" aria-selected="true"><svg class="i"><use href="#ic-hold"/></svg>หุ้นที่ถือ</button>
   <button id="tb-scan" data-v="scan" aria-selected="false"><svg class="i"><use href="#ic-scan"/></svg>คัดหุ้น</button>
   <button id="tb-hist" data-v="hist" aria-selected="false"><svg class="i"><use href="#ic-book"/></svg>ประวัติไม้</button>
+  <button id="tb-dash" data-v="dash" aria-selected="false"><svg class="i"><use href="#ic-dash"/></svg>สรุปผล</button>
   <button id="tb-office" data-v="office" aria-selected="false"><svg class="i"><use href="#ic-office"/></svg>ออฟฟิศ</button>
 </nav>
 
@@ -457,6 +520,9 @@ a.btn.pri{color:#fff}
     <div class="chips scroll" id="filter"></div>
     <div class="card" id="histList"></div>
     <div class="card bk" id="bakWrap"></div>
+  </section>
+  <section id="v-dash" hidden>
+    <div id="dashWrap"></div>
   </section>
   <section id="v-office" hidden>
     <div class="card ofc">
@@ -1619,7 +1685,7 @@ function render(){
   if($('stockDlg').open)renderStock($('stockDlg').dataset.sym);
   if($('picDlg').open&&$('pvPlan'))$('pvPlan').innerHTML=picPlan(pv.sym);
   if($('formDlg').open)preview();
-  try{RISK.render()}catch(e){}try{SCAN.render()}catch(e){}try{AUTO.render()}catch(e){}
+  try{RISK.render()}catch(e){}try{SCAN.render()}catch(e){}try{AUTO.render()}catch(e){}try{DASH.render()}catch(e){}
   AL.check();
 }
 function renderCash(){
@@ -2138,7 +2204,171 @@ function toast(msg,undo){
 }
 
 /* ---------- events ---------- */
-function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';$('v-scan').hidden=v!=='scan';if(v==='scan')try{AUTO.render()}catch(e){}OF.show(v==='office');MU.show(v==='office');AL.office()}
+/* ---------- dashboard tab: cumulative P/L after each closed trade, daily P/L calendar, daily table, breakdown by entry method ---------- */
+const DASH=(()=>{
+  const st={cur:null,mon:null,day:null,all:false,by:'su',sAll:false,w:0};
+  try{st.cur=localStorage.getItem('tradeDiary.dashCur');st.by=localStorage.getItem('tradeDiary.dashBy')==='sym'?'sym':'su'}catch(e){}
+  const MS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const dShort=d=>{const [,m,x]=d.split('-').map(Number);return x+' '+MS[m-1]};
+  const mTitle=k=>{const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'short',year:'numeric'})};
+  const mAdd=(k,n)=>{let [y,m]=k.split('-').map(Number);m+=n;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return y+'-'+String(m).padStart(2,'0')};
+  const sgn=v=>v>0.004?'+':v<-0.004?'−':'';
+  const money=(v,c)=>sgn(v)+(c==='USD'?'$':'')+nf2.format(Math.abs(v))+(c==='USD'?'':' บาท');
+  const plain=v=>sgn(v)+nf2.format(Math.abs(v));
+  const pc=v=>v==null||!isFinite(v)?'–':sgn(v)+nf2.format(Math.abs(v))+'%';
+  const short=v=>{const a=Math.abs(v);return sgn(v)+(a>=1e4?Math.round(a/1e3)+'k':a>=1e3?(a/1e3).toFixed(1)+'k':a>=99.95?Math.round(a):a.toFixed(1))};
+  const curName=c=>c==='USD'?'USD':'บาท';
+  /* every sell is one closed trade, as in the monthly summary; entry method comes from the buy that opened that round */
+  function closed(){
+    const out=[];
+    for(const s of Object.values(S)){let su=null;
+      for(const r of s.rows){const t=r.t;
+        if(t.side==='buy'){if(!(r.held>EPS))su=null;if(!su&&SUN[t.setup])su=t.setup;continue}
+        out.push({t,sym:s.sym,pl:+r.pl||0,su:su||'none',c:t.cur||'THB'})}}
+    return out.sort((a,b)=>order(a.t,b.t));
+  }
+  /* starting capital: what the person typed, else money put into cash accounts of that currency */
+  function capOf(c){
+    const u=+prefs.dash?.cap?.[c];if(u>0)return{v:u,src:'user'};
+    let v=0,n=0;for(const a of Object.values(cash)){if((a.cur||'THB')!==c)continue;n++;v+=(+a.amount||0)+flowFx(a.id)-Object.values(flows).reduce((x,f)=>f.cashId===a.id&&f.kind==='div'?x+(+f.amount||0):x,0)}
+    return n&&v>0.004?{v,src:'cash'}:{v:0,src:'none'};
+  }
+  function build(c){
+    const L=closed().filter(x=>x.c===c),cap=capOf(c).v;
+    let cum=0,pk=0;
+    for(const x of L){cum+=x.pl;pk=Math.max(pk,cum);x.cum=cum;x.pk=pk}
+    const D={};
+    for(const x of L){const d=D[x.t.date]||(D[x.t.date]={d:x.t.date,n:0,w:0,l:0,pl:0,list:[]});d.n++;if(x.pl>0.004)d.w++;else if(x.pl<-0.004)d.l++;d.pl+=x.pl;d.list.push(x)}
+    const days=Object.values(D).sort((a,b)=>a.d<b.d?-1:1);
+    cum=0;pk=0;let mdd=0;
+    for(const d of days){cum+=d.pl;pk=Math.max(pk,cum);d.cum=cum;d.dd=pk-cum;d.ddp=cap>0?d.dd/(cap+pk)*100:null;mdd=Math.max(mdd,d.dd);
+      d.pp=cap>0?d.pl/cap*100:null;d.cp=cap>0?cum/cap*100:null}
+    return{L,days,D,cap};
+  }
+  /* ----- panel 1: line after each closed trade ----- */
+  function chart(L,c,W){
+    if(!L.length)return`<p class="dkem">ยังไม่มีไม้ขาย กราฟจะขึ้นเมื่อขายไม้แรก</p>`;
+    const H=Math.round(Math.max(190,Math.min(260,W*.56))),pl=52,pr=10,pt=24,pb=26,n=L.length;
+    const cs=[0,...L.map(x=>x.cum)],pks=[0,...L.map(x=>x.pk)];
+    let lo=Math.min(...cs),hi=Math.max(...cs);if(hi-lo<1e-9){hi+=1;lo-=1}
+    const raw=(hi-lo)/4,mg=Math.pow(10,Math.floor(Math.log10(raw))),step=[1,2,2.5,5,10].map(k=>k*mg).find(s=>s>=raw);
+    lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+    const X=i=>pl+(n?i/n:0)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb),f=v=>v.toFixed(1);
+    const stepPts=a=>{const p=[[X(0),Y(a[0])]];for(let i=1;i<a.length;i++){p.push([X(i),Y(a[i-1])],[X(i),Y(a[i])])}return p};
+    const cp=stepPts(cs),pp=stepPts(pks),line='M'+cp.map(p=>f(p[0])+','+f(p[1])).join('L');
+    const area=line+`L${f(X(n))},${f(Y(0))}L${f(X(0))},${f(Y(0))}Z`;
+    const dd=pks.some((v,i)=>v-cs[i]>0.004)?'M'+pp.map(p=>f(p[0])+','+f(p[1])).join('L')+'L'+cp.slice().reverse().map(p=>f(p[0])+','+f(p[1])).join('L')+'Z':'';
+    let ax='';for(let v=lo;v<=hi+step/2;v+=step){const y=f(Y(v));ax+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#1b263c"/><text x="${pl-6}" y="${+y+4}" text-anchor="end">${(v<0?'−':'')+(c==='USD'?'$':'')+Math.abs(Math.round(v*100)/100).toLocaleString('en-US')}</text>`}
+    const k=Math.min(6,n),seen=new Set(),kept=[];let xl='';
+    for(let j=k-1;j>=0;j--){const i=k===1?n:Math.max(1,Math.round(1+(n-1)*j/(k-1)));const d=L[i-1].t.date;if(seen.has(d))continue;
+      const tx=dShort(d),tw=tx.length*6.2+4,x=X(i),an=i===n?'end':x-tw/2<pl?'start':'middle',x0=an==='end'?x-tw:an==='start'?x:x-tw/2,x1=x0+tw;
+      if(kept.some(([a,b])=>x0<b+8&&x1>a-8))continue;kept.push([x0,x1]);seen.add(d);
+      xl+=`<text x="${f(x)}" y="${H-6}" text-anchor="${an}">${tx}</text>`}
+    const r=n>150?2:n>60?2.8:3.6;let dots='',hits='';
+    L.forEach((x,j)=>{const i=j+1,cx=f(X(i)),cy=f(Y(x.cum)),col=x.pl>0.004?'#2fd17a':x.pl<-0.004?'#f05252':'#8c9ab4';
+      dots+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"/>`;
+      hits+=`<circle class="hit" data-dki="${j}" cx="${cx}" cy="${cy}" r="${Math.max(9,r+5)}" fill="transparent"/>`});
+    const last=L[n-1],lx=X(n),ly=Y(last.cum);
+    return`<svg class="dkc" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="กราฟกำไรสะสมหลังปิดแต่ละไม้ ล่าสุด ${money(last.cum,c)}">
+      <defs><linearGradient id="dkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".32"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".03"/></linearGradient></defs>
+      ${ax}<line x1="${pl}" x2="${W-pr}" y1="${f(Y(0))}" y2="${f(Y(0))}" stroke="#3a4a6b" stroke-dasharray="3 3"/>
+      <path d="${area}" fill="url(#dkG)"/>${dd?`<path d="${dd}" fill="rgba(240,82,82,.3)"/>`:''}
+      <path d="${line}" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"/>${dots}
+      <text class="lv" stroke="#0e1628" stroke-width="4" stroke-linejoin="round" x="${f(Math.min(lx,W-pr))}" y="${f(Math.max(12,ly-9))}" text-anchor="end" aria-hidden="true">${money(last.cum,c)}</text><text class="lv" x="${f(Math.min(lx,W-pr))}" y="${f(Math.max(12,ly-9))}" text-anchor="end">${money(last.cum,c)}</text>${xl}${hits}</svg>`;
+  }
+  /* ----- panel 2: month calendar ----- */
+  function calendar(B,c){
+    const now=today().slice(0,7),ks=B.days.map(d=>d.d.slice(0,7));
+    const first=ks.length?(ks[0]<now?ks[0]:now):now,lastK=ks.length?(ks[ks.length-1]>now?ks[ks.length-1]:now):now;
+    if(!st.mon||st.mon<first||st.mon>lastK)st.mon=ks.includes(now)||!ks.length?now:ks[ks.length-1];
+    const k=st.mon,[y,m]=k.split('-').map(Number),nd=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7;
+    const inM=B.days.filter(d=>d.d.slice(0,7)===k),mx=Math.max(0,...inM.map(d=>Math.abs(d.pl))),td=today();
+    let g=['จ','อ','พ','พฤ','ศ','ส','อา'].map(w=>`<div class="wd">${w}</div>`).join('')+'<i class="pad"></i>'.repeat(lead);
+    for(let i=1;i<=nd;i++){const ds=k+'-'+String(i).padStart(2,'0'),d=B.D[ds];
+      let bg='';if(d){const a=mx>0?.2+.65*Math.abs(d.pl)/mx:.3;bg=d.pl>0.004?`rgba(34,180,95,${a.toFixed(2)})`:d.pl<-0.004?`rgba(230,70,70,${a.toFixed(2)})`:'#2a3550'}
+      g+=`<button type="button" class="${d?'has':''}${ds===td?' tdy':''}${st.day===ds?' sel':''}" ${d?`data-dkd="${ds}" aria-label="${i} ${MS[m-1]} ${money(d.pl,c)} ${d.n} ไม้"`:'tabindex="-1" aria-hidden="true"'} style="${bg?'background:'+bg:''}"><span class="dn0">${i}</span>${d?`<span class="dv">${short(d.pl)}</span>`:''}</button>`}
+    const tot=inM.reduce((v,d)=>v+d.pl,0),n=inM.reduce((v,d)=>v+d.n,0),w=inM.reduce((v,d)=>v+d.w,0),l=inM.reduce((v,d)=>v+d.l,0);
+    const sel=st.day&&st.day.slice(0,7)===k&&B.D[st.day];
+    return`<div class="dkm"><button type="button" class="bk" data-dkm="-1" aria-label="เดือนก่อน" ${k<=first?'disabled':''}>${icon('go')}</button><b>${mTitle(k)}</b><button type="button" data-dkm="1" aria-label="เดือนถัดไป" ${k>=lastK?'disabled':''}>${icon('go')}</button></div>
+      <div class="dkg">${g}</div>
+      <p class="dkmt">${n?`รวมเดือนนี้ <b class="${cls(tot)}">${money(tot,c)}</b> · ปิด ${n} ไม้ · ชนะ ${w} แพ้ ${l}`:'เดือนนี้ยังไม่มีไม้ขาย'}</p>
+      ${sel?`<div class="dkday"><p><b>${thDate(sel.d)}</b><span class="${cls(sel.pl)}">${money(sel.pl,c)}</span></p>${sel.list.map(x=>`<p><span>${esc(x.sym)}${x.su!=='none'?' · '+SUN[x.su]:''}</span><span class="${cls(x.pl)}">${money(x.pl,c)}</span></p>`).join('')}</div>`:n?'<p class="dknote">แตะวันที่มีสีเพื่อดูไม้ของวันนั้น</p>':''}`;
+  }
+  /* ----- panel 3: daily table ----- */
+  function daily(B,c){
+    if(!B.days.length)return`<p class="dkem">ยังไม่มีวันที่ปิดไม้</p>`;
+    const rows=B.days.slice().reverse(),show=st.all?rows:rows.slice(0,20),cp=B.cap>0;
+    return`<div class="dks"><table class="dktb wide"><thead><tr><th>วันที่ปิด</th><th>Trades</th><th>ชนะ</th><th>แพ้</th><th>กำไร (${curName(c)})</th><th>% ทุน</th><th>สะสม (${curName(c)})</th><th>สะสม %</th><th>Drawdown</th></tr></thead><tbody>
+      ${show.map(d=>`<tr><td>${dShort(d.d)} ${String(+d.d.slice(0,4)+543).slice(2)}</td><td>${d.n}</td><td>${d.w}</td><td>${d.l}</td><td class="${cls(d.pl)}">${plain(d.pl)}</td><td class="${cp?cls(d.pl):'flat'}">${pc(d.pp)}</td><td class="${cls(d.cum)}">${plain(d.cum)}</td><td class="${cp?cls(d.cum):'flat'}">${pc(d.cp)}</td><td class="${d.dd>0.004?'dn':''}">${cp?nf2.format(d.ddp)+'%':nf2.format(d.dd)}</td></tr>`).join('')}
+      </tbody></table></div>${rows.length>20?`<button type="button" class="dkmore" data-dkall>${st.all?'ดูแค่ 20 วันล่าสุด':`ดูทั้งหมด ${rows.length} วัน`}</button>`:''}`;
+  }
+  /* ----- panel 4: breakdown by entry method or by stock ----- */
+  function breakdown(L,c){
+    const tg=`<div class="dkt" role="group" aria-label="แยกตาม"><button type="button" data-dkby="su" aria-pressed="${st.by==='su'}">วิธีเข้าไม้</button><button type="button" data-dkby="sym" aria-pressed="${st.by==='sym'}">รายหุ้น</button></div>`;
+    if(!L.length)return tg+`<p class="dkem">ยังไม่มีไม้ขาย</p>`;
+    const G={};for(const x of L){const k=st.by==='su'?x.su:x.sym,g=G[k]||(G[k]={k,n:0,w:0,l:0,pl:0});g.n++;if(x.pl>0.004)g.w++;else if(x.pl<-0.004)g.l++;g.pl+=x.pl}
+    let gs=Object.values(G);
+    gs=st.by==='su'?['bo','pb','none'].filter(k=>G[k]).map(k=>G[k]):gs.sort((a,b)=>b.pl-a.pl);
+    const nm=k=>st.by==='su'?(SUN[k]||'ไม่ระบุ'):k;
+    const bars=st.by==='sym'?gs.slice().sort((a,b)=>Math.abs(b.pl)-Math.abs(a.pl)).slice(0,10).sort((a,b)=>b.pl-a.pl):gs;
+    const neg=Math.max(0,...bars.map(g=>-g.pl)),pos=Math.max(0,...bars.map(g=>g.pl)),span=neg+pos||1,z=neg/span*100;
+    const lim=st.by==='sym'&&!st.sAll?gs.slice(0,15):gs;
+    return tg+`<div class="dkb">${bars.map(g=>{const wd=Math.abs(g.pl)/span*100;return`<div class="row"><span class="lb" title="${esc(nm(g.k))}">${esc(nm(g.k))}</span><span class="tk">${neg>0?`<em style="left:${z.toFixed(2)}%"></em>`:''}<i style="left:${(g.pl>=0?z:z-wd).toFixed(2)}%;width:${wd.toFixed(2)}%;background:${g.pl>=0?'#3b82f6':'#f05252'}"></i></span><span class="vl ${cls(g.pl)}">${money(g.pl,c)}</span></div>`}).join('')}</div>
+      ${st.by==='sym'&&gs.length>10?`<p class="dknote" style="margin:-6px 0 10px">กราฟแท่งแสดง 10 ตัวที่กำไรหรือขาดทุนมากที่สุด ตารางด้านล่างมีครบ</p>`:''}
+      <div class="dks"><table class="dktb"><thead><tr><th>${st.by==='su'?'วิธีเข้าไม้':'หุ้น'}</th><th>Trades</th><th>ชนะ</th><th>แพ้</th><th>Win rate</th><th>กำไร (${curName(c)})</th></tr></thead><tbody>
+      ${lim.map(g=>`<tr><td>${esc(nm(g.k))}</td><td>${g.n}</td><td>${g.w}</td><td>${g.l}</td><td>${nf2.format(g.n?g.w/g.n*100:0)}%</td><td class="${cls(g.pl)}">${plain(g.pl)}</td></tr>`).join('')}
+      </tbody></table></div>${st.by==='sym'&&gs.length>15?`<button type="button" class="dkmore" data-dksall>${st.sAll?'ดูแค่ 15 ตัวแรก':`ดูครบ ${gs.length} ตัว`}</button>`:''}
+      ${st.by==='su'&&G.none?`<p class="dknote">ไม่ระบุ คือไม้ที่ไม่ได้เลือกวิธีเข้าไม้ตอนจดไม้ซื้อ เลือกเพิ่มได้ที่ปุ่มแก้ไขในแท็บประวัติไม้</p>`:''}`;
+  }
+  let B=null;
+  function render(){
+    const el=$('dashWrap');if(!el)return;
+    if(view!=='dash'){st.dirty=true;return}st.dirty=false;
+    const a=document.activeElement;if(a&&a.id==='dkCap')return;
+    const all=closed(),curs=[...new Set(all.map(x=>x.c))].sort((a,b)=>a==='USD'?-1:b==='USD'?1:0);
+    if(!curs.includes(st.cur))st.cur=curs[0]||(Object.values(cash).some(x=>x.cur==='USD')||!trades.length||trades.some(t=>t.cur==='USD')?'USD':'THB');
+    const c=st.cur;B=build(c);
+    const W=Math.max(280,Math.min(720,Math.round((el.clientWidth||340)-30)));st.w=W;
+    const ci=capOf(c),cv=prefs.dash?.cap?.[c];
+    el.innerHTML=`<div class="dk">
+      ${curs.length>1?`<div class="dkcur" role="group" aria-label="สกุลเงิน"><span>ดูไม้ที่ซื้อขายเป็น</span>${curs.map(x=>`<button type="button" data-dkc="${x}" aria-pressed="${x===c}">${curName(x)}</button>`).join('')}</div>`:''}
+      <div class="dkp"><h3>กำไรสะสมหลังปิดแต่ละไม้ (${curName(c)})</h3>
+        <div class="dkl"><span><i style="background:#2fd17a"></i>ไม้ชนะ</span><span><i style="background:#f05252"></i>ไม้แพ้</span><span><i class="sq"></i>ช่วง drawdown จากจุดสูงสุด</span></div>
+        <div id="dkChart">${chart(B.L,c,W)}</div><p class="dki" id="dkInfo">${B.L.length?'แตะจุดบนกราฟเพื่อดูไม้นั้น':''}</p></div>
+      <div class="dkp"><h3>ปฏิทินกำไรรายวัน (${curName(c)})</h3><p class="dsub">ตามวันที่ขาย สีเข้มขึ้นตามขนาดกำไรหรือขาดทุนของวันนั้น</p>${calendar(B,c)}</div>
+      <div class="dkp"><h3>สรุปรายวัน</h3><p class="dsub">ล่าสุดอยู่บน · % คิดจากทุนตั้งต้น · drawdown วัด ณ สิ้นวัน${B.cap>0?'':' (ยังไม่มีทุนตั้งต้น จึงแสดงเป็นเงิน)'}</p>
+        <div class="dkcap"><label for="dkCap">ทุนตั้งต้น (${curName(c)})</label><input id="dkCap" class="px" inputmode="decimal" autocomplete="off" value="${cv>0?esc(String(cv)):''}" placeholder="${ci.src==='cash'?nf2.format(ci.v):'กรอกทุน'}">
+          <p>${ci.src==='user'?'ใช้ตัวเลขที่คุณกรอก ลบช่องนี้ให้ว่างเพื่อกลับไปใช้ค่าจากบัญชีเงินสด':ci.src==='cash'?`ตอนนี้ใช้เงินที่ฝากเข้าบัญชีเงินสด ${curName(c)} รวม ${money(ci.v,c)} กรอกตัวเลขเองเพื่อเปลี่ยน`:'กรอกทุนตั้งต้นเพื่อดูช่อง % ทุน สะสม % และ drawdown เป็น %'}</p></div>
+        ${daily(B,c)}</div>
+      <div class="dkp"><h3>${st.by==='sym'?'แยกตามหุ้น':'แยกตามวิธีเข้าไม้'}</h3><p class="dsub">กำไรสุทธิ (${curName(c)}) ของแต่ละกลุ่ม</p>${breakdown(B.L,c)}</div>
+    </div>`;
+  }
+  function info(j){
+    const x=B&&B.L[j];if(!x)return;const c=st.cur;
+    $('dkInfo').innerHTML=`ไม้ที่ ${j+1} · <b>${esc(x.sym)}</b> · ${thDate(x.t.date)} · <span class="${cls(x.pl)}">${money(x.pl,c)}</span> · สะสม <b>${money(x.cum,c)}</b>`;
+  }
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('#dashWrap'))return;
+    const h=e.target.closest('[data-dki]');if(h){info(+h.dataset.dki);return}
+    const m=e.target.closest('[data-dkm]');if(m&&!m.disabled){st.mon=mAdd(st.mon,+m.dataset.dkm);st.day=null;render();return}
+    const d=e.target.closest('[data-dkd]');if(d){st.day=st.day===d.dataset.dkd?null:d.dataset.dkd;render();return}
+    if(e.target.closest('[data-dkall]')){st.all=!st.all;render();return}
+    if(e.target.closest('[data-dksall]')){st.sAll=!st.sAll;render();return}
+    const b=e.target.closest('[data-dkby]');if(b){st.by=b.dataset.dkby;try{localStorage.setItem('tradeDiary.dashBy',st.by)}catch(x){}render();return}
+    const cb=e.target.closest('[data-dkc]');if(cb){st.cur=cb.dataset.dkc;st.mon=null;st.day=null;try{localStorage.setItem('tradeDiary.dashCur',st.cur)}catch(x){}render();return}
+  });
+  document.addEventListener('change',async e=>{
+    if(e.target.id!=='dkCap')return;const i=e.target;
+    if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
+    const s=i.value.trim(),v=num(s),cap={...(prefs.dash?.cap||{})};
+    if(s==='')delete cap[st.cur];else if(!(v>0)){toast('ทุนต้องเป็นตัวเลขมากกว่า 0');return}else cap[st.cur]=v;
+    i.blur();await store.putPref({id:'dash',cap,at:Date.now()}).then(()=>render()).catch(()=>toast('บันทึกทุนไม่สำเร็จ ลองอีกครั้ง'));
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='dkCap')e.target.blur()});
+  let rt=null;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(view==='dash'){const el=$('dashWrap');const W=Math.max(280,Math.min(720,Math.round((el.clientWidth||340)-30)));if(W!==st.w)render()}},150)});
+  return{render,show(){render()},_st:st};
+})();
+function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';$('v-scan').hidden=v!=='scan';$('v-dash').hidden=v!=='dash';if(v==='dash')try{DASH.render()}catch(e){}if(v==='scan')try{AUTO.render()}catch(e){}OF.show(v==='office');MU.show(v==='office');AL.office()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 $('fab').onclick=()=>{if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openForm(null,$('stockDlg').open?$('stockDlg').dataset.sym:'')};
 document.addEventListener('click',e=>{
