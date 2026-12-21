@@ -257,28 +257,61 @@ def series(hist, uni):
     return bars, trading
 
 
-def market(api, today, last):
-    """S&P 500 through the SPY fund: its close against the 50- and 200-day lines on the
-    scan's last trading day. One request; None when Massive does not answer."""
-    start = (today - datetime.timedelta(days=420)).isoformat()
-    status, j = api.get(f'/v2/aggs/ticker/SPY/range/1/day/{start}/{today.isoformat()}',
-                        {'adjusted': 'true', 'sort': 'asc', 'limit': 5000})
+# SPY's highest price before 2025 stayed under this (its 2024 peak was about $609). The free
+# Massive plan reaches back about two years, so once the highest bar it returns is above this
+# and the data starts no later than SPY_BEFORE, that bar is SPY's all-time high.
+SPY_BEFORE, SPY_PRIOR_MAX = '2025-01-02', 650.0
+
+
+def spy_bars(api, frm, today):
+    status, j = api.get(f'/v2/aggs/ticker/SPY/range/1/day/{frm}/{today.isoformat()}',
+                        {'adjusted': 'true', 'sort': 'asc', 'limit': 50000})
     if status != 200 or not j:
-        print(f'Could not read the S&P 500 fund this run (HTTP {status}).')
-        return None
+        return status, {}
     days = {}
     for r in j.get('results') or []:
-        t, c = r.get('t'), r.get('c')
+        t, c, h = r.get('t'), r.get('c'), r.get('h')
         if isinstance(t, (int, float)) and isinstance(c, (int, float)) and c > 0:
-            days[datetime.datetime.fromtimestamp(t / 1000, NY).date().isoformat()] = c
-    cl = [days[d] for d in sorted(days) if d <= last]
+            hi = h if isinstance(h, (int, float)) and h >= c else c
+            days[datetime.datetime.fromtimestamp(t / 1000, NY).date().isoformat()] = (c, hi)
+    return status, days
+
+
+def market(api, today, last, prev=None):
+    """S&P 500 through the SPY fund: its close against the 50- and 200-day lines on the
+    scan's last trading day, and how far it sits below its all-time high. One request
+    for as much history as Massive gives (about two years on the free plan); None when
+    Massive does not answer. prev is the market block saved by an earlier run, so a
+    high found then is kept even after it drops out of the two-year window."""
+    status, days = spy_bars(api, (today - datetime.timedelta(days=729)).isoformat(), today)
+    if not days:
+        status, days = spy_bars(api, (today - datetime.timedelta(days=420)).isoformat(), today)
+    if not days:
+        print(f'Could not read the S&P 500 fund this run (HTTP {status}).')
+        return None
+    seq = [d for d in sorted(days) if d <= last]
+    cl = [days[d][0] for d in seq]
     if len(cl) < 221:
         print('Not enough S&P 500 fund history this run.')
         return None
     s50, s200, s200m = scan.sma(cl, 50), scan.sma(cl, 200), scan.sma(cl, 200, len(cl) - 20)
-    day = max(d for d in days if d <= last)
-    return {'sym': 'SPY', 'day': day, 'c': round(cl[-1], 2), 's50': round(s50, 2), 's200': round(s200, 2),
-            's200up': s200 > s200m}
+    day = seq[-1]
+    out = {'sym': 'SPY', 'day': day, 'c': round(cl[-1], 2), 's50': round(s50, 2), 's200': round(s200, 2),
+           's200up': s200 > s200m, 'hv': 1}
+    hd = max(reversed(seq), key=lambda d: days[d][1])
+    hi = days[hd][1]
+    old = prev if isinstance(prev, dict) else {}
+    known = isinstance(old.get('ath'), (int, float)) and old['ath'] > SPY_PRIOR_MAX \
+        and isinstance(old.get('athDay'), str) and old['athDay'] <= last
+    if known and old['ath'] > hi:
+        hi, hd = float(old['ath']), old['athDay']
+    # a high confirmed by an earlier run stays confirmed: the runs are daily, so every bar
+    # since then is inside this run's window
+    if known or (seq[0] <= SPY_BEFORE and hi > SPY_PRIOR_MAX):
+        out.update({'ath': round(hi, 2), 'athDay': hd, 'off': round((cl[-1] / hi - 1) * 100, 2)})
+    else:
+        print('Could not confirm the S&P 500 fund\'s all-time high this run.')
+    return out
 
 
 def closes(hist, uni, last):
@@ -288,16 +321,17 @@ def closes(hist, uni, last):
     return {s: round(r[2], 4) for s, r in rows.items() if s in uni and isinstance(r[2], (int, float)) and r[2] > 0}
 
 
-def saved_day(dst, password):
-    """Trading day of the results already in dst, or None. Lets the backup runs skip
-    without a new commit when an earlier run that day already saved the scan."""
+def saved(dst, password):
+    """The results already in dst, decrypted, or {}. Lets the backup runs skip without a
+    new commit when an earlier run that day already saved the scan, and keeps SPY's
+    all-time high from earlier runs."""
     try:
         f = json.load(open(dst, encoding='utf-8'))
         k = kdf(password, base64.b64decode(f['salt']))
         d = json.loads(AESGCM(k).decrypt(base64.b64decode(f['iv']), base64.b64decode(f['data']), None))
-        return d.get('asOf')
+        return d if isinstance(d, dict) else {}
     except Exception:
-        return None
+        return {}
 
 
 def main(dst):
@@ -318,7 +352,11 @@ def main(dst):
     if len(trading) < MIN_TRADING_DAYS:
         raise Stop(f'Only {len(trading)} trading days stored so far; {MIN_TRADING_DAYS} are needed. Run the workflow again to continue.')
     last = trading[-1]
-    if new == 0 and saved_day(dst, password) == last and not os.environ.get('SCAN_FORCE'):
+    prev = saved(dst, password)
+    pm = prev.get('mkt') if isinstance(prev.get('mkt'), dict) else {}
+    # results saved before the all-time high was added (no 'hv') are scanned once more
+    stale = bool(pm) and pm.get('hv') != 1
+    if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         return
     got = {}
@@ -330,7 +368,7 @@ def main(dst):
             got[sym] = m
     current = sum(1 for s in bars if s in uni)
     out = scan.build(uni, len(uni), got, len(got), last, 'Nasdaq Trader symbol lists, Massive daily market summary')
-    mkt = market(api, today, last)
+    mkt = market(api, today, last, pm)
     if mkt:
         out['mkt'] = mkt
     out['close'] = closes(hist, uni, last)

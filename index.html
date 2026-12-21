@@ -369,6 +369,8 @@ a.btn.pri{color:#fff}
 .mkt p{margin:0}.mkt .mk1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px}
 .mkt .mk1 svg.i{width:20px;height:20px}.mkt .mk1 span{font-size:13px;font-weight:600;opacity:.85}
 .mkt .mk2{margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--ink)}.mkt .mk3{margin-top:4px;font-size:12.5px;color:var(--soft)}
+.mkt .mk4{margin-top:6px;font-size:14.5px;font-weight:600;color:var(--ink)}.mkt .mk4 b{font-size:16px}.mkt .mk4 span{font-weight:500;font-size:13px;color:var(--soft)}.mkt .mk4n{font-weight:500;font-size:13px;color:var(--soft)}
+.mkt.g .mk4 b{color:var(--up)}.mkt.r .mk4 b{color:var(--dn)}.mkt.w .mk4 b{color:light-dark(#8c6200,#f0c04a)}
 .mkt.g{background:var(--upbg)}.mkt.g .mk1{color:var(--up)}
 .mkt.r{background:var(--dnbg)}.mkt.r .mk1{color:var(--dn)}
 .mkt.w{background:light-dark(#fbf3de,#33290f)}.mkt.w .mk1{color:light-dark(#8c6200,#f0c04a)}
@@ -3165,7 +3167,8 @@ const AUTO=(()=>{
   const fin=x=>typeof x==='number'&&isFinite(x);
   // S&P 500 fund against its 50- and 200-day lines, from the daily scan
   function mk(m){if(!m||!fin(m.c)||!fin(m.s50)||!fin(m.s200)||!(m.c>0&&m.s50>0&&m.s200>0))return null;
-    return{day:typeof m.day==='string'&&/^\d{4}-\d\d-\d\d$/.test(m.day)?m.day:'',c:m.c,s50:m.s50,s200:m.s200,up:m.s200up===true}}
+    const dt=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)?v:'';
+    return{day:dt(m.day),c:m.c,s50:m.s50,s200:m.s200,up:m.s200up===true,ath:fin(m.ath)&&m.ath>0?Math.max(m.ath,m.c):null,athDay:fin(m.ath)&&m.ath>0&&m.ath<m.c?dt(m.day):dt(m.athDay)}}
   // last close of every listed stock, for checking the user's own plans on this device
   function cls(o){const m=new Map();if(!o||typeof o!=='object'||Array.isArray(o))return m;let n=0;
     for(const k in o){if(n>=15000)break;const v=o[k];if(okSym(k)&&fin(v)&&v>0){m.set(k,v);n++}}return m}
@@ -3252,6 +3255,13 @@ const AUTO=(()=>{
       <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ โดยผ่อนข้อห่างจุดสูงสุดเป็นไม่เกิน 40% เรียงตามความแข็งแรง RS จากมากไปน้อย ${!d||d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}${st==='loading'||st==='idle'?'':runHTML()}</div>`;
   }
   const pc=v=>(v>0?'+':'')+nf2.format(v)+'%',usd2=v=>'$'+nf2.format(v);
+  // how far SPY's close sits below its all-time high
+  function athHTML(m){
+    if(!m.ath)return '<p class="mk4 mk4n">ระยะห่างจากจุดสูงสุดตลอดกาลจะขึ้นหลังสแกนรอบหน้า</p>';
+    const off=(m.c/m.ath-1)*100,when=m.athDay?' เมื่อ '+esc(thDate(m.athDay)):'';
+    return off>-0.005?`<p class="mk4">อยู่ที่จุดสูงสุดตลอดกาล <b>${usd2(m.ath)}</b>${when}</p>`
+      :`<p class="mk4">ลงมาจากจุดสูงสุดตลอดกาล <b>${nf2.format(-off)}%</b><span> · จุดสูงสุด ${usd2(m.ath)}${when}</span></p>`;
+  }
   function mktHTML(){
     const m=d&&d.mkt;if(!m)return '<p class="meta mkn">ยังไม่มีข้อมูลสภาพตลาด จะขึ้นหลังสแกนรอบหน้า</p>';
     const a50=m.c>m.s50,a200=m.c>m.s200,g50=(m.c/m.s50-1)*100,g200=(m.c/m.s200-1)*100;
@@ -3261,6 +3271,7 @@ const AUTO=(()=>{
       :['r','ตลาดเป็นขาลง','ปิดใต้เส้น 50 วันและ 200 วัน ช่วงนี้ Minervini พักการเปิดไม้ใหม่'];
     return `<div class="mkt ${k}"><p class="mk1">${icon('mkt')}<b>${t}</b><span>S&amp;P 500 (SPY) ${usd2(m.c)}</span></p>
       <p class="mk2">${tip}</p>
+      ${athHTML(m)}
       <p class="mk3">เส้น 50 วัน ${usd2(m.s50)} (${pc(g50)}) · เส้น 200 วัน ${usd2(m.s200)} (${pc(g200)})${m.up?'':' · เส้น 200 วันกำลังชี้ลง'}${m.day&&m.day!==d.day?' · ราคาปิด '+esc(thDate(m.day)):''}</p></div>`;
   }
   // the user's watched plans and held US stocks against the last close
