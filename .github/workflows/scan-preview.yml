@@ -1,0 +1,47 @@
+name: Buy-zone alert preview scan (manual)
+
+# Preview only: runs the scanner copy in scanner_bz/ and writes data/scan-preview.enc.json,
+# which only preview.html reads. It reuses the saved price history but never saves it,
+# so the daily scan and the live diary are not touched. Delete this file when the preview is done.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-scan-massive
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the encryption library
+        run: python -m pip install --disable-pip-version-check 'cryptography>=42,<51'
+      - name: Restore saved price history (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: .scan-history
+          key: scan-hist-${{ github.run_id }}
+          restore-keys: scan-hist-
+      - name: Scan with the buy-zone preview (day high and low kept)
+        env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
+          SCAN_FORCE: '1'
+        run: python scanner_bz/scan_massive.py data/scan-preview.enc.json
+      - name: Save preview results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/scan-preview.enc.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Buy-zone preview scan $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push
