@@ -378,6 +378,15 @@ def closes(hist, uni, last):
     return {s: round(r[2], 4) for s, r in rows.items() if s in uni and isinstance(r[2], (int, float)) and r[2] > 0}
 
 
+def highlow(hist, uni, last):
+    """The day's high and low of every listed stock, so the diary can tell when a
+    watched stock touched its buy price during the day, not only at the close."""
+    rows = hist.get(last)['rows']
+    ok = lambda v: isinstance(v, (int, float)) and v > 0
+    return {s: [round(r[0], 4), round(r[1], 4)] for s, r in rows.items()
+            if s in uni and ok(r[0]) and ok(r[1]) and ok(r[2]) and r[1] <= r[2] <= r[0]}
+
+
 def saved(dst, password):
     """The results already in dst, decrypted, or {}. Lets the backup runs skip without a
     new commit when an earlier run that day already saved the scan, and keeps the
@@ -416,6 +425,8 @@ def main(dst):
     stale = bool(pm) and pm.get('hv') != 4 and pm.get('ixv') != 4
     # results saved before the Golden Cross count are scanned once more
     stale = stale or (bool(prev) and 'golden' not in prev)
+    # results saved before the day's high and low were kept are scanned once more
+    stale = stale or (bool(prev) and 'hl' not in prev)
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         return
@@ -436,6 +447,7 @@ def main(dst):
     if mkt:
         out['mkt'] = mkt
     out['close'] = closes(hist, uni, last)
+    out['hl'] = highlow(hist, uni, last)
     salt = os.urandom(16)
     k = kdf(password, salt)
     iv = os.urandom(12)
@@ -445,7 +457,7 @@ def main(dst):
                           'salt': b64(salt), 'iv': b64(iv), 'data': b64(ct)})
     print(f"Scan for the last trading day: {len(got)} stocks measured out of {current} listed in history, "
           f"{out['liquid']} liquid, {out['count']} pass, {out.get('below50', 0)} more just under the 50-day line, "
-          f"{len(out['close'])} closes kept, market check {'done' if mkt else 'missing'}, {out.get('golden', 0)} with a Golden Cross "
+          f"{len(out['close'])} closes and {len(out['hl'])} day ranges kept, market check {'done' if mkt else 'missing'}, {out.get('golden', 0)} with a Golden Cross "
           f"in the last {scan.GC_DAYS} days, in {int(time.time() - t0)}s")
 
 

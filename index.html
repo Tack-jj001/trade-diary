@@ -289,7 +289,8 @@ body{padding-top:var(--alh,0px)}.tabs{top:var(--alh,0px)}
 /* buy-and-keep stocks */
 #pf [hidden]{display:none!important}
 .seg input:checked+label.m{background:var(--accent);color:#fff}
-.alr.z{background:#0b6e75}.alr.r{background:#8c6200}
+.alr.z{background:#0b6e75}.alr.r{background:#8c6200}.alr.b{background:#0b6e75}.alr.b.n{background:#8c6200}
+#tb-scan{position:relative}#tb-scan.dot::after{content:'';position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--card)}
 .card.al-z{border:2px solid #1f8a94;background:linear-gradient(180deg,light-dark(#ddf2f4,#0f2f33),var(--card) 160px)}
 .card.al-r{border:2px solid #c9962b;background:linear-gradient(180deg,light-dark(#fff1cc,#3a2c0d),var(--card) 160px)}
 .alrw{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.alrw .alrb{margin:0}
@@ -321,6 +322,7 @@ a.btn.pri{color:#fff}
 .scb{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--soft);display:inline-flex;gap:4px;align-items:center}
 .scb svg.i{width:14px;height:14px;color:inherit}
 .scb.g{background:var(--upbg);color:var(--up);border-color:transparent}
+.scb.zn{background:#0b6e75;color:#fff;border-color:transparent}.scb.zr{background:#8c6200;color:#fff;border-color:transparent}
 .scx{margin-left:auto;width:40px;height:40px;border-radius:12px;border:0;background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--soft)}
 .scl{margin-top:10px;border-top:1px solid var(--rule);padding-top:6px}
 .scl .scs{margin:6px 0 2px;display:flex;align-items:center;gap:6px}
@@ -2410,7 +2412,7 @@ const DASH=(()=>{
   let rt=null;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(view==='dash'){const el=$('dashWrap');const W=Math.max(280,Math.min(720,Math.round((el.clientWidth||340)-30)));if(W!==st.w)render()}},150)});
   return{render,show(){render()},_st:st};
 })();
-function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';$('v-scan').hidden=v!=='scan';$('v-dash').hidden=v!=='dash';if(v==='dash')try{DASH.render()}catch(e){}if(v==='scan')try{AUTO.render()}catch(e){}OF.show(v==='office');MU.show(v==='office');AL.office()}
+function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';$('v-scan').hidden=v!=='scan';$('v-dash').hidden=v!=='dash';if(v==='dash')try{DASH.render()}catch(e){}if(v==='scan')try{AUTO.render()}catch(e){}try{AL.dot()}catch(e){}OF.show(v==='office');MU.show(v==='office');AL.office()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 $('fab').onclick=()=>{if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openForm(null,$('stockDlg').open?$('stockDlg').dataset.sym:'')};
 document.addEventListener('click',e=>{
@@ -2880,14 +2882,18 @@ const AL=(()=>{
       if(z&&z.in)out.push({k:'z',sym:s.sym,lv:z.hi,lo:z.lo,below:z.below,p,cur:s.cur,key:`${s.sym}|z|${z.hi}`});
       if(r&&r.todo)out.push({k:'r',sym:s.sym,lv:r.due,amt:pl.amt>0?pl.amt:0,cur:s.cur,key:`${s.sym}|r|${r.due}`});
     }
-    const O={s:0,t:1,z:2,r:3};
-    return out.sort((a,b)=>a.k===b.k?(a.sym<b.sym?-1:1):O[a.k]-O[b.k]);
+    const O={s:0,t:1,z:2,r:3,b:4};
+    return out.sort((a,b)=>a.k===b.k?((a.near?1:0)-(b.near?1:0)||(a.sym<b.sym?-1:1)):O[a.k]-O[b.k]);
   }
   /* an "I've seen it" lasts until the price is back inside the plan or the plan changes */
   function prune(){
     let ch=false;
+    let zs=null;try{zs=AUTO.zone()}catch(e){}
     for(const key of Object.keys(st.ack)){
-      const [sym,k,lv]=key.split('|'),pl=plans[sym],s=S[sym];let drop=!pl||!s||!(s.qty>0);
+      const [sym,k,lv]=key.split('|'),pl=plans[sym],s=S[sym];
+      /* a seen buy-zone alert lasts until the stock leaves the zone or the buy price changes; kept while the scan is not open */
+      if(k==='b'){if(zs&&!zs.some(z=>bk(z)===key)){delete st.ack[key];ch=true}continue}
+      let drop=!pl||!s||!(s.qty>0);
       if(!drop&&(k==='t'||k==='s')){const lvl=k==='t'?pl.target:pl.stop;drop=isAcc(pl)||!(lvl>0)||String(lvl)!==lv;
         if(!drop){const ps=planState(sym,prices[sym]?.price);if(ps&&ps[k]&&!ps[k].hit)drop=true}}
       else if(!drop&&k==='z'){drop=!isAcc(pl)||String(pl.zHi)!==lv;if(!drop){const z=zoneState(sym,prices[sym]?.price);if(z&&!z.in)drop=true}}
@@ -2902,10 +2908,10 @@ const AL=(()=>{
     if(isAcc(plans[s.sym])){const z=zoneState(s.sym,p),r=accDue(s.sym),m=[];if(z&&z.in)m.push(['z',z.below?'ต่ำกว่าโซนซื้อแล้ว':'อยู่ในโซนซื้อสะสม']);if(r&&r.todo)m.push(['r','ถึงรอบซื้อสะสม']);return m}
     const ps=planState(s.sym,p);return !ps?[]:ps.s&&ps.s.hit?[['s','หลุดจุดตัดขาดทุนแล้ว']]:ps.t&&ps.t.hit?[['t','ถึงเป้าขายแล้ว']]:[];
   }
-  const IC={t:'al-up',s:'al-dn',z:'al-zone',r:'al-round'};
+  const IC={t:'al-up',s:'al-dn',z:'al-zone',r:'al-round',b:'al-zone'};
   const cls=(s,p)=>{const m=marks(s,p);return m.length?' al-'+m[0][0]:''};
   const ribbon=(s,p)=>{const m=marks(s,p);return m.length?`<div class="alrw">${m.map(([k,t])=>`<p class="alrb ${k}">${icon(IC[k])}<span>${t}</span></p>`).join('')}</div>`:''};
-  const line=n=>n.k==='t'?`${n.sym} ถึงเป้าขาย ${nfp.format(n.lv)} แล้ว ดูแผนขายกัน`:n.k==='s'?`${n.sym} หลุดจุดตัดขาดทุน ${nfp.format(n.lv)} แล้ว ดูแผนกัน`
+  const line=n=>n.k==='b'?`${n.sym} ${n.near?'ใกล้จุดซื้อแล้ว':'ถึงจุดซื้อแล้ว'} ดูแผนซื้อกัน`:n.k==='t'?`${n.sym} ถึงเป้าขาย ${nfp.format(n.lv)} แล้ว ดูแผนขายกัน`:n.k==='s'?`${n.sym} หลุดจุดตัดขาดทุน ${nfp.format(n.lv)} แล้ว ดูแผนกัน`
     :n.k==='z'?`${n.sym} ลงมาในโซนซื้อสะสมแล้ว`:`ถึงรอบซื้อสะสม ${n.sym}${n.amt?` ${m2(n.amt)} ${cu(n.cur)}`:''} แล้ว`;
 
   /* ---- sound: made in the page, plays only after the first tap (phones need one) ---- */
@@ -2939,15 +2945,25 @@ const AL=(()=>{
 
   /* ---- the bar at the top ---- */
   function setH(){const el=$('alBar'),h=el&&!el.hidden?el.offsetHeight:0;document.documentElement.style.setProperty('--alh',h+'px')}
-  function row(i){const t=i.k==='t',c=cu(i.cur),y=esc(i.sym);let b,sm;
-    if(i.k==='z'){b=`${y} ${i.below?'ต่ำกว่าโซนซื้อสะสมแล้ว':'ลงมาในโซนซื้อสะสมแล้ว'}`;sm=`ราคาตอนนี้ ${nfp.format(i.p)} ${c} · โซนซื้อ ${zoneTxt({zLo:i.lo,zHi:i.lv})}`}
+  function row(i){const t=i.k==='t',c=cu(i.k==='b'?'USD':i.cur),y=esc(i.sym);let b,sm;
+    if(i.k==='b'){b=`${y} ${i.near?'ใกล้จุดซื้อแล้ว':i.tc?(i.up?'ราคาระหว่างวันทะลุจุดซื้อแล้ว':'ราคาระหว่างวันแตะจุดซื้อแล้ว'):(i.up?'ราคาปิดทะลุจุดซื้อแล้ว':'ราคาปิดย่อถึงจุดซื้อแล้ว')}`;
+      sm=`ราคาปิด ${nfp.format(i.c)} ${c}${i.tc?(i.up?` · สูงสุด ${nfp.format(i.hi)}`:` · ต่ำสุด ${nfp.format(i.lo)}`):''} · จุดซื้อ ${nfp.format(i.lv)}${i.near?` · ห่าง ${nf2.format(i.gap)}%`:''}${i.day?` · ราคาวันที่ ${thDate(i.day)} ตามเวลาอเมริกา`:''}`}
+    else if(i.k==='z'){b=`${y} ${i.below?'ต่ำกว่าโซนซื้อสะสมแล้ว':'ลงมาในโซนซื้อสะสมแล้ว'}`;sm=`ราคาตอนนี้ ${nfp.format(i.p)} ${c} · โซนซื้อ ${zoneTxt({zLo:i.lo,zHi:i.lv})}`}
     else if(i.k==='r'){b=`ถึงรอบซื้อสะสม ${y}`;sm=`รอบ ${thDate(i.lv)}${i.amt?` · ตั้งไว้ ${m2(i.amt)} ${c}`:''} · ยังไม่ได้จดไม้ซื้อรอบนี้`}
     else{b=`${y} ${t?'ถึงเป้าขายแล้ว':'หลุดจุดตัดขาดทุนแล้ว'}`;sm=`ราคาตอนนี้ ${nfp.format(i.p)} ${c} · ${t?'เป้าขาย':'จุดตัดขาดทุน'} ${nfp.format(i.lv)} · ${t?'เลยเป้ามา':'ต่ำกว่าจุดตัด'} ${nf2.format(Math.abs(i.d))}%`}
-    return `<div class="alr ${i.k}"><svg class="alic" aria-hidden="true"><use href="#ic-${IC[i.k]}"/></svg>
+    return `<div class="alr ${i.k}${i.k==='b'&&i.near?' n':''}"><svg class="alic" aria-hidden="true"><use href="#ic-${IC[i.k]}"/></svg>
       <div class="alt"><b>${b}</b><small>${sm}</small></div>
-      <div class="ala">${i.k==='r'?`<button data-alrec="${y}">${icon('plus')}จดไม้ซื้อ</button>`:`<button data-open="${y}">ดูหุ้น</button>`}<button data-alack="${esc(i.key)}" aria-label="รับทราบเรื่อง ${y}">${icon('al-ok')}รับทราบ</button></div></div>`}
+      <div class="ala">${i.k==='r'?`<button data-alrec="${y}">${icon('plus')}จดไม้ซื้อ</button>`:i.k==='b'?`<button data-alscan="${y}">ดูแผนซื้อ</button>`:`<button data-open="${y}">ดูหุ้น</button>`}<button data-alack="${esc(i.key)}" aria-label="รับทราบเรื่อง ${y}">${icon('al-ok')}รับทราบ</button></div></div>`}
+  /* watched stocks at or near their buy price: no bar row, only a red dot on the stock-picking tab until that tab is opened */
+  const bk=z=>`${z.sym}|b|${z.lv}|${z.k==='n'?'n':'y'}`;
+  function dot(){
+    const tb=$('tb-scan');if(!tb)return;let zs=null;try{zs=AUTO.zone()}catch(e){}
+    if(zs&&zs.length&&view==='scan'){let ch=false;for(const z of zs)if(!st.ack[bk(z)]){st.ack[bk(z)]=1;ch=true}if(ch)save()}
+    const on=!!zs&&zs.some(z=>!st.ack[bk(z)]);tb.classList.toggle('dot',on);tb.setAttribute('aria-label',on?'คัดหุ้น มีหุ้นถึงจุดซื้อ':'คัดหุ้น')
+  }
   function bar(){
     const el=$('alBar');if(!el)return;const vis=items.filter(i=>!st.ack[i.key]);
+    dot();
     if(!vis.length){el.hidden=true;el.innerHTML='';more=false;setH();return}
     const show=more?vis:vis.slice(0,3);
     el.innerHTML=`<div class="wrap alw" role="group" aria-label="แจ้งเตือนแผนเทรด">${show.map(row).join('')}
@@ -2965,9 +2981,9 @@ const AL=(()=>{
       const now=performance.now(),did={};let d=0;
       for(const n of queue.splice(0)){
         if(st.ack[n.key]||!items.some(i=>i.key===n.key))continue;
-        const role={t:'trade',s:'risk',z:'analyst',r:'vault'}[n.k],kind=n.k==='t'||n.k==='r'?'bull':'bear';if(did[role])continue;
+        const kk=n.k==='b'?'z':n.k,role={t:'trade',s:'risk',z:'analyst',r:'vault'}[kk],kind=n.k==='t'||n.k==='r'||n.k==='b'?'bull':'bear';if(did[role])continue;
         const s=OF.staff.find(x=>x.role===role)||OF.staff.find(x=>x.kind===kind);if(!s||!s.sx)continue;
-        const tx=line(n);AL_TX[n.k].add(tx);OF.say(s,tx,now,7500);did[role]=1;voice(kind==='bull'?'t':'s',tx,d);d+=.9;
+        const tx=line(n);AL_TX[kk].add(tx);OF.say(s,tx,now,7500);did[role]=1;voice(kind==='bull'?'t':'s',tx,d);d+=.9;
       }
     },450);
   }
@@ -2981,7 +2997,7 @@ const AL=(()=>{
     for(const k of [...seen])if(!cur.has(k))seen.delete(k);
     const quiet=first||Date.now()-T0<4000;first=false;let rang=false;
     for(const n of fresh){seen.add(n.key);if(st.ack[n.key])continue;queue.push(n);
-      if(!quiet&&!rang&&Date.now()-lastSnd>1500)rang=chime(n.k)}
+      if(!quiet&&!rang&&Date.now()-lastSnd>1500)rang=chime(n.k==='b'?'z':n.k)}
     if(fresh.length)more=false;
     bar();office();
   }
@@ -2989,6 +3005,8 @@ const AL=(()=>{
     const a=e.target.closest('[data-alack]');
     if(a){const k=a.dataset.alack;for(const i of items)if(k==='*'||i.key===k)st.ack[i.key]=1;save();bar();return}
     if(e.target.closest('[data-almore]')){more=!more;bar();return}
+    const zb=e.target.closest('[data-alscan]');
+    if(zb){const sym=zb.dataset.alscan;setView('scan');setTimeout(()=>{const c=document.getElementById('scc-'+sym);if(c)c.scrollIntoView({block:'start',behavior:'smooth'})},80);return}
     const rb=e.target.closest('[data-alrec]');
     if(rb){if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openForm(null,rb.dataset.alrec);return}
     const sb=e.target.closest('[data-alsnd],#alSnd');
@@ -2996,7 +3014,7 @@ const AL=(()=>{
   });
   if(window.ResizeObserver)new ResizeObserver(setH).observe($('alBar'));
   window.addEventListener('resize',setH);
-  return{check,cls,ribbon,office,sndBtn,chime,voice,get items(){return items},get ack(){return st.ack},get snd(){return st.snd},get ctx(){return ctx},TX:AL_TX};
+  return{check,dot,cls,ribbon,office,sndBtn,chime,voice,get items(){return items},get ack(){return st.ack},get snd(){return st.snd},get ctx(){return ctx},TX:AL_TX};
 })();
 AL.sndBtn();
 
@@ -3074,7 +3092,7 @@ const SCAN=(()=>{
     const bad=e&&st&&st>=e?'จุดตัดขาดทุนต้องต่ำกว่าจุดซื้อ':e&&tg&&tg<=e?'เป้าขายต้องสูงกว่าจุดซื้อ':'';
     const warn=bad?`<p class="alert lo">${icon('bell')}<span>${bad}</span></p>`:risk>8?`<p class="alert lo">${icon('bell')}<span>Minervini ให้ตัดขาดทุนไม่เกิน 7 ถึง 8% จากจุดซื้อ แผนนี้เสี่ยง ${nf2.format(risk)}%</span></p>`:'';
     const mv=held&&!plans[sym]&&(st||tg)&&!bad;
-    return `<div class="card scc${all&&!x.u50?' ok':''}">
+    return `<div class="card scc${all&&!x.u50?' ok':''}" id="scc-${esc(sym)}">
       <div class="sct"><strong>${esc(sym)}</strong><span class="scb${all&&!x.u50?' g':''}">${all&&x.u50?'ราคาอยู่ใต้เส้น 50 วัน':all?icon('ok')+'ผ่านครบ 8 ข้อ':'ดูเองอีก '+(CHK.length-done)+' ข้อ'}</span><button class="scx" data-scdel="${esc(sym)}" aria-label="ลบ ${esc(sym)} ออกจากรายการ"><svg class="i"><use href="#ic-bin"/></svg></button></div>
       ${(()=>{try{return AUTO.mark(x)}catch(e){return ''}})()}<p class="meta">เพิ่มเมื่อ ${esc(thDate(/^\d{4}-\d\d-\d\d$/.test(x.added)?x.added:today()))}${held?' · ถืออยู่แล้ว':''}</p>
       <div class="acts"><a class="btn" href="https://finviz.com/quote.ashx?t=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}ตัวเลขใน Finviz</a><a class="btn" href="https://www.tradingview.com/chart/?symbol=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}กราฟใน TradingView</a></div>
@@ -3213,13 +3231,16 @@ const AUTO=(()=>{
   // last close of every listed stock, for checking the user's own plans on this device
   function cls(o){const m=new Map();if(!o||typeof o!=='object'||Array.isArray(o))return m;let n=0;
     for(const k in o){if(n>=15000)break;const v=o[k];if(okSym(k)&&fin(v)&&v>0){m.set(k,v);n++}}return m}
+  // the day's high and low, so a touch of the buy price during the day counts too
+  function hls(o){const m=new Map();if(!o||typeof o!=='object'||Array.isArray(o))return m;let n=0;
+    for(const k in o){if(n>=15000)break;const v=o[k];if(okSym(k)&&Array.isArray(v)&&fin(v[0])&&fin(v[1])&&v[1]>0&&v[1]<=v[0]){m.set(k,[v[0],v[1]]);n++}}return m}
   function clean(j){
     if(!j||j.v!==1||!Array.isArray(j.stocks))return null;
     const stocks=j.stocks.filter(x=>x&&typeof x.sym==='string'&&okSym(x.sym)&&fin(x.px)&&fin(x.rs)).slice(0,2000).map(x=>({
       sym:x.sym,name:typeof x.name==='string'?x.name.slice(0,60):'',rs:Math.round(x.rs),px:x.px,
       chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null,s20:fin(x.s20)&&x.s20>0?x.s20:null,s50:fin(x.s50)&&x.s50>0?x.s50:null,s100:fin(x.s100)&&x.s100>0?x.s100:null,s200:fin(x.s200)&&x.s200>0?x.s200:null,rsi:fin(x.rsi)?x.rsi:null,rv:fin(x.rv)?x.rv:null,ham:x.ham===1?1:x.ham===0?0:null,u50:x.u50===true,gc:Number.isInteger(x.gc)&&x.gc>=1&&x.gc<=30?x.gc:null,gx:x.gx===true}));
     const day=typeof j.asOf==='string'&&/^\d{4}-\d\d-\d\d$/.test(j.asOf)?j.asOf:'';
-    return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.filter(x=>!x.u50&&!x.gx).length,below50:stocks.filter(x=>x.u50).length,golden:stocks.filter(x=>x.gc!=null&&x.gc<=GCD).length,stocks,mkt:mk(j.mkt),cl:cls(j.close),src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
+    return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.filter(x=>!x.u50&&!x.gx).length,below50:stocks.filter(x=>x.u50).length,golden:stocks.filter(x=>x.gc!=null&&x.gc<=GCD).length,stocks,mkt:mk(j.mkt),cl:cls(j.close),hl:hls(j.hl),src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
   }
   async function load(){
     st='loading';k1='';render();
@@ -3239,7 +3260,7 @@ const AUTO=(()=>{
         else{d=clean(await r.json());st=d?'ok':'err'}
       }
     }catch(e){st='err'}
-    loadedAt=Date.now();k1='';render();try{SCAN.render()}catch(e){}
+    loadedAt=Date.now();k1='';render();try{SCAN.render()}catch(e){}try{AL.check()}catch(e){}
   }
   const FL={all:'ทั้งหมด',near:'ใกล้จุดสูงสุด ไม่เกิน 10%',pull:'ย่อจากจุดสูงสุด 15-40%'};
   const TG={rs:'RS 90 ขึ้นไป',ent:'ใกล้จุดเข้า ไม่เกิน 5%',nm:'ใกล้เส้นค่าเฉลี่ย ไม่เกิน 3%',u50:'ยอมให้ราคาอยู่ใต้เส้น 50 วัน'};
@@ -3320,7 +3341,7 @@ const AUTO=(()=>{
       <p class="mk3">เส้น 50 วัน ${mpx(m)(m.s50)} (${pc(g50)}) · เส้น 200 วัน ${mpx(m)(m.s200)} (${pc(g200)})${m.up?'':' · เส้น 200 วันกำลังชี้ลง'}${m.day&&m.day!==d.day?' · ราคาปิด '+esc(thDate(m.day)):''}</p></div>`;
   }
   // the user's watched plans and held US stocks against the last close
-  const ICK={s:'al-dn',t:'al-up',e:'al-up',z:'al-zone'},LCK={s:'หลุดจุดตัดขาดทุน',t:'ถึงเป้าขาย',e:'ทะลุจุดซื้อ',z:'ย่อถึงจุดซื้อ'},OCK={s:0,t:1,e:2,z:3};
+  const ICK={s:'al-dn',t:'al-up',e:'al-up',z:'al-zone',n:'al-zone'},LCK={s:'หลุดจุดตัดขาดทุน',t:'ถึงเป้าขาย',e:'ทะลุจุดซื้อ',z:'ย่อถึงจุดซื้อ',n:'ใกล้จุดซื้อ'},OCK={s:0,t:1,e:2,z:3,n:4},NEAR=3,AK=k=>k==='s'?'s':k==='t'?'t':k==='n'?'r':'z';
   function checks(){
     if(st!=='ok'||!d||!d.cl||!d.cl.size)return null;
     const p=prefs.scan,items=p&&Array.isArray(p.items)?p.items.filter(i=>i&&typeof i.sym==='string'):[],out=[],miss=[],seen=new Set();let n=0;
@@ -3334,18 +3355,21 @@ const AUTO=(()=>{
     for(const x of items){
       if(seen.has(x.sym))continue;const e=num(x.entry),st2=num(x.stop),tg=num(x.target);if(!e&&!st2&&!tg)continue;
       const h=S[x.sym],held=!!(h&&h.qty>0);seen.add(x.sym);const c=d.cl.get(x.sym);if(c==null){miss.push(x.sym);continue}n++;
+      const r2=d.hl?d.hl.get(x.sym):null,hi=r2&&r2[0]>=c-EPS?r2[0]:null,lo=r2&&r2[1]<=c+EPS?r2[1]:null;
       if(st2&&c<=st2+EPS)out.push({k:'s',sym:x.sym,c,lv:st2,held});
       else if(tg&&c>=tg-EPS)out.push({k:'t',sym:x.sym,c,lv:tg,held});
-      else if(e&&!held&&x.ma>0&&c<=e+EPS)out.push({k:'z',sym:x.sym,c,lv:e,ma:x.ma});
-      else if(e&&!held&&!(x.ma>0)&&c>=e-EPS)out.push({k:'e',sym:x.sym,c,lv:e,ext:(c/e-1)*100});
+      else if(e&&!held&&x.ma>0&&(c<=e+EPS||(lo!=null&&lo<=e+EPS)))out.push({k:'z',sym:x.sym,c,lv:e,ma:x.ma,lo,tc:c>e+EPS});
+      else if(e&&!held&&!(x.ma>0)&&(c>=e-EPS||(hi!=null&&hi>=e-EPS)))out.push({k:'e',sym:x.sym,c,lv:e,ext:(c/e-1)*100,hi,tc:c<e-EPS});
+      else if(e&&!held&&Math.abs(c/e-1)*100<=NEAR)out.push({k:'n',sym:x.sym,c,lv:e,gap:Math.abs(c/e-1)*100});
     }
     out.sort((a,b)=>OCK[a.k]-OCK[b.k]||(a.sym<b.sym?-1:1));
     return{out,miss,n};
   }
   function ckLine(r){
     const lv=r.k==='s'?'จุดตัดขาดทุน':r.k==='t'?'เป้าขาย':'จุดซื้อ';
-    const more=r.k==='e'&&r.ext>5?` · เลยจุดซื้อไปแล้ว ${nf2.format(r.ext)}% Minervini ไม่ไล่ซื้อเมื่อเลยเกิน 5%`:r.k==='z'?` · ราคาย่อมาถึงเส้น ${r.ma} วันแล้ว`:'';
-    return `<div class="ckr ${r.k}"><p class="alrb ${r.k==='s'?'s':r.k==='t'?'t':'z'}">${icon(ICK[r.k])}<span>${LCK[r.k]}</span></p>
+    const more=r.k==='e'&&r.tc?` · ราคาสูงสุดของวัน ${usd2(r.hi)} ทะลุจุดซื้อ แต่ราคาปิดยังต่ำกว่า`:r.k==='e'&&r.ext>5?` · เลยจุดซื้อไปแล้ว ${nf2.format(r.ext)}% Minervini ไม่ไล่ซื้อเมื่อเลยเกิน 5%`
+      :r.k==='z'&&r.tc?` · ราคาต่ำสุดของวัน ${usd2(r.lo)} แตะจุดซื้อ แต่ราคาปิดยังสูงกว่า`:r.k==='z'?` · ราคาย่อมาถึงเส้น ${r.ma} วันแล้ว`:r.k==='n'?` · ห่างจุดซื้อ ${nf2.format(r.gap)}%`:'';
+    return `<div class="ckr ${r.k}"><p class="alrb ${AK(r.k)}">${icon(ICK[r.k])}<span>${LCK[r.k]}</span></p>
       <p class="ckt"><b>${esc(r.sym)}</b>${r.held?' <span class="scb">ถืออยู่</span>':''} ปิด ${usd2(r.c)} · ${lv} ${usd2(r.lv)}${more}</p></div>`;
   }
   let k3='';
@@ -3355,20 +3379,40 @@ const AUTO=(()=>{
     if(r){
       const p=prefs.scan,any=r.n||r.miss.length;
       h=`<div class="card"><h2 class="sah">${icon('bell')}เช็กไม้จากราคาปิด</h2>
-        <p class="meta">ราคาปิดวันที่ ${d.day?esc(thDate(d.day)):'ไม่ทราบ'} ตามเวลาอเมริกา เทียบกับแผนในรายการหุ้นที่กำลังดู และแผนของหุ้นอเมริกาที่ถืออยู่ ไม่ใช่ราคาสด</p>`+
+        <p class="meta">ราคาปิด ราคาสูงสุดและต่ำสุดของวันที่ ${d.day?esc(thDate(d.day)):'ไม่ทราบ'} ตามเวลาอเมริกา เทียบกับแผนในรายการหุ้นที่กำลังดู และแผนของหุ้นอเมริกาที่ถืออยู่ ไม่ใช่ราคาสด ตัวที่ราคาแตะหรือใกล้จุดซื้อไม่เกิน ${NEAR}% จะขึ้นป้ายบนการ์ดและในแถวผลสแกน พร้อมจุดแดงที่แท็บคัดหุ้น</p>`+
         (r.out.length?r.out.map(ckLine).join(''):`<p class="meta ckn">${any?`เช็กแล้ว ${r.n} ตัว ยังไม่มีตัวไหนถึงจุดซื้อ จุดตัดขาดทุน หรือเป้าขาย`:'ใส่จุดซื้อ ตัดขาดทุน หรือเป้าขาย ในรายการหุ้นที่กำลังดูด้านล่าง แล้วระบบจะเช็กจากราคาปิดให้ทุกเช้า'}</p>`)+
         (r.miss.length?`<p class="meta ckn">ไม่มีราคาปิดของ ${r.miss.slice(0,8).map(esc).join(', ')}${r.miss.length>8?` และอีก ${r.miss.length-8} ตัว`:''} อาจพิมพ์ชื่อผิด เป็นกองทุน หรือหยุดซื้อขาย</p>`:'')+'</div>';
     }
     if(h!==k3){el.innerHTML=h;k3=h}
   }
   // ribbon on a watched stock's own card
-  function mark(x){const r=checks();if(!r)return '';const m=r.out.find(o=>o.sym===x.sym);return m?`<div class="alrw">${`<p class="alrb ${m.k==='s'?'s':m.k==='t'?'t':'z'}">${icon(ICK[m.k])}<span>ราคาปิด${LCK[m.k]}แล้ว</span></p>`}</div>`:''}
+  function mark(x){const r=checks();if(!r)return '';const m=r.out.find(o=>o.sym===x.sym);if(!m)return '';
+    const tx=m.k==='n'?`ราคาปิดใกล้จุดซื้อ ห่าง ${nf2.format(m.gap)}%`:m.tc?(m.k==='z'?'ราคาระหว่างวันแตะจุดซื้อแล้ว':'ราคาระหว่างวันทะลุจุดซื้อแล้ว'):`ราคาปิด${LCK[m.k]}แล้ว`;
+    return `<div class="alrw"><p class="alrb ${AK(m.k)}">${icon(ICK[m.k])}<span>${tx}</span></p></div>`}
+  // watched stocks at or near their buy price, for the bar at the top; null until the scan is open
+  function zone(){const r=checks();return r?r.out.filter(o=>!o.held&&(o.k==='z'||o.k==='e'||o.k==='n')).map(o=>({...o,day:d.day})):null}
+  // buy-zone badge on a scan row: day range touched the buy price, or close within NEAR% on the waiting side
+  function rz(x,m,b){
+    const e=m==='pb'?(b?b.v:null):(x.pivot>0?x.pivot:null),c=x.px;if(!(e>0)||!(c>0))return '';
+    const r2=d&&d.hl?d.hl.get(x.sym):null,hi=r2&&r2[0]>=c-EPS?r2[0]:null,lo=r2&&r2[1]<=c+EPS?r2[1]:null,g=(c/e-1)*100;
+    let k='',tl='';
+    if(m==='pb'){
+      if(c<=e+EPS&&g>=-NEAR){k='zn';tl='ราคาปิดย่อถึงจุดซื้อแล้ว'}
+      else if(c>e&&lo!=null&&lo<=e+EPS){k='zn';tl='ราคาต่ำสุดของวันแตะจุดซื้อแล้ว'}
+      else if(c>e&&g<=NEAR){k='zr';tl=`ราคาปิดสูงกว่าจุดซื้อ ${nf2.format(g)}%`}
+    }else{
+      if(c>=e-EPS&&g<=NEAR){k='zn';tl='ราคาปิดทะลุจุดซื้อแล้ว'}
+      else if(c<e&&hi!=null&&hi>=e-EPS){k='zn';tl='ราคาสูงสุดของวันแตะจุดซื้อแล้ว'}
+      else if(c<e&&-g<=NEAR){k='zr';tl=`ราคาปิดต่ำกว่าจุดซื้อ ${nf2.format(-g)}%`}
+    }
+    return k?`<span class="scb ${k}" title="${tl}">${icon('al-zone')}${k==='zn'?'ถึงจุดซื้อ':'ใกล้จุดซื้อ '+nf2.format(Math.abs(g))+'%'}</span>`:'';
+  }
   function rowHTML(x,inList,m,ms){
     const b=m==='pb'?nearMA(x,ms):null,sg=v=>(v>0?'+':'')+nf2.format(v)+'%';
     const buy=m==='pb'?(b?`จุดซื้อ $${nf2.format(b.v)} เส้น ${b.n} วัน (ราคาห่างเส้น ${sg(b.gap)})`:'ยังไม่มีค่าเส้นค่าเฉลี่ย รอผลสแกนรอบหน้า'):(x.pivot?'จุดซื้อ $'+nf2.format(x.pivot)+(x.ext>0?' (เลยมาแล้ว '+nf2.format(x.ext)+'%)':''):'');
     const chg=x.chg==null?'':` <span class="${x.chg>0?'up':x.chg<0?'dn':'flat'}">${x.chg>0?'+':''}${nf2.format(x.chg)}%</span>`;
     const bits=[x.name?esc(x.name):'',buy,x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':'',x.rsi!=null?'RSI '+Math.round(x.rsi):'',x.rv!=null?'วอลลุ่ม '+nf2.format(x.rv)+' เท่าของค่าเฉลี่ย':''].filter(Boolean).join(' · ');
-    return `<div class="sar"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}${x.gc!=null&&x.gc<=GCD?`<span class="scb g">Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}</span>`:''}${x.gx?'<span class="scb">ไม่ผ่าน Trend Template</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
+    return `<div class="sar"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}${x.gc!=null&&x.gc<=GCD?`<span class="scb g">Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}</span>`:''}${rz(x,m,b)}${x.gx?'<span class="scb">ไม่ผ่าน Trend Template</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
       <p class="meta">${bits}</p>
       <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a></div></div>`;
   }
@@ -3383,7 +3427,7 @@ const AUTO=(()=>{
   }
   function render(){
     const t=$('scanAuto');if(!t)return;
-    if(view==='scan'&&(st==='idle'||(st!=='loading'&&Date.now()-loadedAt>30*60e3))){load();return}
+    if((view==='scan'||!!getPw())&&(st==='idle'||(st!=='loading'&&Date.now()-loadedAt>30*60e3))){load();return}
     const key=st+'|'+bad+'|'+busy+'|'+(d?d.day+d.count+d.src:'');
     if(key!==k1){t.innerHTML=head();k1=key;k2='';const i=$('saQ');if(i)i.value=q}
     list();chk();
@@ -3413,7 +3457,7 @@ const AUTO=(()=>{
     busy=true;render();
     try{const j=clean(await unlockWith(pw,box));if(!j)throw 0;d=j;st='ok';bad=false;try{localStorage.setItem(PK,pw)}catch(e){}toast('เปิดผลสแกนแล้ว เครื่องนี้จะจำรหัสไว้')}
     catch(e){bad=true;st='lock'}
-    busy=false;k1='';render();try{SCAN.render()}catch(e){}
+    busy=false;k1='';render();try{SCAN.render()}catch(e){}try{AL.check()}catch(e){}
   }
   document.addEventListener('change',e=>{
     if(e.target.name==='safilt'&&FL[e.target.value])fo=e.target.value;
@@ -3427,7 +3471,7 @@ const AUTO=(()=>{
     shown=PAGE;list();save()});
   const save=()=>{if(store)store.putPref({id:'scanAuto',f:filt(),...tog(),mode:mode(),mas:mas(),at:Date.now()}).catch(()=>{})};
   document.addEventListener('input',e=>{if(e.target.id==='saQ'){q=e.target.value;shown=PAGE;list()}});
-  return{render,mark};
+  return{render,mark,zone};
 })();
 OF.init();window.__OF=OF;MU.init();
 render();
