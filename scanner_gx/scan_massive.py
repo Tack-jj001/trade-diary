@@ -403,6 +403,10 @@ def debug_cross(api, today, syms):
             print(f'Check {sym}: could not read its daily bars (HTTP {status}).')
             continue
         days = [datetime.datetime.fromtimestamp(r['t'] / 1000, NY).date().isoformat() for r in res]
+        utc = [datetime.datetime.fromtimestamp(r['t'] / 1000, datetime.timezone.utc) for r in res]
+        wk = sum(1 for x in days if datetime.date.fromisoformat(x).weekday() >= 5)
+        print(f'Check {sym} dates: bar times in UTC start at hour {sorted(set(u.hour for u in utc))}; '
+              f'{wk} bars fall on a weekend in New York time; last three: {days[-3:]}; same in UTC: {[u.date().isoformat() for u in utc[-3:]]}.')
         c = [r['c'] for r in res]
         v = [r.get('v') or 0 for r in res]
         starts = []
