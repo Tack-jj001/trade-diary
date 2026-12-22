@@ -414,6 +414,8 @@ def main(dst):
     # results saved before the Nasdaq Composite check (hv 4, or ixv 4 when Massive did not
     # answer for the index and SPY was used) are scanned once more
     stale = bool(pm) and pm.get('hv') != 4 and pm.get('ixv') != 4
+    # results saved before the Golden Cross count are scanned once more
+    stale = stale or (bool(prev) and 'golden' not in prev)
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         return
@@ -443,7 +445,8 @@ def main(dst):
                           'salt': b64(salt), 'iv': b64(iv), 'data': b64(ct)})
     print(f"Scan for the last trading day: {len(got)} stocks measured out of {current} listed in history, "
           f"{out['liquid']} liquid, {out['count']} pass, {out.get('below50', 0)} more just under the 50-day line, "
-          f"{len(out['close'])} closes kept, market check {'done' if mkt else 'missing'}, in {int(time.time() - t0)}s")
+          f"{len(out['close'])} closes kept, market check {'done' if mkt else 'missing'}, {out.get('golden', 0)} with a Golden Cross "
+          f"in the last {scan.GC_DAYS} days, in {int(time.time() - t0)}s")
 
 
 if __name__ == '__main__':

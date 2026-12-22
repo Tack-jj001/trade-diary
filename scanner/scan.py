@@ -123,6 +123,34 @@ def bars(sym):
     return rows, last
 
 
+GC_DAYS = 10   # a Golden Cross counts when it started within this many trading days
+
+
+def gc_days(c, limit=30):
+    """Trading days since the 10, 20 and 50-day averages all moved above the 200-day average.
+    1 means today is the first day all three are above it. None when they are not all above it
+    today, or when there is not enough history to see the day before. limit means limit or more."""
+    n = len(c)
+
+    def above(end):
+        s200 = sma(c, 200, end)
+        if s200 is None:
+            return None
+        return all(sma(c, k, end) > s200 for k in (10, 20, 50))
+
+    if not above(n):
+        return None
+    d = 1
+    while d < limit:
+        a = above(n - d)
+        if a is None:
+            return None
+        if not a:
+            return d
+        d += 1
+    return limit
+
+
 def measure(rows):
     c = [r[0] for r in rows]
     if len(c) < 221:
@@ -139,6 +167,7 @@ def measure(rows):
         'p12': perf(252), 'score': 0.4 * perf(63) + 0.2 * perf(126) + 0.2 * perf(189) + 0.2 * perf(252),
         'rsi': rsi(c), 'rv': (vol[-1] / sma(vol, 50, len(vol) - 1)) if (sma(vol, 50, len(vol) - 1) or 0) > 0 else None,
         'ham': hammer(rows[-1]),
+        'gc': gc_days(c),
     }
     return m
 
@@ -240,7 +269,11 @@ def build(uni, universe_count, got, read, asof, source):
         strict = m['rs'] >= MIN_RS and template(m)
         # Stocks that fail only rule 5 (price dipped under the 50-day average) are kept for the pullback mode, marked u50.
         loose = not strict and m['rs'] >= MIN_RS and template(m, skip5=True)
-        if strict or loose:
+        # A recent Golden Cross (10, 20 and 50-day averages moved above the 200-day one) is kept even
+        # when the stock does not pass the Trend Template; marked gx and shown only with that filter.
+        gold = m.get('gc') is not None and 1 <= m['gc'] <= GC_DAYS
+        gx = not strict and not loose and gold
+        if strict or loose or gx:
             passed.append({
                 'sym': s, 'name': uni[s]['name'], 'ex': uni[s]['ex'], 'rs': m['rs'],
                 'px': round(m['px'], 2), 'chg': round((m['px'] / m['prev'] - 1) * 100, 2),
@@ -257,11 +290,16 @@ def build(uni, universe_count, got, read, asof, source):
                 passed[-1]['ham'] = 1 if m['ham'] else 0
             if loose:
                 passed[-1]['u50'] = True
+            if gold:
+                passed[-1]['gc'] = m['gc']
+            if gx:
+                passed[-1]['gx'] = True
     passed.sort(key=lambda x: (-x['rs'], x['fromHi'], x['sym']))
     return {
         'v': 1, 'at': datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
         'asOf': asof,
-        'universe': universe_count, 'read': read, 'liquid': n, 'count': sum(1 for x in passed if not x.get('u50')), 'below50': sum(1 for x in passed if x.get('u50')),
+        'universe': universe_count, 'read': read, 'liquid': n, 'count': sum(1 for x in passed if not x.get('u50') and not x.get('gx')), 'below50': sum(1 for x in passed if x.get('u50')),
+        'golden': sum(1 for x in passed if x.get('gc')), 'gcDays': GC_DAYS,
         'rules': {'minPrice': MIN_PRICE, 'minVol50': MIN_VOL50, 'minRS': MIN_RS},
         'source': source,
         'stocks': passed[:MAX_OUT],
