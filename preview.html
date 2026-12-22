@@ -2412,7 +2412,7 @@ const DASH=(()=>{
   let rt=null;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(view==='dash'){const el=$('dashWrap');const W=Math.max(280,Math.min(720,Math.round((el.clientWidth||340)-30)));if(W!==st.w)render()}},150)});
   return{render,show(){render()},_st:st};
 })();
-function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';$('v-scan').hidden=v!=='scan';$('v-dash').hidden=v!=='dash';if(v==='dash')try{DASH.render()}catch(e){}if(v==='scan')try{AUTO.render()}catch(e){}OF.show(v==='office');MU.show(v==='office');AL.office()}
+function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';$('v-scan').hidden=v!=='scan';$('v-dash').hidden=v!=='dash';if(v==='dash')try{DASH.render()}catch(e){}if(v==='scan')try{AUTO.render()}catch(e){}try{AL.dot()}catch(e){}OF.show(v==='office');MU.show(v==='office');AL.office()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 $('fab').onclick=()=>{if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openForm(null,$('stockDlg').open?$('stockDlg').dataset.sym:'')};
 document.addEventListener('click',e=>{
@@ -2882,8 +2882,6 @@ const AL=(()=>{
       if(z&&z.in)out.push({k:'z',sym:s.sym,lv:z.hi,lo:z.lo,below:z.below,p,cur:s.cur,key:`${s.sym}|z|${z.hi}`});
       if(r&&r.todo)out.push({k:'r',sym:s.sym,lv:r.due,amt:pl.amt>0?pl.amt:0,cur:s.cur,key:`${s.sym}|r|${r.due}`});
     }
-    let zs=null;try{zs=AUTO.zone()}catch(e){}
-    if(zs)for(const z of zs)out.push({k:'b',sym:z.sym,lv:z.lv,c:z.c,lo:z.lo,hi:z.hi,near:z.k==='n',up:z.k==='e',tc:!!z.tc,gap:z.gap,day:z.day,key:`${z.sym}|b|${z.lv}|${z.k==='n'?'n':'y'}`});
     const O={s:0,t:1,z:2,r:3,b:4};
     return out.sort((a,b)=>a.k===b.k?((a.near?1:0)-(b.near?1:0)||(a.sym<b.sym?-1:1)):O[a.k]-O[b.k]);
   }
@@ -2894,7 +2892,7 @@ const AL=(()=>{
     for(const key of Object.keys(st.ack)){
       const [sym,k,lv]=key.split('|'),pl=plans[sym],s=S[sym];
       /* a seen buy-zone alert lasts until the stock leaves the zone or the buy price changes; kept while the scan is not open */
-      if(k==='b'){if(zs&&!items.some(i=>i.key===key)){delete st.ack[key];ch=true}continue}
+      if(k==='b'){if(zs&&!zs.some(z=>bk(z)===key)){delete st.ack[key];ch=true}continue}
       let drop=!pl||!s||!(s.qty>0);
       if(!drop&&(k==='t'||k==='s')){const lvl=k==='t'?pl.target:pl.stop;drop=isAcc(pl)||!(lvl>0)||String(lvl)!==lv;
         if(!drop){const ps=planState(sym,prices[sym]?.price);if(ps&&ps[k]&&!ps[k].hit)drop=true}}
@@ -2956,9 +2954,16 @@ const AL=(()=>{
     return `<div class="alr ${i.k}${i.k==='b'&&i.near?' n':''}"><svg class="alic" aria-hidden="true"><use href="#ic-${IC[i.k]}"/></svg>
       <div class="alt"><b>${b}</b><small>${sm}</small></div>
       <div class="ala">${i.k==='r'?`<button data-alrec="${y}">${icon('plus')}จดไม้ซื้อ</button>`:i.k==='b'?`<button data-alscan="${y}">ดูแผนซื้อ</button>`:`<button data-open="${y}">ดูหุ้น</button>`}<button data-alack="${esc(i.key)}" aria-label="รับทราบเรื่อง ${y}">${icon('al-ok')}รับทราบ</button></div></div>`}
+  /* watched stocks at or near their buy price: no bar row, only a red dot on the stock-picking tab until that tab is opened */
+  const bk=z=>`${z.sym}|b|${z.lv}|${z.k==='n'?'n':'y'}`;
+  function dot(){
+    const tb=$('tb-scan');if(!tb)return;let zs=null;try{zs=AUTO.zone()}catch(e){}
+    if(zs&&zs.length&&view==='scan'){let ch=false;for(const z of zs)if(!st.ack[bk(z)]){st.ack[bk(z)]=1;ch=true}if(ch)save()}
+    const on=!!zs&&zs.some(z=>!st.ack[bk(z)]);tb.classList.toggle('dot',on);tb.setAttribute('aria-label',on?'คัดหุ้น มีหุ้นถึงจุดซื้อ':'คัดหุ้น')
+  }
   function bar(){
     const el=$('alBar');if(!el)return;const vis=items.filter(i=>!st.ack[i.key]);
-    const tb=$('tb-scan');if(tb){const on=vis.some(i=>i.k==='b');tb.classList.toggle('dot',on);tb.setAttribute('aria-label',on?'คัดหุ้น มีหุ้นถึงจุดซื้อ':'คัดหุ้น')}
+    dot();
     if(!vis.length){el.hidden=true;el.innerHTML='';more=false;setH();return}
     const show=more?vis:vis.slice(0,3);
     el.innerHTML=`<div class="wrap alw" role="group" aria-label="แจ้งเตือนแผนเทรด">${show.map(row).join('')}
@@ -3009,7 +3014,7 @@ const AL=(()=>{
   });
   if(window.ResizeObserver)new ResizeObserver(setH).observe($('alBar'));
   window.addEventListener('resize',setH);
-  return{check,cls,ribbon,office,sndBtn,chime,voice,get items(){return items},get ack(){return st.ack},get snd(){return st.snd},get ctx(){return ctx},TX:AL_TX};
+  return{check,dot,cls,ribbon,office,sndBtn,chime,voice,get items(){return items},get ack(){return st.ack},get snd(){return st.snd},get ctx(){return ctx},TX:AL_TX};
 })();
 AL.sndBtn();
 
@@ -3374,7 +3379,7 @@ const AUTO=(()=>{
     if(r){
       const p=prefs.scan,any=r.n||r.miss.length;
       h=`<div class="card"><h2 class="sah">${icon('bell')}เช็กไม้จากราคาปิด</h2>
-        <p class="meta">ราคาปิด ราคาสูงสุดและต่ำสุดของวันที่ ${d.day?esc(thDate(d.day)):'ไม่ทราบ'} ตามเวลาอเมริกา เทียบกับแผนในรายการหุ้นที่กำลังดู และแผนของหุ้นอเมริกาที่ถืออยู่ ไม่ใช่ราคาสด ตัวที่ราคาแตะหรือใกล้จุดซื้อไม่เกิน ${NEAR}% จะขึ้นแถบเตือนด้านบนทุกแท็บด้วย</p>`+
+        <p class="meta">ราคาปิด ราคาสูงสุดและต่ำสุดของวันที่ ${d.day?esc(thDate(d.day)):'ไม่ทราบ'} ตามเวลาอเมริกา เทียบกับแผนในรายการหุ้นที่กำลังดู และแผนของหุ้นอเมริกาที่ถืออยู่ ไม่ใช่ราคาสด ตัวที่ราคาแตะหรือใกล้จุดซื้อไม่เกิน ${NEAR}% จะขึ้นป้ายบนการ์ดและในแถวผลสแกน พร้อมจุดแดงที่แท็บคัดหุ้น</p>`+
         (r.out.length?r.out.map(ckLine).join(''):`<p class="meta ckn">${any?`เช็กแล้ว ${r.n} ตัว ยังไม่มีตัวไหนถึงจุดซื้อ จุดตัดขาดทุน หรือเป้าขาย`:'ใส่จุดซื้อ ตัดขาดทุน หรือเป้าขาย ในรายการหุ้นที่กำลังดูด้านล่าง แล้วระบบจะเช็กจากราคาปิดให้ทุกเช้า'}</p>`)+
         (r.miss.length?`<p class="meta ckn">ไม่มีราคาปิดของ ${r.miss.slice(0,8).map(esc).join(', ')}${r.miss.length>8?` และอีก ${r.miss.length-8} ตัว`:''} อาจพิมพ์ชื่อผิด เป็นกองทุน หรือหยุดซื้อขาย</p>`:'')+'</div>';
     }
