@@ -484,7 +484,7 @@ a.btn.pri{color:#fff}
 .chtb .btn{flex:1 1 0;justify-content:center;padding:0 6px;min-height:44px;font-size:14px;gap:4px}
 .chtb .btn[aria-pressed=true],#chExt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chtb .btn:disabled,#chTools .btn:disabled{opacity:.4}
-.chsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}.chsel[hidden]{display:none}.chsel .btn{min-height:40px;padding:0 10px;font-size:14px}
+.chsel [hidden]{display:none}.chsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}.chsel[hidden]{display:none}.chsel .btn{min-height:40px;padding:0 10px;font-size:14px}
 .chcl{display:flex;gap:8px;align-items:center;padding:0 4px 0 2px}
 .chsw{width:30px;height:30px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--rule);cursor:pointer;padding:0}
 .chsw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
@@ -3847,7 +3847,7 @@ const CHART=(()=>{
     if(s){$('chExt').hidden=s.k!=='t';$('chExt').setAttribute('aria-pressed',!!s.x)}
     for(const b of document.querySelectorAll('#chDlg [data-chc]'))b.setAttribute('aria-pressed',+b.dataset.chc===(s?s.c:st.col));
     $('chHelp').textContent=st.mode==='t'?'แตะที่จุดแรกค้างไว้ แล้วลากไปจุดที่สอง ปล่อยนิ้วเพื่อวางเส้น':st.mode==='h'?'แตะที่ราคาที่ต้องการ ลากขึ้นลงเพื่อปรับ ปล่อยนิ้วเพื่อวางเส้น'
-      :s?'ลากจุดกลมที่ปลายเส้นเพื่อปรับ หรือลากตัวเส้นเพื่อย้ายทั้งเส้น':'นิ้วเดียวลากเพื่อเลื่อน สองนิ้วถ่างเพื่อซูม แตะแท่งเพื่อดูราคา แตะเส้นเพื่อเลือก แตะสองครั้งกลับไปแท่งล่าสุด';
+      :s?(s.k==='h'?'ลากเส้นขึ้นลงเพื่อปรับราคา แตะที่ว่างเพื่อเลิกเลือก':'ลากจุดกลมที่ปลายเส้นเพื่อปรับ หรือลากตัวเส้นเพื่อย้ายทั้งเส้น'):'นิ้วเดียวลากเพื่อเลื่อน สองนิ้วถ่างเพื่อซูม แตะแท่งเพื่อดูราคา แตะเส้นเพื่อเลือก แตะสองครั้งกลับไปแท่งล่าสุด';
     $('chCount').textContent=st.lines.length?`เส้นของ ${st.sym} ${st.lines.length} เส้น เก็บไว้ในเครื่องนี้และอยู่ในไฟล์สำรอง`:'';
   }
   const MSG={
