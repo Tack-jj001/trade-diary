@@ -6,6 +6,7 @@ name: Daily stock scan (Massive)
 # Sunday and Monday. A backup run that finds the day already scanned ends without a commit.
 # "Run workflow" on the Actions page runs it now.
 # Needs two repository secrets: MASSIVE_API_KEY and SCAN_PASSWORD.
+# The same run writes the diary's chart candles to data/chart, encrypted with SCAN_PASSWORD.
 on:
   schedule:
     - cron: '30 1 * * 2-6'
@@ -53,6 +54,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data/scan.enc.json
+          if [ -d data/chart ]; then git add -A data/chart; fi
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Daily scan $(date -u +%Y-%m-%d)"
           git pull --rebase origin main

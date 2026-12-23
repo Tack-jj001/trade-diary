@@ -469,6 +469,29 @@ a.btn.pri{color:#fff}
 .dkx .rv{border-left:3px solid var(--k-bl);padding-left:8px;margin-top:4px!important}
 .dkx .ptl{border-color:var(--k-ln)}
 .dkx .wr{all:unset;cursor:pointer;color:var(--k-bl);font-weight:600;font-size:13px;margin-top:2px;display:inline-block}
+/* in-app chart */
+#chDlg{width:min(980px,100%);height:min(92dvh,920px)}
+#chDlg[open]{display:flex;flex-direction:column}
+#chDlg .dh{flex:none}#chDlg .dh h3{margin:0}
+.chsub{margin:2px 0 0;font-size:12.5px;color:var(--soft);line-height:1.35}
+.chb{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px 12px 14px;overflow:auto;overscroll-behavior:contain}
+.chi{margin:0;font-size:13px;line-height:1.45;color:var(--soft);min-height:38px}.chi b{color:var(--ink);font-weight:600}.chi b.up{color:var(--up)}.chi b.dn{color:var(--dn)}
+.chw{position:relative;flex:1 0 auto;min-height:300px;height:52dvh;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
+.chw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.chm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;background:var(--bg)}.chm[hidden]{display:none}.chm p{margin:0;max-width:30em}
+.chpw{width:min(340px,100%)}.chpw p{margin:0 0 10px}
+.chtb{display:flex;gap:6px}
+.chtb .btn{flex:1 1 0;justify-content:center;padding:0 6px;min-height:44px;font-size:14px;gap:4px}
+.chtb .btn[aria-pressed=true],#chExt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chtb .btn:disabled,#chTools .btn:disabled{opacity:.4}
+.chsel [hidden]{display:none}.chsel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}.chsel[hidden]{display:none}.chsel .btn{min-height:40px;padding:0 10px;font-size:14px}
+.chcl{display:flex;gap:8px;align-items:center;padding:0 4px 0 2px}
+.chsw{width:30px;height:30px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--rule);cursor:pointer;padding:0}
+.chsw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.chn{margin:0;font-size:12.5px;color:var(--soft);line-height:1.45}.chn:empty{display:none}
+#chHelp{margin:6px 0}
+.chq{display:flex;gap:8px}.chq input{flex:1;height:44px;border:1px solid var(--rule);border-radius:12px;padding:0 12px;background:var(--card);text-transform:uppercase}.chq input::placeholder{text-transform:none}.chq .btn{flex:none}
+@media(max-height:700px){.chw{height:46dvh;min-height:260px}}
 </style>
 </head>
 <body>
@@ -510,6 +533,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-bars" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20v-7M11 20V6M16 20v-9M20 20v-5"/></symbol>
 <symbol id="ic-dash" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6.5 16l3.5-4.2 3 2.6 4.5-5.6"/><path d="M15 8.8h2.5v2.5"/></symbol>
 <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+<symbol id="ic-candle" viewBox="0 0 24 24"><rect x="4.5" y="7" width="5" height="8" rx="1"/><path d="M7 3.5V7M7 15v5"/><rect x="14.5" y="9.5" width="5" height="5.5" rx="1"/><path d="M17 5v4.5M17 15v4"/></symbol><symbol id="ic-trend" viewBox="0 0 24 24"><path d="M6.4 16.6L17.6 7.4"/><circle cx="4.8" cy="18" r="2"/><circle cx="19.2" cy="6" r="2"/></symbol><symbol id="ic-hline" viewBox="0 0 24 24"><path d="M3 12h7M14 12h7"/><circle cx="12" cy="12" r="2"/><path d="M5 6.5h4M15 17.5h4" opacity=".45"/></symbol><symbol id="ic-pan" viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17"/><path d="M9.5 6L12 3.5 14.5 6M9.5 18l2.5 2.5 2.5-2.5M6 9.5L3.5 12 6 14.5M18 9.5l2.5 2.5-2.5 2.5"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M8.5 6.5L4 11l4.5 4.5"/><path d="M4 11h10.5a5 5 0 0 1 0 10H12"/></symbol><symbol id="ic-magnet" viewBox="0 0 24 24"><path d="M5 4h5v8a2 2 0 0 0 4 0V4h5v8a7 7 0 0 1-14 0z"/><path d="M5 8.5h5M14 8.5h5"/></symbol><symbol id="ic-ray" viewBox="0 0 24 24"><path d="M5.4 17.4L19 6"/><circle cx="4" cy="18.6" r="1.8"/><path d="M14 5.5h5.5V11"/></symbol>
 <symbol id="ic-pic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 7.5v9M12 9.5v8M16 6.5v7"/><rect x="6.8" y="9.5" width="2.4" height="4.5" rx=".5"/><rect x="10.8" y="12" width="2.4" height="3.5" rx=".5"/><rect x="14.8" y="8" width="2.4" height="3.5" rx=".5"/></symbol><symbol id="ic-picadd" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M7.5 10v7M11.5 12v6M15.5 14v3"/><rect x="6.3" y="12" width="2.4" height="3" rx=".5"/><rect x="10.3" y="13.5" width="2.4" height="2.5" rx=".5"/><path d="M19 2.5v6M16 5.5h6"/></symbol><symbol id="ic-cmp" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="7.5" rx="1.5"/><path d="M6 8l3-2 3 1 3-2.5 3 1.5M6 18.5l3-1 3 .8 3-3 3 1"/></symbol><symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></symbol><symbol id="ic-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol><symbol id="ic-al-up" viewBox="0 0 24 24"><path d="M3 20l5-5 4 3 4-6"/><path d="M16 12V3"/><path d="M16 3h5l-1.6 2.3L21 7.6h-5"/><path d="M3 21h18" opacity=".45"/></symbol><symbol id="ic-al-dn" viewBox="0 0 24 24"><path d="M2 10h3.5M8.5 10H12M15 10h3.5M21 10h1"/><path d="M3 4l5 3 3-2 6 13"/><path d="M13.5 17.6l3.6.9 1.4-3.5"/></symbol><symbol id="ic-al-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol><symbol id="ic-al-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ic-al-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></symbol><symbol id="ic-acc" viewBox="0 0 24 24"><path d="M6.5 9.5h11v9.8a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M5 9.5h14"/><circle cx="12" cy="4.6" r="2.1"/><path d="M9.5 14h5M9.5 17.3h5"/></symbol><symbol id="ic-al-zone" viewBox="0 0 24 24"><path d="M2 14.5h2M7 14.5h2M12 14.5h2M17 14.5h2M22 14.5h0M2 20.5h20"/><path d="M3 4l5 3.5 3-2.2 5.6 10.2"/><path d="M13.7 15.6l3 .1.6-3"/></symbol><symbol id="ic-al-round" viewBox="0 0 24 24"><path d="M14.5 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6"/><path d="M3 10h16M7.5 3v4M14.5 3v4"/><circle cx="17.5" cy="16.5" r="4.5"/><path d="M17.5 14.3v4.4M16 15.6h2.4a.9.9 0 0 1 0 1.8h-1.8a.9.9 0 0 0 0 1.8H19"/></symbol><symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
 </svg>
 
@@ -700,6 +724,33 @@ a.btn.pri{color:#fff}
   <div class="db" id="picBody"></div>
 </dialog>
 
+<dialog id="chDlg" aria-labelledby="chT">
+  <div class="dh"><div><h3 id="chT">กราฟ</h3><p class="chsub" id="chSub"></p></div><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="db chb">
+    <p class="chi" id="chInfo" aria-live="polite"></p>
+    <div class="chw" id="chWrap"><canvas id="chCv" aria-label="กราฟแท่งเทียน ลากนิ้วเพื่อเลื่อนหรือวาดเส้น"></canvas><div class="chm" id="chMsg" hidden></div></div>
+    <div id="chTools">
+      <div class="chtb" role="toolbar" aria-label="เครื่องมือ">
+        <button type="button" class="btn" data-chm="t" aria-pressed="false"><svg class="i"><use href="#ic-trend"/></svg>เทรนไลน์</button>
+        <button type="button" class="btn" data-chm="h" aria-pressed="false"><svg class="i"><use href="#ic-hline"/></svg>เส้นแนวนอน</button>
+        <button type="button" class="btn" id="chUndo" aria-label="ย้อนกลับ"><svg class="i"><use href="#ic-undo"/></svg>ย้อนกลับ</button>
+      </div>
+      <p class="chn" id="chHelp"></p>
+      <div class="chsel" id="chSel" hidden>
+        <div class="chcl" role="group" aria-label="สีเส้น"><button type="button" class="chsw" data-chc="0" style="background:#2f80ed" aria-label="สีน้ำเงิน"></button><button type="button" class="chsw" data-chc="1" style="background:#f2994a" aria-label="สีส้ม"></button><button type="button" class="chsw" data-chc="2" style="background:#a35bdc" aria-label="สีม่วง"></button><button type="button" class="chsw" data-chc="3" style="background:#e0457b" aria-label="สีชมพู"></button></div>
+        <button type="button" class="btn" id="chExt" aria-pressed="false"><svg class="i"><use href="#ic-ray"/></svg>ต่อเส้นไปทางขวา</button>
+        <button type="button" class="btn del" id="chDel"><svg class="i"><use href="#ic-bin"/></svg>ลบเส้นนี้</button>
+      </div>
+      <div class="chtb">
+        <button type="button" class="btn" id="chMag" aria-pressed="false"><svg class="i"><use href="#ic-magnet"/></svg>ดูดเข้าแท่ง</button>
+        <button type="button" class="btn" id="chClr"><svg class="i"><use href="#ic-bin"/></svg><span>ลบทุกเส้น</span></button>
+      </div>
+    </div>
+    <p class="chn" id="chCount"></p>
+    <div class="chq"><input id="chSym" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ดูหุ้นตัวอื่น เช่น NVDA" aria-label="ชื่อหุ้นที่จะดูกราฟ"><button type="button" class="btn" id="chGo"><svg class="i"><use href="#ic-go"/></svg>เปิด</button></div>
+    <p class="chn">แท่งเทียนรายวันจากราคาสิ้นวันของ Massive อัปเดตทุกเช้าราว 8:30 น. ย้อนหลังราว 1 ปี ดูได้ทุกหุ้นสามัญในตลาดสหรัฐ ไม่รวม ETF</p>
+  </div>
+</dialog>
 <dialog id="bakDlg" aria-labelledby="bakT">
   <div class="dh"><h3 id="bakT">โหลดไฟล์สำรอง</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
   <div class="db">
@@ -2028,7 +2079,7 @@ function holdCard(s){
       <div class="pbd" aria-hidden="true">${mk.map(m=>`<i class="pg ${m[1]}" style="left:${pos(m[0])}%"></i>${lab(...m)}`).join('')}</div></div>`;
   }
   /* a sell can come before the plan says so: every card still held gets a plain sell button, unless the stop or target button already shows */
-  const al=alertHTML(s,p),early=s.qty>0&&!al.includes('data-sellnow')?`<div class="acts"><button class="btn" data-sellnow="${esc(s.sym)}" data-sk="m">${icon('dna')}บันทึกขาย</button></div>`:'';
+  const al=alertHTML(s,p),sb=s.qty>0&&!al.includes('data-sellnow')?`<button class="btn" data-sellnow="${esc(s.sym)}" data-sk="m">${icon('dna')}บันทึกขาย</button>`:'',cb=CHART.btn(s.sym),early=sb||cb?`<div class="acts">${sb}${cb}</div>`:'';
   return `<div class="card${AL.cls(s,p)}">${AL.ribbon(s,p)}
     <div class="hd"><button class="sym" data-open="${esc(s.sym)}" aria-label="ดูทุกไม้ของ ${esc(s.sym)}">${esc(s.sym)}${icon('go')}</button>
     ${u?`<div class="plv ${cls(u.pl)}">${arrow(u.pl)}${sg(u.pl)} <span style="font-size:13px">${cu(s.cur)}</span><small>${pct(u.pct)}</small></div>`:'<div class="plv flat" style="font-size:14px;font-weight:600">กรอกราคาปัจจุบัน<small>เพื่อดูกำไรขาดทุน</small></div>'}</div>
@@ -2169,7 +2220,7 @@ function renderStock(sym){
     ${picSection(sym)}
     <h2 style="margin-top:8px">ทุกไม้ของ ${esc(sym)}</h2>
     <div>${[...s.rows].reverse().map(r=>rowHTML(r,false)).join('')}</div>
-    <div class="acts"><button class="btn pri" data-new="${esc(sym)}">${icon('plus')}จดไม้ ${esc(sym)} เพิ่ม</button></div>`;
+    <div class="acts"><button class="btn pri" data-new="${esc(sym)}">${icon('plus')}จดไม้ ${esc(sym)} เพิ่ม</button>${CHART.btn(sym,'กราฟจริง ตีเส้นได้')}</div>`;
 }
 
 /* ---------- form ---------- */
@@ -2861,7 +2912,7 @@ async function showPic(){
     h+=`${frame(m,'B')}<div class="pvn"><button type="button" class="btn" data-pvgo="-1" ${i>0?'':'disabled'} aria-label="รูปก่อนหน้า">${icon('back')}</button>
       <span>${i+1} / ${ps.length}</span><button type="button" class="btn" data-pvgo="1" ${i<ps.length-1?'':'disabled'} aria-label="รูปถัดไป">${icon('go')}</button></div>${cap(m)}`;
   }
-  h+=`<div class="acts"><button type="button" class="btn" data-pvz="1">${icon(pv.z>1?'zout':'zin')}${pv.z>1?'ย่อให้พอดีจอ':'ขยายรูป'}</button>
+  h+=`<div class="acts"><button type="button" class="btn" data-pvz="1">${icon(pv.z>1?'zout':'zin')}${pv.z>1?'ย่อให้พอดีจอ':'ขยายรูป'}</button>${CHART.btn(pv.sym,'เปิดกราฟจริง ตีเส้นได้')}
     ${pv.cmp?`<button type="button" class="btn" data-pvone>${icon('pic')}ดูทีละรูป</button>`:`${ps.length>1?`<button type="button" class="btn" data-pcmp="${esc(pv.sym)}">${icon('cmp')}เทียบกับรูปก่อน</button>`:''}
     <button type="button" class="btn" data-pvedit>${icon('pen')}แก้วันที่และโน้ต</button><button type="button" class="btn del" data-pvdel>${icon('bin')}ลบรูปนี้</button>`}</div>`;
   $('picBody').innerHTML=h;
@@ -3151,7 +3202,7 @@ const SCAN=(()=>{
     return `<div class="card scc${all&&!x.u50?' ok':''}" id="scc-${esc(sym)}">
       <div class="sct"><strong>${esc(sym)}</strong><span class="scb${all&&!x.u50?' g':''}">${all&&x.u50?'ราคาอยู่ใต้เส้น 50 วัน':all?icon('ok')+'ผ่านครบ 8 ข้อ':'ดูเองอีก '+(CHK.length-done)+' ข้อ'}</span><button class="scx" data-scdel="${esc(sym)}" aria-label="ลบ ${esc(sym)} ออกจากรายการ"><svg class="i"><use href="#ic-bin"/></svg></button></div>
       ${(()=>{try{return AUTO.mark(x)}catch(e){return ''}})()}<p class="meta">เพิ่มเมื่อ ${esc(thDate(/^\d{4}-\d\d-\d\d$/.test(x.added)?x.added:today()))}${held?' · ถืออยู่แล้ว':''}</p>
-      <div class="acts"><a class="btn" href="https://finviz.com/quote.ashx?t=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}ตัวเลขใน Finviz</a><a class="btn" href="https://www.tradingview.com/chart/?symbol=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}กราฟใน TradingView</a></div>
+      <div class="acts"><a class="btn" href="https://finviz.com/quote.ashx?t=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}ตัวเลขใน Finviz</a><a class="btn" href="https://www.tradingview.com/chart/?symbol=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}กราฟใน TradingView</a>${CHART.btn(sym,'กราฟในแอป ตีเส้นได้')}</div>
       <div class="scl"><p class="scs">${icon('eye')}ดูเองบนกราฟ</p>${CHK.map(([k,t])=>`<label class="chk"><input type="checkbox" data-scchk="${k}" data-sym="${esc(sym)}"${x[k]?' checked':''}><span>${t}</span></label>`).join('')}</div>
       <p class="scs">แผนเทรด (USD)</p>
       <div class="three">
@@ -3470,7 +3521,7 @@ const AUTO=(()=>{
     const bits=[x.name?esc(x.name):'',buy,x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':'',x.rsi!=null?'RSI '+Math.round(x.rsi):'',x.rv!=null?'วอลลุ่ม '+nf2.format(x.rv)+' เท่าของค่าเฉลี่ย':''].filter(Boolean).join(' · ');
     return `<div class="sar"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}${x.gc!=null&&x.gc<=GCD?`<span class="scb g">Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}</span>`:''}${rz(x,m,b)}${x.gx?'<span class="scb">ไม่ผ่าน Trend Template</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
       <p class="meta">${bits}</p>
-      <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a></div></div>`;
+      <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a>${CHART.btn(x.sym,'กราฟในแอป')}</div></div>`;
   }
   function list(){
     const el=$('saList');if(!el||!d)return;
@@ -3528,6 +3579,335 @@ const AUTO=(()=>{
   const save=()=>{if(store)store.putPref({id:'scanAuto',f:filt(),...tog(),mode:mode(),mas:mas(),at:Date.now()}).catch(()=>{})};
   document.addEventListener('input',e=>{if(e.target.id==='saQ'){q=e.target.value;shown=PAGE;list()}});
   return{render,mark,zone};
+})();
+/* ---------- in-app candlestick chart, with trendlines and horizontal lines drawn by finger ----------
+   Daily candles come from data/chart, written by the daily scan from the Massive history it keeps,
+   encrypted with the same password as the scan results (Massive allows personal use only).
+   Lines are kept per stock in prefs ('cd_' + the symbol in hex), so they go into the backup file too. */
+const CHART=(()=>{
+  const DIR='data/chart/',CN='td-chart-v1',MAXM=24,PK='tradeDiary.scanPass',MGK='tradeDiary.chMag',SLK='tradeDiary.chSalt',CHECK='trade-diary-chart-v1';
+  const okSym=s=>/^[A-Z][A-Z0-9.\-]{0,9}$/.test(s),fin=x=>typeof x==='number'&&isFinite(x);
+  const COL=['#2f80ed','#f2994a','#a35bdc','#e0457b'],AX=60,AY=22,TOPP=12;
+  const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  let key=null,keyPw='',idx=null,idxAt=0,cache=null;
+  const st={sym:'',bars:[],map:new Map(),lines:[],sel:null,mode:'p',bs:8,rx:0,cross:null,tok:0,undo:[],mag:false,col:0,clr:0,last:''};
+  try{st.mag=localStorage.getItem(MGK)==='1'}catch(e){}
+  const getPw=()=>{try{return localStorage.getItem(PK)||''}catch(e){return ''}};
+  const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+  const bucket=(s,B)=>{let h=0;for(let i=0;i<s.length;i++)h=(Math.imul(h,31)+s.charCodeAt(i))>>>0;return h%B};
+
+  /* ----- data ----- */
+  const cacheP=()=>cache||(cache=(async()=>{try{return window.caches?await caches.open(CN):null}catch(e){return null}})());
+  async function getKey(pw){
+    if(key&&keyPw===pw)return key;
+    let r;try{r=await fetch(DIR+'key.json?_='+Date.now(),{cache:'no-store'})}catch(e){throw new Error('net')}
+    if(r.status===404)throw new Error('nodata');if(!r.ok)throw new Error('net');
+    const j=await r.json(),it=Number(j.iter);if(!(it>=1e5&&it<=5e6)||typeof j.salt!=='string'||typeof j.check!=='string')throw new Error('nodata');
+    const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+    const c=b64(j.check);let ok=false;
+    try{ok=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:c.slice(0,12)},k,c.slice(12)))===CHECK}catch(e){}
+    if(!ok)throw new Error('pw');
+    /* new salt: the files were made again with another key, so the copies kept on this phone are of no use */
+    try{if(localStorage.getItem(SLK)!==j.salt){if(window.caches)await caches.delete(CN);cache=null;localStorage.setItem(SLK,j.salt)}}catch(e){}
+    key=k;keyPw=pw;idx=null;return k;
+  }
+  async function bin(name,keep){
+    const url=new URL(DIR+name,location.href).href,c=keep?await cacheP():null;
+    if(c){try{const hit=await c.match(url);if(hit)return await hit.arrayBuffer()}catch(e){}}
+    let r;try{r=await fetch(keep?url:url+'?_='+Date.now(),{cache:keep?'default':'no-store'})}catch(e){throw new Error('net')}
+    if(!r.ok)throw new Error(r.status===404?'nodata':'net');
+    const buf=await r.arrayBuffer();
+    if(c){try{await c.put(url,new Response(buf.slice(0)))}catch(e){}}
+    return buf;
+  }
+  async function unseal(buf){
+    const u=new Uint8Array(buf);if(u.length<29)throw new Error('bad');
+    let plain;try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))}catch(e){throw new Error('bad')}
+    const s=new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(s).text());
+  }
+  async function file(name){
+    try{return await unseal(await bin(name,true))}
+    catch(e){if(e.message!=='bad')throw e;
+      const c=await cacheP();if(c){try{await c.delete(new URL(DIR+name,location.href).href)}catch(x){}}
+      return await unseal(await bin(name,false))}
+  }
+  async function getIdx(){if(idx&&Date.now()-idxAt<6e5)return idx;idx=await unseal(await bin('index.bin',false));idxAt=Date.now();return idx}
+  async function pool(list,n,f){const out=new Array(list.length);let i=0;
+    await Promise.all(Array.from({length:Math.min(n,list.length)},async()=>{while(i<list.length){const k=i++;out[k]=await f(list[k])}}));return out}
+  async function loadBars(sym){
+    const ix=await getIdx(),B=Number.isInteger(ix.b)&&ix.b>0&&ix.b<=256?ix.b:32,bk=String(bucket(sym,B)).padStart(2,'0');
+    const ms=(Array.isArray(ix.months)?ix.months:[]).filter(m=>/^\d{4}-\d\d$/.test(m)).slice(-MAXM);
+    const ds=(Array.isArray(ix.days)?ix.days:[]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d));
+    const names=ms.map(m=>`m-${m}-${bk}.bin`).concat(ds.map(d=>`d-${d}-${bk}.bin`));
+    const files=await pool(names,6,file);
+    const sp=(Array.isArray(ix.splits)?ix.splits:[]).filter(s=>Array.isArray(s)&&s[0]===sym&&typeof s[1]==='string'&&fin(s[2])&&s[2]>0);
+    const out=new Map();
+    const add=(t,v,built)=>{if(!Array.isArray(v)||v.length<5)return;const [o,h,l,c,vol]=v;if(!(fin(o)&&fin(h)&&fin(l)&&fin(c)&&o>0&&h>0&&l>0&&c>0))return;
+      let k=1;for(const s of sp)if(s[1]>built&&t<s[1])k*=s[2];
+      out.set(t,{t,o:o*k,h:Math.max(h,o,c)*k,l:Math.min(l,o,c)*k,c:c*k,v:fin(vol)&&vol>0?vol/k:0})};
+    files.forEach((f,i)=>{if(!f||typeof f!=='object')return;const n=names[i],built=typeof f.built==='string'?f.built:'';
+      if(n[0]==='m'){const d=Array.isArray(f.days)?f.days:[],s=f.s&&f.s[sym];if(Array.isArray(s))s.forEach((v,j)=>{if(typeof d[j]==='string')add(d[j],v,built)})}
+      else add(n.slice(2,12),f.s&&f.s[sym],built)});
+    /* day files of months that are finished are no longer needed on this phone */
+    cacheP().then(async c=>{if(!c)return;for(const r of await c.keys()){const m=r.url.match(/\/d-(\d{4}-\d\d)-\d\d-\d+\.bin$/);if(m&&ms.includes(m[1]))c.delete(r).catch(()=>{})}}).catch(()=>{});
+    return{bars:[...out.values()].sort((a,b)=>a.t<b.t?-1:1),last:typeof ix.last==='string'?ix.last:''};
+  }
+
+  /* ----- lines, kept per stock ----- */
+  const did=sym=>'cd_'+Array.from(new TextEncoder().encode(sym),b=>b.toString(16).padStart(2,'0')).join('');
+  const okPt=p=>p&&typeof p.t==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.t)&&Number.isInteger(p.f)&&Math.abs(p.f)<5000&&fin(p.p)&&p.p>0;
+  function readLines(sym){
+    const o=prefs[did(sym)];if(!o||!Array.isArray(o.lines))return[];
+    return o.lines.filter(l=>l&&typeof l.id==='string'&&l.id.length<40&&(l.k==='h'?fin(l.p)&&l.p>0:l.k==='t'&&okPt(l.a)&&okPt(l.b))).slice(0,500)
+      .map(l=>l.k==='h'?{id:l.id,k:'h',p:l.p,c:Number.isInteger(l.c)&&l.c>=0&&l.c<COL.length?l.c:0}
+        :{id:l.id,k:'t',a:{t:l.a.t,f:l.a.f,p:l.a.p},b:{t:l.b.t,f:l.b.f,p:l.b.p},c:Number.isInteger(l.c)&&l.c>=0&&l.c<COL.length?l.c:0,x:l.x===true});
+  }
+  const r8=v=>+(+v).toPrecision(8);
+  async function save(){
+    if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ เส้นนี้ยังไม่ได้บันทึก');return}
+    const sym=st.sym,lines=st.lines.map(l=>l.k==='h'?{id:l.id,k:'h',p:r8(l.p),c:l.c}:{id:l.id,k:'t',a:{...l.a,p:r8(l.a.p)},b:{...l.b,p:r8(l.b.p)},c:l.c,x:!!l.x});
+    try{await store.putPref({id:did(sym),sym,lines,at:Date.now()})}catch(e){toast('บันทึกเส้นไม่สำเร็จ ลองอีกครั้ง')}
+  }
+  const snap=()=>JSON.stringify(st.lines);
+  const push=b=>{st.undo.push(b);if(st.undo.length>60)st.undo.shift()};
+  const nid=()=>'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+  /* ----- positions: bar index <-> x, price <-> y ----- */
+  let cv=null,ctx=null,W=0,H=0,dpr=1,lo=0,hi=1,raf=0;
+  const PW=()=>W-AX,PH=()=>H-AY,volH=()=>PH()*0.17,priceH=()=>Math.max(40,PH()-volH()-TOPP-8);
+  const xOf=i=>PW()-(st.rx-i)*st.bs,iOf=x=>st.rx-(PW()-x)/st.bs;
+  const yOf=p=>TOPP+(hi-p)/(hi-lo)*priceH(),pOf=y=>hi-(y-TOPP)/priceH()*(hi-lo);
+  const wd=(a,b)=>{/* weekdays after a up to b (a<b) */let n=0;const d=new Date(a+'T00:00:00Z'),e=new Date(b+'T00:00:00Z');while(d<e){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6)n++}return n};
+  const addWd=(a,k)=>{const d=new Date(a+'T00:00:00Z');let n=Math.abs(k);const s=k<0?-1:1;while(n>0){d.setUTCDate(d.getUTCDate()+s);const w=d.getUTCDay();if(w&&w<6)n--}return d.toISOString().slice(0,10)};
+  function ixOf(pt){
+    const b=st.bars,n=b.length;let j=st.map.get(pt.t);
+    if(j==null){
+      if(pt.t<b[0].t)j=-Math.min(5000,wd(pt.t,b[0].t));
+      else if(pt.t>b[n-1].t)j=n-1+Math.min(5000,wd(b[n-1].t,pt.t));
+      else{let a=0,z=n-1;while(a<z){const m=(a+z+1)>>1;if(b[m].t<pt.t)a=m;else z=m-1}j=a+.5}
+    }
+    return j+pt.f;
+  }
+  function toPt(i,p){const b=st.bars,n=b.length;i=Math.round(i);
+    if(i>=0&&i<n)return{t:b[i].t,f:0,p};if(i>=n)return{t:b[n-1].t,f:Math.min(i-(n-1),4000),p};return{t:addWd(b[0].t,Math.max(i,-4000)),f:0,p}}
+  function ptAt(x,y){const i=Math.round(iOf(x));let p=pOf(y);
+    if(st.mag){const b=st.bars[i];if(b){let best=null,bd=28;for(const v of[b.o,b.h,b.l,b.c]){const d=Math.abs(yOf(v)-y);if(d<bd){bd=d;best=v}}if(best!=null)p=best}}
+    return toPt(i,Math.max(p,1e-6));
+  }
+  const pAt=y=>{let p=pOf(y);if(st.mag){/* a horizontal line snaps to the nearest open, high, low or close on screen */let bd=20;for(let i=Math.max(0,Math.floor(iOf(0)));i<=Math.min(st.bars.length-1,Math.ceil(st.rx));i++){const b=st.bars[i];for(const v of[b.o,b.h,b.l,b.c]){const d=Math.abs(yOf(v)-y);if(d<bd){bd=d;p=v}}}}return Math.max(p,1e-6)};
+  function seg(l){/* a trendline on screen: [x1,y1,x2,y2], stretched to the right edge when l.x */
+    let x1=xOf(ixOf(l.a)),y1=yOf(l.a.p),x2=xOf(ixOf(l.b)),y2=yOf(l.b.p);
+    if(x2<x1)[x1,y1,x2,y2]=[x2,y2,x1,y1];
+    if(l.x&&x2-x1>0.5){const k=(y2-y1)/(x2-x1),xe=Math.max(x2,PW());y2=y2+k*(xe-x2);x2=xe}
+    return[x1,y1,x2,y2];
+  }
+  const dSeg=(px,py,[x1,y1,x2,y2])=>{const dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy;let t=L?((px-x1)*dx+(py-y1)*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-(x1+t*dx),py-(y1+t*dy))};
+  function hitLine(x,y){let best=null,bd=16;
+    for(const l of st.lines){const d=l.k==='h'?Math.abs(yOf(l.p)-y):dSeg(x,y,seg(l));if(d<bd||(d<=bd&&l.id===st.sel)){bd=d;best=l}}return best}
+  function hitHandle(l,x,y){if(l.k!=='t')return null;const da=Math.hypot(xOf(ixOf(l.a))-x,yOf(l.a.p)-y),db=Math.hypot(xOf(ixOf(l.b))-x,yOf(l.b.p)-y);
+    return Math.min(da,db)>26?null:da<=db?'a':'b'}
+  const selL=()=>st.lines.find(l=>l.id===st.sel)||null;
+
+  /* ----- view ----- */
+  function clamp(){const n=st.bars.length;if(!n)return;
+    const mn=Math.max(1.2,Math.min(6,PW()/(n+20)));st.bs=Math.min(40,Math.max(mn,st.bs));
+    const vis=PW()/st.bs;st.rx=Math.min(n-1+vis*.6,Math.max(Math.min(n-1,8),st.rx))}
+  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+4;st.cross=null;clamp()}
+  function range(){const b=st.bars,n=b.length,a=Math.max(0,Math.floor(iOf(0))),z=Math.min(n-1,Math.ceil(st.rx));
+    let l=Infinity,h=-Infinity;for(let i=a;i<=z;i++){if(b[i].l<l)l=b[i].l;if(b[i].h>h)h=b[i].h}
+    if(!isFinite(l)){const e=b[z<0?0:n-1];l=e.l;h=e.h}
+    const pad=(h-l)*.08||h*.03;lo=Math.max(0,l-pad);hi=h+pad}
+  const nice=r=>{const e=Math.pow(10,Math.floor(Math.log10(r))),f=r/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
+  const dpOf=s=>{for(let d=0;d<6;d++)if(Math.abs(Math.round(s*10**d)-s*10**d)<1e-6)return d;return 6};
+  const fp=p=>p>=1000?nf2.format(p):p>=1?p.toFixed(2):p.toFixed(4);
+  const fv=v=>v>=1e9?nf2.format(v/1e9)+'B':v>=1e6?nf2.format(v/1e6)+'M':v>=1e3?nf2.format(v/1e3)+'K':String(Math.round(v));
+  /* the theme colours are written as light-dark(), which a canvas can't read, so let the page work them out on a hidden element */
+  let pal=null,palK='';
+  const vr=n=>{const k=(document.documentElement.dataset.theme||'')+(matchMedia('(prefers-color-scheme: dark)').matches?'d':'l');
+    if(!pal||palK!==k){pal={};palK=k;const p=document.createElement('i');p.style.cssText='position:absolute;width:0;height:0;overflow:hidden;visibility:hidden';(cv&&cv.parentNode||document.body).appendChild(p);
+      for(const v of ['--ink','--soft','--rule','--up','--dn','--bg']){p.style.color='var('+v+')';pal[v]=getComputedStyle(p).color}p.remove()}
+    return pal[n]||''};
+  function draw(){raf=0;if(!ctx||!W||!H)return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const b=st.bars,n=b.length;if(!n)return;
+    clamp();range();
+    const ink=vr('--ink')||'#14161a',soft=vr('--soft')||'#5b646b',rule=vr('--rule')||'#dfe3e6',up=vr('--up')||'#0e7a3c',dn=vr('--dn')||'#c4232b',bg=vr('--bg')||'#fff';
+    const pw=PW(),ph=PH(),font='11px Inter,"Noto Sans Thai",system-ui,sans-serif';ctx.font=font;ctx.textBaseline='middle';
+    /* price grid */
+    const step=nice((hi-lo)/Math.max(3,Math.round(priceH()/56))),dp=dpOf(step);
+    ctx.strokeStyle=rule;ctx.lineWidth=1;ctx.fillStyle=soft;ctx.textAlign='left';
+    for(let p=Math.ceil(lo/step)*step;p<=hi;p+=step){const y=Math.round(yOf(p))+.5;if(y<4||y>TOPP+priceH()+4)continue;
+      ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke();ctx.fillText(p.toFixed(dp),pw+6,y)}
+    /* dates */
+    const a=Math.max(0,Math.floor(iOf(0))),z=Math.min(n-1,Math.ceil(st.rx));
+    const per=st.bs*21,every=per>=46?1:per*2>=46?2:per*3>=46?3:per*6>=46?6:12,days=st.bs>=11;
+    ctx.textAlign='center';let lastX=-99;
+    for(let i=Math.max(1,a);i<=z;i++){const t=b[i].t,pt=b[i-1].t,x=xOf(i);
+      const nm=t.slice(5,7)!==pt.slice(5,7),m=+t.slice(5,7)-1;let lab='';
+      if(nm&&(m%every===0))lab=m===0?String(+t.slice(0,4)+543):TM[m];
+      else if(days&&!nm&&new Date(t+'T00:00:00Z').getUTCDay()<new Date(pt+'T00:00:00Z').getUTCDay())lab=String(+t.slice(8));
+      if(!lab||x-lastX<40||x<14||x>pw-12)continue;lastX=x;
+      ctx.strokeStyle=rule;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,0);ctx.lineTo(Math.round(x)+.5,ph);ctx.stroke();
+      ctx.fillStyle=nm?ink:soft;ctx.fillText(lab,x,ph+AY/2)}
+    /* volume */
+    let vm=0;for(let i=a;i<=z;i++)vm=Math.max(vm,b[i].v);
+    const w=Math.max(1,Math.round(st.bs*.68)),vb=ph-2,vh=volH()-4;
+    if(vm>0){ctx.globalAlpha=.35;for(let i=a;i<=z;i++){const x=xOf(i),hh=b[i].v/vm*vh;ctx.fillStyle=b[i].c>=b[i].o?up:dn;ctx.fillRect(Math.round(x-w/2),vb-hh,w,hh)}ctx.globalAlpha=1}
+    /* candles */
+    ctx.save();ctx.beginPath();ctx.rect(0,0,pw,ph-volH());ctx.clip();
+    for(let i=a;i<=z;i++){const k=b[i],x=Math.round(xOf(i)),col=k.c>=k.o?up:dn;ctx.strokeStyle=col;ctx.fillStyle=col;
+      const yh=yOf(k.h),yl=yOf(k.l),yo=yOf(k.o),yc=yOf(k.c);
+      ctx.beginPath();ctx.moveTo(x+.5,yh);ctx.lineTo(x+.5,yl);ctx.stroke();
+      if(w>=3){const t=Math.min(yo,yc),hh=Math.max(1,Math.abs(yo-yc));ctx.fillRect(x-Math.floor(w/2)+.5,t,w-(w%2?0:1),hh)}}
+    ctx.restore();
+    /* last close */
+    const L=b[n-1],ly=yOf(L.c),lc=L.c>=L.o?up:dn;
+    if(ly>0&&ly<ph-volH()){ctx.setLineDash([3,3]);ctx.strokeStyle=lc;ctx.beginPath();ctx.moveTo(0,Math.round(ly)+.5);ctx.lineTo(pw,Math.round(ly)+.5);ctx.stroke();ctx.setLineDash([])}
+    tag(Math.min(Math.max(ly,9),ph-9),fp(L.c),lc,'#fff');
+    /* lines */
+    ctx.save();ctx.beginPath();ctx.rect(0,0,pw,ph-volH());ctx.clip();
+    for(const l of st.lines){const on=l.id===st.sel;ctx.strokeStyle=COL[l.c];ctx.lineWidth=on?3:2;ctx.beginPath();
+      if(l.k==='h'){const y=yOf(l.p);ctx.moveTo(0,y);ctx.lineTo(pw,y)}else{const s=seg(l);ctx.moveTo(s[0],s[1]);ctx.lineTo(s[2],s[3])}ctx.stroke()}
+    const s=selL();
+    if(s&&s.k==='t'){for(const pt of[s.a,s.b]){const x=xOf(ixOf(pt)),y=yOf(pt.p);ctx.fillStyle=bg;ctx.strokeStyle=COL[s.c];ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.stroke()}}
+    ctx.restore();ctx.lineWidth=1;
+    for(const l of st.lines)if(l.k==='h'){const y=yOf(l.p);if(y>0&&y<ph-volH())tag(y,fp(l.p),COL[l.c],'#fff')}
+    /* where the finger is, or the bar picked by a tap */
+    const c=st.cross;
+    if(c){ctx.setLineDash([4,4]);ctx.strokeStyle=soft;const x=Math.round(xOf(c.i))+.5;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ph);ctx.stroke();
+      if(c.y!=null){const y=Math.round(c.y)+.5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke()}ctx.setLineDash([]);
+      if(c.y!=null)tag(c.y,fp(pOf(c.y)),ink,bg);
+      const t=c.i>=0&&c.i<n?b[c.i].t:'';if(t){const lab=thShort(t);ctx.font=font;const tw=ctx.measureText(lab).width+12,tx=Math.min(Math.max(x-tw/2,0),pw-tw);ctx.fillStyle=ink;ctx.fillRect(tx,ph+2,tw,AY-4);ctx.fillStyle=bg;ctx.textAlign='center';ctx.fillText(lab,tx+tw/2,ph+AY/2)}}
+    function tag(y,txt,fill,col){ctx.font=font;ctx.fillStyle=fill;ctx.fillRect(pw+1,y-9,AX-2,18);ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,pw+5,y)}
+  }
+  const thShort=t=>`${+t.slice(8)} ${TM[+t.slice(5,7)-1]} ${String(+t.slice(0,4)+543).slice(2)}`;
+  const redraw=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+  function size(){if(!cv)return;const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;dpr=Math.min(3,window.devicePixelRatio||1);
+    const nw=r.width,nh=r.height,first=!W;W=nw;H=nh;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(first&&st.bars.length)reset();draw()}
+
+  /* ----- touch ----- */
+  const P=new Map();let g=null,lastTap=0,lastTapX=0;
+  const at=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  function down(e){if(!st.bars.length)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
+    const p=at(e);P.set(e.pointerId,p);
+    if(P.size===2){/* two fingers: zoom; a line that was being drawn is dropped */
+      if(g&&(g.k==='new'||g.k==='newh')){st.lines=st.lines.filter(l=>l!==g.l);st.sel=null}
+      else if(g&&g.moved&&(g.k==='mv'||g.k==='hd')){push(g.before);save()}
+      const [u,v]=[...P.values()],cx=(u.x+v.x)/2;g={k:'zoom',d0:Math.max(20,Math.hypot(u.x-v.x,u.y-v.y)),bs0:st.bs,ci:iOf(cx)};st.cross=null;redraw();return}
+    if(P.size>2)return;
+    const {x,y}=p;
+    if(st.mode==='t'){const pt=ptAt(x,y),l={id:nid(),k:'t',a:pt,b:{...pt},c:st.col,x:false};g={k:'new',l,before:snap(),x0:x,y0:y};st.lines.push(l);st.sel=l.id;st.cross={i:Math.round(iOf(x)),y:yOf(pt.p)};redraw();return}
+    if(st.mode==='h'){const l={id:nid(),k:'h',p:pAt(y),c:st.col};g={k:'newh',l,before:snap()};st.lines.push(l);st.sel=l.id;st.cross={i:Math.round(iOf(x)),y:yOf(l.p)};redraw();return}
+    const s=selL(),h=s&&hitHandle(s,x,y);
+    if(h){g={k:'hd',l:s,end:h,before:snap(),moved:false};return}
+    const hit=hitLine(x,y);
+    if(hit){g={k:'mv',l:hit,x0:x,y0:y,o:JSON.parse(JSON.stringify(hit)),before:snap(),moved:false};if(st.sel!==hit.id){st.sel=hit.id;ui()}st.cross=null;redraw();return}
+    g={k:'pan',x0:x,rx0:st.rx,moved:false};
+  }
+  function move(e){if(!P.has(e.pointerId)||!g)return;e.preventDefault();const p=at(e);P.set(e.pointerId,p);const {x,y}=p;
+    if(g.k==='zoom'){if(P.size<2)return;const [u,v]=[...P.values()],d=Math.hypot(u.x-v.x,u.y-v.y),cx=(u.x+v.x)/2;
+      st.bs=g.bs0*d/g.d0;clamp();st.rx=g.ci+(PW()-cx)/st.bs;clamp();redraw();return}
+    if(g.k==='new'){g.l.b=ptAt(x,y);st.cross={i:Math.round(iOf(x)),y:yOf(g.l.b.p)};redraw();return}
+    if(g.k==='newh'){g.l.p=pAt(y);st.cross={i:Math.round(iOf(x)),y:yOf(g.l.p)};redraw();return}
+    if(g.k==='hd'){g.moved=true;g.l[g.end]=ptAt(x,y);st.cross={i:Math.round(iOf(x)),y:yOf(g.l[g.end].p)};redraw();return}
+    if(g.k==='mv'){if(!g.moved&&Math.hypot(x-g.x0,y-g.y0)<6)return;g.moved=true;const l=g.l,o=g.o;
+      if(l.k==='h'){l.p=Math.max(1e-6,o.p+(pOf(y)-pOf(g.y0)));st.cross={i:Math.round(iOf(x)),y:yOf(l.p)}}
+      else{const di=Math.round((x-g.x0)/st.bs),dpp=pOf(y)-pOf(g.y0);
+        const mvp=q=>{const p2=Math.max(1e-6,q.p+dpp);return toPt(ixOf(q)+di,p2)};l.a=mvp(o.a);l.b=mvp(o.b);st.cross=null}
+      redraw();return}
+    if(g.k==='pan'){if(!g.moved&&Math.abs(x-g.x0)<5)return;g.moved=true;st.cross=null;st.rx=g.rx0-(x-g.x0)/st.bs;clamp();redraw()}
+  }
+  function up(e,cancel){if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);P.delete(e.pointerId);if(!g)return;
+    if(g.k==='zoom'){if(P.size===1){const [r]=[...P.values()];g={k:'pan',x0:r.x,rx0:st.rx,moved:true}}else g=null;return}
+    const k=g.k,G=g;g=null;st.cross=null;
+    if(k==='new'){const s=seg(G.l),len=Math.hypot(s[2]-s[0],s[3]-s[1]);
+      if(cancel||len<14){st.lines=st.lines.filter(l=>l!==G.l);st.sel=null;redraw();if(!cancel)toast('ลากนิ้วจากจุดแรกไปจุดที่สองเพื่อวาดเส้นเทรนไลน์');return}
+      push(G.before);st.mode='p';save();ui();redraw();return}
+    if(k==='newh'){if(cancel){st.lines=st.lines.filter(l=>l!==G.l);st.sel=null;redraw();return}push(G.before);st.mode='p';save();ui();redraw();return}
+    if(k==='hd'||k==='mv'){if(G.moved){push(G.before);save()}ui();redraw();return}
+    if(k==='pan'&&!G.moved&&!cancel){/* a tap: show that bar's prices; a second tap soon after goes back to the newest bars */
+      const now=Date.now();if(now-lastTap<330&&Math.abs(p.x-lastTapX)<30){lastTap=0;reset();info();redraw();return}lastTap=now;lastTapX=p.x;
+      const i=Math.round(iOf(p.x));if(st.sel){st.sel=null;ui()}st.cross=i>=0&&i<st.bars.length?{i,y:null}:null;info();redraw()}
+  }
+
+  /* ----- the dialog ----- */
+  function info(){const el=$('chInfo');if(!el)return;const b=st.bars;if(!b.length){el.innerHTML='';return}
+    const i=st.cross&&st.cross.i>=0&&st.cross.i<b.length?st.cross.i:b.length-1,k=b[i],pv=b[i-1],ch=pv?(k.c/pv.c-1)*100:null;
+    el.innerHTML=`<b>${esc(thDate(k.t))}</b>${i===b.length-1?' (แท่งล่าสุด)':''}<br>เปิด <b>${fp(k.o)}</b> สูง <b>${fp(k.h)}</b> ต่ำ <b>${fp(k.l)}</b> ปิด <b>${fp(k.c)}</b>${ch==null?'':` <b class="${cls(ch)}">${pct(ch)}</b>`} · วอลุ่ม <b>${fv(k.v)}</b>`}
+  function ui(){const el=$('chTools');if(!el)return;const s=selL(),ready=st.bars.length>0;
+    for(const b of el.querySelectorAll('[data-chm]'))b.setAttribute('aria-pressed',b.dataset.chm===st.mode);
+    for(const b of el.querySelectorAll('[data-chm],[data-chmag],[data-chclr]'))b.disabled=!ready;
+    $('chMag').setAttribute('aria-pressed',st.mag);
+    $('chUndo').disabled=!ready||!st.undo.length;
+    const clr=$('chClr');clr.disabled=!ready||!st.lines.length;clr.lastChild.textContent=st.clr>Date.now()?'แตะอีกครั้งเพื่อลบทุกเส้น':'ลบทุกเส้น';clr.classList.toggle('del',st.clr>Date.now());
+    const sb=$('chSel');sb.hidden=!s;
+    if(s){$('chExt').hidden=s.k!=='t';$('chExt').setAttribute('aria-pressed',!!s.x)}
+    for(const b of document.querySelectorAll('#chDlg [data-chc]'))b.setAttribute('aria-pressed',+b.dataset.chc===(s?s.c:st.col));
+    $('chHelp').textContent=st.mode==='t'?'แตะที่จุดแรกค้างไว้ แล้วลากไปจุดที่สอง ปล่อยนิ้วเพื่อวางเส้น':st.mode==='h'?'แตะที่ราคาที่ต้องการ ลากขึ้นลงเพื่อปรับ ปล่อยนิ้วเพื่อวางเส้น'
+      :s?(s.k==='h'?'ลากเส้นขึ้นลงเพื่อปรับราคา แตะที่ว่างเพื่อเลิกเลือก':'ลากจุดกลมที่ปลายเส้นเพื่อปรับ หรือลากตัวเส้นเพื่อย้ายทั้งเส้น'):'นิ้วเดียวลากเพื่อเลื่อน สองนิ้วถ่างเพื่อซูม แตะแท่งเพื่อดูราคา แตะเส้นเพื่อเลือก แตะสองครั้งกลับไปแท่งล่าสุด';
+    $('chCount').textContent=st.lines.length?`เส้นของ ${st.sym} ${st.lines.length} เส้น เก็บไว้ในเครื่องนี้และอยู่ในไฟล์สำรอง`:'';
+  }
+  const MSG={
+    load:()=>'<p>กำลังโหลดกราฟ…</p>',
+    pw:bad=>`<div class="chpw"><p>${bad?'รหัสนี้เปิดข้อมูลกราฟไม่ได้ ลองใส่ใหม่':'ใส่รหัสผลสแกน (รหัสเดียวกับแท็บคัดหุ้น) เพื่อเปิดกราฟ'}</p>
+      <div class="chq"><input id="chPw" type="password" autocomplete="current-password" aria-label="รหัสผลสแกน"><button type="button" class="btn pri" id="chPwGo">เปิดกราฟ</button></div></div>`,
+    nodata:()=>'<p>ข้อมูลกราฟยังไม่พร้อม ระบบสแกนรอบเช้าจะสร้างให้เอง แล้วเปิดใหม่อีกครั้งได้เลย</p>',
+    nosym:()=>`<p>ไม่มีข้อมูลกราฟของ ${esc(st.sym)} กราฟนี้มีเฉพาะหุ้นสามัญที่จดทะเบียนในตลาดสหรัฐ ไม่รวม ETF และกองทุน</p>`,
+    net:()=>'<p>โหลดข้อมูลกราฟไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่</p><button type="button" class="btn" id="chRetry">ลองใหม่</button>',
+    old:()=>'<p>เครื่องนี้เปิดกราฟไม่ได้ ลองอัปเดต iOS หรือเปิดด้วย Safari เวอร์ชันใหม่</p>'
+  };
+  function msg(k,arg){const el=$('chMsg');if(!k){el.hidden=true;el.innerHTML='';return}el.innerHTML=MSG[k](arg);el.hidden=false;if(k==='pw')setTimeout(()=>{const i=$('chPw');if(i)i.focus()},50)}
+  async function load(){
+    const tok=++st.tok;st.bars=[];st.map=new Map();draw();info();ui();
+    if(typeof DecompressionStream!=='function'||!window.crypto||!crypto.subtle){msg('old');return}
+    const pw=getPw();if(!pw){msg('pw');return}
+    msg('load');
+    try{await getKey(pw)}catch(e){if(tok!==st.tok)return;msg(e.message==='pw'?'pw':e.message==='nodata'?'nodata':'net',e.message==='pw');return}
+    let r;try{r=await loadBars(st.sym)}catch(e){if(tok!==st.tok)return;msg(e&&e.message==='nodata'?'nodata':'net');return}
+    if(tok!==st.tok)return;
+    if(!r.bars.length){msg('nosym');ui();return}
+    st.bars=r.bars;st.map=new Map(r.bars.map((b,i)=>[b.t,i]));st.last=r.last;msg('');
+    $('chSub').textContent=`แท่งรายวัน ${r.bars.length} วัน ตั้งแต่ ${thDate(r.bars[0].t)} ถึง ${thDate(r.bars[r.bars.length-1].t)} · ราคาปิดสิ้นวัน ไม่ใช่ราคาสด`;
+    size();reset();draw();info();ui();
+  }
+  async function pwGo(){const i=$('chPw'),pw=i?i.value:'';if(!pw)return;$('chPwGo').disabled=true;
+    try{await getKey(pw);try{localStorage.setItem(PK,pw)}catch(e){}load()}
+    catch(e){if(e.message==='pw')msg('pw',true);else msg(e.message==='nodata'?'nodata':'net')}}
+  function open(sym){sym=String(sym||'').trim().toUpperCase();if(!okSym(sym)){toast('ชื่อหุ้นไม่ถูกต้อง');return}
+    st.sym=sym;st.lines=readLines(sym);st.sel=null;st.mode='p';st.undo=[];st.cross=null;st.clr=0;
+    $('chT').textContent='กราฟ '+sym;$('chSub').textContent='';$('chSym').value='';
+    const d=$('chDlg');if(!d.open)d.showModal();
+    if(!cv){cv=$('chCv');ctx=cv.getContext('2d');
+      cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);
+      cv.addEventListener('pointerup',e=>up(e,false));
+      /* on a computer: the mouse wheel or a trackpad pinch zooms around the pointer */
+      cv.addEventListener('wheel',e=>{if(!st.bars.length)return;e.preventDefault();const x=at(e).x,ci=iOf(x);
+        st.bs*=Math.exp(-Math.max(-60,Math.min(60,e.deltaY))/300);clamp();st.rx=ci+(PW()-x)/st.bs;clamp();redraw()},{passive:false});cv.addEventListener('pointercancel',e=>up(e,true));
+      cv.addEventListener('gesturestart',e=>e.preventDefault());cv.addEventListener('contextmenu',e=>e.preventDefault());
+      if(window.ResizeObserver)new ResizeObserver(()=>size()).observe($('chWrap'));else addEventListener('resize',size)}
+    W=0;requestAnimationFrame(size);load();
+  }
+  document.addEventListener('click',e=>{
+    const o=e.target.closest('[data-chart]');if(o){e.preventDefault();open(o.dataset.chart);return}
+    if(!e.target.closest('#chDlg'))return;
+    const m=e.target.closest('[data-chm]');if(m){st.mode=st.mode===m.dataset.chm?'p':m.dataset.chm;st.sel=null;ui();redraw();return}
+    const c=e.target.closest('[data-chc]');if(c){const s=selL();if(s){push(snap());s.c=+c.dataset.chc;save()}else st.col=+c.dataset.chc;ui();redraw();return}
+    if(e.target.closest('#chMag')){st.mag=!st.mag;try{localStorage.setItem(MGK,st.mag?'1':'0')}catch(x){}ui();toast(st.mag?'เปิดดูดเข้าแท่งแล้ว จุดของเส้นจะติดราคาเปิด สูง ต่ำ หรือปิดที่ใกล้ที่สุด':'ปิดดูดเข้าแท่งแล้ว');return}
+    if(e.target.closest('#chExt')){const s=selL();if(s&&s.k==='t'){push(snap());s.x=!s.x;save();ui();redraw()}return}
+    if(e.target.closest('#chDel')){const s=selL();if(s){push(snap());st.lines=st.lines.filter(l=>l!==s);st.sel=null;save();ui();redraw();toast('ลบเส้นแล้ว กดย้อนกลับเพื่อเอาคืน')}return}
+    if(e.target.closest('#chUndo')){const b=st.undo.pop();if(b!=null){st.lines=JSON.parse(b);if(!selL())st.sel=null;save();ui();redraw()}return}
+    if(e.target.closest('#chClr')){if(st.clr>Date.now()){push(snap());st.lines=[];st.sel=null;st.clr=0;save();ui();redraw();toast('ลบทุกเส้นแล้ว กดย้อนกลับเพื่อเอาคืน')}
+      else{st.clr=Date.now()+6000;ui();setTimeout(ui,6100)}return}
+    if(e.target.closest('#chGo')){const v=$('chSym').value.trim().toUpperCase();if(v)open(v);return}
+    if(e.target.closest('#chPwGo')){pwGo();return}
+    if(e.target.closest('#chRetry')){idx=null;load();return}
+  });
+  document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='chSym'){e.preventDefault();const v=e.target.value.trim().toUpperCase();if(v)open(v)}else if(e.target.id==='chPw'){e.preventDefault();pwGo()}});
+  $('chDlg').addEventListener('close',()=>{P.clear();g=null;st.tok++});
+  const btn=(sym,lab)=>okSym(sym)&&!/\.BK$/.test(sym)?`<button type="button" class="btn" data-chart="${esc(sym)}">${icon('candle')}${lab||'กราฟ ตีเส้น'}</button>`:'';
+  return{open,btn,_st:st,_bucket:bucket};
 })();
 OF.init();window.__OF=OF;MU.init();
 render();

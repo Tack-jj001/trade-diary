@@ -19,6 +19,7 @@ import base64, datetime, gzip, json, os, sys, time, urllib.error, urllib.parse, 
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scan  # universe(), measure(), build(), write_json()
+import chart_data  # daily candles for the diary's chart
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -400,6 +401,18 @@ def saved(dst, password):
         return {}
 
 
+def chart_step(api, hist, uni, password, today, t0):
+    """Write the in-app chart files (data/chart). A failure here never stops the scan:
+    the results are already saved when this runs."""
+    try:
+        n = chart_data.backfill_opens(api, hist, t0 + BUDGET)
+        if n:
+            print(f'Chart: added open prices to {n} stored days.')
+        print(chart_data.write(hist, uni, password, kdf, today))
+    except Exception as e:
+        print(f'Chart files were not updated this run: {type(e).__name__}', file=sys.stderr)
+
+
 def main(dst):
     t0 = time.time()
     key, password = os.environ.get('MASSIVE_API_KEY', '').strip(), os.environ.get('SCAN_PASSWORD', '')
@@ -429,6 +442,7 @@ def main(dst):
     stale = stale or (bool(prev) and 'hl' not in prev)
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
+        chart_step(api, hist, uni, password, today, t0)
         return
     got = {}
     for sym, rows in bars.items():
@@ -459,6 +473,7 @@ def main(dst):
           f"{out['liquid']} liquid, {out['count']} pass, {out.get('below50', 0)} more just under the 50-day line, "
           f"{len(out['close'])} closes and {len(out['hl'])} day ranges kept, market check {'done' if mkt else 'missing'}, {out.get('golden', 0)} with a Golden Cross "
           f"in the last {scan.GC_DAYS} days, in {int(time.time() - t0)}s")
+    chart_step(api, hist, uni, password, today, t0)
 
 
 if __name__ == '__main__':
