@@ -456,6 +456,19 @@ a.btn.pri{color:#fff}
 .dkb .tk em{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--k-ln)}
 .dkb .vl{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
 .dknote{font-size:12.5px;color:var(--k-so);margin:8px 0 0}
+.dkx{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#141e33;font-size:13.5px;line-height:1.5}
+.dkx .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0}
+.dkx .h .d{color:var(--k-so);font-size:12.5px}
+.dkx .h .xpl{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.dkx .m{margin:0;color:var(--k-so);font-size:12.5px}
+.dkx .sec{margin-top:8px;padding-top:8px;border-top:1px solid var(--k-gr)}
+.dkx .sec>b{display:block;font-size:12.5px;color:var(--k-so);font-weight:600}
+.dkx .sec p{margin:2px 0;overflow-wrap:anywhere}
+.dkx .sec p .d{color:var(--k-so);font-size:12.5px;margin-right:4px}
+.dkx .no{color:var(--k-so)}
+.dkx .rv{border-left:3px solid var(--k-bl);padding-left:8px;margin-top:4px!important}
+.dkx .ptl{border-color:var(--k-ln)}
+.dkx .wr{all:unset;cursor:pointer;color:var(--k-bl);font-weight:600;font-size:13px;margin-top:2px;display:inline-block}
 </style>
 </head>
 <body>
@@ -2286,10 +2299,10 @@ const DASH=(()=>{
   /* every sell is one closed trade, as in the monthly summary; entry method comes from the buy that opened that round */
   function closed(){
     const out=[];
-    for(const s of Object.values(S)){let su=null;
+    for(const s of Object.values(S)){let su=null,rb=[];
       for(const r of s.rows){const t=r.t;
-        if(t.side==='buy'){if(!(r.held>EPS))su=null;if(!su&&SUN[t.setup])su=t.setup;continue}
-        out.push({t,sym:s.sym,pl:+r.pl||0,su:su||'none',c:t.cur||'THB'})}}
+        if(t.side==='buy'){if(!(r.held>EPS)){su=null;rb=[]}rb.push(t);if(!su&&SUN[t.setup])su=t.setup;continue}
+        out.push({t,sym:s.sym,pl:+r.pl||0,su:su||'none',c:t.cur||'THB',buys:rb.slice()})}}
     return out.sort((a,b)=>order(a.t,b.t));
   }
   /* starting capital: what the person typed, else money put into cash accounts of that currency */
@@ -2341,6 +2354,24 @@ const DASH=(()=>{
       <path d="${line}" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"/>${dots}
       <text class="lv" stroke="#0e1628" stroke-width="4" stroke-linejoin="round" x="${f(Math.min(lx,W-pr))}" y="${f(Math.max(12,ly-9))}" text-anchor="end" aria-hidden="true">${money(last.cum,c)}</text><text class="lv" x="${f(Math.min(lx,W-pr))}" y="${f(Math.max(12,ly-9))}" text-anchor="end">${money(last.cum,c)}</text>${xl}${hits}</svg>`;
   }
+  /* ----- one closed trade with why it was bought and sold, its review and its charts ----- */
+  function why(x,c){
+    const t=x.t,bs=x.buys||[],tl=ps=>ps.length?`<div class="pth sm">${ps.map(m=>tile(m)).join('')}</div>`:'';
+    const bp=PIC.ok?bs.flatMap(b=>picsOfT(b)):[],sp=PIC.ok?picsOfT(t):[],no='<span class="no">ไม่ได้เขียนเหตุผล</span>';
+    return`<div class="dkx">
+      <p class="h"><b>${esc(x.sym)}</b><span class="d">ขาย ${thDate(t.date)}</span><span class="xpl ${cls(x.pl)}">${money(x.pl,c)}</span></p>
+      <p class="m">${nfq.format(t.shares)} หุ้น × ${nfp.format(t.price)}${x.su!=='none'?' · '+SUN[x.su]:''}</p>
+      <div class="sec"><b>ทำไมถึงซื้อ${bs.length===1?' · '+thDate(bs[0].date):''}</b>
+        ${bs.length?bs.map(b=>`<p>${bs.length>1?`<span class="d">${dShort(b.date)}</span>`:''}${b.why?esc(b.why):no}</p>`).join(''):`<p>${no}</p>`}${tl(bp)}</div>
+      <div class="sec"><b>ทำไมถึงขาย</b><p>${t.why?esc(t.why):no}</p>
+        ${t.review?`<p class="rv"><b>ทบทวน:</b> ${esc(t.review)}</p>`:`<button type="button" class="wr" data-edit="${esc(t.id)}">เขียนทบทวนไม้นี้</button>`}${tl(sp)}</div>
+    </div>`;
+  }
+  function reasons(L,c){
+    if(!L.length)return`<p class="dkem">ยังไม่มีไม้ขาย</p>`;
+    const rows=L.slice().reverse(),show=st.xAll?rows:rows.slice(0,10);
+    return show.map(x=>why(x,c)).join('')+(rows.length>10?`<button type="button" class="dkmore" data-dkxall>${st.xAll?'ดูแค่ 10 ไม้ล่าสุด':`ดูทั้งหมด ${rows.length} ไม้`}</button>`:'');
+  }
   /* ----- panel 2: month calendar ----- */
   function calendar(B,c){
     const now=today().slice(0,7),ks=B.days.map(d=>d.d.slice(0,7));
@@ -2357,7 +2388,7 @@ const DASH=(()=>{
     return`<div class="dkm"><button type="button" class="bk" data-dkm="-1" aria-label="เดือนก่อน" ${k<=first?'disabled':''}>${icon('go')}</button><b>${mTitle(k)}</b><button type="button" data-dkm="1" aria-label="เดือนถัดไป" ${k>=lastK?'disabled':''}>${icon('go')}</button></div>
       <div class="dkg">${g}</div>
       <p class="dkmt">${n?`รวมเดือนนี้ <b class="${cls(tot)}">${money(tot,c)}</b> · ปิด ${n} ไม้ · ชนะ ${w} แพ้ ${l}`:'เดือนนี้ยังไม่มีไม้ขาย'}</p>
-      ${sel?`<div class="dkday"><p><b>${thDate(sel.d)}</b><span class="${cls(sel.pl)}">${money(sel.pl,c)}</span></p>${sel.list.map(x=>`<p><span>${esc(x.sym)}${x.su!=='none'?' · '+SUN[x.su]:''}</span><span class="${cls(x.pl)}">${money(x.pl,c)}</span></p>`).join('')}</div>`:n?'<p class="dknote">แตะวันที่มีสีเพื่อดูไม้ของวันนั้น</p>':''}`;
+      ${sel?`<div class="dkday"><p><b>${thDate(sel.d)}</b><span class="${cls(sel.pl)}">${money(sel.pl,c)} · ${sel.n} ไม้</span></p></div>${sel.list.map(x=>why(x,c)).join('')}`:n?'<p class="dknote">แตะวันที่มีสีเพื่อดูไม้ของวันนั้น</p>':''}`;
   }
   /* ----- panel 3: daily table ----- */
   function daily(B,c){
@@ -2406,6 +2437,7 @@ const DASH=(()=>{
           <p>${ci.src==='user'?'ใช้ตัวเลขที่คุณกรอก ลบช่องนี้ให้ว่างเพื่อกลับไปใช้ค่าจากบัญชีเงินสด':ci.src==='cash'?`ตอนนี้ใช้เงินที่ฝากเข้าบัญชีเงินสด ${curName(c)} รวม ${money(ci.v,c)} กรอกตัวเลขเองเพื่อเปลี่ยน`:'กรอกทุนตั้งต้นเพื่อดูช่อง % ทุน สะสม % และ drawdown เป็น %'}</p></div>
         ${daily(B,c)}</div>
       <div class="dkp"><h3>${st.by==='sym'?'แยกตามหุ้น':'แยกตามวิธีเข้าไม้'}</h3><p class="dsub">กำไรสุทธิ (${curName(c)}) ของแต่ละกลุ่ม</p>${breakdown(B.L,c)}</div>
+      <div class="dkp"><h3>เหตุผลเข้าและออกของไม้ที่ปิดแล้ว</h3><p class="dsub">ล่าสุดอยู่บน · แตะรูปเพื่อดูกราฟเต็ม</p>${reasons(B.L,c)}</div>
     </div>`;
   }
   function info(j){
@@ -2419,6 +2451,7 @@ const DASH=(()=>{
     const d=e.target.closest('[data-dkd]');if(d){st.day=st.day===d.dataset.dkd?null:d.dataset.dkd;render();return}
     if(e.target.closest('[data-dkall]')){st.all=!st.all;render();return}
     if(e.target.closest('[data-dksall]')){st.sAll=!st.sAll;render();return}
+    if(e.target.closest('[data-dkxall]')){st.xAll=!st.xAll;render();return}
     const b=e.target.closest('[data-dkby]');if(b){st.by=b.dataset.dkby;try{localStorage.setItem('tradeDiary.dashBy',st.by)}catch(x){}render();return}
     const cb=e.target.closest('[data-dkc]');if(cb){st.cur=cb.dataset.dkc;st.mon=null;st.day=null;try{localStorage.setItem('tradeDiary.dashCur',st.cur)}catch(x){}render();return}
   });
