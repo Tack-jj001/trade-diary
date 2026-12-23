@@ -3882,7 +3882,10 @@ const CHART=(()=>{
     const d=$('chDlg');if(!d.open)d.showModal();
     if(!cv){cv=$('chCv');ctx=cv.getContext('2d');
       cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);
-      cv.addEventListener('pointerup',e=>up(e,false));cv.addEventListener('pointercancel',e=>up(e,true));
+      cv.addEventListener('pointerup',e=>up(e,false));
+      /* on a computer: the mouse wheel or a trackpad pinch zooms around the pointer */
+      cv.addEventListener('wheel',e=>{if(!st.bars.length)return;e.preventDefault();const x=at(e).x,ci=iOf(x);
+        st.bs*=Math.exp(-Math.max(-60,Math.min(60,e.deltaY))/300);clamp();st.rx=ci+(PW()-x)/st.bs;clamp();redraw()},{passive:false});cv.addEventListener('pointercancel',e=>up(e,true));
       cv.addEventListener('gesturestart',e=>e.preventDefault());cv.addEventListener('contextmenu',e=>e.preventDefault());
       if(window.ResizeObserver)new ResizeObserver(()=>size()).observe($('chWrap'));else addEventListener('resize',size)}
     W=0;requestAnimationFrame(size);load();
@@ -3897,7 +3900,7 @@ const CHART=(()=>{
     if(e.target.closest('#chDel')){const s=selL();if(s){push(snap());st.lines=st.lines.filter(l=>l!==s);st.sel=null;save();ui();redraw();toast('ลบเส้นแล้ว กดย้อนกลับเพื่อเอาคืน')}return}
     if(e.target.closest('#chUndo')){const b=st.undo.pop();if(b!=null){st.lines=JSON.parse(b);if(!selL())st.sel=null;save();ui();redraw()}return}
     if(e.target.closest('#chClr')){if(st.clr>Date.now()){push(snap());st.lines=[];st.sel=null;st.clr=0;save();ui();redraw();toast('ลบทุกเส้นแล้ว กดย้อนกลับเพื่อเอาคืน')}
-      else{st.clr=Date.now()+3500;ui();setTimeout(ui,3600)}return}
+      else{st.clr=Date.now()+6000;ui();setTimeout(ui,6100)}return}
     if(e.target.closest('#chGo')){const v=$('chSym').value.trim().toUpperCase();if(v)open(v);return}
     if(e.target.closest('#chPwGo')){pwGo();return}
     if(e.target.closest('#chRetry')){idx=null;load();return}
