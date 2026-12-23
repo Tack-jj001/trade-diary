@@ -459,7 +459,7 @@ a.btn.pri{color:#fff}
 .dkx{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#141e33;font-size:13.5px;line-height:1.5}
 .dkx .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin:0}
 .dkx .h .d{color:var(--k-so);font-size:12.5px}
-.dkx .h .pl{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.dkx .h .xpl{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
 .dkx .m{margin:0;color:var(--k-so);font-size:12.5px}
 .dkx .sec{margin-top:8px;padding-top:8px;border-top:1px solid var(--k-gr)}
 .dkx .sec>b{display:block;font-size:12.5px;color:var(--k-so);font-weight:600}
@@ -2360,7 +2360,7 @@ const DASH=(()=>{
     const t=x.t,bs=x.buys||[],tl=ps=>ps.length?`<div class="pth sm">${ps.map(m=>tile(m)).join('')}</div>`:'';
     const bp=PIC.ok?bs.flatMap(b=>picsOfT(b)):[],sp=PIC.ok?picsOfT(t):[],no='<span class="no">ไม่ได้เขียนเหตุผล</span>';
     return`<div class="dkx">
-      <p class="h"><b>${esc(x.sym)}</b><span class="d">ขาย ${thDate(t.date)}</span><span class="pl ${cls(x.pl)}">${money(x.pl,c)}</span></p>
+      <p class="h"><b>${esc(x.sym)}</b><span class="d">ขาย ${thDate(t.date)}</span><span class="xpl ${cls(x.pl)}">${money(x.pl,c)}</span></p>
       <p class="m">${nfq.format(t.shares)} หุ้น × ${nfp.format(t.price)}${x.su!=='none'?' · '+SUN[x.su]:''}</p>
       <div class="sec"><b>ทำไมถึงซื้อ${bs.length===1?' · '+thDate(bs[0].date):''}</b>
         ${bs.length?bs.map(b=>`<p>${bs.length>1?`<span class="d">${dShort(b.date)}</span>`:''}${b.why?esc(b.why):no}</p>`).join(''):`<p>${no}</p>`}${tl(bp)}</div>
