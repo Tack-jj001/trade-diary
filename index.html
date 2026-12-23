@@ -2014,6 +2014,8 @@ function holdCard(s){
       <div class="bar" aria-hidden="true">${mk.map(m=>`<i class="${m[1]}" style="left:${pos(m[0])}%"></i>`).join('')}<i class="c" style="left:${pos(p)}%"></i></div>
       <div class="pbd" aria-hidden="true">${mk.map(m=>`<i class="pg ${m[1]}" style="left:${pos(m[0])}%"></i>${lab(...m)}`).join('')}</div></div>`;
   }
+  /* a sell can come before the plan says so: every card still held gets a plain sell button, unless the stop or target button already shows */
+  const al=alertHTML(s,p),early=s.qty>0&&!al.includes('data-sellnow')?`<div class="acts"><button class="btn" data-sellnow="${esc(s.sym)}" data-sk="m">${icon('dna')}บันทึกขาย</button></div>`:'';
   return `<div class="card${AL.cls(s,p)}">${AL.ribbon(s,p)}
     <div class="hd"><button class="sym" data-open="${esc(s.sym)}" aria-label="ดูทุกไม้ของ ${esc(s.sym)}">${esc(s.sym)}${icon('go')}</button>
     ${u?`<div class="plv ${cls(u.pl)}">${arrow(u.pl)}${sg(u.pl)} <span style="font-size:13px">${cu(s.cur)}</span><small>${pct(u.pct)}</small></div>`:'<div class="plv flat" style="font-size:14px;font-weight:600">กรอกราคาปัจจุบัน<small>เพื่อดูกำไรขาดทุน</small></div>'}</div>
@@ -2022,7 +2024,7 @@ function holdCard(s){
     <div class="pxrow"><label for="px-${pid(s.sym)}">ราคาตอนนี้ (${cu(s.cur)})</label><input class="px" id="px-${pid(s.sym)}" data-px="${esc(s.sym)}" inputmode="decimal" placeholder="0.00" value="${p>0?p:''}">
     ${u?`<span class="meta" style="margin:0">มูลค่า <b>${m2(u.value)}</b> ${cu(s.cur)}${inTHB&&s.cur==='USD'?` ≈ <b>${m2(u.value*fxRate())}</b> บาท`:''}</span>`:''}</div>
     ${at&&p>0?`<p class="upd${old?' old':''}" style="margin:4px 0 0">${prices[s.sym]?.src==='sheet'?'ดึงราคาจากชีตเมื่อ':'ราคาอัปเดตเมื่อ'} ${ago(at)}${old?' · เกิน 1 วันแล้ว ลองกรอกราคาล่าสุด':''}</p>`:''}
-    ${bar}${alertHTML(s,p)}${planHTML(s,p)}${picCard(s)}</div>`;
+    ${bar}${al}${planHTML(s,p)}${early}${picCard(s)}</div>`;
 }
 const STOP=new Set(['และ','แต่','กับ','ที่','ไม่','ได้','ให้','จะ','เพราะ','ครั้งหน้า','ไม้นี้','ก็','ว่า','แล้ว','the','a','an','and','to','of','is','it','i']);
 function points(texts){
@@ -2179,7 +2181,7 @@ function openForm(t,presetSym){
   $('formDlg').showModal();
   if(t&&t.side==='sell'&&!t.review)setTimeout(()=>$('fRev').focus(),50);
 }
-/* one tap from a card that hit its stop or target: a sell of every share held, at today's price, ready to check and save */
+/* one tap from a holding card (stop or target hit, or an early sell): a sell of every share held, at today's price, ready to check and save */
 function openSell(sym,k){
   const s=S[sym];if(!s||!(s.qty>0))return;
   const pl=plans[sym]||{},p=prices[sym]?.price,lv=k==='s'?pl.stop:pl.target,px=p>0?p:lv>0?lv:'';
@@ -2187,7 +2189,7 @@ function openSell(sym,k){
   $('sSell').checked=true;sideUI();
   $('fQty').value=String(Math.round(s.qty*1e8)/1e8);
   $('fPx').value=px===''?'':String(px);
-  $('fWhy').value=k==='s'?'ตัดขาดทุนตามแผน':'ขายตามเป้าที่ตั้งไว้';
+  $('fWhy').value=k==='s'?'ตัดขาดทุนตามแผน':k==='t'?'ขายตามเป้าที่ตั้งไว้':pl.stop>0||pl.target>0?'ขายก่อนถึงแผน':'';
   $('symChips').innerHTML='';
   preview();
   /* the real fill is rarely the planned level: put the cursor in the price box, ready to type over */
