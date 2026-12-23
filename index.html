@@ -2728,7 +2728,15 @@ function picSection(sym){
     <div class="acts"><button type="button" class="btn" data-padd="${esc(sym)}">${icon('picadd')}เพิ่มรูปกราฟ</button>${ps.length>1?`<button type="button" class="btn" data-pcmp="${esc(sym)}">${icon('cmp')}เทียบรูปแรกกับล่าสุด</button>`:''}</div>`;
 }
 /* under each trade in the history */
-function picRow(t){if(!PIC.ok)return'';const ps=PIC.ofT(t.id);return ps.length?`<div class="pth sm">${ps.map(m=>tile(m)).join('')}</div>`:''}
+/* pictures added from the stock card or stock page carry no trade; show each one under the trade of that stock it was taken after
+   (the earliest trade if it is older than all of them), so a chart attached while holding stays in the history after the stock is sold */
+function picsOfT(t){
+  const own=PIC.ofT(t.id),loose=PIC.of(t.sym).filter(m=>!m.tid||!trades.some(x=>x.id===m.tid));if(!loose.length)return own;
+  const ts=trades.filter(x=>x.sym===t.sym).sort(order);if(!ts.length)return own;
+  const mine=loose.filter(m=>{let k=ts[0];for(const x of ts){if(x.date<m.date||(x.date===m.date&&(x.at||0)<=(m.at||0)))k=x;else break}return k.id===t.id});
+  return own.concat(mine).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at-b.at);
+}
+function picRow(t){if(!PIC.ok)return'';const ps=picsOfT(t);return ps.length?`<div class="pth sm">${ps.map(m=>tile(m)).join('')}</div>`:''}
 
 /* ---------- add pictures: pick, resize, then date, price and a note ---------- */
 let paCtx=null,paBusy=false;
