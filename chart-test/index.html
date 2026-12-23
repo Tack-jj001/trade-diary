@@ -3724,7 +3724,12 @@ const CHART=(()=>{
   const dpOf=s=>{for(let d=0;d<6;d++)if(Math.abs(Math.round(s*10**d)-s*10**d)<1e-6)return d;return 6};
   const fp=p=>p>=1000?nf2.format(p):p>=1?p.toFixed(2):p.toFixed(4);
   const fv=v=>v>=1e9?nf2.format(v/1e9)+'B':v>=1e6?nf2.format(v/1e6)+'M':v>=1e3?nf2.format(v/1e3)+'K':String(Math.round(v));
-  const vr=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  /* the theme colours are written as light-dark(), which a canvas can't read, so let the page work them out on a hidden element */
+  let pal=null,palK='';
+  const vr=n=>{const k=(document.documentElement.dataset.theme||'')+(matchMedia('(prefers-color-scheme: dark)').matches?'d':'l');
+    if(!pal||palK!==k){pal={};palK=k;const p=document.createElement('i');p.style.cssText='position:absolute;width:0;height:0;overflow:hidden;visibility:hidden';(cv&&cv.parentNode||document.body).appendChild(p);
+      for(const v of ['--ink','--soft','--rule','--up','--dn','--bg']){p.style.color='var('+v+')';pal[v]=getComputedStyle(p).color}p.remove()}
+    return pal[n]||''};
   function draw(){raf=0;if(!ctx||!W||!H)return;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     const b=st.bars,n=b.length;if(!n)return;
