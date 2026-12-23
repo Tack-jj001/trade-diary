@@ -3533,6 +3533,31 @@ OF.init();window.__OF=OF;MU.init();
 render();
 boot();
 PIC.init().then(()=>render(),()=>{});
+/* ----- auto update: when the app opens or comes back, load the newest version of this page.
+   Compares the page's own code (style + main script), so scan data updates never trigger it.
+   Waits while a form or picture is open or a box is being typed in, and never reloads twice for one version. */
+const UPD=(()=>{
+  const KEY='tdUpd',GAP=60000;let last=0;
+  const hash=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+  const sig=doc=>{const st=doc.querySelector('style'),sc=doc.querySelector('script:not([src])');return hash((st?st.textContent:'')+'\n'+(sc?sc.textContent:''))};
+  const mine=sig(document);
+  const busy=()=>document.hidden||document.querySelector('dialog[open]')||(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName));
+  const seen=()=>{try{return JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){return null}};
+  async function check(){
+    if(!navigator.onLine||Date.now()-last<GAP||busy())return;last=Date.now();
+    let txt;try{const r=await fetch('./?_='+Date.now(),{cache:'no-store'});if(!r.ok)return;txt=await r.text()}catch(e){return}
+    if(txt.indexOf('<script>')<0)return;
+    const nu=sig(new DOMParser().parseFromString(txt,'text/html'));
+    if(nu===mine||busy())return;
+    const s=seen();if(s&&s.h===nu&&Date.now()-s.t<15*60000)return;
+    try{sessionStorage.setItem(KEY,JSON.stringify({h:nu,t:Date.now()}))}catch(e){return}
+    location.replace(location.pathname+'?u='+nu);
+  }
+  const s=seen();if(s&&s.h===mine&&!s.done){try{sessionStorage.setItem(KEY,JSON.stringify({...s,done:1}))}catch(e){}setTimeout(()=>toast('อัปเดตแอปเป็นเวอร์ชันใหม่แล้ว'),600)}
+  setTimeout(check,1500);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(check,800)});
+  return{check,mine};
+})();
 }
 </script>
 </body>
