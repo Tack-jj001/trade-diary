@@ -189,6 +189,9 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 .alert{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:8px 10px;border-radius:12px;font-size:14px;font-weight:600;line-height:1.4}
 .alert svg{width:18px;height:18px;margin-top:1px}
 .alert.hi{background:var(--upbg);color:var(--up)}.alert.lo{background:var(--dnbg);color:var(--dn)}
+.sellnow{margin:8px 0 0;display:flex;flex-direction:column;gap:4px}.sellnow .btn{align-self:flex-start;font-weight:700}
+.sellnow .btn.s{background:var(--dnbg);color:var(--dn);border-color:var(--dn)}.sellnow .btn.t{background:var(--upbg);color:var(--up);border-color:var(--up)}
+.sellnow span{font-size:12px;color:var(--soft);line-height:1.4}
 .upd{font-size:13px;color:var(--soft)}.upd.old{color:var(--dn);font-weight:600}
 .mon{border-top:1px solid var(--rule);padding:12px 0 4px}.mon:first-of-type{border-top:0;padding-top:4px}
 .mon h3{font:700 18px/1.3 var(--serif);margin:0 0 8px}
@@ -1740,7 +1743,9 @@ function alertHTML(s,p){
   else if(st.t&&st.t.near)out.push(['hi',`ใกล้เป้าขาย อีก ${nf2.format(st.t.d)}% ถึง ${nfp.format(st.t.lv)}`]);
   if(st.s&&st.s.hit)out.push(['lo',`หลุดจุดตัดขาดทุน ${nfp.format(st.s.lv)} แล้ว ลองดูแผนว่าจะตัดขาดทุนไหม`]);
   else if(st.s&&st.s.near)out.push(['lo',`ใกล้จุดตัดขาดทุน อีก ${nf2.format(st.s.d)}% ถึง ${nfp.format(st.s.lv)}`]);
-  return out.map(([k,t])=>`<p class="alert ${k}">${icon('bell')}<span>${t}</span></p>`).join('');
+  const sk=st.s&&st.s.hit?'s':st.t&&st.t.hit?'t':'';
+  const sb=sk&&s.qty>0?`<div class="sellnow"><button class="btn ${sk}" data-sellnow="${esc(s.sym)}" data-sk="${sk}">${icon('dna')}${sk==='s'?'บันทึกขายตัดขาดทุน':'บันทึกขายตามเป้า'}</button><span>เปิดฟอร์มขายที่กรอกจำนวนหุ้นทั้งหมดและราคาตอนนี้ไว้ให้ แก้ราคาและจำนวนให้ตรงกับที่ขายจริงได้ก่อนบันทึก และแก้ทีหลังได้ที่ปุ่มแก้ไขในประวัติไม้ ขายครบแล้วหุ้นจะย้ายไปส่วนขายหมดแล้วและนับในสรุปผล</span></div>`:'';
+  return out.map(([k,t])=>`<p class="alert ${k}">${icon('bell')}<span>${t}</span></p>`).join('')+sb;
 }
 function flowHTML(){
   const fl=Object.values(flows).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.at||0)-(a.at||0));if(!fl.length)return'';
@@ -2174,6 +2179,20 @@ function openForm(t,presetSym){
   $('formDlg').showModal();
   if(t&&t.side==='sell'&&!t.review)setTimeout(()=>$('fRev').focus(),50);
 }
+/* one tap from a card that hit its stop or target: a sell of every share held, at today's price, ready to check and save */
+function openSell(sym,k){
+  const s=S[sym];if(!s||!(s.qty>0))return;
+  const pl=plans[sym]||{},p=prices[sym]?.price,lv=k==='s'?pl.stop:pl.target,px=p>0?p:lv>0?lv:'';
+  openForm(null,sym);
+  $('sSell').checked=true;sideUI();
+  $('fQty').value=String(Math.round(s.qty*1e8)/1e8);
+  $('fPx').value=px===''?'':String(px);
+  $('fWhy').value=k==='s'?'ตัดขาดทุนตามแผน':'ขายตามเป้าที่ตั้งไว้';
+  $('symChips').innerHTML='';
+  preview();
+  /* the real fill is rarely the planned level: put the cursor in the price box, ready to type over */
+  setTimeout(()=>{const x=$('fPx');x.focus();x.select()},60);
+}
 let lastCur='THB',lastCash='';
 function fillCash(keep){
   /* new trades always use the cash of their currency; an edited trade keeps what it had */
@@ -2429,6 +2448,7 @@ document.addEventListener('click',e=>{
   const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;render();return}
   const ed=e.target.closest('[data-edit]');if(ed){const t=trades.find(x=>x.id===ed.dataset.edit);if(t)openForm(t);return}
   const nw=e.target.closest('[data-new]');if(nw){openForm(null,nw.dataset.new);return}
+  const sn=e.target.closest('[data-sellnow]');if(sn){if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openSell(sn.dataset.sellnow,sn.dataset.sk);return}
   const ch=e.target.closest('[data-chip]');if(ch){$('fSym').value=ch.dataset.chip;if(S[ch.dataset.chip]){setCur(S[ch.dataset.chip].cur);fillCash()}preview();$('fQty').focus();return}
   const pb=e.target.closest('[data-plan]');if(pb&&store){openPlan(pb.dataset.plan);return}
   const rb=e.target.closest('[data-rng]');if(rb){rng=rb.dataset.rng;render();return}
@@ -2953,7 +2973,7 @@ const AL=(()=>{
     else{b=`${y} ${t?'ถึงเป้าขายแล้ว':'หลุดจุดตัดขาดทุนแล้ว'}`;sm=`ราคาตอนนี้ ${nfp.format(i.p)} ${c} · ${t?'เป้าขาย':'จุดตัดขาดทุน'} ${nfp.format(i.lv)} · ${t?'เลยเป้ามา':'ต่ำกว่าจุดตัด'} ${nf2.format(Math.abs(i.d))}%`}
     return `<div class="alr ${i.k}${i.k==='b'&&i.near?' n':''}"><svg class="alic" aria-hidden="true"><use href="#ic-${IC[i.k]}"/></svg>
       <div class="alt"><b>${b}</b><small>${sm}</small></div>
-      <div class="ala">${i.k==='r'?`<button data-alrec="${y}">${icon('plus')}จดไม้ซื้อ</button>`:i.k==='b'?`<button data-alscan="${y}">ดูแผนซื้อ</button>`:`<button data-open="${y}">ดูหุ้น</button>`}<button data-alack="${esc(i.key)}" aria-label="รับทราบเรื่อง ${y}">${icon('al-ok')}รับทราบ</button></div></div>`}
+      <div class="ala">${i.k==='r'?`<button data-alrec="${y}">${icon('plus')}จดไม้ซื้อ</button>`:i.k==='b'?`<button data-alscan="${y}">ดูแผนซื้อ</button>`:`<button data-sellnow="${y}" data-sk="${i.k}">${icon('dna')}บันทึกขาย</button><button data-open="${y}">ดูหุ้น</button>`}<button data-alack="${esc(i.key)}" aria-label="รับทราบเรื่อง ${y}">${icon('al-ok')}รับทราบ</button></div></div>`}
   /* watched stocks at or near their buy price: no bar row, only a red dot on the stock-picking tab until that tab is opened */
   const bk=z=>`${z.sym}|b|${z.lv}|${z.k==='n'?'n':'y'}`;
   function dot(){
