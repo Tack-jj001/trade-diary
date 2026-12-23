@@ -2367,11 +2367,6 @@ const DASH=(()=>{
         ${t.review?`<p class="rv"><b>ทบทวน:</b> ${esc(t.review)}</p>`:`<button type="button" class="wr" data-edit="${esc(t.id)}">เขียนทบทวนไม้นี้</button>`}${tl(sp)}</div>
     </div>`;
   }
-  function reasons(L,c){
-    if(!L.length)return`<p class="dkem">ยังไม่มีไม้ขาย</p>`;
-    const rows=L.slice().reverse(),show=st.xAll?rows:rows.slice(0,10);
-    return show.map(x=>why(x,c)).join('')+(rows.length>10?`<button type="button" class="dkmore" data-dkxall>${st.xAll?'ดูแค่ 10 ไม้ล่าสุด':`ดูทั้งหมด ${rows.length} ไม้`}</button>`:'');
-  }
   /* ----- panel 2: month calendar ----- */
   function calendar(B,c){
     const now=today().slice(0,7),ks=B.days.map(d=>d.d.slice(0,7));
@@ -2437,7 +2432,6 @@ const DASH=(()=>{
           <p>${ci.src==='user'?'ใช้ตัวเลขที่คุณกรอก ลบช่องนี้ให้ว่างเพื่อกลับไปใช้ค่าจากบัญชีเงินสด':ci.src==='cash'?`ตอนนี้ใช้เงินที่ฝากเข้าบัญชีเงินสด ${curName(c)} รวม ${money(ci.v,c)} กรอกตัวเลขเองเพื่อเปลี่ยน`:'กรอกทุนตั้งต้นเพื่อดูช่อง % ทุน สะสม % และ drawdown เป็น %'}</p></div>
         ${daily(B,c)}</div>
       <div class="dkp"><h3>${st.by==='sym'?'แยกตามหุ้น':'แยกตามวิธีเข้าไม้'}</h3><p class="dsub">กำไรสุทธิ (${curName(c)}) ของแต่ละกลุ่ม</p>${breakdown(B.L,c)}</div>
-      <div class="dkp"><h3>เหตุผลเข้าและออกของไม้ที่ปิดแล้ว</h3><p class="dsub">ล่าสุดอยู่บน · แตะรูปเพื่อดูกราฟเต็ม</p>${reasons(B.L,c)}</div>
     </div>`;
   }
   function info(j){
@@ -2451,7 +2445,6 @@ const DASH=(()=>{
     const d=e.target.closest('[data-dkd]');if(d){st.day=st.day===d.dataset.dkd?null:d.dataset.dkd;render();return}
     if(e.target.closest('[data-dkall]')){st.all=!st.all;render();return}
     if(e.target.closest('[data-dksall]')){st.sAll=!st.sAll;render();return}
-    if(e.target.closest('[data-dkxall]')){st.xAll=!st.xAll;render();return}
     const b=e.target.closest('[data-dkby]');if(b){st.by=b.dataset.dkby;try{localStorage.setItem('tradeDiary.dashBy',st.by)}catch(x){}render();return}
     const cb=e.target.closest('[data-dkc]');if(cb){st.cur=cb.dataset.dkc;st.mon=null;st.day=null;try{localStorage.setItem('tradeDiary.dashCur',st.cur)}catch(x){}render();return}
   });
