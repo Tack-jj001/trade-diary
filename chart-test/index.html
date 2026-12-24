@@ -474,7 +474,7 @@ a.btn.pri{color:#fff}
 #chDlg[open]{display:flex;flex-direction:column}
 #chDlg .dh{flex:none}#chDlg .dh h3{margin:0}
 .chsub{margin:2px 0 0;font-size:12.5px;color:var(--soft);line-height:1.35}
-.chb{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px 12px 14px;overflow:auto;overscroll-behavior:contain}
+.chb{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px 12px 14px;overflow:auto;overscroll-behavior:contain}.chb>*{flex-shrink:0}
 .chi{margin:0;font-size:13px;line-height:1.45;color:var(--soft);min-height:38px}.chi b{color:var(--ink);font-weight:600}.chi b.up{color:var(--up)}.chi b.dn{color:var(--dn)}
 .chw{position:relative;flex:1 0 auto;min-height:300px;height:52dvh;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
 .chw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -3906,7 +3906,7 @@ const CHART=(()=>{
     for(const b of document.querySelectorAll('#chInd [data-che]'))b.setAttribute('aria-pressed',!!st.ind.e[b.dataset.che]);
     $('chMacd').setAttribute('aria-pressed',!!st.ind.m);$('chWrap').classList.toggle('mac',!!st.ind.m);
     const C=st.calc,lt=C&&st.bars.length?[...EMAS.filter(([n])=>st.ind.e[n]&&st.bars.length-1<C.sure[n]).map(([n])=>'EMA '+n),...(st.ind.m&&st.bars.length-1<C.macd.sure?['MACD']:[])]:[];
-    $('chIndN').textContent=C?(lt.length?`${lt.join(', ')} ยังมีข้อมูลย้อนหลังไม่พอให้นิ่ง ทั้งเส้นเป็นเส้นประ และค่าอาจต่างจาก TradingView เล็กน้อย`:'ส่วนที่เป็นเส้นประคือช่วงต้นที่ข้อมูลยังน้อย ค่าอาจต่างจาก TradingView เล็กน้อย'):'';
+    $('chIndN').textContent=C?(lt.length?`${lt.join(', ')} ยังมีข้อมูลย้อนหลังไม่พอให้นิ่ง จึงเป็นเส้นประทั้งเส้น ค่าเป็นค่าประมาณ อาจต่างจาก TradingView ได้หลายเปอร์เซ็นต์`:'ส่วนที่เป็นเส้นประคือช่วงต้นที่ข้อมูลยังน้อย ค่าอาจต่างจาก TradingView เล็กน้อย'):'';
     $('chUndo').disabled=!ready||!st.undo.length;
     const clr=$('chClr');clr.disabled=!ready||!st.lines.length;clr.lastChild.textContent=st.clr>Date.now()?'แตะอีกครั้งเพื่อลบทุกเส้น':'ลบทุกเส้น';clr.classList.toggle('del',st.clr>Date.now());
     const sb=$('chSel');sb.hidden=!s;
