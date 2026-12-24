@@ -509,7 +509,7 @@ a.btn.pri{color:#fff}
 .chaw{margin:0 0 8px;padding-left:18px}.chaw li{margin:0 0 3px}
 .chal{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--soft)}.chal span{display:inline-flex;align-items:center;gap:4px}.chal b{color:var(--ink);font-weight:600}
 .chpi{color:#c2419b}.chpn{color:var(--soft)}.chen{font-size:12.5px;color:var(--soft)}.chpx{color:var(--soft);font-weight:600}.chpw{margin:0 0 8px}#chPat .chag span{line-height:1.3}
-.chpb .chabn{display:none}.chpb span+span{margin-left:0}@media(max-width:430px){.chpb .chabw{display:none}.chpb .chabn{display:inline}}.chpb[aria-pressed=true]{background:#c2419b;border-color:#c2419b;color:#fff}
+#chDlg .dh h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:430px){#chDlg .dh{gap:6px}.chab{padding:0 9px;gap:4px}#chDlg .dh .x{width:40px;height:40px}.chtw{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}.chpb .chabn{display:none}.chpb span+span{margin-left:0}@media(max-width:430px){.chpb .chabw{display:none}.chpb .chabn{display:inline}}.chpb[aria-pressed=true]{background:#c2419b;border-color:#c2419b;color:#fff}
 .chlp{width:16px;border-top:2px solid #c2419b;display:inline-block}.chlp.d{border-top-style:dashed}.chlp.o{border-top-style:dotted;opacity:.7}.chld{width:8px;height:8px;border-radius:50%;background:#c2419b;display:inline-block}.chlg{width:10px;height:10px}.chlb{width:14px;height:10px;border-radius:2px;opacity:.45;display:inline-block}.chlf{width:16px;border-top:2px dotted var(--soft);display:inline-block}
 .chind button{min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--soft);font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .chind button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
@@ -4352,7 +4352,7 @@ const CHART=(()=>{
     catch(e){if(e.message==='pw')msg('pw',true);else msg(e.message==='nodata'?'nodata':'net')}}
   function open(sym){sym=String(sym||'').trim().toUpperCase();if(!okSym(sym)){toast('ชื่อหุ้นไม่ถูกต้อง');return}
     st.sym=sym;st.lines=readLines(sym);st.sel=null;st.mode='p';st.meas=null;st.undo=[];st.cross=null;st.clr=0;
-    $('chT').textContent='กราฟ '+sym;$('chSub').textContent='';$('chSym').value='';
+    $('chT').innerHTML='<span class="chtw">กราฟ </span>'+esc(sym);$('chSub').textContent='';$('chSym').value='';
     st.ps=1;st.po=0;
     const d=$('chDlg');if(!d.open)d.showModal();const bd=d.querySelector('.chb');if(bd)bd.scrollTop=0;fit();
     if(!cv){cv=$('chCv');ctx=cv.getContext('2d');
