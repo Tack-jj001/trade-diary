@@ -4018,7 +4018,10 @@ const CHART=(()=>{
   function clamp(){const n=st.bars.length;if(!n)return;
     const mn=Math.max(1.2,Math.min(6,PW()/(n+20)));st.bs=Math.min(40,Math.max(mn,st.bs));
     const vis=PW()/st.bs;st.rx=Math.min(n-1+vis*.6,Math.max(Math.min(n-1,8),st.rx))}
-  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+(anaOn()||patOn()?Math.max(4,PW()/st.bs*.3):4);st.ps=1;st.po=0;st.cross=null;clamp()}
+  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+(anaOn()||patOn()?Math.max(4,PW()/st.bs*.3):4);st.ps=1;st.po=0;st.cross=null;clamp();patFit()}
+  /* a pattern that starts left of the screen (a big one can take half a year) is zoomed out to show whole, with room on the right for its labels */
+  function patFit(){const T=patOn()&&st.ana&&st.ana.pat;if(!T||!st.bars.length)return;const n=st.bars.length;if(T.s-3>=st.rx-PW()/st.bs)return;
+    const need=(n-1-T.s+6)/.72;st.bs=PW()/need;st.rx=n-1+need*.25;clamp()}
   /* the price axis: st.ps stretches it (1 = fit the candles on screen), st.po moves it up or down in parts of that fitted range */
   const anaOn=()=>!!(st.ind&&st.ind.a&&st.ana),patOn=()=>!!(st.ind&&st.ind.p&&st.ana);
   const psClamp=()=>{st.ps=Math.min(10,Math.max(.3,st.ps));st.po=Math.min(3,Math.max(-3,st.po));if(Math.abs(st.ps-1)<.02&&Math.abs(st.po)<.005){st.ps=1;st.po=0}};
@@ -4405,7 +4408,7 @@ const CHART=(()=>{
     if(e.target.closest('#chMag')){st.mag=!st.mag;try{localStorage.setItem(MGK,st.mag?'1':'0')}catch(x){}ui();toast(st.mag?'เปิดดูดเข้าแท่งแล้ว จุดของเส้นจะติดราคาเปิด สูง ต่ำ หรือปิดที่ใกล้ที่สุด':'ปิดดูดเข้าแท่งแล้ว');return}
     if(e.target.closest('#chAnaB')){st.ind.a=st.ind.a?0:1;if(st.ind.a)st.ind.p=0;saveInd();if(st.bars.length&&st.ind.a){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
       ui();redraw();if(st.ind.a)toast('เปิดวิเคราะห์กราฟแล้ว แผนและเหตุผลอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
-    if(e.target.closest('#chPatB')){st.ind.p=st.ind.p?0:1;if(st.ind.p)st.ind.a=0;saveInd();if(st.bars.length&&st.ind.p){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
+    if(e.target.closest('#chPatB')){st.ind.p=st.ind.p?0:1;if(st.ind.p)st.ind.a=0;saveInd();if(st.bars.length&&st.ind.p){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k;patFit()}
       ui();redraw();if(st.ind.p)toast('เปิด Chart Pattern แล้ว ชื่อแพทเทิร์นและราคาสำคัญอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
     const ce=e.target.closest('[data-che]');if(ce){const k=ce.dataset.che;st.ind.e[k]=st.ind.e[k]?0:1;saveInd();ui();info();redraw();return}
     if(e.target.closest('#chMacd')){st.ind.m=st.ind.m?0:1;saveInd();ui();info();size();redraw();return}
