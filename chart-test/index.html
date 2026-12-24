@@ -4046,7 +4046,7 @@ const CHART=(()=>{
     /* labels sit right-aligned in the empty column to the right of the newest bar, so they never cover candles; only the plan's labels may go further left */
     const lab=(txt,y,col,bold,must,arrow)=>{ctx.font=(bold?'600 ':'')+'10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const aw=arrow?9:0,tw=ctx.measureText(txt).width+8+aw,h=15,x=pw-3;
       if(!must&&x-tw<colL-2)return false;
-      for(const dy of must?[0,-15,15,-30,30]:[0]){const yy=Math.min(Math.max(y+dy,h/2+1),pbA-h/2-1),x0=x-tw;
+      const y0=Math.min(Math.max(y,h/2+1),pbA-h/2-1);for(const dy of must?[0,-15,15,-30,30,-45,45]:[0]){const yy=Math.min(Math.max(y0+dy,h/2+1),pbA-h/2-1),x0=x-tw;
         if(labs.some(q=>x0<q[0]+q[2]&&x0+tw>q[0]&&yy-h/2<q[1]+h/2&&yy+h/2>q[1]-h/2))continue;labs.push([x0,yy,tw]);
         ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(x0,yy-h/2,tw,h);ctx.globalAlpha=1;ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,x0+4+aw,yy+.5);
         if(arrow){const cx=x0+7,cy=yy;ctx.beginPath();if(arrow>0){ctx.moveTo(cx-3.5,cy+2.5);ctx.lineTo(cx+3.5,cy+2.5);ctx.lineTo(cx,cy-3)}else{ctx.moveTo(cx-3.5,cy-2.5);ctx.lineTo(cx+3.5,cy-2.5);ctx.lineTo(cx,cy+3)}ctx.fill()}return true}
