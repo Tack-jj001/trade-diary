@@ -481,7 +481,7 @@ a.btn.pri{color:#fff}
 .chsub{margin:2px 0 0;font-size:12.5px;color:var(--soft);line-height:1.35}
 .chb{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px 12px 14px;overflow:auto;overscroll-behavior:contain}.chb>*{flex-shrink:0}
 .chi{margin:0;font-size:13px;line-height:1.45;color:var(--soft);min-height:38px}.chi b{color:var(--ink);font-weight:600}.chi b.up{color:var(--up)}.chi b.dn{color:var(--dn)}
-.chw{position:relative;flex:1 0 auto;min-height:300px;height:52dvh;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
+.chw{position:relative;flex:none;height:420px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
 .chw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .chm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;background:var(--bg)}.chm[hidden]{display:none}.chm p{margin:0;max-width:30em}
 .chpw{width:min(340px,100%)}.chpw p{margin:0 0 10px}
@@ -496,7 +496,8 @@ a.btn.pri{color:#fff}
 .chn{margin:0;font-size:12.5px;color:var(--soft);line-height:1.45}.chn:empty{display:none}
 #chHelp{margin:6px 0}
 .chq{display:flex;gap:8px}.chq input{flex:1;height:44px;border:1px solid var(--rule);border-radius:12px;padding:0 12px;background:var(--card);text-transform:uppercase}.chq input::placeholder{text-transform:none}.chq .btn{flex:none}
-.chw.mac,.chw.rsi{height:62dvh;min-height:400px}.chw.mac.rsi{height:72dvh;min-height:480px}
+.chz{display:flex;align-items:center;gap:6px}.chz .btn{min-height:40px;min-width:44px;padding:0 9px;justify-content:center;font-size:13.5px;gap:4px;white-space:nowrap;flex:none}.chz .btn svg.i{width:20px;height:20px}
+.chzl{font-size:12.5px;color:var(--soft);margin-left:2px}.chzl+.btn{margin-left:-2px}.chz .chzf{margin-left:auto}
 .chind{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 .chind button{min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--soft);font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .chind button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
@@ -505,7 +506,8 @@ a.btn.pri{color:#fff}
 .chind .i{width:16px;height:16px}
 .chiv{white-space:nowrap}.chiv i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin:0 3px 0 4px}
 #chIndN{margin:6px 0 0}
-@media(max-height:700px){.chw{height:46dvh;min-height:260px}.chw.mac,.chw.rsi{height:56dvh;min-height:340px}.chw.mac.rsi{height:66dvh;min-height:420px}}
+@media(max-width:600px){#chDlg{height:97dvh;max-height:97dvh}#chDlg .dh{padding:10px 12px 10px 16px}.chsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chb{padding:8px 10px 14px}#chDlg .chi{font-size:12.5px;line-height:1.38}}
+@media(max-width:400px){.chz{gap:4px}.chz .btn{min-width:40px;padding:0 6px}.chzl{font-size:12px}}
 </style>
 </head>
 <body>
@@ -548,7 +550,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-bars" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20v-7M11 20V6M16 20v-9M20 20v-5"/></symbol>
 <symbol id="ic-dash" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6.5 16l3.5-4.2 3 2.6 4.5-5.6"/><path d="M15 8.8h2.5v2.5"/></symbol>
 <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
-<symbol id="ic-macd" viewBox="0 0 24 24"><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.5 12V8M9 12V5.5M12.5 12V9M16 12v3.5M19.5 12v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 15c3-6 6-9 9-7s5 7 9 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></symbol><symbol id="ic-rsi" viewBox="0 0 24 24"><path d="M3 6.5h2.5M8.5 6.5H11M14 6.5h2.5M19.5 6.5H21M3 17.5h2.5M8.5 17.5H11M14 17.5h2.5M19.5 17.5H21" stroke-width="1.5" opacity=".55"/><path d="M3 13.5c1.6-4.5 3.2-9 5.2-7.6s2.6 11.6 5 11.6 3.2-7 7.8-9"/></symbol><symbol id="ic-meas" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="1.6"/><path d="M6.5 7.5v3M10 7.5v4.5M13.5 7.5v3M17 7.5v4.5"/></symbol>
+<symbol id="ic-macd" viewBox="0 0 24 24"><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.5 12V8M9 12V5.5M12.5 12V9M16 12v3.5M19.5 12v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 15c3-6 6-9 9-7s5 7 9 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></symbol><symbol id="ic-rsi" viewBox="0 0 24 24"><path d="M3 6.5h2.5M8.5 6.5H11M14 6.5h2.5M19.5 6.5H21M3 17.5h2.5M8.5 17.5H11M14 17.5h2.5M19.5 17.5H21" stroke-width="1.5" opacity=".55"/><path d="M3 13.5c1.6-4.5 3.2-9 5.2-7.6s2.6 11.6 5 11.6 3.2-7 7.8-9"/></symbol><symbol id="ic-pup" viewBox="0 0 24 24"><path d="M4 12h16" opacity=".5"/><path d="M12 9.5V3M9 6l3-3 3 3M12 14.5V21M9 18l3 3 3-3"/></symbol><symbol id="ic-pdn" viewBox="0 0 24 24"><path d="M4 12h16" opacity=".5"/><path d="M12 3v6.5M9 6.5l3 3 3-3M12 21v-6.5M9 17.5l3-3 3 3"/></symbol><symbol id="ic-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M9.5 9.5v5M14.5 8v8" opacity=".6"/></symbol><symbol id="ic-meas" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="1.6"/><path d="M6.5 7.5v3M10 7.5v4.5M13.5 7.5v3M17 7.5v4.5"/></symbol>
 <symbol id="ic-candle" viewBox="0 0 24 24"><rect x="4.5" y="7" width="5" height="8" rx="1"/><path d="M7 3.5V7M7 15v5"/><rect x="14.5" y="9.5" width="5" height="5.5" rx="1"/><path d="M17 5v4.5M17 15v4"/></symbol><symbol id="ic-trend" viewBox="0 0 24 24"><path d="M6.4 16.6L17.6 7.4"/><circle cx="4.8" cy="18" r="2"/><circle cx="19.2" cy="6" r="2"/></symbol><symbol id="ic-hline" viewBox="0 0 24 24"><path d="M3 12h7M14 12h7"/><circle cx="12" cy="12" r="2"/><path d="M5 6.5h4M15 17.5h4" opacity=".45"/></symbol><symbol id="ic-pan" viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17"/><path d="M9.5 6L12 3.5 14.5 6M9.5 18l2.5 2.5 2.5-2.5M6 9.5L3.5 12 6 14.5M18 9.5l2.5 2.5-2.5 2.5"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M8.5 6.5L4 11l4.5 4.5"/><path d="M4 11h10.5a5 5 0 0 1 0 10H12"/></symbol><symbol id="ic-magnet" viewBox="0 0 24 24"><path d="M5 4h5v8a2 2 0 0 0 4 0V4h5v8a7 7 0 0 1-14 0z"/><path d="M5 8.5h5M14 8.5h5"/></symbol><symbol id="ic-ray" viewBox="0 0 24 24"><path d="M5.4 17.4L19 6"/><circle cx="4" cy="18.6" r="1.8"/><path d="M14 5.5h5.5V11"/></symbol>
 <symbol id="ic-pic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 7.5v9M12 9.5v8M16 6.5v7"/><rect x="6.8" y="9.5" width="2.4" height="4.5" rx=".5"/><rect x="10.8" y="12" width="2.4" height="3.5" rx=".5"/><rect x="14.8" y="8" width="2.4" height="3.5" rx=".5"/></symbol><symbol id="ic-picadd" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M7.5 10v7M11.5 12v6M15.5 14v3"/><rect x="6.3" y="12" width="2.4" height="3" rx=".5"/><rect x="10.3" y="13.5" width="2.4" height="2.5" rx=".5"/><path d="M19 2.5v6M16 5.5h6"/></symbol><symbol id="ic-cmp" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="7.5" rx="1.5"/><path d="M6 8l3-2 3 1 3-2.5 3 1.5M6 18.5l3-1 3 .8 3-3 3 1"/></symbol><symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></symbol><symbol id="ic-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol><symbol id="ic-al-up" viewBox="0 0 24 24"><path d="M3 20l5-5 4 3 4-6"/><path d="M16 12V3"/><path d="M16 3h5l-1.6 2.3L21 7.6h-5"/><path d="M3 21h18" opacity=".45"/></symbol><symbol id="ic-al-dn" viewBox="0 0 24 24"><path d="M2 10h3.5M8.5 10H12M15 10h3.5M21 10h1"/><path d="M3 4l5 3 3-2 6 13"/><path d="M13.5 17.6l3.6.9 1.4-3.5"/></symbol><symbol id="ic-al-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol><symbol id="ic-al-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ic-al-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></symbol><symbol id="ic-acc" viewBox="0 0 24 24"><path d="M6.5 9.5h11v9.8a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M5 9.5h14"/><circle cx="12" cy="4.6" r="2.1"/><path d="M9.5 14h5M9.5 17.3h5"/></symbol><symbol id="ic-al-zone" viewBox="0 0 24 24"><path d="M2 14.5h2M7 14.5h2M12 14.5h2M17 14.5h2M22 14.5h0M2 20.5h20"/><path d="M3 4l5 3.5 3-2.2 5.6 10.2"/><path d="M13.7 15.6l3 .1.6-3"/></symbol><symbol id="ic-al-round" viewBox="0 0 24 24"><path d="M14.5 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6"/><path d="M3 10h16M7.5 3v4M14.5 3v4"/><circle cx="17.5" cy="16.5" r="4.5"/><path d="M17.5 14.3v4.4M16 15.6h2.4a.9.9 0 0 1 0 1.8h-1.8a.9.9 0 0 0 0 1.8H19"/></symbol><symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
 </svg>
@@ -745,6 +747,11 @@ a.btn.pri{color:#fff}
   <div class="db chb">
     <p class="chi" id="chInfo" aria-live="polite"></p>
     <div class="chw" id="chWrap"><canvas id="chCv" aria-label="กราฟแท่งเทียน ลากนิ้วเพื่อเลื่อนหรือวาดเส้น"></canvas><div class="chm" id="chMsg" hidden></div></div>
+    <div class="chz" id="chZoom" role="group" aria-label="ซูมกราฟ">
+      <span class="chzl" aria-hidden="true">ซูม</span><button type="button" class="btn" data-chz="out" aria-label="ซูมออก เห็นแท่งเทียนมากขึ้น"><svg class="i"><use href="#ic-zout"/></svg></button><button type="button" class="btn" data-chz="in" aria-label="ซูมเข้า แท่งเทียนใหญ่ขึ้น"><svg class="i"><use href="#ic-zin"/></svg></button>
+      <span class="chzl" aria-hidden="true">ราคา</span><button type="button" class="btn" data-chz="pd" aria-label="บีบแกนราคา เห็นช่วงราคากว้างขึ้น"><svg class="i"><use href="#ic-pdn"/></svg></button><button type="button" class="btn" data-chz="pu" aria-label="ยืดแกนราคา แท่งเทียนสูงขึ้น"><svg class="i"><use href="#ic-pup"/></svg></button>
+      <button type="button" class="btn chzf" data-chz="fit"><svg class="i"><use href="#ic-fit"/></svg>พอดีจอ</button>
+    </div>
     <div class="chind" id="chInd" role="group" aria-label="เส้นค่าเฉลี่ย MACD และ RSI แตะเพื่อซ่อนหรือแสดง">
       <button type="button" data-che="20" aria-pressed="true"><i style="background:#e6a800"></i>EMA 20</button><button type="button" data-che="50" aria-pressed="true"><i style="background:#0fa3b1"></i>EMA 50</button><button type="button" data-che="100" aria-pressed="true"><i style="background:#a0703f"></i>EMA 100</button><button type="button" data-che="200" aria-pressed="true"><i style="background:var(--ink)"></i>EMA 200</button><button type="button" id="chMacd" aria-pressed="true"><svg class="i"><use href="#ic-macd"/></svg>MACD</button><button type="button" id="chRsi" aria-pressed="true"><svg class="i"><use href="#ic-rsi"/></svg>RSI</button>
     </div>
@@ -3621,7 +3628,7 @@ const CHART=(()=>{
   const COL=['#2f80ed','#f2994a','#a35bdc','#e0457b'],AX=60,AY=22,TOPP=12;
   const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
   let key=null,keyPw='',idx=null,idxAt=0,cache=null;
-  const st={sym:'',bars:[],map:new Map(),lines:[],sel:null,mode:'p',meas:null,bs:8,rx:0,cross:null,tok:0,undo:[],mag:false,col:0,clr:0,last:''};
+  const st={sym:'',bars:[],map:new Map(),lines:[],sel:null,mode:'p',meas:null,bs:8,rx:0,ps:1,po:0,cross:null,tok:0,undo:[],mag:false,col:0,clr:0,last:''};
   try{st.mag=localStorage.getItem(MGK)==='1'}catch(e){}
   /* EMA 20/50/100/200, MACD 12/26/9 and RSI 14; which ones show is a setting on this device */
   const IK='tradeDiary.chInd',EMAS=[[20,'#e6a800'],[50,'#0fa3b1'],[100,'#a0703f'],[200,'']],MC='#2f80ed',SC='#f2994a',RC='#8e5bd8';
@@ -3731,7 +3738,7 @@ const CHART=(()=>{
 
   /* ----- positions: bar index <-> x, price <-> y ----- */
   let cv=null,ctx=null,W=0,H=0,dpr=1,lo=0,hi=1,raf=0;
-  const PW=()=>W-AX,PH=()=>H-AY,mH=()=>st.ind&&st.ind.m&&st.bars.length?Math.round(PH()*(st.ind.r?.21:.27)):0,rH=()=>st.ind&&st.ind.r&&st.bars.length?Math.round(PH()*(st.ind.m?.17:.22)):0,rG=()=>rH()?rH()+10:0,pBot=()=>PH()-mH()-(mH()?10:0)-rG(),volH=()=>pBot()*0.17,priceH=()=>Math.max(40,pBot()-volH()-TOPP-8);
+  const PW=()=>W-AX,PH=()=>H-AY,mH=()=>st.ind&&st.ind.m&&st.bars.length?Math.round(PH()*(st.ind.r?.19:.25)):0,rH=()=>st.ind&&st.ind.r&&st.bars.length?Math.round(PH()*(st.ind.m?.15:.2)):0,rG=()=>rH()?rH()+10:0,pBot=()=>PH()-mH()-(mH()?10:0)-rG(),volH=()=>pBot()*0.17,priceH=()=>Math.max(40,pBot()-volH()-TOPP-8);
   const xOf=i=>PW()-(st.rx-i)*st.bs,iOf=x=>st.rx-(PW()-x)/st.bs;
   const yOf=p=>TOPP+(hi-p)/(hi-lo)*priceH(),pOf=y=>hi-(y-TOPP)/priceH()*(hi-lo);
   const wd=(a,b)=>{/* weekdays after a up to b (a<b) */let n=0;const d=new Date(a+'T00:00:00Z'),e=new Date(b+'T00:00:00Z');while(d<e){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6)n++}return n};
@@ -3772,11 +3779,15 @@ const CHART=(()=>{
   function clamp(){const n=st.bars.length;if(!n)return;
     const mn=Math.max(1.2,Math.min(6,PW()/(n+20)));st.bs=Math.min(40,Math.max(mn,st.bs));
     const vis=PW()/st.bs;st.rx=Math.min(n-1+vis*.6,Math.max(Math.min(n-1,8),st.rx))}
-  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+4;st.cross=null;clamp()}
+  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+4;st.ps=1;st.po=0;st.cross=null;clamp()}
+  /* the price axis: st.ps stretches it (1 = fit the candles on screen), st.po moves it up or down in parts of that fitted range */
+  const psClamp=()=>{st.ps=Math.min(10,Math.max(.3,st.ps));st.po=Math.min(3,Math.max(-3,st.po));if(Math.abs(st.ps-1)<.02&&Math.abs(st.po)<.005){st.ps=1;st.po=0}};
+  const pFree=()=>st.ps!==1||st.po!==0;
   function range(){const b=st.bars,n=b.length,a=Math.max(0,Math.floor(iOf(0))),z=Math.min(n-1,Math.ceil(st.rx));
     let l=Infinity,h=-Infinity;for(let i=a;i<=z;i++){if(b[i].l<l)l=b[i].l;if(b[i].h>h)h=b[i].h}
     if(!isFinite(l)){const e=b[z<0?0:n-1];l=e.l;h=e.h}
-    const pad=(h-l)*.08||h*.03;lo=Math.max(0,l-pad);hi=h+pad}
+    const pad=(h-l)*.08||h*.03;lo=Math.max(0,l-pad);hi=h+pad;
+    if(pFree()){const r=hi-lo,m=(lo+hi)/2+st.po*r,hf=r/2/st.ps;lo=m-hf;hi=m+hf;if(lo<0){hi-=lo;lo=0}}}
   const nice=r=>{const e=Math.pow(10,Math.floor(Math.log10(r))),f=r/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
   const dpOf=s=>{for(let d=0;d<6;d++)if(Math.abs(Math.round(s*10**d)-s*10**d)<1e-6)return d;return 6};
   const fp=p=>p>=1000?nf2.format(p):p>=1?p.toFixed(2):p.toFixed(4);
@@ -3901,21 +3912,25 @@ const CHART=(()=>{
       if(g&&(g.k==='new'||g.k==='newh')){st.lines=st.lines.filter(l=>l!==g.l);st.sel=null}
       else if(g&&g.k==='meas')st.meas=null;
       else if(g&&g.moved&&(g.k==='mv'||g.k==='hd')){push(g.before);save()}
-      const [u,v]=[...P.values()],cx=(u.x+v.x)/2;g={k:'zoom',d0:Math.max(20,Math.hypot(u.x-v.x,u.y-v.y)),bs0:st.bs,ci:iOf(cx)};st.cross=null;redraw();return}
+      const [u,v]=[...P.values()],cx=(u.x+v.x)/2,dx=Math.abs(u.x-v.x),dy=Math.abs(u.y-v.y);
+      g=dy>dx*1.3?{k:'pz',d0:Math.max(20,dy),ps0:st.ps}:{k:'zoom',d0:Math.max(20,Math.hypot(u.x-v.x,u.y-v.y)),bs0:st.bs,ci:iOf(cx)};st.cross=null;redraw();return}
     if(P.size>2)return;
     const {x,y}=p;
     if(st.mode==='t'){const pt=ptAt(x,y),l={id:nid(),k:'t',a:pt,b:{...pt},c:st.col,x:false};g={k:'new',l,before:snap(),x0:x,y0:y};st.lines.push(l);st.sel=l.id;st.cross={i:Math.round(iOf(x)),y:yOf(pt.p)};redraw();return}
     if(st.mode==='m'){const pt=ptAt(x,y);st.meas={a:pt,b:{...pt}};st.sel=null;g={k:'meas'};st.cross={i:Math.round(iOf(x)),y:yOf(pt.p)};redraw();return}
     if(st.mode==='h'){const l={id:nid(),k:'h',p:pAt(y),c:st.col};g={k:'newh',l,before:snap()};st.lines.push(l);st.sel=l.id;st.cross={i:Math.round(iOf(x)),y:yOf(l.p)};redraw();return}
+    if(x>PW()&&y<pBot()){/* a finger on the price scale: drag up to stretch, down to squeeze */g={k:'pa',y0:y,ps0:st.ps,moved:false};st.cross=null;return}
     const s=selL(),h=s&&hitHandle(s,x,y);
     if(h){g={k:'hd',l:s,end:h,before:snap(),moved:false};return}
     const hit=hitLine(x,y);
     if(hit){g={k:'mv',l:hit,x0:x,y0:y,o:JSON.parse(JSON.stringify(hit)),before:snap(),moved:false};if(st.sel!==hit.id){st.sel=hit.id;ui()}st.cross=null;redraw();return}
-    g={k:'pan',x0:x,rx0:st.rx,moved:false};
+    g={k:'pan',x0:x,y0:y,rx0:st.rx,po0:st.po,moved:false};
   }
   function move(e){if(!P.has(e.pointerId)||!g)return;e.preventDefault();const p=at(e);P.set(e.pointerId,p);const {x,y}=p;
     if(g.k==='zoom'){if(P.size<2)return;const [u,v]=[...P.values()],d=Math.hypot(u.x-v.x,u.y-v.y),cx=(u.x+v.x)/2;
       st.bs=g.bs0*d/g.d0;clamp();st.rx=g.ci+(PW()-cx)/st.bs;clamp();redraw();return}
+    if(g.k==='pz'){if(P.size<2)return;const [u,v]=[...P.values()];st.ps=g.ps0*Math.max(20,Math.abs(u.y-v.y))/g.d0;psClamp();redraw();return}
+    if(g.k==='pa'){if(!g.moved&&Math.abs(y-g.y0)<4)return;g.moved=true;st.ps=g.ps0*Math.exp(-(y-g.y0)/120);psClamp();redraw();return}
     if(g.k==='new'){g.l.b=ptAt(x,y);st.cross={i:Math.round(iOf(x)),y:yOf(g.l.b.p)};redraw();return}
     if(g.k==='meas'){st.meas.b=ptAt(x,y);st.cross={i:Math.round(iOf(x)),y:yOf(st.meas.b.p)};redraw();return}
     if(g.k==='newh'){g.l.p=pAt(y);st.cross={i:Math.round(iOf(x)),y:yOf(g.l.p)};redraw();return}
@@ -3925,11 +3940,13 @@ const CHART=(()=>{
       else{const di=Math.round((x-g.x0)/st.bs),dpp=pOf(y)-pOf(g.y0);
         const mvp=q=>{const p2=Math.max(1e-6,q.p+dpp);return toPt(ixOf(q)+di,p2)};l.a=mvp(o.a);l.b=mvp(o.b);st.cross=null}
       redraw();return}
-    if(g.k==='pan'){if(!g.moved&&Math.abs(x-g.x0)<5)return;g.moved=true;st.cross=null;st.rx=g.rx0-(x-g.x0)/st.bs;clamp();redraw()}
+    if(g.k==='pan'){const fr=pFree();if(!g.moved&&(fr?Math.hypot(x-g.x0,y-g.y0):Math.abs(x-g.x0))<5)return;g.moved=true;st.cross=null;st.rx=g.rx0-(x-g.x0)/st.bs;clamp();
+      if(fr){st.po=g.po0+(y-g.y0)/(priceH()*st.ps);psClamp()}redraw()}
   }
   function up(e,cancel){if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);P.delete(e.pointerId);if(!g)return;
-    if(g.k==='zoom'){if(P.size===1){const [r]=[...P.values()];g={k:'pan',x0:r.x,rx0:st.rx,moved:true}}else g=null;return}
+    if(g.k==='zoom'||g.k==='pz'){if(P.size===1){const [r]=[...P.values()];g={k:'pan',x0:r.x,y0:r.y,rx0:st.rx,po0:st.po,moved:true}}else g=null;return}
     const k=g.k,G=g;g=null;st.cross=null;
+    if(k==='pa'){if(!G.moved&&!cancel){const now=Date.now();if(now-lastTap<330){lastTap=0;st.ps=1;st.po=0;redraw();toast('แกนราคากลับมาพอดีกับแท่งเทียนแล้ว')}else lastTap=now}return}
     if(k==='new'){const s=seg(G.l),len=Math.hypot(s[2]-s[0],s[3]-s[1]);
       if(cancel||len<14){st.lines=st.lines.filter(l=>l!==G.l);st.sel=null;redraw();if(!cancel)toast('ลากนิ้วจากจุดแรกไปจุดที่สองเพื่อวาดเส้นเทรนไลน์');return}
       push(G.before);st.mode='p';save();ui();redraw();return}
@@ -3943,9 +3960,13 @@ const CHART=(()=>{
   }
 
   /* ----- the dialog ----- */
-  function info(){const el=$('chInfo');if(!el)return;const b=st.bars;if(!b.length){el.innerHTML='';return}
+  function info(){const el=$('chInfo');if(!el)return;const b=st.bars;if(!b.length){el.innerHTML='';fit();return}
     const i=st.cross&&st.cross.i>=0&&st.cross.i<b.length?st.cross.i:b.length-1,k=b[i],pv=b[i-1],ch=pv?(k.c/pv.c-1)*100:null;
-    el.innerHTML=`<b>${esc(thDate(k.t))}</b>${i===b.length-1?' (แท่งล่าสุด)':''}<br>เปิด <b>${fp(k.o)}</b> สูง <b>${fp(k.h)}</b> ต่ำ <b>${fp(k.l)}</b> ปิด <b>${fp(k.c)}</b>${ch==null?'':` <b class="${cls(ch)}">${pct(ch)}</b>`} · วอลุ่ม <b>${fv(k.v)}</b>${indInfo(i)}`}
+    el.innerHTML=`<b>${esc(thDate(k.t))}</b>${i===b.length-1?' (แท่งล่าสุด)':''}<br>เปิด <b>${fp(k.o)}</b> สูง <b>${fp(k.h)}</b> ต่ำ <b>${fp(k.l)}</b> ปิด <b>${fp(k.c)}</b>${ch==null?'':` <b class="${cls(ch)}">${pct(ch)}</b>`} · วอลุ่ม <b>${fv(k.v)}</b>${indInfo(i)}`;fit()}
+  /* the chart takes the rest of the first screen under the info lines, leaving the zoom row in view, so price, MACD and RSI all show without scrolling */
+  function fit(){const d=$('chDlg'),b=d&&d.querySelector('.chb'),w=$('chWrap'),z=$('chZoom'),inf=$('chInfo');if(!b||!d.open||!w||!z||!inf)return;
+    const cs=getComputedStyle(b),gap=parseFloat(cs.rowGap)||8,pt=parseFloat(cs.paddingTop)||0;if(!b.clientHeight)return;
+    const h=Math.max(260,Math.floor(b.clientHeight-pt-inf.offsetHeight-z.offsetHeight-gap*2-2));if(Math.abs(w.offsetHeight-h)>1)w.style.height=h+'px'}
   function indInfo(i){const C=st.calc;if(!C)return'';const pc=[];
     for(const [n,col] of EMAS)if(st.ind.e[n]){const v=C.ema[n][i];pc.push(`<span class="chiv"><i style="background:${col||'var(--ink)'}"></i>${n} <b>${v==null?'–':(i<C.sure[n]?'≈':'')+fp(v)}</b></span>`)}
     let t=pc.length?'<br>EMA '+pc.join(' '):'';
@@ -3968,7 +3989,7 @@ const CHART=(()=>{
     for(const b of document.querySelectorAll('#chDlg [data-chc]'))b.setAttribute('aria-pressed',+b.dataset.chc===(s?s.c:st.col));
     const M=meas();
     $('chHelp').textContent=st.mode==='m'?'แตะจุดแรกค้างไว้ แล้วลากไปอีกจุด จะเห็นเปอร์เซ็นต์ ราคาที่ต่าง และจำนวนแท่ง':M&&!s?`วัดได้ ${M.d>=0?'+':'−'}${fp(Math.abs(M.d))} (${M.pc}) ${M.n} แท่ง แตะกราฟเพื่อซ่อน`:st.mode==='t'?'แตะที่จุดแรกค้างไว้ แล้วลากไปจุดที่สอง ปล่อยนิ้วเพื่อวางเส้น':st.mode==='h'?'แตะที่ราคาที่ต้องการ ลากขึ้นลงเพื่อปรับ ปล่อยนิ้วเพื่อวางเส้น'
-      :s?(s.k==='h'?'ลากเส้นขึ้นลงเพื่อปรับราคา แตะที่ว่างเพื่อเลิกเลือก':'ลากจุดกลมที่ปลายเส้นเพื่อปรับ หรือลากตัวเส้นเพื่อย้ายทั้งเส้น'):'นิ้วเดียวลากเพื่อเลื่อน สองนิ้วถ่างเพื่อซูม แตะแท่งเพื่อดูราคา แตะเส้นเพื่อเลือก แตะสองครั้งกลับไปแท่งล่าสุด';
+      :s?(s.k==='h'?'ลากเส้นขึ้นลงเพื่อปรับราคา แตะที่ว่างเพื่อเลิกเลือก':'ลากจุดกลมที่ปลายเส้นเพื่อปรับ หรือลากตัวเส้นเพื่อย้ายทั้งเส้น'):'นิ้วเดียวลากเพื่อเลื่อน สองนิ้วถ่างตามแนวนอนเพื่อซูมแท่งเทียน ถ่างตามแนวตั้งหรือลากขึ้นลงที่ตัวเลขราคาด้านขวาเพื่อยืดหรือบีบราคา หรือใช้ปุ่มซูมใต้กราฟ แตะแท่งเพื่อดูราคา แตะเส้นเพื่อเลือก แตะสองครั้งกลับไปแท่งล่าสุด';
     $('chCount').textContent=st.lines.length?`เส้นของ ${st.sym} ${st.lines.length} เส้น เก็บไว้ในเครื่องนี้และอยู่ในไฟล์สำรอง`:'';
   }
   const MSG={
@@ -4000,7 +4021,8 @@ const CHART=(()=>{
   function open(sym){sym=String(sym||'').trim().toUpperCase();if(!okSym(sym)){toast('ชื่อหุ้นไม่ถูกต้อง');return}
     st.sym=sym;st.lines=readLines(sym);st.sel=null;st.mode='p';st.meas=null;st.undo=[];st.cross=null;st.clr=0;
     $('chT').textContent='กราฟ '+sym;$('chSub').textContent='';$('chSym').value='';
-    const d=$('chDlg');if(!d.open)d.showModal();
+    st.ps=1;st.po=0;
+    const d=$('chDlg');if(!d.open)d.showModal();const bd=d.querySelector('.chb');if(bd)bd.scrollTop=0;fit();
     if(!cv){cv=$('chCv');ctx=cv.getContext('2d');
       cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);
       cv.addEventListener('pointerup',e=>up(e,false));
@@ -4008,13 +4030,20 @@ const CHART=(()=>{
       cv.addEventListener('wheel',e=>{if(!st.bars.length)return;e.preventDefault();const x=at(e).x,ci=iOf(x);
         st.bs*=Math.exp(-Math.max(-60,Math.min(60,e.deltaY))/300);clamp();st.rx=ci+(PW()-x)/st.bs;clamp();redraw()},{passive:false});cv.addEventListener('pointercancel',e=>up(e,true));
       cv.addEventListener('gesturestart',e=>e.preventDefault());cv.addEventListener('contextmenu',e=>e.preventDefault());
-      if(window.ResizeObserver)new ResizeObserver(()=>size()).observe($('chWrap'));else addEventListener('resize',size)}
+      if(window.ResizeObserver)new ResizeObserver(()=>size()).observe($('chWrap'));else addEventListener('resize',size);
+      addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit)}
     W=0;requestAnimationFrame(size);load();
   }
   document.addEventListener('click',e=>{
     const o=e.target.closest('[data-chart]');if(o){e.preventDefault();open(o.dataset.chart);return}
     if(!e.target.closest('#chDlg'))return;
-    const m=e.target.closest('[data-chm]');if(m){st.mode=st.mode===m.dataset.chm?'p':m.dataset.chm;st.sel=null;if(st.mode==='m')st.meas=null;ui();redraw();return}
+    const m=e.target.closest('[data-chm]');if(m){st.mode=st.mode===m.dataset.chm?'p':m.dataset.chm;st.sel=null;if(st.mode==='m')st.meas=null;ui();redraw();
+      if(st.mode!=='p'){const bd=$('chDlg').querySelector('.chb');if(bd&&bd.scrollTop>0)bd.scrollTo({top:0,behavior:'smooth'})}return}
+    const zb=e.target.closest('[data-chz]');if(zb){if(!st.bars.length)return;const k=zb.dataset.chz;
+      if(k==='in'||k==='out'){/* keep the newest bars on the right edge where they are */st.bs*=k==='in'?1.4:1/1.4;clamp()}
+      else if(k==='pu'||k==='pd'){st.ps*=k==='pu'?1.3:1/1.3;psClamp()}
+      else{reset();info()}
+      st.cross=null;redraw();return}
     const c=e.target.closest('[data-chc]');if(c){const s=selL();if(s){push(snap());s.c=+c.dataset.chc;save()}else st.col=+c.dataset.chc;ui();redraw();return}
     if(e.target.closest('#chMag')){st.mag=!st.mag;try{localStorage.setItem(MGK,st.mag?'1':'0')}catch(x){}ui();toast(st.mag?'เปิดดูดเข้าแท่งแล้ว จุดของเส้นจะติดราคาเปิด สูง ต่ำ หรือปิดที่ใกล้ที่สุด':'ปิดดูดเข้าแท่งแล้ว');return}
     const ce=e.target.closest('[data-che]');if(ce){const k=ce.dataset.che;st.ind.e[k]=st.ind.e[k]?0:1;saveInd();ui();info();redraw();return}
