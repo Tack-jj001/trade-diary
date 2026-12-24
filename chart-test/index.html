@@ -4277,6 +4277,7 @@ const CHART=(()=>{
     const s=selL(),h=s&&hitHandle(s,x,y);
     if(h){g={k:'hd',l:s,end:h,before:snap(),moved:false};return}
     const rh=s&&s.k==='r'?hitRR(x,y):null,hit0=rh&&rh.l===s?null:hitLine(x,y),R=rh&&rh.l===s?rh:hit0?null:hitRR(x,y);
+    if(R&&R.part==='mv'&&R.l!==s){/* inside a box that is not selected: a drag still pans the chart, a tap selects the box */g={k:'pan',x0:x,y0:y,rx0:st.rx,po0:st.po,moved:false,selR:R.l.id};return}
     if(R){g={k:'rr',l:R.l,part:R.part,amb:R.amb,x0:x,y0:y,o:JSON.parse(JSON.stringify(R.l)),before:snap(),moved:false};if(st.sel!==R.l.id){st.sel=R.l.id;ui()}st.cross=null;redraw();return}
     const hit=hit0;
     if(hit){g={k:'mv',l:hit,x0:x,y0:y,o:JSON.parse(JSON.stringify(hit)),before:snap(),moved:false};if(st.sel!==hit.id){st.sel=hit.id;ui()}st.cross=null;redraw();return}
@@ -4322,6 +4323,7 @@ const CHART=(()=>{
     if(k==='rr'){if(G.moved){push(G.before);save()}ui();redraw();return}
     if(k==='newh'){if(cancel){st.lines=st.lines.filter(l=>l!==G.l);st.sel=null;redraw();return}push(G.before);st.mode='p';save();ui();redraw();return}
     if(k==='hd'||k==='mv'){if(G.moved){push(G.before);save()}ui();redraw();return}
+    if(k==='pan'&&!G.moved&&!cancel&&G.selR){st.sel=G.selR;st.meas=null;lastTap=0;ui();redraw();return}
     if(k==='pan'&&!G.moved&&!cancel){/* a tap: show that bar's prices; a second tap soon after goes back to the newest bars */
       const now=Date.now();if(now-lastTap<330&&Math.abs(p.x-lastTapX)<30){lastTap=0;reset();info();redraw();return}lastTap=now;lastTapX=p.x;
       const i=Math.round(iOf(p.x));if(st.sel||st.meas){st.sel=null;st.meas=null;ui()}st.cross=i>=0&&i<st.bars.length?{i,y:null}:null;info();redraw()}
@@ -4406,7 +4408,7 @@ const CHART=(()=>{
     for(const b of document.querySelectorAll('#chDlg [data-chc]'))b.setAttribute('aria-pressed',+b.dataset.chc===(s?s.c:st.col));
     const M=meas();
     $('chHelp').textContent=st.mode==='r'?'แตะที่ราคาที่จะใช้เป็นจุดเข้า แล้วลากเส้นเป้า จุดเข้า และตัดขาดทุนไปที่ที่ต้องการเอง':st.mode==='m'?'แตะจุดแรกค้างไว้ แล้วลากไปอีกจุด จะเห็นเปอร์เซ็นต์ ราคาที่ต่าง และจำนวนแท่ง':M&&!s?`วัดได้ ${M.d>=0?'+':'−'}${fp(Math.abs(M.d))} (${M.pc}) ${M.n} แท่ง แตะกราฟเพื่อซ่อน`:st.mode==='t'?'แตะที่จุดแรกค้างไว้ แล้วลากไปจุดที่สอง ปล่อยนิ้วเพื่อวางเส้น':st.mode==='h'?'แตะที่ราคาที่ต้องการ ลากขึ้นลงเพื่อปรับ ปล่อยนิ้วเพื่อวางเส้น'
-      :s?(s.k==='r'?'ลากเส้นเขียว ฟ้า หรือแดงขึ้นลงเพื่อปรับเป้า จุดเข้า หรือตัดขาดทุน ลากในกล่องเพื่อย้าย ลากแถบฟ้าที่ขอบขวาเพื่อยืดหรือหด หรือพิมพ์ราคาในช่องด้านล่าง':s.k==='h'?'ลากเส้นขึ้นลงเพื่อปรับราคา แตะที่ว่างเพื่อเลิกเลือก':'ลากจุดกลมที่ปลายเส้นเพื่อปรับ หรือลากตัวเส้นเพื่อย้ายทั้งเส้น'):'นิ้วเดียวลากเพื่อเลื่อน สองนิ้วถ่างตามแนวนอนเพื่อซูมแท่งเทียน ถ่างตามแนวตั้งหรือลากขึ้นลงที่ตัวเลขราคาด้านขวาเพื่อยืดหรือบีบราคา หรือใช้ปุ่มซูมใต้กราฟ แตะแท่งเพื่อดูราคา แตะเส้นเพื่อเลือก แตะสองครั้งกลับไปแท่งล่าสุด';
+      :s?(s.k==='r'?'ลากเส้นเขียว ฟ้า หรือแดงขึ้นลงเพื่อปรับเป้า จุดเข้า หรือตัดขาดทุน ลากในกล่องเพื่อย้าย ลากแถบฟ้าที่ขอบขวาเพื่อยืดหรือหด หรือพิมพ์ราคาในช่องด้านล่าง แตะที่ว่างเพื่อเลิกเลือก':s.k==='h'?'ลากเส้นขึ้นลงเพื่อปรับราคา แตะที่ว่างเพื่อเลิกเลือก':'ลากจุดกลมที่ปลายเส้นเพื่อปรับ หรือลากตัวเส้นเพื่อย้ายทั้งเส้น'):'นิ้วเดียวลากเพื่อเลื่อน สองนิ้วถ่างตามแนวนอนเพื่อซูมแท่งเทียน ถ่างตามแนวตั้งหรือลากขึ้นลงที่ตัวเลขราคาด้านขวาเพื่อยืดหรือบีบราคา หรือใช้ปุ่มซูมใต้กราฟ แตะแท่งเพื่อดูราคา แตะเส้นหรือกล่อง RR เพื่อเลือก แตะสองครั้งกลับไปแท่งล่าสุด';
     const nR=st.lines.filter(l=>l.k==='r').length,nL=st.lines.length-nR;
     $('chCount').textContent=st.lines.length?`ของ ${st.sym}: ${[nL?`เส้น ${nL} เส้น`:'',nR?`กล่อง RR ${nR} กล่อง`:''].filter(Boolean).join(' ')} เก็บไว้ในเครื่องนี้และอยู่ในไฟล์สำรอง`:'';
   }
