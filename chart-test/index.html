@@ -3703,7 +3703,7 @@ const CHART=(()=>{
     const sH=[...r.sw].reverse().find(s=>s.k==='h'),sL=[...r.sw].reverse().find(s=>s.k==='l');
     r.struct=r.dir==='up'?`ขาขึ้น ราคาปิดทะลุจุดสูงเดิม ${fp(lb.p)} เมื่อ ${thDate(b[lb.i1].t)}`
       :r.dir==='down'?`ขาลง ราคาปิดหลุดจุดต่ำเดิม ${fp(lb.p)} เมื่อ ${thDate(b[lb.i1].t)}`
-      :`ยังไม่มีทิศทางชัด ราคาแกว่งราว ${fp(lo60)} ถึง ${fp(hi60)} ใน 60 วันล่าสุด`;
+      :`ยังไม่มีทิศทางชัด ราคาแกว่งราว ${fp(lo60)} ถึง ${fp(hi60)} ใน ${Math.min(n,60)} วันล่าสุด`;
     /* Fibonacci on the newest leg in the trend's direction: from the swing that started it to the furthest price since */
     if(r.dir!=='side'){const up=r.dir==='up',s0=[...r.sw].reverse().find(s=>s.k===(up?'l':'h')&&s.i<lb.i1);
       if(s0){let e=s0.i;for(let j=s0.i;j<n;j++)if(up?b[j].h>b[e].h:b[j].l<b[e].l)e=j;const a=s0.p,z=up?b[e].h:b[e].l;
@@ -3918,7 +3918,7 @@ const CHART=(()=>{
     /* labels sit right-aligned in the empty column to the right of the newest bar, so they never cover candles; only the plan's labels may go further left */
     const lab=(txt,y,col,bold,must,arrow)=>{ctx.font=(bold?'600 ':'')+'10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const aw=arrow?9:0,tw=ctx.measureText(txt).width+8+aw,h=15,x=pw-3;
       if(!must&&x-tw<colL-2)return false;
-      for(const dy of[0,-15,15,-30,30]){const yy=Math.min(Math.max(y+dy,h/2+1),pbA-h/2-1),x0=x-tw;
+      for(const dy of must?[0,-15,15,-30,30]:[0]){const yy=Math.min(Math.max(y+dy,h/2+1),pbA-h/2-1),x0=x-tw;
         if(labs.some(q=>x0<q[0]+q[2]&&x0+tw>q[0]&&yy-h/2<q[1]+h/2&&yy+h/2>q[1]-h/2))continue;labs.push([x0,yy,tw]);
         ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(x0,yy-h/2,tw,h);ctx.globalAlpha=1;ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,x0+4+aw,yy+.5);
         if(arrow){const cx=x0+7,cy=yy;ctx.beginPath();if(arrow>0){ctx.moveTo(cx-3.5,cy+2.5);ctx.lineTo(cx+3.5,cy+2.5);ctx.lineTo(cx,cy-3)}else{ctx.moveTo(cx-3.5,cy-2.5);ctx.lineTo(cx+3.5,cy-2.5);ctx.lineTo(cx,cy+3)}ctx.fill()}return true}
@@ -3977,7 +3977,7 @@ const CHART=(()=>{
       path(R.v,a1,z1,ym,RC,R.sure,1.6);ctx.restore();
       ctx.font=font;ctx.textAlign='left';ctx.fillStyle=soft;ctx.fillText('RSI 14',6,top+8);ctx.fillText('70',pw+6,ym(70));ctx.fillText('30',pw+6,ym(30))}
     const PL=AN&&AN.plan,EC='#2f80ed';
-    if(AN){ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
+    if(AN){ctx.save();ctx.textBaseline='middle';ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
       /* breaks: a dashed line from the swing to the bar that closed beyond it */
       for(const x of AN.bos.slice(-5)){if(x.i1<a-2||x.i0>z+2)continue;const col=x.d>0?up:dn,y=Math.round(yOf(x.p))+.5,x0=xOf(x.i0),x1=xOf(x.i1);
         ctx.setLineDash([5,3]);ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
@@ -3991,16 +3991,20 @@ const CHART=(()=>{
         ctx.globalAlpha=.14;ctx.fillStyle=up;ctx.fillRect(x0,Math.min(yt,ye),pw-x0,Math.abs(ye-yt));ctx.fillStyle=dn;ctx.fillRect(x0,Math.min(ye,ys),pw-x0,Math.abs(ys-ye));ctx.globalAlpha=1;
         ctx.lineWidth=1.6;for(const [y,col] of[[yt,up],[ys,dn],[ye,EC]]){ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x0,Math.round(y)+.5);ctx.lineTo(pw,Math.round(y)+.5);ctx.stroke()}ctx.lineWidth=1}
       ctx.restore();
+    }
+    /* last close */
+    const L=b[n-1],ly=yOf(L.c),lc=L.c>=L.o?up:dn;
+    if(ly>0&&ly<pb){ctx.setLineDash([3,3]);ctx.strokeStyle=lc;ctx.beginPath();ctx.moveTo(0,Math.round(ly)+.5);ctx.lineTo(pw,Math.round(ly)+.5);ctx.stroke();ctx.setLineDash([])}
+    /* analysis labels go over the last-close line; plan prices go on the price scale unless they would hide the last close */
+    if(AN){ctx.textBaseline='middle';
       if(PL){const ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
         lab('เป้า '+fp(PL.target),yt-9,up,1,1,yt<8?1:yt>pbA-8?-1:0);lab('เข้า '+fp(PL.entry),ye-9,EC,1,1,ye<8?1:ye>pbA-8?-1:0);lab('ตัดขาดทุน '+fp(PL.stop),ys+9,dn,1,1,ys<8?1:ys>pbA-8?-1:0)}
       /* labels for zones, gaps and Fibonacci: at the right edge, left out where they would sit on another label */
       for(const [arr,t,col] of[[AN.res,'แนวต้าน',dn],[AN.sup,'แนวรับ',up]])for(const q of arr){const y=(yOf(q.top)+yOf(q.bot))/2;if(y>4&&y<pbA-4)lab(t,y,col,1)}
       if(AN.fib)for(const l of AN.fib.lv){const y=yOf(l.p);if(y>4&&y<pbA-4)lab('Fib '+(+(l.f*100).toFixed(1))+'%',y,soft)}
       for(const f of AN.fvg){const y=(yOf(f.top)+yOf(f.bot))/2;if(y>4&&y<pbA-4)lab('ช่องว่าง',y,FV)}
-      ctx.font=font;ctx.textBaseline='middle'}
-    /* last close */
-    const L=b[n-1],ly=yOf(L.c),lc=L.c>=L.o?up:dn;
-    if(ly>0&&ly<pb){ctx.setLineDash([3,3]);ctx.strokeStyle=lc;ctx.beginPath();ctx.moveTo(0,Math.round(ly)+.5);ctx.lineTo(pw,Math.round(ly)+.5);ctx.stroke();ctx.setLineDash([])}
+      ctx.font=font;ctx.textBaseline='middle';
+      if(PL)for(const [p,col] of[[PL.target,up],[PL.entry,EC],[PL.stop,dn]]){const y=yOf(p);if(y>9&&y<pb-9&&Math.abs(y-ly)>=16)tag(y,fp(p),col,'#fff')}}
     tag(Math.min(Math.max(ly,9),pb-9),fp(L.c),lc,'#fff');
     /* lines */
     ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();
@@ -4010,7 +4014,6 @@ const CHART=(()=>{
     if(s&&s.k==='t'){for(const pt of[s.a,s.b]){const x=xOf(ixOf(pt)),y=yOf(pt.p);ctx.fillStyle=bg;ctx.strokeStyle=COL[s.c];ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.stroke()}}
     ctx.restore();ctx.lineWidth=1;
     for(const l of st.lines)if(l.k==='h'){const y=yOf(l.p);if(y>0&&y<pb)tag(y,fp(l.p),COL[l.c],'#fff')}
-    if(PL)for(const [p,col] of[[PL.target,up],[PL.entry,EC],[PL.stop,dn]]){const y=yOf(p);if(y>9&&y<pb-9)tag(y,fp(p),col,'#fff')}
     /* the measure: a box from the first point to the second, with the change written beside it */
     const M=meas();
     if(M){const col=M.d>=0?up:dn,x1=xOf(ixOf(st.meas.a)),y1=yOf(st.meas.a.p),x2=xOf(ixOf(st.meas.b)),y2=yOf(st.meas.b.p),xm=(x1+x2)/2,ym=(y1+y2)/2;
