@@ -508,7 +508,7 @@ a.btn.pri{color:#fff}
 .chag span{font-size:12px;color:var(--soft)}.chag b{font-size:16px}.chag small{font-size:12px;color:var(--soft)}
 .chaw{margin:0 0 8px;padding-left:18px}.chaw li{margin:0 0 3px}
 .chal{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--soft)}.chal span{display:inline-flex;align-items:center;gap:4px}.chal b{color:var(--ink);font-weight:600}
-.chpi{color:#c2419b}.chpn{color:var(--soft)}.chen{font-size:12.5px;color:var(--soft)}.chpx{color:var(--soft);font-weight:600}.chpw{margin:0 0 8px}#chPat .chag span{line-height:1.3}
+.chpi{color:#c2419b}.chpn{color:var(--soft)}.chen{font-size:12.5px;color:var(--soft)}.chpx{color:var(--soft);font-weight:600}.chpw{margin:0 0 8px}.chpt{font-size:13px;color:var(--soft);margin:2px 0 6px}.chpb{display:inline-block;font-size:11.5px;font-weight:700;color:#c2419b;border:1px solid #c2419b;border-radius:6px;padding:0 5px;margin-right:2px}#chPat .chag span{line-height:1.3}
 #chDlg .dh h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:430px){#chDlg .dh{gap:6px}.chab{padding:0 9px;gap:4px}#chDlg .dh .x{width:40px;height:40px}.chtw{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}.chpb .chabn{display:none}.chpb span+span{margin-left:0}@media(max-width:430px){.chpb .chabw{display:none}.chpb .chabn{display:inline}}.chpb[aria-pressed=true]{background:#c2419b;border-color:#c2419b;color:#fff}
 .chlp{width:16px;border-top:2px solid #c2419b;display:inline-block}.chlp.d{border-top-style:dashed}.chlp.o{border-top-style:dotted;opacity:.7}.chld{width:8px;height:8px;border-radius:50%;background:#c2419b;display:inline-block}.chlg{width:10px;height:10px}.chlb{width:14px;height:10px;border-radius:2px;opacity:.45;display:inline-block}.chlf{width:16px;border-top:2px dotted var(--soft);display:inline-block}
 .chind button{min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--soft);font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
@@ -3683,12 +3683,26 @@ const CHART=(()=>{
     rw:['ลิ่มขาขึ้น','Rising Wedge',-1],fw:['ลิ่มขาลง','Falling Wedge',1],mm:['ขึ้นสองช่วงเท่ากัน','Measured Move Up',1],
     pen:['ธงสามเหลี่ยม','Pennant',1],bf:['ธงขาขึ้น','Bullish Flag',1],sf:['ธงขาลง','Bearish Flag',-1]};
   const PATO=['hs','ihs','dt','db','cup','sc','at','dtr','sym','rw','fw','rv','mm','pen','bf','sf'];
+  /* swings of 5-day bars: each calendar week (Monday to Friday) is one bar, its high and low kept at the day they came; a week's high or low
+     is a swing when the 2 weeks either side do not pass it. The newest week counts only once its Friday bar is in, so an unfinished week
+     never confirms a swing. These find the big patterns that take months, whose inside wiggles the daily swings break into pieces.
+     On these swings only the triangles are looked for (symmetrical, ascending, descending), and only after a move into the first swing at least
+     as big as the triangle's opening: on random prices the other shapes, wedges included, showed up far too often at this scale. */
+  function weekSw(b){const n=b.length,G=[];let k=null;
+    for(let i=0;i<n;i++){const wk=Math.floor((b[i].t/864e5+3)/7);if(wk!==k){G.push({z:i,hi:i,lo:i});k=wk}else{const g=G[G.length-1];g.z=i;if(b[i].h>b[g.hi].h)g.hi=i;if(b[i].l<b[g.lo].l)g.lo=i}}
+    if(G.length&&new Date(b[n-1].t).getUTCDay()!==5)G.pop();
+    const W=2,o=[];for(let w=W;w<G.length-W;w++){const g=G[w];let isH=true,isL=true;
+      for(let v=w-W;v<=w+W;v++){if(v===w)continue;const q=G[v];if(v<w?b[q.hi].h>=b[g.hi].h:b[q.hi].h>b[g.hi].h)isH=false;if(v<w?b[q.lo].l<=b[g.lo].l:b[q.lo].l<b[g.lo].l)isL=false}
+      if(isH)o.push({k:'h',i:g.hi,p:b[g.hi].h,at:G[w+W].z});if(isL)o.push({k:'l',i:g.lo,p:b[g.lo].l,at:G[w+W].z})}
+    return o.sort((x,y)=>x.i-y.i)}
   function findPat(b,A,sw){
     const n=b.length;if(n<60)return null;
-    /* swings joined into a zigzag of alternate highs and lows; a turn smaller than a day's average range is left out */
+    /* S is the scale: 1 for the daily swings, 5 for the weekly ones; limits counted in bars grow with it */
+    const scan=(sw,S)=>{
+    /* swings joined into a zigzag of alternate highs and lows; a turn smaller than a day's average range (two at the weekly scale) is left out */
     const Z=[];for(const s of sw){const L=Z[Z.length-1];
       if(L&&L.k===s.k){if(s.k==='h'?s.p>=L.p:s.p<=L.p)Z[Z.length-1]=s;continue}
-      if(L&&Math.abs(s.p-L.p)<A(s.i))continue;Z.push(s)}
+      if(L&&Math.abs(s.p-L.p)<A(s.i)*(S>1?2:1))continue;Z.push(s)}
     const fit=P=>{const k=P.length,mi=P.reduce((x,q)=>x+q.i,0)/k,mp=P.reduce((x,q)=>x+q.p,0)/k;let sxy=0,sxx=0;for(const q of P){sxy+=(q.i-mi)*(q.p-mp);sxx+=(q.i-mi)**2}
       const sl=sxy/sxx,f=t=>mp+sl*(t-mi);f.sl=sl;return f};
     const ln=(i0,p0,i1,p1)=>{const sl=(p1-p0)/(i1-i0),f=t=>p0+sl*(t-i0);f.sl=sl;return f},K=v=>{const f=()=>v;f.sl=0;return f};
@@ -3696,7 +3710,7 @@ const CHART=(()=>{
     /* after a close beyond a line in direction d at bar t */
     const after=(p,t,d,why={})=>{const lv=d>0?p.up(t):p.lo(t),T=p.noT?null:p.tgt!=null?p.tgt:lv+d*p.H,fl=Array.isArray(p.fl)?p.fl[d>0?0:1]:p.fl;
       for(let k=t+1;k<n;k++){if(T!=null&&(d>0?b[k].h>=T:b[k].l<=T)){why.r='done';return null}if(d>0?b[k].c<fl:b[k].c>fl){why.r='fail';return null}}
-      if(n-1-t>10)return null;return{...p,st:'brk',d,tb:t,lv,T,fl}};
+      if(n-1-t>(S>1?Math.max(10,Math.min(60,Math.round((p.e-p.s)/3))):Math.max(10,Math.min(30,Math.round((p.e-p.s)/4)))))return null;return{...p,st:'brk',d,tb:t,lv,T,fl}};
     /* from the last swing on: a close above `up` or below `lo` is a break, unless that side ends the pattern */
     const follow=p=>{for(let t=p.e+1;t<n;t++){if(t>p.end)return null;const c=b[t].c,d=c>p.up(t)?1:c<p.lo(t)?-1:0;if(!d)continue;
         if((d>0?p.onUp:p.onDn)==='fail')return null;return after(p,t,d)}
@@ -3706,60 +3720,62 @@ const CHART=(()=>{
     const round=(i0,i1,top,bot,f)=>{let k=0;for(let t=i0+1;t<i1;t++)if(b[t].c<=bot+(top-bot)*f)k++;return k/Math.max(1,i1-i0-1)};
     for(let j=Z.length-1;j>=Math.max(1,Z.length-16);j--){const z=Z[j];
       /* double top and double bottom: two highs (lows) within a fifth of the height of each other, after a move up (down) into the first */
-      if(j>=2){const p1=Z[j-2],m=Z[j-1],p2=z,s=p2.k==='h'?1:-1,a=A(p2.i),w=p2.i-p1.i,H=s*((p1.p+p2.p)/2-m.p),ext=s>0?Math.max(p1.p,p2.p):Math.min(p1.p,p2.p);
-        if(p1.k===p2.k&&w>=15&&w<=150&&H>=3*a&&H>=.04*m.p&&Math.abs(p1.p-p2.p)<=Math.min(.15*H,.03*ext)
+      if(S===1&&j>=2){const p1=Z[j-2],m=Z[j-1],p2=z,s=p2.k==='h'?1:-1,a=A(p2.i),w=p2.i-p1.i,H=s*((p1.p+p2.p)/2-m.p),ext=s>0?Math.max(p1.p,p2.p):Math.min(p1.p,p2.p);
+        if(p1.k===p2.k&&w>=15&&w<=150*S&&H>=3*a&&H>=.04*m.p&&Math.abs(p1.p-p2.p)<=Math.min(.15*H,.03*ext)
           &&(s>0?hiIn(p1.i+1,p2.i-1)<=ext&&loIn(p1.i-Math.max(w,20),p1.i)<=m.p-.3*H:loIn(p1.i+1,p2.i-1)>=ext&&hiIn(p1.i-Math.max(w,20),p1.i)>=m.p+.3*H)){
           const nk=K(m.p),lim=K(ext);
           add({id:s>0?'dt':'db',s:p1.i,e:p2.i,H,pts:[p1,m,p2],ls:[[p1.i,nk]],up:s>0?lim:nk,lo:s>0?nk:lim,fl:ext,onUp:s>0?'fail':'bull',onDn:s>0?'bear':'fail',
-            end:p2.i+60,wait:Math.max(10,Math.min(25,Math.round(w*.75)))})}}
+            end:p2.i+60*S,wait:Math.max(10,Math.min(25*S,Math.round(w*.75)))})}}
       /* head and shoulders and the inverse: a head beyond both shoulders, shoulders of a like size and spacing, neckline through the two turns between */
-      if(j>=4){const [LS,L1,HD,L2,RS]=Z.slice(j-4,j+1),s=HD.k==='h'?1:-1,nk=ln(L1.i,L1.p,L2.i,L2.p),H=s*(HD.p-nk(HD.i)),a=A(RS.i),w=RS.i-LS.i,d1=HD.i-LS.i,d2=RS.i-HD.i,sh=x=>s*(x.p-nk(x.i));
-        if(w>=20&&w<=200&&H>=3*a&&H>=.05*HD.p&&s*(HD.p-LS.p)>=.25*H&&s*(HD.p-RS.p)>=.25*H&&sh(LS)>=.35*H&&sh(RS)>=.35*H&&Math.abs(LS.p-RS.p)<=.25*H
+      if(S===1&&j>=4){const [LS,L1,HD,L2,RS]=Z.slice(j-4,j+1),s=HD.k==='h'?1:-1,nk=ln(L1.i,L1.p,L2.i,L2.p),H=s*(HD.p-nk(HD.i)),a=A(RS.i),w=RS.i-LS.i,d1=HD.i-LS.i,d2=RS.i-HD.i,sh=x=>s*(x.p-nk(x.i));
+        if(w>=20&&w<=200*S&&H>=3*a&&H>=.05*HD.p&&s*(HD.p-LS.p)>=.25*H&&s*(HD.p-RS.p)>=.25*H&&sh(LS)>=.35*H&&sh(RS)>=.35*H&&Math.abs(LS.p-RS.p)<=.25*H
           &&d1/d2>=.5&&d1/d2<=2&&Math.abs(L1.p-L2.p)<=.3*H&&(s>0?loIn(LS.i-Math.max(15,w>>1),LS.i)<=nk(LS.i):hiIn(LS.i-Math.max(15,w>>1),LS.i)>=nk(LS.i))){
           const lim=K(RS.p);
           add({id:s>0?'hs':'ihs',s:LS.i,e:RS.i,H,pts:[LS,L1,HD,L2,RS],ls:[[LS.i,nk]],up:s>0?lim:nk,lo:s>0?nk:lim,fl:RS.p,onUp:s>0?'fail':'bull',onDn:s>0?'bear':'fail',
-            end:RS.i+60,wait:Math.max(10,Math.min(25,Math.round(w*.5)))})}}
+            end:RS.i+60*S,wait:Math.max(10,Math.min(25*S,Math.round(w*.5)))})}}
       /* cup and handle, and the ascending scallop: a round bottom (at least 45% of its bars close in the lowest third of the drop; a straight V gives 33%)
          between a left and a right high with no higher high between, then a pullback low.
          Cup: the right high is level with the left (within 15% of the cup's depth) and the pullback (handle) stays in the cup's upper half.
          Scallop: the right high ends at least a quarter of the drop above the left, a J shape. Between the two: neither. */
-      if(j>=3&&z.k==='l'&&Z[j-1].k==='h'){const R=Z[j-1],HL=z,a=A(R.i);let gotC=false,gotS=false;
-        for(let q=j-3;q>=0&&!(gotC&&gotS);q-=2){const Lr=Z[q],len=R.i-Lr.i;if(len>250)break;if(Lr.k!=='h'||len<15)continue;
+      if(S===1&&j>=3&&z.k==='l'&&Z[j-1].k==='h'){const R=Z[j-1],HL=z,a=A(R.i);let gotC=false,gotS=false;
+        for(let q=j-3;q>=0&&!(gotC&&gotS);q-=2){const Lr=Z[q],len=R.i-Lr.i;if(len>250*S)break;if(Lr.k!=='h'||len<15)continue;
           let bi=Lr.i+1;for(let t=Lr.i+1;t<R.i;t++)if(b[t].l<b[bi].l)bi=t;const Bp=b[bi].l,pos=(bi-Lr.i)/len,D=Lr.p-Bp;
           if(hiIn(Lr.i+1,bi)>Lr.p||hiIn(bi,R.i-1)>R.p)continue;
           if(!gotC&&len>=25&&D>=3*a&&D>=.08*Lr.p&&D<=.5*Lr.p&&Math.abs(R.p-Lr.p)<=.15*D&&pos>=.2&&pos<=.8&&round(Lr.i,R.i,Lr.p,Bp,1/3)>=.45
             &&R.p-HL.p<=.5*D&&R.p-HL.p>=a&&HL.i-R.i<=Math.max(10,len/3)&&loIn(Lr.i-Math.max(30,len>>1),Lr.i)<=Lr.p-.3*D){gotC=true;
-            add({id:'cup',s:Lr.i,e:HL.i,H:D,pts:[Lr,{i:bi,p:Bp},R,HL],ls:[[Lr.i,K(R.p)]],up:K(R.p),lo:K(HL.p),fl:HL.p,onUp:'bull',onDn:'fail',end:HL.i+40,wait:Math.max(10,Math.round(len/4))})}
+            add({id:'cup',s:Lr.i,e:HL.i,H:D,pts:[Lr,{i:bi,p:Bp},R,HL],ls:[[Lr.i,K(R.p)]],up:K(R.p),lo:K(HL.p),fl:HL.p,onUp:'bull',onDn:'fail',end:HL.i+40*S,wait:Math.max(10,Math.round(len/4))})}
           const Hs=R.p-Bp;
-          if(!gotS&&len<=150&&Hs>=3*a&&Hs>=.06*R.p&&R.p-Lr.p>=.25*D&&D>=.3*Hs&&pos>=.15&&pos<=.75&&round(Lr.i,R.i,Lr.p,Bp,1/3)>=.45
+          if(!gotS&&len<=150*S&&Hs>=3*a&&Hs>=.06*R.p&&R.p-Lr.p>=.25*D&&D>=.3*Hs&&pos>=.15&&pos<=.75&&round(Lr.i,R.i,Lr.p,Bp,1/3)>=.45
             &&R.p-HL.p<=.5*Hs&&R.p-HL.p>=a&&HL.i-R.i<=Math.max(10,len/2)){gotS=true;
-            add({id:'sc',s:Lr.i,e:HL.i,H:Hs,noT:1,pts:[Lr,{i:bi,p:Bp},R,HL],ls:[[R.i,K(R.p)]],up:K(R.p),lo:K(Bp),fl:Bp,onUp:'bull',onDn:'fail',end:HL.i+40,wait:Math.max(10,Math.round(len/3))})}}}
+            add({id:'sc',s:Lr.i,e:HL.i,H:Hs,noT:1,pts:[Lr,{i:bi,p:Bp},R,HL],ls:[[R.i,K(R.p)]],up:K(R.p),lo:K(Bp),fl:Bp,onUp:'bull',onDn:'fail',end:HL.i+40*S,wait:Math.max(10,Math.round(len/3))})}}}
       /* three rising valleys: three lows each clearly higher than the one before, two highs between them of a like size, the second no lower than the first, after a fall into the first low */
-      if(j>=4&&z.k==='l'){const [V1,P1,V2,P2,V3]=Z.slice(j-4,j+1),pk=Math.max(P1.p,P2.p),H=pk-V1.p,a=A(V3.i),w=V3.i-V1.i,g=Math.max(.5*a,.1*H),r=(V2.i-V1.i)/(V3.i-V2.i);
-        if(w>=20&&w<=200&&H>=3*a&&H>=.05*V1.p&&V2.p-V1.p>=g&&V3.p-V2.p>=g&&Math.abs(P1.p-P2.p)<=.4*H&&P2.p>=P1.p-.1*H&&r>=.4&&r<=2.5&&hiIn(V1.i-Math.max(20,w>>1),V1.i)>=V1.p+H)
-          add({id:'rv',s:V1.i,e:V3.i,H,noT:1,pts:[V1,P1,V2,P2,V3],ls:[[P1.i,K(pk)]],up:K(pk),lo:K(V3.p),fl:V3.p,onUp:'bull',onDn:'fail',end:V3.i+40,wait:30})}
+      if(S===1&&j>=4&&z.k==='l'){const [V1,P1,V2,P2,V3]=Z.slice(j-4,j+1),pk=Math.max(P1.p,P2.p),H=pk-V1.p,a=A(V3.i),w=V3.i-V1.i,g=Math.max(.5*a,.1*H),r=(V2.i-V1.i)/(V3.i-V2.i);
+        if(w>=20&&w<=200*S&&H>=3*a&&H>=.05*V1.p&&V2.p-V1.p>=g&&V3.p-V2.p>=g&&Math.abs(P1.p-P2.p)<=.4*H&&P2.p>=P1.p-.1*H&&r>=.4&&r<=2.5&&hiIn(V1.i-Math.max(20,w>>1),V1.i)>=V1.p+H)
+          add({id:'rv',s:V1.i,e:V3.i,H,noT:1,pts:[V1,P1,V2,P2,V3],ls:[[P1.i,K(pk)]],up:K(pk),lo:K(V3.p),fl:V3.p,onUp:'bull',onDn:'fail',end:V3.i+40*S,wait:Math.max(30,Math.round(w*.25))})}
       /* triangles and wedges: 5 or 6 swings, the highs fitted with one straight line and the lows with another (least squares), every swing near its line, closes inside them,
-         the first swing not the start of the move into the pattern (its leg at most 1.5 times any later leg), and the lines closing in: the gap at the last swing is at most 60% of the gap at the first */
-      for(const m of[6,5]){if(j-m+1<0)continue;const W=Z.slice(j-m+1,j+1),Hs=W.filter(x=>x.k==='h'),Ls=W.filter(x=>x.k==='l');if(Hs.length<2||Ls.length<2)continue;
+         the first swing not the start of the move into the pattern (its leg at most 1.5 times any later leg, and a move of at least 30% of the opening gap
+         into it from the bars before), at the weekly scale also 4 swings (two highs, two lows), and the lines closing in: the gap at the last swing is at most 60% of the gap at the first */
+      for(const m of S>1?[6,5,4]:[6,5]){if(j-m+1<0)continue;const W=Z.slice(j-m+1,j+1),Hs=W.filter(x=>x.k==='h'),Ls=W.filter(x=>x.k==='l');if(Hs.length<2||Ls.length<2)continue;
         const h1=Hs[Hs.length-1],l1=Ls[Ls.length-1],U=fit(Hs),D=fit(Ls),s=W[0].i,e=z.i,a=A(e),W0=U(s)-D(s),W1=U(e)-D(e),tol=Math.max(.4*a,.06*W0);
-        if(!(e-s>=15&&e-s<=150&&W0>=3*a&&W0>=.04*W[0].p&&W1>0&&W1<=.6*W0))continue;
+        if(!(e-s>=15&&e-s<=150*S&&W0>=3*a&&W0>=.04*W[0].p&&W1>0&&W1<=.6*W0))continue;
         {let big=0;for(let q=2;q<m;q++)big=Math.max(big,Math.abs(W[q].p-W[q-1].p));if(Math.abs(W[1].p-W[0].p)>1.5*big)continue}
+        {const f0=W[0],lb=Math.max(10,(e-s)>>1);if(f0.k==='l'?hiIn(f0.i-lb,f0.i-1)<f0.p+(S>1?1:.3)*W0:loIn(f0.i-lb,f0.i-1)>f0.p-(S>1?1:.3)*W0)continue}
         if(Hs.some(x=>Math.abs(x.p-U(x.i))>tol)||Ls.some(x=>Math.abs(x.p-D(x.i))>tol))continue;
         let o=false;for(let t=s;t<=e;t++)if(b[t].c>U(t)+tol||b[t].c<D(t)-tol){o=true;break}if(o)continue;
         const du=U(e)-U(s),dl=D(e)-D(s),ft=Math.max(.5*a,.12*W0);let id=null;
         if(Math.abs(du)<=ft&&dl>=.35*W0)id='at';else if(Math.abs(dl)<=ft&&du<=-.35*W0)id='dtr';
-        else if(du<-ft&&dl>ft)id='sym';else if(du>ft&&dl>=.35*W0&&dl>du)id='rw';else if(dl<-ft&&du<=-.35*W0&&du<dl)id='fw';
+        else if(du<-ft&&dl>ft)id='sym';else if(S===1&&du>ft&&dl>=.35*W0&&dl>du)id='rw';else if(S===1&&dl<-ft&&du<=-.35*W0&&du<dl)id='fw';
         if(!id)continue;const apex=Math.floor(s+W0/(D.sl-U.sl));
         add({id,s,e,H:W0,pts:W,ls:[[s,U],[s,D]],up:U,lo:D,fl:[l1.p,h1.p],onUp:id==='at'||id==='sym'||id==='fw'?'bull':'fail',onDn:id==='dtr'||id==='sym'||id==='rw'?'bear':'fail',
-          end:apex,wait:Math.max(10,Math.min(25,Math.round((e-s)*.75)))});break}
-      /* measured move up: a rise of at least 10% (leg one) that starts a new advance (the bars before it stay in its lower half), a pullback of 30% to 70% of it, then a close above the pullback's falling top line;
+          end:apex,wait:Math.max(10,Math.min(25*S,Math.round((e-s)*.75)))});break}
+      /* measured move up (daily swings only): a rise of at least 10% (leg one) that starts a new advance (the bars before it stay in its lower half), a pullback of 30% to 70% of it, then a close above the pullback's falling top line;
          the target adds leg one to the pullback's low. A short sharp leg with a shallow pullback is a flag instead (below) */
-      if(j>=2&&z.k==='l'){const A0=Z[j-2],B=Z[j-1],C=z,leg=B.p-A0.p,lb=B.i-A0.i,rt=(B.p-C.p)/leg,cb=C.i-B.i,a=A(B.i);
-        if(A0.k==='l'&&leg>=5*a&&leg>=.1*A0.p&&lb>=10&&lb<=150&&hiIn(A0.i-lb,A0.i-1)<=A0.p+.5*leg&&rt>=.3&&rt<=.7&&(lb>20||rt>.5)&&cb>=5&&cb<=Math.max(15,lb*1.5)){
+      if(S===1&&j>=2&&z.k==='l'){const A0=Z[j-2],B=Z[j-1],C=z,leg=B.p-A0.p,lb=B.i-A0.i,rt=(B.p-C.p)/leg,cb=C.i-B.i,a=A(B.i);
+        if(A0.k==='l'&&leg>=5*a&&leg>=.1*A0.p&&lb>=10&&lb<=150*S&&hiIn(A0.i-lb,A0.i-1)<=A0.p+.5*leg&&rt>=.3&&rt<=.7&&(lb>20||rt>.5)&&cb>=5&&cb<=Math.max(15,lb*1.5)){
           let sl=-Infinity;for(let k=B.i+2;k<=C.i;k++)sl=Math.max(sl,(b[k].h-B.p)/(k-B.i));
           if(sl<=0){const U=ln(B.i,B.p,B.i+1,B.p+sl);
-            add({id:'mm',s:A0.i,e:C.i,H:leg,tgt:C.p+leg,pts:[A0,B,C],ls:[[B.i,U]],up:U,lo:K(C.p),fl:C.p,onUp:'bull',onDn:'fail',end:C.i+40,wait:Math.max(10,cb)})}}}
-      /* flags and the pennant: a sharp move (pole) of at least 8% and 6 days' average range in 3 to 15 bars (half a day's range a bar or faster), from the last bar within a tenth of the move of the
+            add({id:'mm',s:A0.i,e:C.i,H:leg,tgt:C.p+leg,pts:[A0,B,C],ls:[[B.i,U]],up:U,lo:K(C.p),fl:C.p,onUp:'bull',onDn:'fail',end:C.i+40*S,wait:Math.max(10,cb)})}}}
+      /* flags and the pennant (daily swings only): a sharp move (pole) of at least 8% and 6 days' average range in 3 to 15 bars (half a day's range a bar or faster), from the last bar within a tenth of the move of the
          lowest low (highest high) of the 20 bars before a swing high (low), then 5 to 25 bars
          drifting back or flat, giving back at most half the pole, until a close beyond the top line. A break that fails (a close back past the
          pause's low) while the pause still fits these limits is taken as part of the pause, and the lines are drawn again. The top line runs from
@@ -3768,7 +3784,7 @@ const CHART=(()=>{
          its first half, a bottom line from it under every later low (from 2 bars on), rising by at least 15% of the pullback over the pause,
          and the gap between the lines shrinking to at most 60%. Otherwise a flag, its
          bottom line parallel to the top line under the lowest low */
-      {const p1=z,s=p1.k==='h'?1:-1,in0=k=>s>0?b[k].l:b[k].h;let i0=p1.i-1;for(let k=p1.i-2;k>=Math.max(0,p1.i-20);k--)if(s*(in0(i0)-in0(k))>0)i0=k;
+      if(S===1){const p1=z,s=p1.k==='h'?1:-1,in0=k=>s>0?b[k].l:b[k].h;let i0=p1.i-1;for(let k=p1.i-2;k>=Math.max(0,p1.i-20);k--)if(s*(in0(i0)-in0(k))>0)i0=k;
         for(let k=p1.i-1;k>i0;k--)if(s*(in0(k)-in0(i0))<=.1*s*(p1.p-in0(i0))){i0=k;break}
         const p0={i:i0,p:s>0?b[i0].l:b[i0].h};{const a=A(p0.i),pole=s*(p1.p-p0.p),len=p1.i-p0.i;
         if(len>=3&&len<=15&&pole>=6*a&&pole>=.08*p0.p&&pole>=.5*a*len){const Hp=p1.i,hp=p1.p,ex=k=>s>0?b[k].h:b[k].l,in_=k=>s>0?b[k].l:b[k].h;
@@ -3790,13 +3806,17 @@ const CHART=(()=>{
     }
     /* a flag whose pole is the right side of a cup or scallop is that pattern's handle: the cup or scallop is shown */
     for(const c of out)if(c.id==='cup'||c.id==='sc')for(let k=out.length-1;k>=0;k--)if(out[k].pole&&Math.abs(out[k].e-c.pts[2].i)<=SWK)out.splice(k,1);
-    if(!out.length)return null;
     /* the newest event wins: a break by its bar, a pattern still forming by its last swing; ties go to the more specific shape */
     const key=p=>p.st==='brk'?p.tb:p.e;
-    out.sort((x,y)=>key(y)-key(x)||PATO.indexOf(x.id)-PATO.indexOf(y.id));
-    const p=out[0],N=PATN[p.id];p.th=N[0];p.en=N[1];p.bias=p.st==='brk'?p.d:N[2];
-    if(p.st==='form'){p.cu=p.up(n);p.cd=p.lo(n);p.fl=Array.isArray(p.fl)?(p.bias<0?p.fl[1]:p.fl[0]):p.fl}
-    return p}
+    return out.sort((x,y)=>key(y)-key(x)||PATO.indexOf(x.id)-PATO.indexOf(y.id))};
+    const fin=p=>{const N=PATN[p.id];p.th=N[0];p.en=N[1];p.bias=p.st==='brk'?p.d:N[2];
+      if(p.st==='form'){p.cu=p.up(n);p.cd=p.lo(n);p.fl=Array.isArray(p.fl)?(p.bias<0?p.fl[1]:p.fl[0]):p.fl}return p};
+    /* one pattern is drawn. A big one, from the weekly swings, comes first because it sets the larger picture; a different short-term one
+       from the daily swings is then named in the panel only. The same shape found at both scales over mostly the same days counts once. */
+    const sm=scan(sw,1),bg=scan(weekSw(b),5).filter(p=>p.e-p.s>=40);
+    const same=(x,y)=>x.id===y.id&&Math.min(x.e,y.e)-Math.max(x.s,y.s)>=.5*Math.min(x.e-x.s,y.e-y.s);
+    if(bg.length){const p=fin(bg[0]);p.big=1;const q=sm.find(x=>!same(x,p));if(q){fin(q);p.alt={th:q.th,en:q.en,st:q.st,d:q.d,bias:q.bias}}return p}
+    return sm.length?fin(sm[0]):null}
   function analyse(b){
     const n=b.length,r={n,sw:[],bos:[],sup:[],res:[],fvg:[],fib:null,plan:null,dir:'',why:[],head:'',struct:''};
     if(n<30){r.head=`ข้อมูลกราฟของ ${st.sym} มีแค่ ${n} วัน น้อยเกินกว่าจะหาจุดสูงจุดต่ำได้ ยังวิเคราะห์ไม่ได้`;return r}
@@ -3997,7 +4017,10 @@ const CHART=(()=>{
   function clamp(){const n=st.bars.length;if(!n)return;
     const mn=Math.max(1.2,Math.min(6,PW()/(n+20)));st.bs=Math.min(40,Math.max(mn,st.bs));
     const vis=PW()/st.bs;st.rx=Math.min(n-1+vis*.6,Math.max(Math.min(n-1,8),st.rx))}
-  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+(anaOn()||patOn()?Math.max(4,PW()/st.bs*.3):4);st.ps=1;st.po=0;st.cross=null;clamp()}
+  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+(anaOn()||patOn()?Math.max(4,PW()/st.bs*.3):4);st.ps=1;st.po=0;st.cross=null;clamp();patFit()}
+  /* a pattern that starts left of the screen (a big one can take half a year) is zoomed out to show whole, with room on the right for its labels */
+  function patFit(){const T=patOn()&&st.ana&&st.ana.pat;if(!T||!st.bars.length)return;const n=st.bars.length;if(T.s-3>=st.rx-PW()/st.bs)return;
+    const need=(n-1-T.s+6)/.72;st.bs=PW()/need;st.rx=n-1+need*.25;clamp()}
   /* the price axis: st.ps stretches it (1 = fit the candles on screen), st.po moves it up or down in parts of that fitted range */
   const anaOn=()=>!!(st.ind&&st.ind.a&&st.ana),patOn=()=>!!(st.ind&&st.ind.p&&st.ana);
   const psClamp=()=>{st.ps=Math.min(10,Math.max(.3,st.ps));st.po=Math.min(3,Math.max(-3,st.po));if(Math.abs(st.ps-1)<.02&&Math.abs(st.po)<.005){st.ps=1;st.po=0}};
@@ -4118,7 +4141,7 @@ const CHART=(()=>{
         let mx=-Infinity,mn=Infinity;for(const q of PT.pts){mx=Math.max(mx,q.p);mn=Math.min(mn,q.p)}
         ctx.font='600 11px Inter,"Noto Sans Thai",system-ui,sans-serif';const tw=ctx.measureText(PT.th).width+8;let ty=yOf(mx)-16;if(ty<9)ty=yOf(mn)+16<pbA-9?yOf(mn)+16:9;
         const tx=Math.min(Math.max((xOf(PT.s)+xOf(PT.e))/2-tw/2,2),pw-tw-2);
-        if(ty>8&&ty<pbA-8){ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(tx,ty-8,tw,16);ctx.globalAlpha=1;ctx.fillStyle=PC;ctx.textAlign='left';ctx.fillText(PT.th,tx+4,ty+.5)}}
+        if(ty>8&&ty<pbA-8){labs.push([tx,ty,tw]);ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(tx,ty-8,tw,16);ctx.globalAlpha=1;ctx.fillStyle=PC;ctx.textAlign='left';ctx.fillText(PT.th,tx+4,ty+.5)}}
       ctx.restore()}
     if(AN){ctx.save();ctx.textBaseline='middle';ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
       /* breaks: a dashed line from the swing to the bar that closed beyond it */
@@ -4273,7 +4296,7 @@ const CHART=(()=>{
   function patUI(){const el=$('chPat');if(!el)return;const A=st.ind.p&&st.ana;el.hidden=!A;if(!A){el.innerHTML='';return}const T=A.pat;
     const head=`<p class="chah"><svg class="i chpi"><use href="#ic-pat"/></svg><b>Chart Pattern ${esc(st.sym)}</b></p>`,
       foot=`<p class="chal"><span><i class="chlp"></i>เส้นแพทเทิร์น</span><span><i class="chlp d"></i>เป้าขั้นต่ำ</span><span><i class="chlp o"></i>จุดที่แพทเทิร์นเสีย</span><span><i class="chld"></i>วันที่ราคาปิดทะลุ</span></p>
-      <p class="chn">หาแพทเทิร์นจากจุดสูงต่ำของราคาปิดรายวันด้วยสูตร ไม่ใช่ AI และไม่การันตีกำไร จุดสูงหรือต่ำต้องรอ ${SWK} แท่งจึงยืนยัน ใช้กติกาเข้มงวดและแสดงแบบเดียวที่ใกล้ราคาตอนนี้ที่สุด แพทเทิร์นที่เสียแล้ว ถึงเป้าแล้ว หรือทะลุไปเกิน 10 วันจะไม่แสดง แต่ในข้อมูลราคาสุ่มก็ยังเจอราว 1 ใน 7 ครั้ง จึงใช้ประกอบการตัดสินใจเท่านั้น เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`;
+      <p class="chn">หาแพทเทิร์นจากจุดสูงต่ำของราคารายวันด้วยสูตร ไม่ใช่ AI และไม่การันตีกำไร จุดสูงหรือต่ำต้องรอ ${SWK} แท่งจึงยืนยัน สามเหลี่ยมขนาดใหญ่หาจากแท่งรายสัปดาห์ (สัปดาห์ที่ยังไม่จบไม่นับ) แต่ยืนยันการทะลุด้วยราคาปิดรายวัน ใช้กติกาเข้มงวดและแสดงแบบเดียว แพทเทิร์นใหญ่มาก่อน แพทเทิร์นที่เสียแล้วหรือถึงเป้าแล้วจะไม่แสดง หลังทะลุจะแสดงต่อตามขนาดแพทเทิร์น แบบรายวันราว 1 ใน 4 ของเวลาก่อตัว (10 ถึง 30 วัน) แบบใหญ่ราว 1 ใน 3 (10 ถึง 60 วัน) ในข้อมูลราคาสุ่มก็ยังเจอราว 1 ใน 7 ครั้ง จึงใช้ประกอบการตัดสินใจเท่านั้น เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`;
     if(A.n<60){el.innerHTML=`${head}<p class="chpn">ข้อมูลยังไม่ถึง 60 วัน จึงยังหาแพทเทิร์นไม่ได้</p>`;return}
     if(!T){el.innerHTML=`${head}<p class="chpn">ไม่พบแพทเทิร์นกราฟที่ชัดเจนตอนนี้</p>${foot}`;return}
     const c0=st.bars[st.bars.length-1].c,pc=v=>(v>=c0?'+':'−')+nf2.format(Math.abs(v/c0-1)*100)+'%',cell=(k,v,cl,sm)=>`<div><span>${k}</span><b${cl?` class="${cl}"`:''}>${fp(v)}</b>${sm?`<small>${sm}</small>`:''}</div>`;
@@ -4292,8 +4315,13 @@ const CHART=(()=>{
         :cell('ทะลุขึ้นเมื่อปิดเหนือ',T.cu,'',pc(T.cu))+cell('หลุดลงเมื่อปิดต่ำกว่า',T.cd,'',pc(T.cd));
       x.push('เส้นของแพทเทิร์นเลื่อนตามวัน ราคายืนยันเป็นค่าของเส้นในวันทำการถัดไป เป้าขั้นต่ำจะคำนวณให้หลังราคาปิดทะลุ')}
     if(T.T!=null||T.st!=='brk')x.push('เป้าและจุดเสียของแพทเทิร์นแยกจากตัดขาดทุนและเป้าในปุ่มวิเคราะห์ ซึ่งใช้ค่าที่ตั้งในแท็บคัดหุ้น');
+    /* how long it took and how far price has come since the break, so an old break is not read as a fresh one */
+    const nb=st.bars.length,z1=T.st==='brk'?T.tb:nb-1,dur=z1-T.s,mo=dur/21,dl=d=>`${d} วันทำการ${d>=30?` (ราว ${Math.max(1,Math.round(mo*2)/2)} เดือน)`:''}`;
+    let tl=T.st==='brk'?`ก่อตัว ${dl(dur)} ตั้งแต่ ${thDate(st.bars[T.s].t)} ถึงวันทะลุ`:`ก่อตัวมาแล้ว ${dl(dur)} ตั้งแต่ ${thDate(st.bars[T.s].t)}`;
+    if(T.st==='brk'){const ag=nb-1-T.tb,dv=c0/T.lv-1;tl+=` ${ag?`ทะลุมาแล้ว ${ag} วันทำการ`:'ทะลุวันนี้'} ราคาปิดล่าสุด ${fp(c0)} ห่างจุดทะลุ ${dv>=0?'+':'−'}${nf2.format(Math.abs(dv)*100)}%`}
+    const alt=T.alt?`ช่วงสั้นยังมี ${T.alt.th} ${T.alt.st==='brk'?(T.alt.d>0?'ที่ทะลุขึ้นแล้ว':'ที่หลุดลงแล้ว'):'ที่กำลังก่อตัว'} ด้วย แต่แสดงแพทเทิร์นใหญ่ก่อนเพราะใช้เวลาก่อตัวนานกว่า`:'';
     const P=A.plan,warn=T.bias<0?(P?`ระวัง กราฟเป็นแพทเทิร์นขาลง${T.st==='brk'?'ที่หลุดลงแล้ว':'ที่กำลังก่อตัว'} แต่กติกาแท็บคัดหุ้นให้จุดเข้าที่ ${fp(P.entry)} (ดูได้ในปุ่มวิเคราะห์) สองอย่างนี้ขัดกัน`:'เป็นแพทเทิร์นขาลง ไม่ใช่จุดซื้อ'):'';
-    el.innerHTML=`${head}<p><b>${esc(T.th)}</b> <span class="chen">${esc(T.en)}</span></p><p class="chap">${esc(s1)}</p>
+    el.innerHTML=`${head}<p><b>${esc(T.th)}</b> <span class="chen">${esc(T.en)}</span></p><p class="chap">${esc(s1)}</p><p class="chpt">${T.big?'<span class="chpb">แพทเทิร์นใหญ่ จากแท่งรายสัปดาห์</span> ':''}${esc(tl)}</p>${alt?`<p class="chpt">${esc(alt)}</p>`:''}
       ${warn?`<p class="alert lo chpw"><svg class="i"><use href="#ic-bell"/></svg><span>${esc(warn)}</span></p>`:''}
       <div class="chag">${g}</div><ul class="chaw">${x.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${foot}`}
   function anaUI(){const el=$('chAna');if(!el)return;const A=st.ind.a&&st.ana;el.hidden=!A;if(!A){el.innerHTML='';return}const P=A.plan;
@@ -4379,7 +4407,7 @@ const CHART=(()=>{
     if(e.target.closest('#chMag')){st.mag=!st.mag;try{localStorage.setItem(MGK,st.mag?'1':'0')}catch(x){}ui();toast(st.mag?'เปิดดูดเข้าแท่งแล้ว จุดของเส้นจะติดราคาเปิด สูง ต่ำ หรือปิดที่ใกล้ที่สุด':'ปิดดูดเข้าแท่งแล้ว');return}
     if(e.target.closest('#chAnaB')){st.ind.a=st.ind.a?0:1;if(st.ind.a)st.ind.p=0;saveInd();if(st.bars.length&&st.ind.a){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
       ui();redraw();if(st.ind.a)toast('เปิดวิเคราะห์กราฟแล้ว แผนและเหตุผลอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
-    if(e.target.closest('#chPatB')){st.ind.p=st.ind.p?0:1;if(st.ind.p)st.ind.a=0;saveInd();if(st.bars.length&&st.ind.p){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
+    if(e.target.closest('#chPatB')){st.ind.p=st.ind.p?0:1;if(st.ind.p)st.ind.a=0;saveInd();if(st.bars.length&&st.ind.p){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k;patFit()}
       ui();redraw();if(st.ind.p)toast('เปิด Chart Pattern แล้ว ชื่อแพทเทิร์นและราคาสำคัญอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
     const ce=e.target.closest('[data-che]');if(ce){const k=ce.dataset.che;st.ind.e[k]=st.ind.e[k]?0:1;saveInd();ui();info();redraw();return}
     if(e.target.closest('#chMacd')){st.ind.m=st.ind.m?0:1;saveInd();ui();info();size();redraw();return}
