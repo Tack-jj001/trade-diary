@@ -10,7 +10,7 @@
 <button id="pzh">pinch out horizontal</button><button id="pzv">pinch out vertical</button><button id="pzv2">pinch in vertical</button>
 <button id="ax">drag price axis up 80</button><button id="pv">drag pan down 60</button><button id="dt">double tap</button>
 <button id="ms">measure</button>
-<div id="msg" style="background:#ffc;font-size:10px"></div><div id="out"></div></div>
+<textarea id="js" style="height:60px;font-size:10px"></textarea><button id="run">run js</button><div id="jo" style="background:#efe;font:10px monospace;white-space:pre-wrap;word-break:break-all"></div><div id="msg" style="background:#ffc;font-size:10px"></div><div id="out"></div></div>
 <script>/* test page only */
 const f=document.getElementById('f'),out=document.getElementById('out');const W=()=>f.contentWindow,D=()=>f.contentDocument;
 function ld(){const [w,h]=document.getElementById('sz').value.split('x');f.style.width=w+'px';f.style.height=h+'px';f.src=document.getElementById('pg').value+'?t='+Date.now()}
@@ -40,4 +40,5 @@ document.getElementById('ax').onclick=()=>{const w=cw().width;one([w-25,170],[w-
 document.getElementById('pv').onclick=()=>one([150,120],[150,180]);
 document.getElementById('dt').onclick=async()=>{pe('pointerdown',1,150,120);pe('pointerup',1,150,120);await sleep(120);pe('pointerdown',1,150,120);pe('pointerup',1,150,120)};
 document.getElementById('ms').onclick=async()=>{D().querySelector('[data-chm="m"]').click();await sleep(400);one([120,200],[250,100])};
+document.getElementById('run').onclick=async()=>{const jo=document.getElementById('jo');try{const r=await (eval('(async()=>{'+document.getElementById('js').value+'})')());jo.textContent=typeof r==='string'?r:JSON.stringify(r)}catch(e){jo.textContent='ERR '+e.message}};
 </script></body></html>
