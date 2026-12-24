@@ -1,6 +1,6 @@
 """Daily candles for the diary's in-app chart, made from the scan's stored history.
 
-The scan already keeps a year of daily bars for every listed US stock (see
+The scan keeps up to two years of daily bars for every listed US stock (see
 scan_massive.History). This module writes them out for the diary, encrypted with
 SCAN_PASSWORD like the scan results, because Massive's terms allow personal use
 only and the repository is public. Files in data/chart/:
@@ -8,7 +8,7 @@ only and the repository is public. Files in data/chart/:
   key.json             {"v":1,"salt":b64,"iter":N,"check":b64}  salt for the key, and a
                        sealed check value that tells whether SCAN_PASSWORD changed
   index.bin            {"v":1,"built":day,"last":day,"b":B,"months":[...],"days":[...],
-                        "splits":[[sym,exDate,ratio],...]}
+                        "splits":[[sym,exDate,ratio],...],"rev":{month:tag}}
   m-YYYY-MM-NN.bin     one finished month for the symbols in bucket NN (symbols are split
                        into B buckets so a phone downloads only the part it needs):
                        {"built":day,"days":[...],"s":{sym:[[o,h,l,c,v] or 0 per day]}}
@@ -16,7 +16,10 @@ only and the repository is public. Files in data/chart/:
                        {"built":day,"s":{sym:[o,h,l,c,v]}}
 
 Every .bin file is iv (12 bytes) + AES-GCM(gzip(json)). Files are written once and never
-change, so the phone can keep them; prices are split-adjusted as of "built", and the
+change, so the phone can keep them. The one exception is a month file written before the
+history reached back to its first days (the first month of the first year): when the
+older days arrive it is written again, and "rev" gives it a new tag, which
+the diary adds to the file's address so a phone fetches the new copy; prices are split-adjusted as of "built", and the
 diary applies the splits listed in index.bin that happened after that day.
 
 A day is written only once its open prices are stored (older history kept only high,
@@ -174,13 +177,29 @@ def write(hist, uni, password, kdf, today):
     by_month = {}
     for d in trading:
         by_month.setdefault(d[:7], []).append(d)
-    made_m = made_d = 0
+    made_m = made_d = redone = 0
     waiting = 0
+    old = None
+    if 'index.bin' in have and not box.fresh:
+        try:
+            old = box.get('index.bin')
+        except Exception:
+            old = None
+    rev = dict(old.get('rev') or {}) if old and isinstance(old.get('rev'), dict) else {}
     for mon, mdays in sorted(by_month.items()):
         if mon >= cur:
             continue
+        redo = False
         if all(f'm-{mon}-{b:02d}.bin' in have for b in range(B)):
-            continue
+            # written before the history held the whole month? (only the first month of
+            # the first year): write it again once the older days are stored
+            try:
+                fd = set(box.get(f'm-{mon}-00.bin').get('days') or [])
+            except Exception:
+                continue
+            if set(mdays) <= fd or not fd <= set(mdays):
+                continue
+            redo = True
         if not all(has_open(rec(d)['rows']) for d in mdays):
             waiting += 1
             continue
@@ -198,6 +217,9 @@ def write(hist, uni, password, kdf, today):
         for b in range(B):
             box.put(f'm-{mon}-{b:02d}.bin', {'built': built, 'days': mdays, 's': out[b]})
         made_m += 1
+        if redo:
+            rev[mon] = str(int(time.time()))  # differs from any earlier copy, even the same day
+            redone += 1
     have = box.names()
     months = sorted(m for m in by_month if m < cur and all(f'm-{m}-{b:02d}.bin' in have for b in range(B)))
     # months already written stay even after the history window drops their days
@@ -227,12 +249,7 @@ def write(hist, uni, password, kdf, today):
         if n.startswith('d-') and n[2:9] in months:
             os.remove(os.path.join(DIR, n))
     # splits are kept here for as long as the month files that may need them
-    prev = []
-    if 'index.bin' in have and not box.fresh:
-        try:
-            prev = box.get('index.bin').get('splits') or []
-        except Exception:
-            prev = []
+    prev = (old.get('splits') or []) if old else []
     seen = {(s[0], s[1]) for s in prev}
     allsp = list(prev) + [[s, ex, r] for s, ex, r in hist.state.get('splits', []) if (s, ex) not in seen]
     first = months[0] + '-01' if months else (cdays[0] if cdays else last)
@@ -240,13 +257,10 @@ def write(hist, uni, password, kdf, today):
     upto = cdays[-1] if cdays else (by_month[months[-1]][-1] if months and months[-1] in by_month else None)
     idx = {'v': 1, 'built': built, 'last': upto, 'b': B,
            'months': months, 'days': cdays, 'splits': allsp}
-    old = None
-    if 'index.bin' in have and not box.fresh:
-        try:
-            old = box.get('index.bin')
-        except Exception:
-            old = None
+    rev = {m: d for m, d in rev.items() if m in months}
+    if rev:
+        idx['rev'] = rev
     if not old or {k: v for k, v in old.items() if k != 'built'} != {k: v for k, v in idx.items() if k != 'built'}:
         box.put('index.bin', idx)
     return (f'Chart: {len(months)} months and {len(cdays)} days of this month ready, {made_m} months and '
-            f'{made_d} days written this run, {waiting} waiting for open prices.')
+            f'{made_d} days written this run, {redone} of them rewritten with older days, {waiting} waiting for open prices.')

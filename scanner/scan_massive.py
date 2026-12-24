@@ -3,7 +3,10 @@
 Massive's free plan allows 5 requests a minute, so the script keeps a year of
 daily bars in a history folder (kept between runs by the workflow's cache) and
 fetches only the days it is missing: about 260 requests the first time, one or
-two a day after that.
+two a day after that. The scan itself reads only that year. For the diary's chart
+the history also keeps a second, older year (SCAN_CHART_DAYS), fetched after the
+scan is saved with the time left in the run, so EMA 200 on the chart has enough
+data; the free plan reaches back about two years.
 
 Massive's terms allow personal use only and forbid making its data available
 to anyone else. The repository is public, so everything derived from Massive
@@ -28,7 +31,8 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 BASE = os.environ.get('MASSIVE_BASE', 'https://api.massive.com').rstrip('/')
 PER_MIN = float(os.environ.get('MASSIVE_PER_MIN', '5'))
 HIST = os.environ.get('SCAN_HIST', '.scan-history')
-DAYS = int(os.environ.get('SCAN_DAYS', '380'))            # calendar days of history to keep
+DAYS = int(os.environ.get('SCAN_DAYS', '380'))            # calendar days of history the scan reads
+CHART_DAYS = max(DAYS, int(os.environ.get('SCAN_CHART_DAYS', '730')))  # calendar days kept for the chart
 BUDGET = float(os.environ.get('SCAN_BUDGET_MIN', '100')) * 60  # stop fetching after this many seconds
 ITER = 310_000
 WAIT_429 = float(os.environ.get('MASSIVE_429_WAIT', '65'))  # the free plan's limit is per minute
@@ -151,8 +155,10 @@ def fetch_days(api, hist, uni, today, t0):
     start = today - datetime.timedelta(days=DAYS)
     want = list(weekdays(start, today))
     have = set(hist.days())
-    for day in have - set(want):
-        hist.drop(day)
+    keep_from = (today - datetime.timedelta(days=CHART_DAYS)).isoformat()
+    for day in have:
+        if day < keep_from or day > today.isoformat():
+            hist.drop(day)
     missing = [d for d in reversed(want) if d not in have]
     got = 0
     for day in missing:
@@ -229,17 +235,20 @@ def fetch_splits(api, hist, today):
         print(f'Could not read splits this run (HTTP {status}); will try again next run.')
         return
     st['splitsChecked'] = today.isoformat()
-    oldest = (today - datetime.timedelta(days=DAYS + 10)).isoformat()
+    oldest = (today - datetime.timedelta(days=CHART_DAYS + 10)).isoformat()
     st['splits'] = [s for s in st['splits'] if s[1] >= oldest]
 
 
-def series(hist, uni):
-    """Build per-symbol bars [(c, h, l, v, o)], oldest first, with stored splits applied."""
+def series(hist, uni, since=''):
+    """Build per-symbol bars [(c, h, l, v, o)], oldest first, with stored splits applied.
+    Only days from `since` on, so the older year kept for the chart does not change the scan."""
     splits = {}
     for sym, ex, ratio in hist.state.get('splits', []):
         splits.setdefault(sym, []).append((ex, ratio))
     bars, trading = {}, []
     for day in hist.days():
+        if day < since:
+            continue
         rec = hist.get(day)
         rows, fetched = rec['rows'], rec['fetched']
         if not rows:
@@ -401,10 +410,56 @@ def saved(dst, password):
         return {}
 
 
+def fetch_chart_days(api, hist, uni, today, deadline):
+    """Fetch, newest first, the older weekdays kept only for the chart (older than the
+    scan's year, up to CHART_DAYS back), until the deadline. A day Massive refuses with
+    403 is past what the plan covers: older days are not asked for again."""
+    st = hist.state
+    start = (today - datetime.timedelta(days=CHART_DAYS)).isoformat()
+    floor = st.get('chartFloor') or ''
+    end = today - datetime.timedelta(days=DAYS + 1)
+    have = set(hist.days())
+    missing = [d for d in reversed(list(weekdays(today - datetime.timedelta(days=CHART_DAYS), end)))
+               if d not in have and d >= start and d >= floor]
+    got = left = 0
+    for i, day in enumerate(missing):
+        left = len(missing) - i
+        if time.time() > deadline:
+            print(f'Chart: time budget used up; {left} older days left for the next run.')
+            break
+        try:
+            status, j = api.get(f'/v2/aggs/grouped/locale/us/market/stocks/{day}', {'adjusted': 'true'})
+        except Exception as e:
+            print(f'Chart: older days stopped this run ({type(e).__name__}); trying again next run.')
+            break
+        if status == 403:
+            nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+            st['chartFloor'] = nxt
+            print(f'Chart: Massive does not cover days before {nxt}; the chart starts there.')
+            left = 0
+            break
+        if status != 200 or not j:
+            print(f'Chart: could not read an older day (HTTP {status}); trying again next run.')
+            break
+        rows = {}
+        for r in j.get('results') or []:
+            t = r.get('T')
+            if t in uni and isinstance(r.get('c'), (int, float)):
+                rows[t] = day_row(r)
+        hist.put(day, today.isoformat(), rows)  # an empty day is a market holiday
+        got += 1
+        left -= 1
+    hist.save_state()
+    return got, left
+
+
 def chart_step(api, hist, uni, password, today, t0):
     """Write the in-app chart files (data/chart). A failure here never stops the scan:
     the results are already saved when this runs."""
     try:
+        got, left = fetch_chart_days(api, hist, uni, today, t0 + BUDGET)
+        if got or left:
+            print(f'Chart: fetched {got} older days for the chart, {left} still to fetch.')
         n = chart_data.backfill_opens(api, hist, t0 + BUDGET)
         if n:
             print(f'Chart: added open prices to {n} stored days.')
@@ -426,7 +481,7 @@ def main(dst):
     new = fetch_days(api, hist, uni, today, t0)
     fetch_splits(api, hist, today)
     hist.save_state()
-    bars, trading = series(hist, uni)
+    bars, trading = series(hist, uni, (today - datetime.timedelta(days=DAYS)).isoformat())
     print(f'History: {len(trading)} trading days stored, {new} days fetched this run, {api.calls} requests.')
     if len(trading) < MIN_TRADING_DAYS:
         raise Stop(f'Only {len(trading)} trading days stored so far; {MIN_TRADING_DAYS} are needed. Run the workflow again to continue.')

@@ -762,7 +762,7 @@ a.btn.pri{color:#fff}
     </div>
     <p class="chn" id="chCount"></p>
     <div class="chq"><input id="chSym" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ดูหุ้นตัวอื่น เช่น NVDA" aria-label="ชื่อหุ้นที่จะดูกราฟ"><button type="button" class="btn" id="chGo"><svg class="i"><use href="#ic-go"/></svg>เปิด</button></div>
-    <p class="chn">แท่งเทียนรายวันจากราคาสิ้นวันของ Massive อัปเดตทุกเช้าราว 8:30 น. ย้อนหลังราว 1 ปี ดูได้ทุกหุ้นสามัญในตลาดสหรัฐ ไม่รวม ETF</p>
+    <p class="chn">แท่งเทียนรายวันจากราคาสิ้นวันของ Massive อัปเดตทุกเช้าราว 8:30 น. ย้อนหลังราว 2 ปี ดูได้ทุกหุ้นสามัญในตลาดสหรัฐ ไม่รวม ETF</p>
   </div>
 </dialog>
 <dialog id="bakDlg" aria-labelledby="bakT">
@@ -3599,7 +3599,7 @@ const AUTO=(()=>{
    encrypted with the same password as the scan results (Massive allows personal use only).
    Lines are kept per stock in prefs ('cd_' + the symbol in hex), so they go into the backup file too. */
 const CHART=(()=>{
-  const DIR='data/chart/',CN='td-chart-v1',MAXM=24,PK='tradeDiary.scanPass',MGK='tradeDiary.chMag',SLK='tradeDiary.chSalt',CHECK='trade-diary-chart-v1';
+  const DIR='data/chart/',CN='td-chart-v1',MAXM=26,PK='tradeDiary.scanPass',MGK='tradeDiary.chMag',SLK='tradeDiary.chSalt',CHECK='trade-diary-chart-v1';
   const okSym=s=>/^[A-Z][A-Z0-9.\-]{0,9}$/.test(s),fin=x=>typeof x==='number'&&isFinite(x);
   const COL=['#2f80ed','#f2994a','#a35bdc','#e0457b'],AX=60,AY=22,TOPP=12;
   const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -3671,7 +3671,8 @@ const CHART=(()=>{
     const ix=await getIdx(),B=Number.isInteger(ix.b)&&ix.b>0&&ix.b<=256?ix.b:32,bk=String(bucket(sym,B)).padStart(2,'0');
     const ms=(Array.isArray(ix.months)?ix.months:[]).filter(m=>/^\d{4}-\d\d$/.test(m)).slice(-MAXM);
     const ds=(Array.isArray(ix.days)?ix.days:[]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d));
-    const names=ms.map(m=>`m-${m}-${bk}.bin`).concat(ds.map(d=>`d-${d}-${bk}.bin`));
+    const rv=ix.rev&&typeof ix.rev==='object'?ix.rev:{},rq=m=>typeof rv[m]==='string'&&/^\d{1,12}$/.test(rv[m])?'?r='+rv[m]:'';
+    const names=ms.map(m=>`m-${m}-${bk}.bin${rq(m)}`).concat(ds.map(d=>`d-${d}-${bk}.bin`));
     const files=await pool(names,6,file);
     const sp=(Array.isArray(ix.splits)?ix.splits:[]).filter(s=>Array.isArray(s)&&s[0]===sym&&typeof s[1]==='string'&&fin(s[2])&&s[2]>0);
     const out=new Map();
