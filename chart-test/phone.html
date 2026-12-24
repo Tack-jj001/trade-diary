@@ -10,17 +10,17 @@
 <button id="pzh">pinch out horizontal</button><button id="pzv">pinch out vertical</button><button id="pzv2">pinch in vertical</button>
 <button id="ax">drag price axis up 80</button><button id="pv">drag pan down 60</button><button id="dt">double tap</button>
 <button id="ms">measure</button>
-<div id="out"></div></div>
+<div id="msg" style="background:#ffc;font-size:10px"></div><div id="out"></div></div>
 <script>/* test page only */
 const f=document.getElementById('f'),out=document.getElementById('out');const W=()=>f.contentWindow,D=()=>f.contentDocument;
 function ld(){const [w,h]=document.getElementById('sz').value.split('x');f.style.width=w+'px';f.style.height=h+'px';f.src=document.getElementById('pg').value+'?t='+Date.now()}
 document.getElementById('ld').onclick=ld;ld();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function rep(){try{const d=D(),dl=d.getElementById('chDlg'),r=x=>{const b=x.getBoundingClientRect();return Math.round(b.top)+'-'+Math.round(b.bottom)};
- const st=W().eval('CHART._st');const cv=d.getElementById('chCv');
- out.textContent=JSON.stringify({vh:W().innerHeight,open:dl.open,dlg:r(dl),hd:r(dl.querySelector('.dh')),body:r(dl.querySelector('.chb')),scroll:dl.querySelector('.chb').scrollTop,info:r(d.getElementById('chInfo')),chart:r(d.getElementById('chWrap')),zoom:d.getElementById('chZoom')?r(d.getElementById('chZoom')):'none',chips:r(d.getElementById('chInd')),bs:+st.bs.toFixed(2),rx:+st.rx.toFixed(1),ps:st.ps,po:st.po,n:st.bars.length,m:st.ind.m,rr:st.ind.r},null,0).replace(/,/g,', ')}catch(e){out.textContent='err '+e.message}}
+ const st=W().__C()._st;const cv=d.getElementById('chCv');
+ out.textContent=JSON.stringify({vh:W().innerHeight,open:dl.open,dlg:r(dl),hd:r(dl.querySelector('.dh')),body:r(dl.querySelector('.chb')),scroll:dl.querySelector('.chb').scrollTop,info:r(d.getElementById('chInfo')),chart:r(d.getElementById('chWrap')),zoom:d.getElementById('chZoom')?r(d.getElementById('chZoom')):'none',chips:r(d.getElementById('chInd')),bs:+st.bs.toFixed(2),rx:+st.rx.toFixed(1),ps:st.ps,po:st.po,n:st.bars.length,m:st.ind.m,rr:st.ind.r},null,0).replace(/,/g,', ')}catch(e){out.textContent='err '+e.message+' '+JSON.stringify(W().__E||[])}}
 setInterval(rep,700);
-async function openFrom(view,sel){const w=W();w.setView(view);await sleep(1500);const b=D().querySelector(sel+' [data-chart]');if(!b){out.textContent='no chart button in '+sel;return}b.scrollIntoView();await sleep(200);b.click()}
+async function openFrom(view,sel){const w=W();w.setView(view);await sleep(1500);const b=D().querySelector(sel+' [data-chart]');if(!b){document.getElementById('msg').textContent='no chart button in '+sel;return}b.scrollIntoView();await sleep(200);b.click();document.getElementById('msg').textContent='clicked '+b.textContent}
 document.getElementById('os').onclick=()=>openFrom('scan','#v-scan');
 document.getElementById('oh').onclick=()=>openFrom('hold','#v-hold');
 document.getElementById('sc').onclick=()=>{D().querySelector('#chDlg .chb').scrollTop+=300};

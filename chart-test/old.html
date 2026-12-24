@@ -804,7 +804,7 @@ a.btn.pri{color:#fff}
 
 <div id="toast" role="status" hidden><span id="toastMsg"></span><button id="toastUndo" hidden>เลิกทำ</button></div>
 
-<script>/* test page only: made-up data, made-up key, one made-up holding */try{if(!localStorage.getItem('tdTestSeeded2')){localStorage.setItem('tradeDiary.scanPass','demo-chart-1234');localStorage.setItem('tradeDiary.v1',JSON.stringify({trades:[{id:'tt1',sym:'S001',side:'buy',shares:100,price:50,date:'2026-12-01',cur:'USD',at:1}],prices:{}}));localStorage.setItem('tdTestSeeded2','1')}}catch(e){}</script>
+<script>/* test page only: made-up data, made-up key, one made-up holding */try{if(!localStorage.getItem('tdTestSeeded3')){localStorage.setItem('tradeDiary.scanPass','demo-chart-1234');localStorage.removeItem('tradeDiary.chInd');localStorage.setItem('tradeDiary.v1',JSON.stringify({trades:[{id:'tt1',sym:'S001',side:'buy',shares:100,price:50,date:'2026-12-01',cur:'USD',at:1}],prices:{}}));localStorage.setItem('tdTestSeeded3','1')}}catch(e){}window.__C=()=>CHART;window.__E=[];addEventListener('error',e=>window.__E.push(String(e.message)));</script>
 <script>
 /*CALC*/
 const EPS=1e-9;
