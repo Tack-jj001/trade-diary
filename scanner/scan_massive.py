@@ -15,6 +15,7 @@ the history files. The trade diary asks for the same password to read it.
 Logs print counts only, never prices.
 
 Usage: python3 scanner/scan_massive.py data/scan.enc.json
+       python3 scanner/scan_massive.py --info data/scan.enc.json   (company market cap and industry, after the scan is saved)
 Needs MASSIVE_API_KEY and SCAN_PASSWORD in the environment, and the
 'cryptography' package.
 """
@@ -468,6 +469,111 @@ def chart_step(api, hist, uni, password, today, t0):
         print(f'Chart files were not updated this run: {type(e).__name__}', file=sys.stderr)
 
 
+INFO_DAYS = int(os.environ.get('SCAN_INFO_DAYS', '45'))     # refresh a company's shares and industry after this many days
+INFO_RETRY = int(os.environ.get('SCAN_INFO_RETRY', '14'))   # ask again this often for a ticker Massive had nothing for
+INFO_BUDGET = float(os.environ.get('SCAN_INFO_MIN', '45')) * 60
+
+
+def info_rows(hist, syms):
+    """Cached company facts for these symbols: {sym: [weighted shares, market cap, SIC code]}.
+    Market cap here is Massive's figure on the day it was read; the diary multiplies the
+    shares by the latest close instead when shares are known."""
+    cache = hist.state.get('info') or {}
+    out = {}
+    for s in syms:
+        r = cache.get(s)
+        if isinstance(r, list) and len(r) >= 4 and (r[0] or r[1] or r[2]):
+            out[s] = [r[0], r[1], r[2]]
+    return out
+
+
+def ticker_info(j):
+    """[weighted shares, market cap, SIC code] from a Ticker Overview answer."""
+    r = (j or {}).get('results') or {}
+    num = lambda v: v if isinstance(v, (int, float)) and v > 0 else 0
+    wso = num(r.get('weighted_shares_outstanding')) or num(r.get('share_class_shares_outstanding'))
+    try:
+        sic = int(str(r.get('sic_code') or '0').strip() or 0)
+    except ValueError:
+        sic = 0
+    return [int(wso), int(num(r.get('market_cap'))), sic if 0 < sic < 10000 else 0]
+
+
+def info_main(dst):
+    """Second step of the run, after the scan's results are saved and pushed: read
+    Massive's Ticker Overview for the stocks in the results that have no company facts yet
+    (or old ones), keep them in the encrypted history state, and add them to the results
+    file. Runs until its time budget is used; later runs carry on where it stopped."""
+    t0 = time.time()
+    key, password = os.environ.get('MASSIVE_API_KEY', '').strip(), os.environ.get('SCAN_PASSWORD', '')
+    if not key or len(password) < 8:
+        raise Stop('MASSIVE_API_KEY or SCAN_PASSWORD is missing.')
+    job0 = float(os.environ.get('SCAN_JOB_T0') or t0)
+    deadline = min(t0 + INFO_BUDGET, job0 + float(os.environ.get('SCAN_JOB_MIN', '110')) * 60)
+    prev = saved(dst, password)
+    stocks = prev.get('stocks') if isinstance(prev.get('stocks'), list) else []
+    if not stocks:
+        print('Company info: no saved results to add to.')
+        return
+    api, hist = Api(key), History(password)
+    today = datetime.date.fromisoformat(os.environ['SCAN_TODAY']) if os.environ.get('SCAN_TODAY') else datetime.datetime.now(NY).date()
+    cache = hist.state.setdefault('info', {})
+    syms = [x['sym'] for x in stocks if isinstance(x, dict) and isinstance(x.get('sym'), str)]
+    first = [s for s, x in zip(syms, stocks) if not x.get('u50') and not x.get('gx')]
+    order = first + [s for s in syms if s not in set(first)]
+
+    def due(s):
+        r = cache.get(s)
+        if not (isinstance(r, list) and len(r) >= 4):
+            return True
+        age = (today - datetime.date.fromisoformat(r[3])).days
+        return age >= (INFO_DAYS if (r[0] or r[1] or r[2]) else INFO_RETRY)
+
+    todo = [s for s in order if due(s)]
+    got = 0
+    for i, s in enumerate(todo):
+        if time.time() + api.gap > deadline:
+            break
+        try:
+            status, j = api.get('/v3/reference/tickers/' + urllib.parse.quote(s, safe=''))
+        except Stop:
+            raise
+        except Exception as e:
+            print(f'Company info: stopped this run ({type(e).__name__}); carrying on next run.')
+            break
+        if status == 200 and j:
+            cache[s] = ticker_info(j) + [today.isoformat()]
+        elif status in (403, 404):
+            cache[s] = [0, 0, 0, today.isoformat()]
+        else:
+            print(f'Company info: Massive answered HTTP {status}; carrying on next run.')
+            break
+        got += 1
+        if got % 25 == 0:
+            hist.save_state()
+    # keep the cache to symbols seen in the last results plus recent ones, so it stays small
+    if len(cache) > 6000:
+        for s in sorted(cache, key=lambda s: cache[s][3])[:len(cache) - 6000]:
+            del cache[s]
+    hist.save_state()
+    info = info_rows(hist, syms)
+    have_both = sum(1 for s in syms if s in info and (info[s][0] or info[s][1]) and info[s][2])
+    left = len([s for s in order if due(s)])
+    print(f'Company info: read {got} tickers this run in {int(time.time() - t0)}s; '
+          f'{len(info)} of {len(syms)} stocks in the results have company info, {have_both} with both market cap and industry; {left} still to read.')
+    if prev.get('info') == info:
+        print('Company info: no change to the results file.')
+        return
+    prev['info'] = info
+    salt = os.urandom(16)
+    k = kdf(password, salt)
+    iv = os.urandom(12)
+    ct = AESGCM(k).encrypt(iv, json.dumps(prev, ensure_ascii=False, separators=(',', ':')).encode('utf-8'), None)
+    b64 = lambda b: base64.b64encode(b).decode()
+    scan.write_json(dst, {'v': 2, 'enc': 'AES-GCM', 'kdf': 'PBKDF2-SHA256', 'iter': ITER, 'at': prev.get('at'),
+                          'salt': b64(salt), 'iv': b64(iv), 'data': b64(ct)})
+
+
 def main(dst):
     t0 = time.time()
     key, password = os.environ.get('MASSIVE_API_KEY', '').strip(), os.environ.get('SCAN_PASSWORD', '')
@@ -517,6 +623,7 @@ def main(dst):
         out['mkt'] = mkt
     out['close'] = closes(hist, uni, last)
     out['hl'] = highlow(hist, uni, last)
+    out['info'] = info_rows(hist, [x['sym'] for x in out['stocks']])
     salt = os.urandom(16)
     k = kdf(password, salt)
     iv = os.urandom(12)
@@ -533,7 +640,12 @@ def main(dst):
 
 if __name__ == '__main__':
     try:
-        main(sys.argv[1] if len(sys.argv) > 1 else 'data/scan.enc.json')
+        args = [a for a in sys.argv[1:] if a != '--info']
+        dst = args[0] if args else 'data/scan.enc.json'
+        if '--info' in sys.argv[1:]:
+            info_main(dst)
+        else:
+            main(dst)
     except Stop as e:
         print(str(e), file=sys.stderr)
         sys.exit(1)

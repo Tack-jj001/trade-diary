@@ -7,6 +7,8 @@ name: Daily stock scan (Massive)
 # "Run workflow" on the Actions page runs it now.
 # Needs two repository secrets: MASSIVE_API_KEY and SCAN_PASSWORD.
 # The same run writes the diary's chart candles to data/chart, encrypted with SCAN_PASSWORD.
+# After the results are pushed, it reads each result's market cap and industry (Ticker Overview,
+# 5 a minute on the free plan) and pushes them as a second commit; later runs fill the rest.
 on:
   schedule:
     - cron: '30 1 * * 2-6'
@@ -27,6 +29,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: Note the start time
+        run: echo "SCAN_JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -43,12 +47,6 @@ jobs:
           MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
           SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
         run: python scanner/scan_massive.py data/scan.enc.json
-      - name: Keep price history for the next run, even after a partial run
-        if: always() && hashFiles('.scan-history/salt') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: .scan-history
-          key: scan-hist-${{ github.run_id }}
       - name: Save results
         run: |
           git config user.name "github-actions[bot]"
@@ -59,3 +57,23 @@ jobs:
           git commit -m "Daily scan $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push
+      - name: Add company market cap and industry (after the results are saved)
+        continue-on-error: true
+        env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
+        run: python scanner/scan_massive.py --info data/scan.enc.json
+      - name: Save company info
+        continue-on-error: true
+        run: |
+          git add data/scan.enc.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Company info $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push
+      - name: Keep price history for the next run, even after a partial run
+        if: always() && hashFiles('.scan-history/salt') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .scan-history
+          key: scan-hist-${{ github.run_id }}
