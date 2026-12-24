@@ -500,7 +500,7 @@ a.btn.pri{color:#fff}
 .chzl{font-size:12.5px;color:var(--soft);margin-left:2px}.chzl+.btn{margin-left:-2px}.chz .chzf{margin-left:auto}
 .chind{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 #chDlg .dh{gap:8px}#chDlg .dh>div{min-width:0;flex:1}
-.chab{min-height:38px;padding:0 11px;font-size:13.5px;gap:5px;white-space:nowrap;flex:none}.chab svg.i{width:19px;height:19px}.chab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chab{min-height:38px;padding:0 11px;font-size:13.5px;gap:5px;white-space:nowrap;flex:none}.chab svg.i{width:19px;height:19px}.chab span+span{margin-left:-3px}@media(max-width:430px){.chab .chabl{display:none}}.chab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chan{border:1px solid var(--rule);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5}.chan[hidden]{display:none}.chan p{margin:0 0 6px}
 .chah{display:flex;align-items:center;gap:6px;font-size:14.5px}.chah .i{width:19px;height:19px}.chak{display:block;font-size:12px;color:var(--soft)}
 .chap{font-weight:600}.chap.none{color:var(--soft)}
@@ -753,7 +753,7 @@ a.btn.pri{color:#fff}
 </dialog>
 
 <dialog id="chDlg" aria-labelledby="chT">
-  <div class="dh"><div><h3 id="chT">กราฟ</h3><p class="chsub" id="chSub"></p></div><button type="button" class="btn chab" id="chAnaB" aria-pressed="false"><svg class="i"><use href="#ic-ana"/></svg>วิเคราะห์กราฟ</button><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="dh"><div><h3 id="chT">กราฟ</h3><p class="chsub" id="chSub"></p></div><button type="button" class="btn chab" id="chAnaB" aria-pressed="false" aria-label="วิเคราะห์กราฟ"><svg class="i"><use href="#ic-ana"/></svg><span>วิเคราะห์</span><span class="chabl">กราฟ</span></button><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
   <div class="db chb">
     <p class="chi" id="chInfo" aria-live="polite"></p>
     <div class="chw" id="chWrap"><canvas id="chCv" aria-label="กราฟแท่งเทียน ลากนิ้วเพื่อเลื่อนหรือวาดเส้น"></canvas><div class="chm" id="chMsg" hidden></div></div>
@@ -3870,7 +3870,7 @@ const CHART=(()=>{
   function clamp(){const n=st.bars.length;if(!n)return;
     const mn=Math.max(1.2,Math.min(6,PW()/(n+20)));st.bs=Math.min(40,Math.max(mn,st.bs));
     const vis=PW()/st.bs;st.rx=Math.min(n-1+vis*.6,Math.max(Math.min(n-1,8),st.rx))}
-  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+(anaOn()?Math.max(4,PW()/st.bs*.24):4);st.ps=1;st.po=0;st.cross=null;clamp()}
+  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+(anaOn()?Math.max(4,PW()/st.bs*.3):4);st.ps=1;st.po=0;st.cross=null;clamp()}
   /* the price axis: st.ps stretches it (1 = fit the candles on screen), st.po moves it up or down in parts of that fitted range */
   const anaOn=()=>!!(st.ind&&st.ind.a&&st.ana);
   const psClamp=()=>{st.ps=Math.min(10,Math.max(.3,st.ps));st.po=Math.min(3,Math.max(-3,st.po));if(Math.abs(st.ps-1)<.02&&Math.abs(st.po)<.005){st.ps=1;st.po=0}};
@@ -3914,10 +3914,14 @@ const CHART=(()=>{
       ctx.fillStyle=nm?ink:soft;ctx.fillText(lab,x,ph+AY/2)}
     const AN=anaOn()?st.ana:null,pbA=pBot()-volH(),FV='#7a6ff0',labs=[];
     /* a label with a pale backing, moved up or down a little, or left out, so labels never sit on each other */
-    const lab=(txt,x,y,col,al,bold)=>{ctx.font=(bold?'600 ':'')+'10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const tw=ctx.measureText(txt).width+8,h=15;
-      for(const dy of[0,-15,15]){const yy=Math.min(Math.max(y+dy,h/2+1),pbA-h/2-1),x0=al==='right'?x-tw:x;
+    const colL=Math.max(0,xOf(n-1)+st.bs*.9);
+    /* labels sit right-aligned in the empty column to the right of the newest bar, so they never cover candles; only the plan's labels may go further left */
+    const lab=(txt,y,col,bold,must,arrow)=>{ctx.font=(bold?'600 ':'')+'10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const aw=arrow?9:0,tw=ctx.measureText(txt).width+8+aw,h=15,x=pw-3;
+      if(!must&&x-tw<colL-2)return false;
+      for(const dy of[0,-15,15,-30,30]){const yy=Math.min(Math.max(y+dy,h/2+1),pbA-h/2-1),x0=x-tw;
         if(labs.some(q=>x0<q[0]+q[2]&&x0+tw>q[0]&&yy-h/2<q[1]+h/2&&yy+h/2>q[1]-h/2))continue;labs.push([x0,yy,tw]);
-        ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(x0,yy-h/2,tw,h);ctx.globalAlpha=1;ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,x0+4,yy+.5);return true}
+        ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(x0,yy-h/2,tw,h);ctx.globalAlpha=1;ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,x0+4+aw,yy+.5);
+        if(arrow){const cx=x0+7,cy=yy;ctx.beginPath();if(arrow>0){ctx.moveTo(cx-3.5,cy+2.5);ctx.lineTo(cx+3.5,cy+2.5);ctx.lineTo(cx,cy-3)}else{ctx.moveTo(cx-3.5,cy-2.5);ctx.lineTo(cx+3.5,cy-2.5);ctx.lineTo(cx,cy+3)}ctx.fill()}return true}
       return false};
     if(AN){ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
       const box=(i,top,bot,col,al)=>{const x0=Math.max(0,xOf(i)-st.bs/2),y0=yOf(top),y1=yOf(bot);if(y1<0||y0>pbA||x0>=pw)return;
@@ -3987,12 +3991,12 @@ const CHART=(()=>{
         ctx.globalAlpha=.14;ctx.fillStyle=up;ctx.fillRect(x0,Math.min(yt,ye),pw-x0,Math.abs(ye-yt));ctx.fillStyle=dn;ctx.fillRect(x0,Math.min(ye,ys),pw-x0,Math.abs(ys-ye));ctx.globalAlpha=1;
         ctx.lineWidth=1.6;for(const [y,col] of[[yt,up],[ys,dn],[ye,EC]]){ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x0,Math.round(y)+.5);ctx.lineTo(pw,Math.round(y)+.5);ctx.stroke()}ctx.lineWidth=1}
       ctx.restore();
-      if(PL){const ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target),R=pw-3;
-        lab((yt<8?'เป้าอยู่สูงกว่านี้ ':'เป้า ')+fp(PL.target),R,yt-9,up,'right',1);lab('เข้า '+fp(PL.entry),R,ye-9,EC,'right',1);lab((ys>pbA-8?'ตัดขาดทุนอยู่ต่ำกว่านี้ ':'ตัดขาดทุน ')+fp(PL.stop),R,ys+9,dn,'right',1)}
+      if(PL){const ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
+        lab('เป้า '+fp(PL.target),yt-9,up,1,1,yt<8?1:yt>pbA-8?-1:0);lab('เข้า '+fp(PL.entry),ye-9,EC,1,1,ye<8?1:ye>pbA-8?-1:0);lab('ตัดขาดทุน '+fp(PL.stop),ys+9,dn,1,1,ys<8?1:ys>pbA-8?-1:0)}
       /* labels for zones, gaps and Fibonacci: at the right edge, left out where they would sit on another label */
-      for(const [arr,t,col] of[[AN.res,'แนวต้าน',dn],[AN.sup,'แนวรับ',up]])for(const q of arr){const y=(yOf(q.top)+yOf(q.bot))/2;if(y>4&&y<pbA-4)lab(t,pw-3,y,col,'right',1)}
-      for(const f of AN.fvg){const y=(yOf(f.top)+yOf(f.bot))/2,x=xOf(f.i)+st.bs;if(y>4&&y<pbA-4&&x>0&&x<pw-60)lab('ช่องว่างราคา',x,y,FV,'left')}
-      if(AN.fib)for(const l of AN.fib.lv){const y=yOf(l.p);if(y>4&&y<pbA-4)lab('Fib '+(+(l.f*100).toFixed(1))+'%',Math.max(2,xOf(AN.fib.i0)+2),y-8,soft,'left')}
+      for(const [arr,t,col] of[[AN.res,'แนวต้าน',dn],[AN.sup,'แนวรับ',up]])for(const q of arr){const y=(yOf(q.top)+yOf(q.bot))/2;if(y>4&&y<pbA-4)lab(t,y,col,1)}
+      if(AN.fib)for(const l of AN.fib.lv){const y=yOf(l.p);if(y>4&&y<pbA-4)lab('Fib '+(+(l.f*100).toFixed(1))+'%',y,soft)}
+      for(const f of AN.fvg){const y=(yOf(f.top)+yOf(f.bot))/2;if(y>4&&y<pbA-4)lab('ช่องว่าง',y,FV)}
       ctx.font=font;ctx.textBaseline='middle'}
     /* last close */
     const L=b[n-1],ly=yOf(L.c),lc=L.c>=L.o?up:dn;
@@ -4113,7 +4117,7 @@ const CHART=(()=>{
       ${A.struct?`<p><span class="chak">โครงสร้างราคา</span>${esc(A.struct)}</p>`:''}<p class="chap${P?'':' none'}">${esc(A.head)}</p>
       ${P?`<div class="chag"><div><span>จุดเข้า</span><b style="color:#2f80ed">${fp(P.entry)}</b></div><div><span>ตัดขาดทุน</span><b class="dn">${fp(P.stop)}</b><small>−${nf2.format(P.sp)}%</small></div><div><span>เป้า</span><b class="up">${fp(P.target)}</b><small>+${nf2.format((P.target/P.entry-1)*100)}%</small></div></div>
       <ul class="chaw">${A.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
-      ${A.n>=30?`<p class="chal"><span>${tri('var(--up)',1)}${tri('var(--up)')}จุดสูงหรือต่ำที่ยกตัวขึ้นจากครั้งก่อน</span><span>${tri('var(--dn)',1)}${tri('var(--dn)')}ที่ต่ำลงจากครั้งก่อน</span><span><b>ทะลุ</b> <b>หลุด</b> ราคาปิดผ่านจุดสูงหรือจุดต่ำเดิม</span><span>${bx('var(--up)')}แนวรับ</span><span>${bx('var(--dn)')}แนวต้าน</span><span>${bx('#7a6ff0')}ช่องว่างราคาที่ยังไม่ถูกปิด</span>${A.fib?'<span><i class="chlf"></i>Fibonacci 38.2 50 61.8% ของขาล่าสุด</span>':''}${P?'<span>'+bx('var(--up)')+bx('var(--dn)')+'กล่องทางขวา แผนเข้า ตัดขาดทุน และเป้า</span>':''}</p>`:''}
+      ${A.n>=30?`<p class="chal"><span>${tri('var(--up)',1)}${tri('var(--up)')}จุดสูงหรือต่ำที่ยกตัวขึ้นจากครั้งก่อน</span><span>${tri('var(--dn)',1)}${tri('var(--dn)')}ที่ต่ำลงจากครั้งก่อน</span><span><b>ทะลุ</b> <b>หลุด</b> ราคาปิดผ่านจุดสูงหรือจุดต่ำเดิม</span><span>${bx('var(--up)')}แนวรับ</span><span>${bx('var(--dn)')}แนวต้าน</span><span>${bx('#7a6ff0')}ช่องว่าง: ช่องว่างราคาที่ยังไม่ถูกปิด</span>${A.fib?'<span><i class="chlf"></i>Fibonacci 38.2 50 61.8% ของขาล่าสุด</span>':''}${P?'<span>'+bx('var(--up)')+bx('var(--dn)')+'กล่องทางขวา แผนเข้า ตัดขาดทุน และเป้า</span>':''}</p>`:''}
       <p class="chn">เป็นแนวทางที่คำนวณด้วยสูตรจากราคาปิดรายวัน ไม่ใช่ AI และไม่การันตีกำไร จุดสูงหรือต่ำต้องรอ ${SWK} แท่งหลังจากนั้นจึงยืนยัน แท่งล่าสุดจึงยังไม่มีจุด ตัดขาดทุนและเป้ามาจากค่าที่ตั้งในแท็บคัดหุ้น เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`}
   function ui(){const el=$('chTools');if(!el)return;const s=selL(),ready=st.bars.length>0;
     for(const b of el.querySelectorAll('[data-chm]'))b.setAttribute('aria-pressed',b.dataset.chm===st.mode);
@@ -4188,7 +4192,7 @@ const CHART=(()=>{
       st.cross=null;redraw();return}
     const c=e.target.closest('[data-chc]');if(c){const s=selL();if(s){push(snap());s.c=+c.dataset.chc;save()}else st.col=+c.dataset.chc;ui();redraw();return}
     if(e.target.closest('#chMag')){st.mag=!st.mag;try{localStorage.setItem(MGK,st.mag?'1':'0')}catch(x){}ui();toast(st.mag?'เปิดดูดเข้าแท่งแล้ว จุดของเส้นจะติดราคาเปิด สูง ต่ำ หรือปิดที่ใกล้ที่สุด':'ปิดดูดเข้าแท่งแล้ว');return}
-    if(e.target.closest('#chAnaB')){st.ind.a=st.ind.a?0:1;saveInd();if(st.bars.length&&st.ind.a){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.24);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
+    if(e.target.closest('#chAnaB')){st.ind.a=st.ind.a?0:1;saveInd();if(st.bars.length&&st.ind.a){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
       ui();redraw();if(st.ind.a)toast('เปิดวิเคราะห์กราฟแล้ว แผนและเหตุผลอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
     const ce=e.target.closest('[data-che]');if(ce){const k=ce.dataset.che;st.ind.e[k]=st.ind.e[k]?0:1;saveInd();ui();info();redraw();return}
     if(e.target.closest('#chMacd')){st.ind.m=st.ind.m?0:1;saveInd();ui();info();size();redraw();return}
