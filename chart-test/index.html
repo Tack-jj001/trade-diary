@@ -4320,7 +4320,7 @@ const CHART=(()=>{
     if(k==='meas'){const m=st.meas,len=m?Math.hypot(xOf(ixOf(m.b))-xOf(ixOf(m.a)),yOf(m.b.p)-yOf(m.a.p)):0;
       if(cancel||len<10){st.meas=null;if(!cancel)toast('ลากนิ้วจากจุดหนึ่งไปอีกจุดเพื่อวัดระยะ')}else st.mode='p';ui();redraw();return}
     if(k==='newr'){if(cancel){st.lines=st.lines.filter(l=>l!==G.l);st.sel=null;redraw();return}push(G.before);st.mode='p';save();ui();redraw();return}
-    if(k==='rr'){if(G.moved){push(G.before);save()}ui();redraw();return}
+    if(k==='rr'){if(G.moved&&JSON.stringify(G.l)!==JSON.stringify(G.o)){push(G.before);save()}ui();redraw();return}
     if(k==='newh'){if(cancel){st.lines=st.lines.filter(l=>l!==G.l);st.sel=null;redraw();return}push(G.before);st.mode='p';save();ui();redraw();return}
     if(k==='hd'||k==='mv'){if(G.moved){push(G.before);save()}ui();redraw();return}
     if(k==='pan'&&!G.moved&&!cancel&&G.selR){st.sel=G.selR;st.meas=null;lastTap=0;ui();redraw();return}
@@ -4489,7 +4489,7 @@ const CHART=(()=>{
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^chR[ETS]$/.test(e.target.id)){e.preventDefault();e.target.blur();return}if(e.key!=='Enter')return;if(e.target.id==='chSym'){e.preventDefault();const v=e.target.value.trim().toUpperCase();if(v)open(v)}else if(e.target.id==='chPw'){e.preventDefault();pwGo()}});
   $('chDlg').addEventListener('close',()=>{P.clear();g=null;st.tok++});
   const btn=(sym,lab)=>okSym(sym)&&!/\.BK$/.test(sym)?`<button type="button" class="btn" data-chart="${esc(sym)}">${icon('candle')}${lab||'กราฟ ตีเส้น'}</button>`:'';
-  window.__ST=st;return{open,btn,_st:st,_bucket:bucket};
+  window.__ST=st;window.__G=l=>{const G=rrG(l);return{...G,yOf:yOf}};return{open,btn,_st:st,_bucket:bucket};
 })();
 OF.init();window.__OF=OF;MU.init();
 render();
