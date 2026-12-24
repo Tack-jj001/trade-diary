@@ -4142,7 +4142,7 @@ const CHART=(()=>{
         let mx=-Infinity,mn=Infinity;for(const q of PT.pts){mx=Math.max(mx,q.p);mn=Math.min(mn,q.p)}
         ctx.font='600 11px Inter,"Noto Sans Thai",system-ui,sans-serif';const tw=ctx.measureText(PT.th).width+8;let ty=yOf(mx)-16;if(ty<9)ty=yOf(mn)+16<pbA-9?yOf(mn)+16:9;
         const tx=Math.min(Math.max((xOf(PT.s)+xOf(PT.e))/2-tw/2,2),pw-tw-2);
-        if(ty>8&&ty<pbA-8){ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(tx,ty-8,tw,16);ctx.globalAlpha=1;ctx.fillStyle=PC;ctx.textAlign='left';ctx.fillText(PT.th,tx+4,ty+.5)}}
+        if(ty>8&&ty<pbA-8){labs.push([tx,ty,tw]);ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(tx,ty-8,tw,16);ctx.globalAlpha=1;ctx.fillStyle=PC;ctx.textAlign='left';ctx.fillText(PT.th,tx+4,ty+.5)}}
       ctx.restore()}
     if(AN){ctx.save();ctx.textBaseline='middle';ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
       /* breaks: a dashed line from the swing to the bar that closed beyond it */
