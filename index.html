@@ -499,6 +499,16 @@ a.btn.pri{color:#fff}
 .chz{display:flex;align-items:center;gap:6px}.chz .btn{min-height:40px;min-width:44px;padding:0 9px;justify-content:center;font-size:13.5px;gap:4px;white-space:nowrap;flex:none}.chz .btn svg.i{width:20px;height:20px}
 .chzl{font-size:12.5px;color:var(--soft);margin-left:2px}.chzl+.btn{margin-left:-2px}.chz .chzf{margin-left:auto}
 .chind{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+#chDlg .dh{gap:8px}#chDlg .dh>div{min-width:0;flex:1}
+.chab{min-height:38px;padding:0 11px;font-size:13.5px;gap:5px;white-space:nowrap;flex:none}.chab svg.i{width:19px;height:19px}.chab span+span{margin-left:-3px}@media(max-width:430px){.chab .chabl{display:none}}.chab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chan{border:1px solid var(--rule);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5}.chan[hidden]{display:none}.chan p{margin:0 0 6px}
+.chah{display:flex;align-items:center;gap:6px;font-size:14.5px}.chah .i{width:19px;height:19px}.chak{display:block;font-size:12px;color:var(--soft)}
+.chap{font-weight:600}.chap.none{color:var(--soft)}
+.chag{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}.chag div{background:var(--card,rgba(127,127,127,.08));border-radius:10px;padding:6px 8px;display:flex;flex-direction:column}
+.chag span{font-size:12px;color:var(--soft)}.chag b{font-size:16px}.chag small{font-size:12px;color:var(--soft)}
+.chaw{margin:0 0 8px;padding-left:18px}.chaw li{margin:0 0 3px}
+.chal{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--soft)}.chal span{display:inline-flex;align-items:center;gap:4px}.chal b{color:var(--ink);font-weight:600}
+.chlg{width:10px;height:10px}.chlb{width:14px;height:10px;border-radius:2px;opacity:.45;display:inline-block}.chlf{width:16px;border-top:2px dotted var(--soft);display:inline-block}
 .chind button{min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--soft);font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .chind button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .chind button[aria-pressed=false]{text-decoration:line-through;text-decoration-thickness:1px}
@@ -550,7 +560,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-bars" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20v-7M11 20V6M16 20v-9M20 20v-5"/></symbol>
 <symbol id="ic-dash" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6.5 16l3.5-4.2 3 2.6 4.5-5.6"/><path d="M15 8.8h2.5v2.5"/></symbol>
 <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
-<symbol id="ic-macd" viewBox="0 0 24 24"><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.5 12V8M9 12V5.5M12.5 12V9M16 12v3.5M19.5 12v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 15c3-6 6-9 9-7s5 7 9 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></symbol><symbol id="ic-rsi" viewBox="0 0 24 24"><path d="M3 6.5h2.5M8.5 6.5H11M14 6.5h2.5M19.5 6.5H21M3 17.5h2.5M8.5 17.5H11M14 17.5h2.5M19.5 17.5H21" stroke-width="1.5" opacity=".55"/><path d="M3 13.5c1.6-4.5 3.2-9 5.2-7.6s2.6 11.6 5 11.6 3.2-7 7.8-9"/></symbol><symbol id="ic-pup" viewBox="0 0 24 24"><path d="M4 12h16" opacity=".5"/><path d="M12 9.5V3M9 6l3-3 3 3M12 14.5V21M9 18l3 3 3-3"/></symbol><symbol id="ic-pdn" viewBox="0 0 24 24"><path d="M4 12h16" opacity=".5"/><path d="M12 3v6.5M9 6.5l3 3 3-3M12 21v-6.5M9 17.5l3-3 3 3"/></symbol><symbol id="ic-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M9.5 9.5v5M14.5 8v8" opacity=".6"/></symbol><symbol id="ic-meas" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="1.6"/><path d="M6.5 7.5v3M10 7.5v4.5M13.5 7.5v3M17 7.5v4.5"/></symbol>
+<symbol id="ic-macd" viewBox="0 0 24 24"><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.5 12V8M9 12V5.5M12.5 12V9M16 12v3.5M19.5 12v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 15c3-6 6-9 9-7s5 7 9 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></symbol><symbol id="ic-rsi" viewBox="0 0 24 24"><path d="M3 6.5h2.5M8.5 6.5H11M14 6.5h2.5M19.5 6.5H21M3 17.5h2.5M8.5 17.5H11M14 17.5h2.5M19.5 17.5H21" stroke-width="1.5" opacity=".55"/><path d="M3 13.5c1.6-4.5 3.2-9 5.2-7.6s2.6 11.6 5 11.6 3.2-7 7.8-9"/></symbol><symbol id="ic-pup" viewBox="0 0 24 24"><path d="M4 12h16" opacity=".5"/><path d="M12 9.5V3M9 6l3-3 3 3M12 14.5V21M9 18l3 3 3-3"/></symbol><symbol id="ic-pdn" viewBox="0 0 24 24"><path d="M4 12h16" opacity=".5"/><path d="M12 3v6.5M9 6.5l3 3 3-3M12 21v-6.5M9 17.5l3-3 3 3"/></symbol><symbol id="ic-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M9.5 9.5v5M14.5 8v8" opacity=".6"/></symbol><symbol id="ic-ana" viewBox="0 0 24 24"><path d="M3 5h18M3 19h18" opacity=".45"/><path d="M4 15.5l4-4.5 3.5 3 4-5.5 2.5 2"/><circle cx="18.5" cy="10.5" r="2.1"/></symbol><symbol id="ic-meas" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="1.6"/><path d="M6.5 7.5v3M10 7.5v4.5M13.5 7.5v3M17 7.5v4.5"/></symbol>
 <symbol id="ic-candle" viewBox="0 0 24 24"><rect x="4.5" y="7" width="5" height="8" rx="1"/><path d="M7 3.5V7M7 15v5"/><rect x="14.5" y="9.5" width="5" height="5.5" rx="1"/><path d="M17 5v4.5M17 15v4"/></symbol><symbol id="ic-trend" viewBox="0 0 24 24"><path d="M6.4 16.6L17.6 7.4"/><circle cx="4.8" cy="18" r="2"/><circle cx="19.2" cy="6" r="2"/></symbol><symbol id="ic-hline" viewBox="0 0 24 24"><path d="M3 12h7M14 12h7"/><circle cx="12" cy="12" r="2"/><path d="M5 6.5h4M15 17.5h4" opacity=".45"/></symbol><symbol id="ic-pan" viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17"/><path d="M9.5 6L12 3.5 14.5 6M9.5 18l2.5 2.5 2.5-2.5M6 9.5L3.5 12 6 14.5M18 9.5l2.5 2.5-2.5 2.5"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M8.5 6.5L4 11l4.5 4.5"/><path d="M4 11h10.5a5 5 0 0 1 0 10H12"/></symbol><symbol id="ic-magnet" viewBox="0 0 24 24"><path d="M5 4h5v8a2 2 0 0 0 4 0V4h5v8a7 7 0 0 1-14 0z"/><path d="M5 8.5h5M14 8.5h5"/></symbol><symbol id="ic-ray" viewBox="0 0 24 24"><path d="M5.4 17.4L19 6"/><circle cx="4" cy="18.6" r="1.8"/><path d="M14 5.5h5.5V11"/></symbol>
 <symbol id="ic-pic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 7.5v9M12 9.5v8M16 6.5v7"/><rect x="6.8" y="9.5" width="2.4" height="4.5" rx=".5"/><rect x="10.8" y="12" width="2.4" height="3.5" rx=".5"/><rect x="14.8" y="8" width="2.4" height="3.5" rx=".5"/></symbol><symbol id="ic-picadd" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M7.5 10v7M11.5 12v6M15.5 14v3"/><rect x="6.3" y="12" width="2.4" height="3" rx=".5"/><rect x="10.3" y="13.5" width="2.4" height="2.5" rx=".5"/><path d="M19 2.5v6M16 5.5h6"/></symbol><symbol id="ic-cmp" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="7.5" rx="1.5"/><path d="M6 8l3-2 3 1 3-2.5 3 1.5M6 18.5l3-1 3 .8 3-3 3 1"/></symbol><symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></symbol><symbol id="ic-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol><symbol id="ic-al-up" viewBox="0 0 24 24"><path d="M3 20l5-5 4 3 4-6"/><path d="M16 12V3"/><path d="M16 3h5l-1.6 2.3L21 7.6h-5"/><path d="M3 21h18" opacity=".45"/></symbol><symbol id="ic-al-dn" viewBox="0 0 24 24"><path d="M2 10h3.5M8.5 10H12M15 10h3.5M21 10h1"/><path d="M3 4l5 3 3-2 6 13"/><path d="M13.5 17.6l3.6.9 1.4-3.5"/></symbol><symbol id="ic-al-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol><symbol id="ic-al-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ic-al-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></symbol><symbol id="ic-acc" viewBox="0 0 24 24"><path d="M6.5 9.5h11v9.8a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M5 9.5h14"/><circle cx="12" cy="4.6" r="2.1"/><path d="M9.5 14h5M9.5 17.3h5"/></symbol><symbol id="ic-al-zone" viewBox="0 0 24 24"><path d="M2 14.5h2M7 14.5h2M12 14.5h2M17 14.5h2M22 14.5h0M2 20.5h20"/><path d="M3 4l5 3.5 3-2.2 5.6 10.2"/><path d="M13.7 15.6l3 .1.6-3"/></symbol><symbol id="ic-al-round" viewBox="0 0 24 24"><path d="M14.5 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6"/><path d="M3 10h16M7.5 3v4M14.5 3v4"/><circle cx="17.5" cy="16.5" r="4.5"/><path d="M17.5 14.3v4.4M16 15.6h2.4a.9.9 0 0 1 0 1.8h-1.8a.9.9 0 0 0 0 1.8H19"/></symbol><symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
 </svg>
@@ -743,7 +753,7 @@ a.btn.pri{color:#fff}
 </dialog>
 
 <dialog id="chDlg" aria-labelledby="chT">
-  <div class="dh"><div><h3 id="chT">กราฟ</h3><p class="chsub" id="chSub"></p></div><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="dh"><div><h3 id="chT">กราฟ</h3><p class="chsub" id="chSub"></p></div><button type="button" class="btn chab" id="chAnaB" aria-pressed="false" aria-label="วิเคราะห์กราฟ"><svg class="i"><use href="#ic-ana"/></svg><span>วิเคราะห์</span><span class="chabl">กราฟ</span></button><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
   <div class="db chb">
     <p class="chi" id="chInfo" aria-live="polite"></p>
     <div class="chw" id="chWrap"><canvas id="chCv" aria-label="กราฟแท่งเทียน ลากนิ้วเพื่อเลื่อนหรือวาดเส้น"></canvas><div class="chm" id="chMsg" hidden></div></div>
@@ -752,6 +762,7 @@ a.btn.pri{color:#fff}
       <span class="chzl" aria-hidden="true">ราคา</span><button type="button" class="btn" data-chz="pd" aria-label="บีบแกนราคา เห็นช่วงราคากว้างขึ้น"><svg class="i"><use href="#ic-pdn"/></svg></button><button type="button" class="btn" data-chz="pu" aria-label="ยืดแกนราคา แท่งเทียนสูงขึ้น"><svg class="i"><use href="#ic-pup"/></svg></button>
       <button type="button" class="btn chzf" data-chz="fit"><svg class="i"><use href="#ic-fit"/></svg>พอดีจอ</button>
     </div>
+    <div class="chan" id="chAna" hidden></div>
     <div class="chind" id="chInd" role="group" aria-label="เส้นค่าเฉลี่ย MACD และ RSI แตะเพื่อซ่อนหรือแสดง">
       <button type="button" data-che="20" aria-pressed="true"><i style="background:#e6a800"></i>EMA 20</button><button type="button" data-che="50" aria-pressed="true"><i style="background:#0fa3b1"></i>EMA 50</button><button type="button" data-che="100" aria-pressed="true"><i style="background:#a0703f"></i>EMA 100</button><button type="button" data-che="200" aria-pressed="true"><i style="background:var(--ink)"></i>EMA 200</button><button type="button" id="chMacd" aria-pressed="true"><svg class="i"><use href="#ic-macd"/></svg>MACD</button><button type="button" id="chRsi" aria-pressed="true"><svg class="i"><use href="#ic-rsi"/></svg>RSI</button>
     </div>
@@ -3632,9 +3643,9 @@ const CHART=(()=>{
   try{st.mag=localStorage.getItem(MGK)==='1'}catch(e){}
   /* EMA 20/50/100/200, MACD 12/26/9 and RSI 14; which ones show is a setting on this device */
   const IK='tradeDiary.chInd',EMAS=[[20,'#e6a800'],[50,'#0fa3b1'],[100,'#a0703f'],[200,'']],MC='#2f80ed',SC='#f2994a',RC='#8e5bd8';
-  st.ind=(()=>{const d={e:{20:1,50:1,100:1,200:1},m:1,r:1};let o=null;try{o=JSON.parse(localStorage.getItem(IK)||'null')}catch(e){}
-    if(o&&typeof o==='object'){for(const [n] of EMAS)d.e[n]=o.e&&o.e[n]===0?0:1;d.m=o.m===0?0:1;d.r=o.r===0?0:1}return d})();
-  st.calc=null;
+  st.ind=(()=>{const d={e:{20:1,50:1,100:1,200:1},m:1,r:1,a:0};let o=null;try{o=JSON.parse(localStorage.getItem(IK)||'null')}catch(e){}
+    if(o&&typeof o==='object'){for(const [n] of EMAS)d.e[n]=o.e&&o.e[n]===0?0:1;d.m=o.m===0?0:1;d.r=o.r===0?0:1;d.a=o.a===1?1:0}return d})();
+  st.calc=null;st.ana=null;
   /* an EMA starts from the simple average of its first n closes, so it is missing before bar n-1. Its start still pulls on
      it for a while; `sure` is the first bar where that pull is under a tenth, from there on it matches a long-history chart
      closely. MACD's signal line is the 9-day simple average of the MACD line, as in CM_Ult_MacD_MTF. */
@@ -3652,6 +3663,85 @@ const CHART=(()=>{
     for(let i=1;i<=n;i++){const d=c[i]-c[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}g/=n;l/=n;
     const v=()=>l===0?100:100-100/(1+g/l);o[n]=v();
     for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n;o[i]=v()}return o}
+  /* ----- วิเคราะห์กราฟ: formulas on the daily bars, not AI. Every mark uses only the bars up to the day it became known:
+     a swing high or low needs SWK bars after it to be confirmed, and a break or a filled gap is decided by that day's bar. ----- */
+  const SWK=5;
+  function atrOf(b,n){const o=new Array(b.length).fill(null);if(b.length<=n)return o;let s=0;
+    const tr=i=>Math.max(b[i].h-b[i].l,Math.abs(b[i].h-b[i-1].c),Math.abs(b[i].l-b[i-1].c));
+    for(let i=1;i<=n;i++)s+=tr(i);s/=n;o[n]=s;for(let i=n+1;i<b.length;i++){s=(s*(n-1)+tr(i))/n;o[i]=s}return o}
+  const smaAt=(c,n,i)=>{if(i+1<n)return null;let s=0;for(let j=i-n+1;j<=i;j++)s+=c[j];return s/n};
+  function analyse(b){
+    const n=b.length,r={n,sw:[],bos:[],sup:[],res:[],fvg:[],fib:null,plan:null,dir:'',why:[],head:'',struct:''};
+    if(n<30){r.head=`ข้อมูลกราฟของ ${st.sym} มีแค่ ${n} วัน น้อยเกินกว่าจะหาจุดสูงจุดต่ำได้ ยังวิเคราะห์ไม่ได้`;return r}
+    const atr=atrOf(b,14),A=i=>atr[i]!=null?atr[i]:Math.max(b[i].h-b[i].l,b[i].c*.01),zs=[],fv=[];
+    let lastH=null,lastL=null,prevH=null,prevL=null;
+    for(let t=0;t<n;t++){const k=b[t];
+      /* a close beyond the newest confirmed swing that is not yet broken */
+      if(lastH&&!lastH.br&&k.c>lastH.p){lastH.br=1;r.bos.push({d:1,i0:lastH.i,i1:t,p:lastH.p})}
+      if(lastL&&!lastL.br&&k.c<lastL.p){lastL.br=1;r.bos.push({d:-1,i0:lastL.i,i1:t,p:lastL.p})}
+      for(const z of zs)if(z.end==null&&(z.s>0?k.c>z.top:k.c<z.bot))z.end=t;
+      for(const f of fv)if(f.end==null&&t>f.i+1){if(f.d>0){if(k.l<=f.bot)f.end=t;else f.top=Math.min(f.top,k.l)}else{if(k.h>=f.top)f.end=t;else f.bot=Math.max(f.bot,k.h)}}
+      if(t>=2){const a=b[t-2],g=.25*A(t);if(k.l-a.h>=g)fv.push({d:1,i:t-1,bot:a.h,top:k.l,end:null});else if(a.l-k.h>=g)fv.push({d:-1,i:t-1,bot:k.h,top:a.l,end:null})}
+      const i=t-SWK;if(i<SWK)continue;const x=b[i];let isH=true,isL=true;
+      for(let j=i-SWK;j<=i+SWK;j++){if(j===i)continue;if(j<i?b[j].h>=x.h:b[j].h>x.h)isH=false;if(j<i?b[j].l<=x.l:b[j].l<x.l)isL=false}
+      if(isH){const s={k:'h',i,p:x.h,at:t,up:prevH?x.h>prevH.p:null};r.sw.push(s);prevH=s;lastH={i,p:x.h,br:0};
+        const th=Math.min(Math.max(x.h-Math.max(x.o,x.c),.25*A(i)),.8*A(i));zs.push({s:1,i,top:x.h,bot:x.h-th,end:null})}
+      if(isL){const s={k:'l',i,p:x.l,at:t,up:prevL?x.l>prevL.p:null};r.sw.push(s);prevL=s;lastL={i,p:x.l,br:0};
+        const th=Math.min(Math.max(Math.min(x.o,x.c)-x.l,.25*A(i)),.8*A(i));zs.push({s:-1,i,top:x.l+th,bot:x.l,end:null})}
+    }
+    const L=b[n-1],c=L.c,cl=b.map(x=>x.c),at=A(n-1);
+    /* zones still holding at the last bar, the nearest two on each side; zones closer than half a day's range are joined */
+    const near=(arr,s)=>{const o=[];for(const z of arr){const p=o[o.length-1];if(p&&(s>0?z.bot<=p.top+at*.5:z.top>=p.bot-at*.5)){p.top=Math.max(p.top,z.top);p.bot=Math.min(p.bot,z.bot);p.i=Math.min(p.i,z.i)}else if(o.length<2)o.push({...z});else break}return o};
+    r.res=near(zs.filter(z=>z.end==null&&z.s>0&&z.top>c).sort((a,z)=>a.bot-z.bot),1);
+    r.sup=near(zs.filter(z=>z.end==null&&z.s<0&&z.bot<c).sort((a,z)=>z.top-a.top),-1);
+    r.fvg=fv.filter(f=>f.end==null&&f.top>c*.8&&f.bot<c*1.2).slice(-3);
+    /* direction from the breaks: the newest break sets it; no break in 60 days, or the last three going up, down, up (or the reverse), means sideways */
+    const lb=r.bos[r.bos.length-1],q=r.bos.slice(-3).map(x=>x.d),alt=q.length===3&&q[0]!==q[1]&&q[1]!==q[2];
+    r.dir=!lb||lb.i1<n-60||alt?'side':lb.d>0?'up':'down';
+    const lo60=Math.min(...b.slice(-60).map(x=>x.l)),hi60=Math.max(...b.slice(-60).map(x=>x.h));
+    const sH=[...r.sw].reverse().find(s=>s.k==='h'),sL=[...r.sw].reverse().find(s=>s.k==='l');
+    r.struct=r.dir==='up'?`ขาขึ้น ราคาปิดทะลุจุดสูงเดิม ${fp(lb.p)} เมื่อ ${thDate(b[lb.i1].t)}`
+      :r.dir==='down'?`ขาลง ราคาปิดหลุดจุดต่ำเดิม ${fp(lb.p)} เมื่อ ${thDate(b[lb.i1].t)}`
+      :`ยังไม่มีทิศทางชัด ราคาแกว่งราว ${fp(lo60)} ถึง ${fp(hi60)} ใน ${Math.min(n,60)} วันล่าสุด`;
+    /* Fibonacci on the newest leg in the trend's direction: from the swing that started it to the furthest price since */
+    if(r.dir!=='side'){const up=r.dir==='up',s0=[...r.sw].reverse().find(s=>s.k===(up?'l':'h')&&s.i<lb.i1);
+      if(s0){let e=s0.i;for(let j=s0.i;j<n;j++)if(up?b[j].h>b[e].h:b[j].l<b[e].l)e=j;const a=s0.p,z=up?b[e].h:b[e].l;
+        if(Math.abs(z-a)>at)r.fib={up,i0:s0.i,a,z,lv:[.382,.5,.618].map(f=>({f,p:z-(z-a)*f}))}}}
+    if(n<60){r.head=`ข้อมูลกราฟของ ${st.sym} มีแค่ ${n} วัน ยังน้อยเกินกว่าจะวางแผนเทรด ดูจุดสูงต่ำและแนวรับแนวต้านไปก่อน`;return r}
+    /* the plan uses the same buy points as the คัดหุ้น tab: the highest high of the 30 days before the last bar (buy within 5% of it),
+       or a pullback to the 20, 50 or 100 day simple average (within 3%); stop and target come from the same settings */
+    const s=m=>smaAt(cl,m,n-1),s50=s(50),s200=s(200);
+    const piv=Math.max(...b.slice(-31,-1).map(x=>x.h)),ext=(c/piv-1)*100;
+    let ma=null;for(const m of[20,50,100]){const v=s(m);if(v==null)continue;const gp=(c/v-1)*100;if(!ma||Math.abs(gp)<Math.abs(ma.gap))ma={m,v,gap:gp}}
+    const cand=[];
+    if(r.dir!=='down'&&ext>=-5&&ext<=5&&(s50==null||c>s50))cand.push({k:'brk',e:piv});
+    if(r.dir==='up'&&ma&&Math.abs(ma.gap)<=3&&(s200==null||c>s200))cand.push({k:'pb',e:ma.v,ma});
+    cand.sort((x,y)=>Math.abs(x.e/c-1)-Math.abs(y.e/c-1));
+    const pk=cand[0];
+    if(!pk){
+      r.head=r.dir==='down'?`ยังไม่มีจุดเข้า เพราะโครงสร้างเป็นขาลง${sH?` รอให้ราคาปิดเหนือจุดสูงล่าสุด ${fp(sH.p)} ก่อน`:''}`
+        :r.dir==='side'?`ยังไม่มีจุดเข้า ราคายังแกว่งไม่มีทิศทาง รอให้ราคาเข้าใกล้จุดสูงสุด 30 วัน ${fp(piv)} แล้วทะลุขึ้นไป`
+        :s200!=null&&c<s200&&!(ext>=-5&&ext<=5)?`ยังไม่มีจุดเข้า ขาขึ้นระยะสั้นแต่ราคายังอยู่ใต้เส้นค่าเฉลี่ย 200 วัน (${fp(s200)})`
+        :ext>5?`ยังไม่มีจุดเข้า ขาขึ้นแต่ราคาวิ่งไปไกลแล้ว สูงกว่าจุดสูงสุด 30 วันก่อนหน้า ${nf2.format(ext)}% (กติกาแท็บคัดหุ้นซื้อไม่เกิน 5%)${ma?` รอย่อใกล้เส้น ${ma.m} วัน ราว ${fp(ma.v)}`:''}`
+        :`ยังไม่มีจุดเข้า ขาขึ้นแต่ราคาอยู่กลางทาง ต่ำกว่าจุดสูงสุด 30 วัน ${nf2.format(-ext)}% และห่างเส้นค่าเฉลี่ยเกิน 3% รอทะลุ ${fp(piv)}${ma?` หรือย่อถึงเส้น ${ma.m} วัน ราว ${fp(ma.v)}`:''}`;
+      return r}
+    const P=RISK.plan(pk.e),sp=(1-P.stop/P.entry)*100,rr=(P.target-P.entry)/(P.entry-P.stop);
+    r.plan={...P,k:pk.k,sp,rr};
+    r.head=pk.k==='brk'?(ext>=0?`ซื้อตอนทะลุ ราคาทะลุจุดสูงสุด 30 วันก่อนหน้าแล้ว ${nf2.format(ext)}% ยังไม่เกิน 5% ตามกติกา`:`ซื้อตอนทะลุ ราคาอยู่ต่ำกว่าจุดสูงสุด 30 วันก่อนหน้า ${nf2.format(-ext)}% เข้าเมื่อทะลุ ${fp(piv)}`)
+      :`ซื้อตอนย่อ ราคา${pk.ma.gap>=0?'สูงกว่า':'ต่ำกว่า'}เส้นค่าเฉลี่ย ${pk.ma.m} วัน ${nf2.format(Math.abs(pk.ma.gap))}% ${pk.ma.gap>=0?'เข้าเมื่อย่อลงถึงเส้น':'เข้าเมื่อกลับขึ้นเหนือเส้น'}`;
+    const w=r.why;
+    w.push(pk.k==='brk'?`จุดเข้า ${fp(P.entry)} คือราคาสูงสุดของ 30 วันก่อนแท่งล่าสุด แบบเดียวกับโหมดซื้อตอนทะลุในแท็บคัดหุ้น`
+      :`จุดเข้า ${fp(P.entry)} คือเส้นค่าเฉลี่ยธรรมดา ${pk.ma.m} วัน (SMA ไม่ใช่เส้น EMA บนกราฟ) แบบเดียวกับโหมดซื้อตอนย่อในแท็บคัดหุ้น`);
+    w.push(`ตัดขาดทุน ${fp(P.stop)} ต่ำกว่าจุดเข้า ${nf2.format(sp)}% และเป้า ${fp(P.target)} ได้ ${nf2.format(rr)} เท่าของความเสี่ยง ตามค่าที่ตั้งในแท็บคัดหุ้น`);
+    const lowS=[...r.sw].reverse().find(s=>s.k==='l'&&s.p<P.entry);
+    if(lowS)w.push(lowS.p>P.stop?`จุดต่ำล่าสุด ${fp(lowS.p)} (${thDate(b[lowS.i].t)}) อยู่เหนือจุดตัดขาดทุน ถ้าราคาปิดต่ำกว่าจุดนี้ ขาขึ้นเริ่มเสีย`
+      :`จุดต่ำล่าสุด ${fp(lowS.p)} อยู่ต่ำกว่าจุดตัดขาดทุน ${nf2.format(sp)}% ราคาอาจแกว่งลงมาโดนจุดตัดก่อนโครงสร้างจะเสีย`);
+    const blk=r.res.find(z=>z.bot>P.entry&&z.bot<P.target);
+    w.push(blk?`มีแนวต้าน ${fp(blk.bot)} ถึง ${fp(blk.top)} อยู่ก่อนถึงเป้า ราคาอาจชะลอหรือย่อตรงนั้น`:`ไม่มีแนวต้านเดิมขวางก่อนถึงเป้าในข้อมูลราว 2 ปี`);
+    const zs2=r.sup.find(z=>P.entry>=z.bot*.97&&P.entry<=z.top*1.03),fb=r.fib&&r.fib.up&&r.fib.lv.find(l=>l.f>=.5&&Math.abs(l.p/P.entry-1)<=.02);
+    if(zs2)w.push(`จุดเข้าอยู่ใกล้แนวรับ ${fp(zs2.bot)} ถึง ${fp(zs2.top)}`);
+    if(fb)w.push(`จุดเข้าอยู่ใกล้ระดับ Fibonacci ${+(fb.f*100).toFixed(1)}% ของขาขึ้นล่าสุด`);
+    return r}
   const saveInd=()=>{try{localStorage.setItem(IK,JSON.stringify(st.ind))}catch(e){}};
   const getPw=()=>{try{return localStorage.getItem(PK)||''}catch(e){return ''}};
   const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
@@ -3779,8 +3869,9 @@ const CHART=(()=>{
   function clamp(){const n=st.bars.length;if(!n)return;
     const mn=Math.max(1.2,Math.min(6,PW()/(n+20)));st.bs=Math.min(40,Math.max(mn,st.bs));
     const vis=PW()/st.bs;st.rx=Math.min(n-1+vis*.6,Math.max(Math.min(n-1,8),st.rx))}
-  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+4;st.ps=1;st.po=0;st.cross=null;clamp()}
+  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+(anaOn()?Math.max(4,PW()/st.bs*.3):4);st.ps=1;st.po=0;st.cross=null;clamp()}
   /* the price axis: st.ps stretches it (1 = fit the candles on screen), st.po moves it up or down in parts of that fitted range */
+  const anaOn=()=>!!(st.ind&&st.ind.a&&st.ana);
   const psClamp=()=>{st.ps=Math.min(10,Math.max(.3,st.ps));st.po=Math.min(3,Math.max(-3,st.po));if(Math.abs(st.ps-1)<.02&&Math.abs(st.po)<.005){st.ps=1;st.po=0}};
   const pFree=()=>st.ps!==1||st.po!==0;
   function range(){const b=st.bars,n=b.length,a=Math.max(0,Math.floor(iOf(0))),z=Math.min(n-1,Math.ceil(st.rx));
@@ -3820,6 +3911,27 @@ const CHART=(()=>{
       if(!lab||x-lastX<40||x<14||x>pw-12)continue;lastX=x;
       ctx.strokeStyle=rule;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,0);ctx.lineTo(Math.round(x)+.5,ph);ctx.stroke();
       ctx.fillStyle=nm?ink:soft;ctx.fillText(lab,x,ph+AY/2)}
+    const AN=anaOn()?st.ana:null,pbA=pBot()-volH(),FV='#7a6ff0',labs=[];
+    /* a label with a pale backing, moved up or down a little, or left out, so labels never sit on each other */
+    const colL=Math.max(0,xOf(n-1)+st.bs*.9);
+    /* labels sit right-aligned in the empty column to the right of the newest bar, so they never cover candles; only the plan's labels may go further left */
+    const lab=(txt,y,col,bold,must,arrow)=>{ctx.font=(bold?'600 ':'')+'10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const aw=arrow?9:0,tw=ctx.measureText(txt).width+8+aw,h=15,x=pw-3;
+      if(!must&&x-tw<colL-2)return false;
+      for(const dy of must?[0,-15,15,-30,30]:[0]){const yy=Math.min(Math.max(y+dy,h/2+1),pbA-h/2-1),x0=x-tw;
+        if(labs.some(q=>x0<q[0]+q[2]&&x0+tw>q[0]&&yy-h/2<q[1]+h/2&&yy+h/2>q[1]-h/2))continue;labs.push([x0,yy,tw]);
+        ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(x0,yy-h/2,tw,h);ctx.globalAlpha=1;ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,x0+4+aw,yy+.5);
+        if(arrow){const cx=x0+7,cy=yy;ctx.beginPath();if(arrow>0){ctx.moveTo(cx-3.5,cy+2.5);ctx.lineTo(cx+3.5,cy+2.5);ctx.lineTo(cx,cy-3)}else{ctx.moveTo(cx-3.5,cy-2.5);ctx.lineTo(cx+3.5,cy-2.5);ctx.lineTo(cx,cy+3)}ctx.fill()}return true}
+      return false};
+    if(AN){ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
+      const box=(i,top,bot,col,al)=>{const x0=Math.max(0,xOf(i)-st.bs/2),y0=yOf(top),y1=yOf(bot);if(y1<0||y0>pbA||x0>=pw)return;
+        ctx.globalAlpha=al;ctx.fillStyle=col;ctx.fillRect(x0,y0,pw-x0,Math.max(2,y1-y0));ctx.globalAlpha=.5;ctx.strokeStyle=col;ctx.beginPath();
+        ctx.moveTo(x0,Math.round(y0)+.5);ctx.lineTo(pw,Math.round(y0)+.5);ctx.moveTo(x0,Math.round(y1)+.5);ctx.lineTo(pw,Math.round(y1)+.5);ctx.stroke();ctx.globalAlpha=1};
+      for(const z of AN.res)box(z.i,z.top,z.bot,dn,.13);for(const z of AN.sup)box(z.i,z.top,z.bot,up,.13);
+      for(const f of AN.fvg)box(f.i,f.top,f.bot,FV,.12);
+      if(AN.fib){const F=AN.fib,x0=Math.max(0,xOf(F.i0));ctx.setLineDash([2,3]);ctx.strokeStyle=soft;ctx.globalAlpha=.8;
+        for(const l of F.lv){const y=Math.round(yOf(l.p))+.5;if(y<0||y>pbA)continue;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(pw,y);ctx.stroke()}
+        ctx.setLineDash([]);ctx.globalAlpha=1}
+      ctx.restore()}
     /* volume */
     let vm=0;for(let i=a;i<=z;i++)vm=Math.max(vm,b[i].v);
     const w=Math.max(1,Math.round(st.bs*.68)),vb=pBot()-2,vh=volH()-4,pb=pBot()-volH();
@@ -3863,9 +3975,35 @@ const CHART=(()=>{
       ctx.setLineDash([4,3]);ctx.strokeStyle=soft;for(const v of[70,30]){const y=Math.round(ym(v))+.5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke()}ctx.setLineDash([]);
       path(R.v,a1,z1,ym,RC,R.sure,1.6);ctx.restore();
       ctx.font=font;ctx.textAlign='left';ctx.fillStyle=soft;ctx.fillText('RSI 14',6,top+8);ctx.fillText('70',pw+6,ym(70));ctx.fillText('30',pw+6,ym(30))}
+    const PL=AN&&AN.plan,EC='#2f80ed';
+    if(AN){ctx.save();ctx.textBaseline='middle';ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
+      /* breaks: a dashed line from the swing to the bar that closed beyond it */
+      for(const x of AN.bos.slice(-5)){if(x.i1<a-2||x.i0>z+2)continue;const col=x.d>0?up:dn,y=Math.round(yOf(x.p))+.5,x0=xOf(x.i0),x1=xOf(x.i1);
+        ctx.setLineDash([5,3]);ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
+        ctx.font='600 10px Inter,"Noto Sans Thai",system-ui,sans-serif';ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(x.d>0?'ทะลุ':'หลุด',Math.min(Math.max((x0+x1)/2,14),pw-14),x.d>0?y-7:y+8)}
+      /* swing highs and lows: a small triangle, green when higher than the one before, red when lower */
+      if(st.bs>=1.8)for(const sw of AN.sw){if(sw.i<a||sw.i>z)continue;const x=xOf(sw.i),y=yOf(sw.p)+(sw.k==='h'?-7:7),r=Math.min(4.5,Math.max(3,st.bs*.6));
+        ctx.fillStyle=sw.up==null?soft:sw.up?up:dn;ctx.beginPath();
+        if(sw.k==='h'){ctx.moveTo(x-r,y-r*.9);ctx.lineTo(x+r,y-r*.9);ctx.lineTo(x,y+r*.6)}else{ctx.moveTo(x-r,y+r*.9);ctx.lineTo(x+r,y+r*.9);ctx.lineTo(x,y-r*.6)}ctx.fill()}
+      /* the plan: to the right of the newest bar, green from entry to target, red from entry to stop */
+      if(PL){const x0=Math.min(pw-36,Math.max(0,xOf(n-1)+st.bs*.9)),ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
+        ctx.globalAlpha=.14;ctx.fillStyle=up;ctx.fillRect(x0,Math.min(yt,ye),pw-x0,Math.abs(ye-yt));ctx.fillStyle=dn;ctx.fillRect(x0,Math.min(ye,ys),pw-x0,Math.abs(ys-ye));ctx.globalAlpha=1;
+        ctx.lineWidth=1.6;for(const [y,col] of[[yt,up],[ys,dn],[ye,EC]]){ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x0,Math.round(y)+.5);ctx.lineTo(pw,Math.round(y)+.5);ctx.stroke()}ctx.lineWidth=1}
+      ctx.restore();
+    }
     /* last close */
     const L=b[n-1],ly=yOf(L.c),lc=L.c>=L.o?up:dn;
     if(ly>0&&ly<pb){ctx.setLineDash([3,3]);ctx.strokeStyle=lc;ctx.beginPath();ctx.moveTo(0,Math.round(ly)+.5);ctx.lineTo(pw,Math.round(ly)+.5);ctx.stroke();ctx.setLineDash([])}
+    /* analysis labels go over the last-close line; plan prices go on the price scale unless they would hide the last close */
+    if(AN){ctx.textBaseline='middle';
+      if(PL){const ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
+        lab('เป้า '+fp(PL.target),yt-9,up,1,1,yt<8?1:yt>pbA-8?-1:0);lab('เข้า '+fp(PL.entry),ye-9,EC,1,1,ye<8?1:ye>pbA-8?-1:0);lab('ตัดขาดทุน '+fp(PL.stop),ys+9,dn,1,1,ys<8?1:ys>pbA-8?-1:0)}
+      /* labels for zones, gaps and Fibonacci: at the right edge, left out where they would sit on another label */
+      for(const [arr,t,col] of[[AN.res,'แนวต้าน',dn],[AN.sup,'แนวรับ',up]])for(const q of arr){const y=(yOf(q.top)+yOf(q.bot))/2;if(y>4&&y<pbA-4)lab(t,y,col,1)}
+      if(AN.fib)for(const l of AN.fib.lv){const y=yOf(l.p);if(y>4&&y<pbA-4)lab('Fib '+(+(l.f*100).toFixed(1))+'%',y,soft)}
+      for(const f of AN.fvg){const y=(yOf(f.top)+yOf(f.bot))/2;if(y>4&&y<pbA-4)lab('ช่องว่าง',y,FV)}
+      ctx.font=font;ctx.textBaseline='middle';
+      if(PL)for(const [p,col] of[[PL.target,up],[PL.entry,EC],[PL.stop,dn]]){const y=yOf(p);if(y>9&&y<pb-9&&Math.abs(y-ly)>=16)tag(y,fp(p),col,'#fff')}}
     tag(Math.min(Math.max(ly,9),pb-9),fp(L.c),lc,'#fff');
     /* lines */
     ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();
@@ -3974,11 +4112,21 @@ const CHART=(()=>{
       t+=`<br>MACD <b>${m==null?'–':(i<M.sure?'≈':'')+m.toFixed(Math.abs(m)>=100?0:2)}</b>${g==null?'':` สัญญาณ <b>${g.toFixed(Math.abs(g)>=100?0:2)}</b>`}${m==null?'':` · <b class="${m>=0?'up':'dn'}">${m>=0?'เหนือ 0':'ใต้ 0'}</b>`}`}
     if(st.ind.r){const v=C.rsi.v[i];t+=`${st.ind.m?' · ':'<br>'}RSI 14 <b>${v==null?'–':(i<C.rsi.sure?'≈':'')+v.toFixed(1)}</b>${v==null?'':v>=70?' <b class="dn">สูงกว่า 70</b>':v<=30?' <b class="up">ต่ำกว่า 30</b>':''}`}
     return t}
+  /* the written part of the analysis, under the zoom row */
+  function anaUI(){const el=$('chAna');if(!el)return;const A=st.ind.a&&st.ana;el.hidden=!A;if(!A){el.innerHTML='';return}const P=A.plan;
+    const tri=(c,d)=>`<svg class="chlg" viewBox="0 0 10 10" aria-hidden="true"><path d="${d?'M1 2h8L5 8.5z':'M1 8h8L5 1.5z'}" fill="${c}"/></svg>`,bx=c=>`<i class="chlb" style="background:${c}"></i>`;
+    el.innerHTML=`<p class="chah"><svg class="i"><use href="#ic-ana"/></svg><b>วิเคราะห์กราฟ ${esc(st.sym)}</b></p>
+      ${A.struct?`<p><span class="chak">โครงสร้างราคา</span>${esc(A.struct)}</p>`:''}<p class="chap${P?'':' none'}">${esc(A.head)}</p>
+      ${P?`<div class="chag"><div><span>จุดเข้า</span><b style="color:#2f80ed">${fp(P.entry)}</b></div><div><span>ตัดขาดทุน</span><b class="dn">${fp(P.stop)}</b><small>−${nf2.format(P.sp)}%</small></div><div><span>เป้า</span><b class="up">${fp(P.target)}</b><small>+${nf2.format((P.target/P.entry-1)*100)}%</small></div></div>
+      <ul class="chaw">${A.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+      ${A.n>=30?`<p class="chal"><span>${tri('var(--up)',1)}${tri('var(--up)')}จุดสูงหรือต่ำที่ยกตัวขึ้นจากครั้งก่อน</span><span>${tri('var(--dn)',1)}${tri('var(--dn)')}ที่ต่ำลงจากครั้งก่อน</span><span><b>ทะลุ</b> <b>หลุด</b> ราคาปิดผ่านจุดสูงหรือจุดต่ำเดิม</span><span>${bx('var(--up)')}แนวรับ</span><span>${bx('var(--dn)')}แนวต้าน</span><span>${bx('#7a6ff0')}ช่องว่าง: ช่องว่างราคาที่ยังไม่ถูกปิด</span>${A.fib?'<span><i class="chlf"></i>Fibonacci 38.2 50 61.8% ของขาล่าสุด</span>':''}${P?'<span>'+bx('var(--up)')+bx('var(--dn)')+'กล่องทางขวา แผนเข้า ตัดขาดทุน และเป้า</span>':''}</p>`:''}
+      <p class="chn">เป็นแนวทางที่คำนวณด้วยสูตรจากราคาปิดรายวัน ไม่ใช่ AI และไม่การันตีกำไร จุดสูงหรือต่ำต้องรอ ${SWK} แท่งหลังจากนั้นจึงยืนยัน แท่งล่าสุดจึงยังไม่มีจุด ตัดขาดทุนและเป้ามาจากค่าที่ตั้งในแท็บคัดหุ้น เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`}
   function ui(){const el=$('chTools');if(!el)return;const s=selL(),ready=st.bars.length>0;
     for(const b of el.querySelectorAll('[data-chm]'))b.setAttribute('aria-pressed',b.dataset.chm===st.mode);
     for(const b of el.querySelectorAll('[data-chm],[data-chmag],[data-chclr]'))b.disabled=!ready;
     $('chMag').setAttribute('aria-pressed',st.mag);
     for(const b of document.querySelectorAll('#chInd [data-che]'))b.setAttribute('aria-pressed',!!st.ind.e[b.dataset.che]);
+    $('chAnaB').setAttribute('aria-pressed',!!st.ind.a);anaUI();
     $('chMacd').setAttribute('aria-pressed',!!st.ind.m);$('chRsi').setAttribute('aria-pressed',!!st.ind.r);$('chWrap').classList.toggle('mac',!!st.ind.m);$('chWrap').classList.toggle('rsi',!!st.ind.r);
     const C=st.calc,lt=C&&st.bars.length?[...EMAS.filter(([n])=>st.ind.e[n]&&st.bars.length-1<C.sure[n]).map(([n])=>'EMA '+n),...(st.ind.m&&st.bars.length-1<C.macd.sure?['MACD']:[]),...(st.ind.r&&st.bars.length-1<C.rsi.sure?['RSI']:[])]:[];
     $('chIndN').textContent=C?(lt.length?`${lt.join(', ')} ยังมีข้อมูลย้อนหลังไม่พอให้นิ่ง จึงเป็นเส้นประทั้งเส้น ค่าเป็นค่าประมาณ อาจต่างจาก TradingView ได้หลายเปอร์เซ็นต์`:'ส่วนที่เป็นเส้นประคือช่วงต้นที่ข้อมูลยังน้อย ค่าอาจต่างจาก TradingView เล็กน้อย'):'';
@@ -4003,7 +4151,7 @@ const CHART=(()=>{
   };
   function msg(k,arg){const el=$('chMsg');if(!k){el.hidden=true;el.innerHTML='';return}el.innerHTML=MSG[k](arg);el.hidden=false;if(k==='pw')setTimeout(()=>{const i=$('chPw');if(i)i.focus()},50)}
   async function load(){
-    const tok=++st.tok;st.bars=[];st.map=new Map();st.calc=null;draw();info();ui();
+    const tok=++st.tok;st.bars=[];st.map=new Map();st.calc=null;st.ana=null;draw();info();ui();
     if(typeof DecompressionStream!=='function'||!window.crypto||!crypto.subtle){msg('old');return}
     const pw=getPw();if(!pw){msg('pw');return}
     msg('load');
@@ -4011,7 +4159,7 @@ const CHART=(()=>{
     let r;try{r=await loadBars(st.sym)}catch(e){if(tok!==st.tok)return;msg(e&&e.message==='nodata'?'nodata':'net');return}
     if(tok!==st.tok)return;
     if(!r.bars.length){msg('nosym');ui();return}
-    st.bars=r.bars;st.map=new Map(r.bars.map((b,i)=>[b.t,i]));st.last=r.last;st.calc=calc(r.bars);msg('');
+    st.bars=r.bars;st.map=new Map(r.bars.map((b,i)=>[b.t,i]));st.last=r.last;st.calc=calc(r.bars);st.ana=analyse(r.bars);msg('');
     $('chSub').textContent=`แท่งรายวัน ${r.bars.length} วัน ตั้งแต่ ${thDate(r.bars[0].t)} ถึง ${thDate(r.bars[r.bars.length-1].t)} · ราคาปิดสิ้นวัน ไม่ใช่ราคาสด`;
     size();reset();draw();info();ui();
   }
@@ -4046,6 +4194,8 @@ const CHART=(()=>{
       st.cross=null;redraw();return}
     const c=e.target.closest('[data-chc]');if(c){const s=selL();if(s){push(snap());s.c=+c.dataset.chc;save()}else st.col=+c.dataset.chc;ui();redraw();return}
     if(e.target.closest('#chMag')){st.mag=!st.mag;try{localStorage.setItem(MGK,st.mag?'1':'0')}catch(x){}ui();toast(st.mag?'เปิดดูดเข้าแท่งแล้ว จุดของเส้นจะติดราคาเปิด สูง ต่ำ หรือปิดที่ใกล้ที่สุด':'ปิดดูดเข้าแท่งแล้ว');return}
+    if(e.target.closest('#chAnaB')){st.ind.a=st.ind.a?0:1;saveInd();if(st.bars.length&&st.ind.a){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
+      ui();redraw();if(st.ind.a)toast('เปิดวิเคราะห์กราฟแล้ว แผนและเหตุผลอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
     const ce=e.target.closest('[data-che]');if(ce){const k=ce.dataset.che;st.ind.e[k]=st.ind.e[k]?0:1;saveInd();ui();info();redraw();return}
     if(e.target.closest('#chMacd')){st.ind.m=st.ind.m?0:1;saveInd();ui();info();size();redraw();return}
     if(e.target.closest('#chRsi')){st.ind.r=st.ind.r?0:1;saveInd();ui();info();size();redraw();return}
