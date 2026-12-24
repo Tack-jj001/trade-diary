@@ -4061,7 +4061,7 @@ const CHART=(()=>{
   document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='chSym'){e.preventDefault();const v=e.target.value.trim().toUpperCase();if(v)open(v)}else if(e.target.id==='chPw'){e.preventDefault();pwGo()}});
   $('chDlg').addEventListener('close',()=>{P.clear();g=null;st.tok++});
   const btn=(sym,lab)=>okSym(sym)&&!/\.BK$/.test(sym)?`<button type="button" class="btn" data-chart="${esc(sym)}">${icon('candle')}${lab||'กราฟ ตีเส้น'}</button>`:'';
-  return{open,btn,_st:st,_bucket:bucket};
+  window.__ST=st;return{open,btn,_st:st,_bucket:bucket};
 })();
 OF.init();window.__OF=OF;MU.init();
 render();
