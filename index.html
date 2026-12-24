@@ -3997,7 +3997,8 @@ const CHART=(()=>{
     /* analysis labels go over the last-close line; plan prices go on the price scale unless they would hide the last close */
     if(AN){ctx.textBaseline='middle';
       if(PL){const ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
-        lab('เป้า '+fp(PL.target),yt-9,up,1,1,yt<8?1:yt>pbA-8?-1:0);lab('เข้า '+fp(PL.entry),ye-9,EC,1,1,ye<8?1:ye>pbA-8?-1:0);lab('ตัดขาดทุน '+fp(PL.stop),ys+9,dn,1,1,ys<8?1:ys>pbA-8?-1:0)}
+        const tp='+'+nf2.format((PL.target/PL.entry-1)*100)+'%',sp='−'+nf2.format((1-PL.stop/PL.entry)*100)+'%';
+        lab('เป้า '+fp(PL.target)+' '+tp,yt-9,up,1,1,yt<8?1:yt>pbA-8?-1:0);lab('เข้า '+fp(PL.entry),ye-9,EC,1,1,ye<8?1:ye>pbA-8?-1:0);lab('ตัดขาดทุน '+fp(PL.stop)+' '+sp,ys+9,dn,1,1,ys<8?1:ys>pbA-8?-1:0)}
       /* labels for zones, gaps and Fibonacci: at the right edge, left out where they would sit on another label */
       for(const [arr,t,col] of[[AN.res,'แนวต้าน',dn],[AN.sup,'แนวรับ',up]])for(const q of arr){const y=(yOf(q.top)+yOf(q.bot))/2;if(y>4&&y<pbA-4)lab(t,y,col,1)}
       if(AN.fib)for(const l of AN.fib.lv){const y=yOf(l.p);if(y>4&&y<pbA-4)lab('Fib '+(+(l.f*100).toFixed(1))+'%',y,soft)}
@@ -4117,7 +4118,7 @@ const CHART=(()=>{
     const tri=(c,d)=>`<svg class="chlg" viewBox="0 0 10 10" aria-hidden="true"><path d="${d?'M1 2h8L5 8.5z':'M1 8h8L5 1.5z'}" fill="${c}"/></svg>`,bx=c=>`<i class="chlb" style="background:${c}"></i>`;
     el.innerHTML=`<p class="chah"><svg class="i"><use href="#ic-ana"/></svg><b>วิเคราะห์กราฟ ${esc(st.sym)}</b></p>
       ${A.struct?`<p><span class="chak">โครงสร้างราคา</span>${esc(A.struct)}</p>`:''}<p class="chap${P?'':' none'}">${esc(A.head)}</p>
-      ${P?`<div class="chag"><div><span>จุดเข้า</span><b style="color:#2f80ed">${fp(P.entry)}</b></div><div><span>ตัดขาดทุน</span><b class="dn">${fp(P.stop)}</b><small>−${nf2.format(P.sp)}%</small></div><div><span>เป้า</span><b class="up">${fp(P.target)}</b><small>+${nf2.format((P.target/P.entry-1)*100)}%</small></div></div>
+      ${P?`<div class="chag"><div><span>จุดเข้า</span><b style="color:#2f80ed">${fp(P.entry)}</b></div><div><span>ตัดขาดทุน</span><b class="dn">${fp(P.stop)}</b><small>−${nf2.format((1-P.stop/P.entry)*100)}%</small></div><div><span>เป้า</span><b class="up">${fp(P.target)}</b><small>+${nf2.format((P.target/P.entry-1)*100)}%</small></div></div>
       <ul class="chaw">${A.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
       ${A.n>=30?`<p class="chal"><span>${tri('var(--up)',1)}${tri('var(--up)')}จุดสูงหรือต่ำที่ยกตัวขึ้นจากครั้งก่อน</span><span>${tri('var(--dn)',1)}${tri('var(--dn)')}ที่ต่ำลงจากครั้งก่อน</span><span><b>ทะลุ</b> <b>หลุด</b> ราคาปิดผ่านจุดสูงหรือจุดต่ำเดิม</span><span>${bx('var(--up)')}แนวรับ</span><span>${bx('var(--dn)')}แนวต้าน</span><span>${bx('#7a6ff0')}ช่องว่าง: ช่องว่างราคาที่ยังไม่ถูกปิด</span>${A.fib?'<span><i class="chlf"></i>Fibonacci 38.2 50 61.8% ของขาล่าสุด</span>':''}${P?'<span>'+bx('var(--up)')+bx('var(--dn)')+'กล่องทางขวา แผนเข้า ตัดขาดทุน และเป้า</span>':''}</p>`:''}
       <p class="chn">เป็นแนวทางที่คำนวณด้วยสูตรจากราคาปิดรายวัน ไม่ใช่ AI และไม่การันตีกำไร จุดสูงหรือต่ำต้องรอ ${SWK} แท่งหลังจากนั้นจึงยืนยัน แท่งล่าสุดจึงยังไม่มีจุด ตัดขาดทุนและเป้ามาจากค่าที่ตั้งในแท็บคัดหุ้น เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`}
