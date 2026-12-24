@@ -474,7 +474,7 @@ a.btn.pri{color:#fff}
 #chDlg[open]{display:flex;flex-direction:column}
 #chDlg .dh{flex:none}#chDlg .dh h3{margin:0}
 .chsub{margin:2px 0 0;font-size:12.5px;color:var(--soft);line-height:1.35}
-.chb{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px 12px 14px;overflow:auto;overscroll-behavior:contain}
+.chb{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px 12px 14px;overflow:auto;overscroll-behavior:contain}.chb>*{flex-shrink:0}
 .chi{margin:0;font-size:13px;line-height:1.45;color:var(--soft);min-height:38px}.chi b{color:var(--ink);font-weight:600}.chi b.up{color:var(--up)}.chi b.dn{color:var(--dn)}
 .chw{position:relative;flex:1 0 auto;min-height:300px;height:52dvh;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
 .chw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -491,7 +491,16 @@ a.btn.pri{color:#fff}
 .chn{margin:0;font-size:12.5px;color:var(--soft);line-height:1.45}.chn:empty{display:none}
 #chHelp{margin:6px 0}
 .chq{display:flex;gap:8px}.chq input{flex:1;height:44px;border:1px solid var(--rule);border-radius:12px;padding:0 12px;background:var(--card);text-transform:uppercase}.chq input::placeholder{text-transform:none}.chq .btn{flex:none}
-@media(max-height:700px){.chw{height:46dvh;min-height:260px}}
+.chw.mac{height:62dvh;min-height:400px}
+.chind{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chind button{min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--soft);font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.chind button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.chind button[aria-pressed=false]{text-decoration:line-through;text-decoration-thickness:1px}
+.chind i{width:14px;height:3px;border-radius:2px;display:inline-block}.chind button[aria-pressed=false] i,.chind button[aria-pressed=false] .i{opacity:.35}
+.chind .i{width:16px;height:16px}
+.chiv{white-space:nowrap}.chiv i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin:0 3px 0 4px}
+#chIndN{margin:6px 0 0}
+@media(max-height:700px){.chw{height:46dvh;min-height:260px}.chw.mac{height:56dvh;min-height:340px}}
 </style>
 </head>
 <body>
@@ -533,6 +542,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-bars" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20v-7M11 20V6M16 20v-9M20 20v-5"/></symbol>
 <symbol id="ic-dash" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6.5 16l3.5-4.2 3 2.6 4.5-5.6"/><path d="M15 8.8h2.5v2.5"/></symbol>
 <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+<symbol id="ic-macd" viewBox="0 0 24 24"><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.5 12V8M9 12V5.5M12.5 12V9M16 12v3.5M19.5 12v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 15c3-6 6-9 9-7s5 7 9 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></symbol>
 <symbol id="ic-candle" viewBox="0 0 24 24"><rect x="4.5" y="7" width="5" height="8" rx="1"/><path d="M7 3.5V7M7 15v5"/><rect x="14.5" y="9.5" width="5" height="5.5" rx="1"/><path d="M17 5v4.5M17 15v4"/></symbol><symbol id="ic-trend" viewBox="0 0 24 24"><path d="M6.4 16.6L17.6 7.4"/><circle cx="4.8" cy="18" r="2"/><circle cx="19.2" cy="6" r="2"/></symbol><symbol id="ic-hline" viewBox="0 0 24 24"><path d="M3 12h7M14 12h7"/><circle cx="12" cy="12" r="2"/><path d="M5 6.5h4M15 17.5h4" opacity=".45"/></symbol><symbol id="ic-pan" viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17"/><path d="M9.5 6L12 3.5 14.5 6M9.5 18l2.5 2.5 2.5-2.5M6 9.5L3.5 12 6 14.5M18 9.5l2.5 2.5-2.5 2.5"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M8.5 6.5L4 11l4.5 4.5"/><path d="M4 11h10.5a5 5 0 0 1 0 10H12"/></symbol><symbol id="ic-magnet" viewBox="0 0 24 24"><path d="M5 4h5v8a2 2 0 0 0 4 0V4h5v8a7 7 0 0 1-14 0z"/><path d="M5 8.5h5M14 8.5h5"/></symbol><symbol id="ic-ray" viewBox="0 0 24 24"><path d="M5.4 17.4L19 6"/><circle cx="4" cy="18.6" r="1.8"/><path d="M14 5.5h5.5V11"/></symbol>
 <symbol id="ic-pic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 7.5v9M12 9.5v8M16 6.5v7"/><rect x="6.8" y="9.5" width="2.4" height="4.5" rx=".5"/><rect x="10.8" y="12" width="2.4" height="3.5" rx=".5"/><rect x="14.8" y="8" width="2.4" height="3.5" rx=".5"/></symbol><symbol id="ic-picadd" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M7.5 10v7M11.5 12v6M15.5 14v3"/><rect x="6.3" y="12" width="2.4" height="3" rx=".5"/><rect x="10.3" y="13.5" width="2.4" height="2.5" rx=".5"/><path d="M19 2.5v6M16 5.5h6"/></symbol><symbol id="ic-cmp" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="7.5" rx="1.5"/><path d="M6 8l3-2 3 1 3-2.5 3 1.5M6 18.5l3-1 3 .8 3-3 3 1"/></symbol><symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></symbol><symbol id="ic-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol><symbol id="ic-al-up" viewBox="0 0 24 24"><path d="M3 20l5-5 4 3 4-6"/><path d="M16 12V3"/><path d="M16 3h5l-1.6 2.3L21 7.6h-5"/><path d="M3 21h18" opacity=".45"/></symbol><symbol id="ic-al-dn" viewBox="0 0 24 24"><path d="M2 10h3.5M8.5 10H12M15 10h3.5M21 10h1"/><path d="M3 4l5 3 3-2 6 13"/><path d="M13.5 17.6l3.6.9 1.4-3.5"/></symbol><symbol id="ic-al-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol><symbol id="ic-al-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ic-al-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></symbol><symbol id="ic-acc" viewBox="0 0 24 24"><path d="M6.5 9.5h11v9.8a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M5 9.5h14"/><circle cx="12" cy="4.6" r="2.1"/><path d="M9.5 14h5M9.5 17.3h5"/></symbol><symbol id="ic-al-zone" viewBox="0 0 24 24"><path d="M2 14.5h2M7 14.5h2M12 14.5h2M17 14.5h2M22 14.5h0M2 20.5h20"/><path d="M3 4l5 3.5 3-2.2 5.6 10.2"/><path d="M13.7 15.6l3 .1.6-3"/></symbol><symbol id="ic-al-round" viewBox="0 0 24 24"><path d="M14.5 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6"/><path d="M3 10h16M7.5 3v4M14.5 3v4"/><circle cx="17.5" cy="16.5" r="4.5"/><path d="M17.5 14.3v4.4M16 15.6h2.4a.9.9 0 0 1 0 1.8h-1.8a.9.9 0 0 0 0 1.8H19"/></symbol><symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
 </svg>
@@ -729,6 +739,10 @@ a.btn.pri{color:#fff}
   <div class="db chb">
     <p class="chi" id="chInfo" aria-live="polite"></p>
     <div class="chw" id="chWrap"><canvas id="chCv" aria-label="กราฟแท่งเทียน ลากนิ้วเพื่อเลื่อนหรือวาดเส้น"></canvas><div class="chm" id="chMsg" hidden></div></div>
+    <div class="chind" id="chInd" role="group" aria-label="เส้นค่าเฉลี่ยและ MACD แตะเพื่อซ่อนหรือแสดง">
+      <button type="button" data-che="20" aria-pressed="true"><i style="background:#e6a800"></i>EMA 20</button><button type="button" data-che="50" aria-pressed="true"><i style="background:#0fa3b1"></i>EMA 50</button><button type="button" data-che="100" aria-pressed="true"><i style="background:#a0703f"></i>EMA 100</button><button type="button" data-che="200" aria-pressed="true"><i style="background:var(--ink)"></i>EMA 200</button><button type="button" id="chMacd" aria-pressed="true"><svg class="i"><use href="#ic-macd"/></svg>MACD</button>
+    </div>
+    <p class="chn" id="chIndN"></p>
     <div id="chTools">
       <div class="chtb" role="toolbar" aria-label="เครื่องมือ">
         <button type="button" class="btn" data-chm="t" aria-pressed="false"><svg class="i"><use href="#ic-trend"/></svg>เทรนไลน์</button>
@@ -3592,6 +3606,23 @@ const CHART=(()=>{
   let key=null,keyPw='',idx=null,idxAt=0,cache=null;
   const st={sym:'',bars:[],map:new Map(),lines:[],sel:null,mode:'p',bs:8,rx:0,cross:null,tok:0,undo:[],mag:false,col:0,clr:0,last:''};
   try{st.mag=localStorage.getItem(MGK)==='1'}catch(e){}
+  /* EMA 20/50/100/200 and MACD 12/26/9; which ones show is a setting on this device */
+  const IK='tradeDiary.chInd',EMAS=[[20,'#e6a800'],[50,'#0fa3b1'],[100,'#a0703f'],[200,'']],MC='#2f80ed',SC='#f2994a';
+  st.ind=(()=>{const d={e:{20:1,50:1,100:1,200:1},m:1};let o=null;try{o=JSON.parse(localStorage.getItem(IK)||'null')}catch(e){}
+    if(o&&typeof o==='object'){for(const [n] of EMAS)d.e[n]=o.e&&o.e[n]===0?0:1;d.m=o.m===0?0:1}return d})();
+  st.calc=null;
+  /* an EMA starts from the simple average of its first n closes, so it is missing before bar n-1. Its start still pulls on
+     it for a while; `sure` is the first bar where that pull is under a tenth, from there on it matches a long-history chart
+     closely. MACD's signal line is the 9-day simple average of the MACD line, as in CM_Ult_MacD_MTF. */
+  function emaOf(v,n,from){const o=new Array(v.length).fill(null),k=2/(n+1);if(v.length-from<n)return o;
+    let e=0;for(let i=from;i<from+n;i++)e+=v[i];e/=n;o[from+n-1]=e;for(let i=from+n;i<v.length;i++){e=k*v[i]+(1-k)*e;o[i]=e}return o}
+  function smaOf(v,n,from){const o=new Array(v.length).fill(null);let sm=0;for(let i=from;i<v.length;i++){sm+=v[i];if(i-from>=n)sm-=v[i-n];if(i-from>=n-1)o[i]=sm/n}return o}
+  const settle=n=>n-1+Math.ceil(Math.log(10)*(n+1)/2);
+  function calc(b){const c=b.map(k=>k.c),r={ema:{},sure:{}};
+    for(const [n] of EMAS){r.ema[n]=emaOf(c,n,0);r.sure[n]=settle(n)}
+    const f=emaOf(c,12,0),sl=emaOf(c,26,0),m=c.map((x,i)=>f[i]!=null&&sl[i]!=null?f[i]-sl[i]:null),sg=c.length>33?smaOf(m,9,25):m.map(()=>null);
+    r.macd={m,sg,h:m.map((x,i)=>x!=null&&sg[i]!=null?x-sg[i]:null),sure:settle(26)+8};return r}
+  const saveInd=()=>{try{localStorage.setItem(IK,JSON.stringify(st.ind))}catch(e){}};
   const getPw=()=>{try{return localStorage.getItem(PK)||''}catch(e){return ''}};
   const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
   const bucket=(s,B)=>{let h=0;for(let i=0;i<s.length;i++)h=(Math.imul(h,31)+s.charCodeAt(i))>>>0;return h%B};
@@ -3676,7 +3707,7 @@ const CHART=(()=>{
 
   /* ----- positions: bar index <-> x, price <-> y ----- */
   let cv=null,ctx=null,W=0,H=0,dpr=1,lo=0,hi=1,raf=0;
-  const PW=()=>W-AX,PH=()=>H-AY,volH=()=>PH()*0.17,priceH=()=>Math.max(40,PH()-volH()-TOPP-8);
+  const PW=()=>W-AX,PH=()=>H-AY,mH=()=>st.ind&&st.ind.m&&st.bars.length?Math.round(PH()*.27):0,pBot=()=>PH()-mH()-(mH()?10:0),volH=()=>pBot()*0.17,priceH=()=>Math.max(40,pBot()-volH()-TOPP-8);
   const xOf=i=>PW()-(st.rx-i)*st.bs,iOf=x=>st.rx-(PW()-x)/st.bs;
   const yOf=p=>TOPP+(hi-p)/(hi-lo)*priceH(),pOf=y=>hi-(y-TOPP)/priceH()*(hi-lo);
   const wd=(a,b)=>{/* weekdays after a up to b (a<b) */let n=0;const d=new Date(a+'T00:00:00Z'),e=new Date(b+'T00:00:00Z');while(d<e){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6)n++}return n};
@@ -3692,7 +3723,7 @@ const CHART=(()=>{
   }
   function toPt(i,p){const b=st.bars,n=b.length;i=Math.round(i);
     if(i>=0&&i<n)return{t:b[i].t,f:0,p};if(i>=n)return{t:b[n-1].t,f:Math.min(i-(n-1),4000),p};return{t:addWd(b[0].t,Math.max(i,-4000)),f:0,p}}
-  function ptAt(x,y){const i=Math.round(iOf(x));let p=pOf(y);
+  function ptAt(x,y){const i=Math.round(iOf(x));y=Math.min(y,pBot()-volH());let p=pOf(y);
     if(st.mag){const b=st.bars[i];if(b){let best=null,bd=28;for(const v of[b.o,b.h,b.l,b.c]){const d=Math.abs(yOf(v)-y);if(d<bd){bd=d;best=v}}if(best!=null)p=best}}
     return toPt(i,Math.max(p,1e-6));
   }
@@ -3753,32 +3784,57 @@ const CHART=(()=>{
       ctx.fillStyle=nm?ink:soft;ctx.fillText(lab,x,ph+AY/2)}
     /* volume */
     let vm=0;for(let i=a;i<=z;i++)vm=Math.max(vm,b[i].v);
-    const w=Math.max(1,Math.round(st.bs*.68)),vb=ph-2,vh=volH()-4;
+    const w=Math.max(1,Math.round(st.bs*.68)),vb=pBot()-2,vh=volH()-4,pb=pBot()-volH();
     if(vm>0){ctx.globalAlpha=.35;for(let i=a;i<=z;i++){const x=xOf(i),hh=b[i].v/vm*vh;ctx.fillStyle=b[i].c>=b[i].o?up:dn;ctx.fillRect(Math.round(x-w/2),vb-hh,w,hh)}ctx.globalAlpha=1}
     /* candles */
-    ctx.save();ctx.beginPath();ctx.rect(0,0,pw,ph-volH());ctx.clip();
+    ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();
     for(let i=a;i<=z;i++){const k=b[i],x=Math.round(xOf(i)),col=k.c>=k.o?up:dn;ctx.strokeStyle=col;ctx.fillStyle=col;
       const yh=yOf(k.h),yl=yOf(k.l),yo=yOf(k.o),yc=yOf(k.c);
       ctx.beginPath();ctx.moveTo(x+.5,yh);ctx.lineTo(x+.5,yl);ctx.stroke();
       if(w>=3){const t=Math.min(yo,yc),hh=Math.max(1,Math.abs(yo-yc));ctx.fillRect(x-Math.floor(w/2)+.5,t,w-(w%2?0:1),hh)}}
     ctx.restore();
+    const C=st.calc,a1=Math.max(0,a-1),z1=Math.min(n-1,z+1);
+    /* a line through values; the part before `sure` is dashed and faint */
+    const path=(arr,i0,i1,yf,col,sure,lw)=>{ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineJoin='round';
+      for(const dash of[true,false]){const s0=dash?i0:Math.max(i0,sure),s1=dash?Math.min(i1,sure):i1;if(s1<s0)continue;
+        ctx.setLineDash(dash?[4,3]:[]);ctx.globalAlpha=dash?.55:1;ctx.beginPath();let on=false;
+        for(let i=s0;i<=s1;i++){const v=arr[i];if(v==null){on=false;continue}const x=xOf(i),y=yf(v);on?ctx.lineTo(x,y):ctx.moveTo(x,y);on=true}
+        ctx.stroke()}ctx.setLineDash([]);ctx.globalAlpha=1;ctx.lineWidth=1};
+    if(C){ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();
+      for(const [nn,col] of EMAS)if(st.ind.e[nn])path(C.ema[nn],a1,z1,yOf,col||ink,C.sure[nn],1.6);
+      ctx.restore()}
+    if(C&&mH()){const top=PH()-mH(),bot=PH(),M=C.macd;let mx=0;
+      for(let i=a;i<=z;i++)for(const v of[M.m[i],M.sg[i],M.h[i]])if(v!=null&&Math.abs(v)>mx)mx=Math.abs(v);
+      ctx.strokeStyle=rule;ctx.beginPath();ctx.moveTo(0,top-5.5);ctx.lineTo(W,top-5.5);ctx.stroke();
+      ctx.font=font;ctx.textAlign='left';ctx.fillStyle=soft;ctx.fillText('MACD 12 26 9',6,top+8);
+      if(mx>0){const half=(bot-top)/2-6,mid=top+(bot-top)/2,ym=v=>mid-v/mx*half,y0=Math.round(ym(0))+.5;
+        ctx.save();ctx.beginPath();ctx.rect(0,top,pw,bot-top);ctx.clip();
+        for(let i=a;i<=z;i++){const h=M.h[i];if(h==null)continue;const p=M.h[i-1],rise=p!=null&&h>p,x=xOf(i),yh=ym(h);
+          ctx.globalAlpha=(h>=0?rise:!rise)?(i<M.sure?.45:.9):(i<M.sure?.25:.45);ctx.fillStyle=h>=0?up:dn;
+          ctx.fillRect(Math.round(x-w/2),Math.min(y0,yh),w,Math.max(1,Math.abs(yh-y0)))}
+        ctx.globalAlpha=1;ctx.strokeStyle=ink;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,y0);ctx.lineTo(pw,y0);ctx.stroke();ctx.lineWidth=1;
+        path(M.m,a1,z1,ym,MC,M.sure,1.6);path(M.sg,a1,z1,ym,SC,M.sure,1.6);
+        ctx.restore();
+        ctx.fillStyle=ink;ctx.textAlign='left';ctx.fillText('0',pw+6,y0);ctx.fillStyle=soft;
+        const lab=mx>=100?mx.toFixed(0):mx>=1?mx.toFixed(2):mx.toFixed(3);ctx.fillText(lab,pw+6,top+8);ctx.fillText('-'+lab,pw+6,bot-8)}
+      else{ctx.fillStyle=soft;ctx.textAlign='center';ctx.fillText('ข้อมูลยังไม่พอคำนวณ MACD',pw/2,(top+bot)/2)}}
     /* last close */
     const L=b[n-1],ly=yOf(L.c),lc=L.c>=L.o?up:dn;
-    if(ly>0&&ly<ph-volH()){ctx.setLineDash([3,3]);ctx.strokeStyle=lc;ctx.beginPath();ctx.moveTo(0,Math.round(ly)+.5);ctx.lineTo(pw,Math.round(ly)+.5);ctx.stroke();ctx.setLineDash([])}
-    tag(Math.min(Math.max(ly,9),ph-9),fp(L.c),lc,'#fff');
+    if(ly>0&&ly<pb){ctx.setLineDash([3,3]);ctx.strokeStyle=lc;ctx.beginPath();ctx.moveTo(0,Math.round(ly)+.5);ctx.lineTo(pw,Math.round(ly)+.5);ctx.stroke();ctx.setLineDash([])}
+    tag(Math.min(Math.max(ly,9),pb-9),fp(L.c),lc,'#fff');
     /* lines */
-    ctx.save();ctx.beginPath();ctx.rect(0,0,pw,ph-volH());ctx.clip();
+    ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();
     for(const l of st.lines){const on=l.id===st.sel;ctx.strokeStyle=COL[l.c];ctx.lineWidth=on?3:2;ctx.beginPath();
       if(l.k==='h'){const y=yOf(l.p);ctx.moveTo(0,y);ctx.lineTo(pw,y)}else{const s=seg(l);ctx.moveTo(s[0],s[1]);ctx.lineTo(s[2],s[3])}ctx.stroke()}
     const s=selL();
     if(s&&s.k==='t'){for(const pt of[s.a,s.b]){const x=xOf(ixOf(pt)),y=yOf(pt.p);ctx.fillStyle=bg;ctx.strokeStyle=COL[s.c];ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.stroke()}}
     ctx.restore();ctx.lineWidth=1;
-    for(const l of st.lines)if(l.k==='h'){const y=yOf(l.p);if(y>0&&y<ph-volH())tag(y,fp(l.p),COL[l.c],'#fff')}
+    for(const l of st.lines)if(l.k==='h'){const y=yOf(l.p);if(y>0&&y<pb)tag(y,fp(l.p),COL[l.c],'#fff')}
     /* where the finger is, or the bar picked by a tap */
     const c=st.cross;
     if(c){ctx.setLineDash([4,4]);ctx.strokeStyle=soft;const x=Math.round(xOf(c.i))+.5;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,ph);ctx.stroke();
-      if(c.y!=null){const y=Math.round(c.y)+.5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke()}ctx.setLineDash([]);
-      if(c.y!=null)tag(c.y,fp(pOf(c.y)),ink,bg);
+      if(c.y!=null&&c.y<pb){const y=Math.round(c.y)+.5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke()}ctx.setLineDash([]);
+      if(c.y!=null&&c.y<pb)tag(c.y,fp(pOf(c.y)),ink,bg);
       const t=c.i>=0&&c.i<n?b[c.i].t:'';if(t){const lab=thShort(t);ctx.font=font;const tw=ctx.measureText(lab).width+12,tx=Math.min(Math.max(x-tw/2,0),pw-tw);ctx.fillStyle=ink;ctx.fillRect(tx,ph+2,tw,AY-4);ctx.fillStyle=bg;ctx.textAlign='center';ctx.fillText(lab,tx+tw/2,ph+AY/2)}}
     function tag(y,txt,fill,col){ctx.font=font;ctx.fillStyle=fill;ctx.fillRect(pw+1,y-9,AX-2,18);ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,pw+5,y)}
   }
@@ -3835,11 +3891,21 @@ const CHART=(()=>{
   /* ----- the dialog ----- */
   function info(){const el=$('chInfo');if(!el)return;const b=st.bars;if(!b.length){el.innerHTML='';return}
     const i=st.cross&&st.cross.i>=0&&st.cross.i<b.length?st.cross.i:b.length-1,k=b[i],pv=b[i-1],ch=pv?(k.c/pv.c-1)*100:null;
-    el.innerHTML=`<b>${esc(thDate(k.t))}</b>${i===b.length-1?' (แท่งล่าสุด)':''}<br>เปิด <b>${fp(k.o)}</b> สูง <b>${fp(k.h)}</b> ต่ำ <b>${fp(k.l)}</b> ปิด <b>${fp(k.c)}</b>${ch==null?'':` <b class="${cls(ch)}">${pct(ch)}</b>`} · วอลุ่ม <b>${fv(k.v)}</b>`}
+    el.innerHTML=`<b>${esc(thDate(k.t))}</b>${i===b.length-1?' (แท่งล่าสุด)':''}<br>เปิด <b>${fp(k.o)}</b> สูง <b>${fp(k.h)}</b> ต่ำ <b>${fp(k.l)}</b> ปิด <b>${fp(k.c)}</b>${ch==null?'':` <b class="${cls(ch)}">${pct(ch)}</b>`} · วอลุ่ม <b>${fv(k.v)}</b>${indInfo(i)}`}
+  function indInfo(i){const C=st.calc;if(!C)return'';const pc=[];
+    for(const [n,col] of EMAS)if(st.ind.e[n]){const v=C.ema[n][i];pc.push(`<span class="chiv"><i style="background:${col||'var(--ink)'}"></i>${n} <b>${v==null?'–':(i<C.sure[n]?'≈':'')+fp(v)}</b></span>`)}
+    let t=pc.length?'<br>EMA '+pc.join(' '):'';
+    if(st.ind.m){const M=C.macd,m=M.m[i],g=M.sg[i];
+      t+=`<br>MACD <b>${m==null?'–':(i<M.sure?'≈':'')+m.toFixed(Math.abs(m)>=100?0:2)}</b>${g==null?'':` สัญญาณ <b>${g.toFixed(Math.abs(g)>=100?0:2)}</b>`}${m==null?'':` · <b class="${m>=0?'up':'dn'}">${m>=0?'เหนือ 0':'ใต้ 0'}</b>`}`}
+    return t}
   function ui(){const el=$('chTools');if(!el)return;const s=selL(),ready=st.bars.length>0;
     for(const b of el.querySelectorAll('[data-chm]'))b.setAttribute('aria-pressed',b.dataset.chm===st.mode);
     for(const b of el.querySelectorAll('[data-chm],[data-chmag],[data-chclr]'))b.disabled=!ready;
     $('chMag').setAttribute('aria-pressed',st.mag);
+    for(const b of document.querySelectorAll('#chInd [data-che]'))b.setAttribute('aria-pressed',!!st.ind.e[b.dataset.che]);
+    $('chMacd').setAttribute('aria-pressed',!!st.ind.m);$('chWrap').classList.toggle('mac',!!st.ind.m);
+    const C=st.calc,lt=C&&st.bars.length?[...EMAS.filter(([n])=>st.ind.e[n]&&st.bars.length-1<C.sure[n]).map(([n])=>'EMA '+n),...(st.ind.m&&st.bars.length-1<C.macd.sure?['MACD']:[])]:[];
+    $('chIndN').textContent=C?(lt.length?`${lt.join(', ')} ยังมีข้อมูลย้อนหลังไม่พอให้นิ่ง จึงเป็นเส้นประทั้งเส้น ค่าเป็นค่าประมาณ อาจต่างจาก TradingView ได้หลายเปอร์เซ็นต์`:'ส่วนที่เป็นเส้นประคือช่วงต้นที่ข้อมูลยังน้อย ค่าอาจต่างจาก TradingView เล็กน้อย'):'';
     $('chUndo').disabled=!ready||!st.undo.length;
     const clr=$('chClr');clr.disabled=!ready||!st.lines.length;clr.lastChild.textContent=st.clr>Date.now()?'แตะอีกครั้งเพื่อลบทุกเส้น':'ลบทุกเส้น';clr.classList.toggle('del',st.clr>Date.now());
     const sb=$('chSel');sb.hidden=!s;
@@ -3860,7 +3926,7 @@ const CHART=(()=>{
   };
   function msg(k,arg){const el=$('chMsg');if(!k){el.hidden=true;el.innerHTML='';return}el.innerHTML=MSG[k](arg);el.hidden=false;if(k==='pw')setTimeout(()=>{const i=$('chPw');if(i)i.focus()},50)}
   async function load(){
-    const tok=++st.tok;st.bars=[];st.map=new Map();draw();info();ui();
+    const tok=++st.tok;st.bars=[];st.map=new Map();st.calc=null;draw();info();ui();
     if(typeof DecompressionStream!=='function'||!window.crypto||!crypto.subtle){msg('old');return}
     const pw=getPw();if(!pw){msg('pw');return}
     msg('load');
@@ -3868,7 +3934,7 @@ const CHART=(()=>{
     let r;try{r=await loadBars(st.sym)}catch(e){if(tok!==st.tok)return;msg(e&&e.message==='nodata'?'nodata':'net');return}
     if(tok!==st.tok)return;
     if(!r.bars.length){msg('nosym');ui();return}
-    st.bars=r.bars;st.map=new Map(r.bars.map((b,i)=>[b.t,i]));st.last=r.last;msg('');
+    st.bars=r.bars;st.map=new Map(r.bars.map((b,i)=>[b.t,i]));st.last=r.last;st.calc=calc(r.bars);msg('');
     $('chSub').textContent=`แท่งรายวัน ${r.bars.length} วัน ตั้งแต่ ${thDate(r.bars[0].t)} ถึง ${thDate(r.bars[r.bars.length-1].t)} · ราคาปิดสิ้นวัน ไม่ใช่ราคาสด`;
     size();reset();draw();info();ui();
   }
@@ -3895,6 +3961,8 @@ const CHART=(()=>{
     const m=e.target.closest('[data-chm]');if(m){st.mode=st.mode===m.dataset.chm?'p':m.dataset.chm;st.sel=null;ui();redraw();return}
     const c=e.target.closest('[data-chc]');if(c){const s=selL();if(s){push(snap());s.c=+c.dataset.chc;save()}else st.col=+c.dataset.chc;ui();redraw();return}
     if(e.target.closest('#chMag')){st.mag=!st.mag;try{localStorage.setItem(MGK,st.mag?'1':'0')}catch(x){}ui();toast(st.mag?'เปิดดูดเข้าแท่งแล้ว จุดของเส้นจะติดราคาเปิด สูง ต่ำ หรือปิดที่ใกล้ที่สุด':'ปิดดูดเข้าแท่งแล้ว');return}
+    const ce=e.target.closest('[data-che]');if(ce){const k=ce.dataset.che;st.ind.e[k]=st.ind.e[k]?0:1;saveInd();ui();info();redraw();return}
+    if(e.target.closest('#chMacd')){st.ind.m=st.ind.m?0:1;saveInd();ui();info();size();redraw();return}
     if(e.target.closest('#chExt')){const s=selL();if(s&&s.k==='t'){push(snap());s.x=!s.x;save();ui();redraw()}return}
     if(e.target.closest('#chDel')){const s=selL();if(s){push(snap());st.lines=st.lines.filter(l=>l!==s);st.sel=null;save();ui();redraw();toast('ลบเส้นแล้ว กดย้อนกลับเพื่อเอาคืน')}return}
     if(e.target.closest('#chUndo')){const b=st.undo.pop();if(b!=null){st.lines=JSON.parse(b);if(!selL())st.sel=null;save();ui();redraw()}return}
