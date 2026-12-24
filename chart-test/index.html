@@ -508,10 +508,9 @@ a.btn.pri{color:#fff}
 .chag span{font-size:12px;color:var(--soft)}.chag b{font-size:16px}.chag small{font-size:12px;color:var(--soft)}
 .chaw{margin:0 0 8px;padding-left:18px}.chaw li{margin:0 0 3px}
 .chal{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--soft)}.chal span{display:inline-flex;align-items:center;gap:4px}.chal b{color:var(--ink);font-weight:600}
-.chpt{border-top:1px solid var(--rule);margin:8px 0 8px;padding-top:8px}.chpth{display:flex;align-items:center;justify-content:space-between;gap:8px}.chpth .chak{display:inline-flex;align-items:center;gap:5px}.chpth .i{width:17px;height:17px;color:#c2419b}
-.chptb{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.chptb[aria-pressed=true]{border-color:#c2419b;color:#c2419b}
-.chpn{color:var(--soft)}.chen{font-size:12.5px;color:var(--soft)}.chpx{color:var(--soft);font-weight:600}.chpw{margin:0 0 8px}.chpt .chag span{line-height:1.3}
-.chlp{width:16px;border-top:2px solid #c2419b;display:inline-block}.chlg{width:10px;height:10px}.chlb{width:14px;height:10px;border-radius:2px;opacity:.45;display:inline-block}.chlf{width:16px;border-top:2px dotted var(--soft);display:inline-block}
+.chpi{color:#c2419b}.chpn{color:var(--soft)}.chen{font-size:12.5px;color:var(--soft)}.chpx{color:var(--soft);font-weight:600}.chpw{margin:0 0 8px}#chPat .chag span{line-height:1.3}
+.chpb .chabn{display:none}.chpb span+span{margin-left:0}@media(max-width:430px){.chpb .chabw{display:none}.chpb .chabn{display:inline}}.chpb[aria-pressed=true]{background:#c2419b;border-color:#c2419b;color:#fff}
+.chlp{width:16px;border-top:2px solid #c2419b;display:inline-block}.chlp.d{border-top-style:dashed}.chlp.o{border-top-style:dotted;opacity:.7}.chld{width:8px;height:8px;border-radius:50%;background:#c2419b;display:inline-block}.chlg{width:10px;height:10px}.chlb{width:14px;height:10px;border-radius:2px;opacity:.45;display:inline-block}.chlf{width:16px;border-top:2px dotted var(--soft);display:inline-block}
 .chind button{min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--soft);font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .chind button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .chind button[aria-pressed=false]{text-decoration:line-through;text-decoration-thickness:1px}
@@ -756,7 +755,7 @@ a.btn.pri{color:#fff}
 </dialog>
 
 <dialog id="chDlg" aria-labelledby="chT">
-  <div class="dh"><div><h3 id="chT">กราฟ</h3><p class="chsub" id="chSub"></p></div><button type="button" class="btn chab" id="chAnaB" aria-pressed="false" aria-label="วิเคราะห์กราฟ"><svg class="i"><use href="#ic-ana"/></svg><span>วิเคราะห์</span><span class="chabl">กราฟ</span></button><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="dh"><div><h3 id="chT">กราฟ</h3><p class="chsub" id="chSub"></p></div><button type="button" class="btn chab" id="chAnaB" aria-pressed="false" aria-label="วิเคราะห์กราฟ"><svg class="i"><use href="#ic-ana"/></svg><span>วิเคราะห์</span><span class="chabl">กราฟ</span></button><button type="button" class="btn chab chpb" id="chPatB" aria-pressed="false" aria-label="Chart Pattern แพทเทิร์นกราฟ"><svg class="i"><use href="#ic-pat"/></svg><span class="chabw">Chart Pattern</span><span class="chabn">Pattern</span></button><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
   <div class="db chb">
     <p class="chi" id="chInfo" aria-live="polite"></p>
     <div class="chw" id="chWrap"><canvas id="chCv" aria-label="กราฟแท่งเทียน ลากนิ้วเพื่อเลื่อนหรือวาดเส้น"></canvas><div class="chm" id="chMsg" hidden></div></div>
@@ -766,6 +765,7 @@ a.btn.pri{color:#fff}
       <button type="button" class="btn chzf" data-chz="fit"><svg class="i"><use href="#ic-fit"/></svg>พอดีจอ</button>
     </div>
     <div class="chan" id="chAna" hidden></div>
+    <div class="chan" id="chPat" hidden></div>
     <div class="chind" id="chInd" role="group" aria-label="เส้นค่าเฉลี่ย MACD และ RSI แตะเพื่อซ่อนหรือแสดง">
       <button type="button" data-che="20" aria-pressed="true"><i style="background:#e6a800"></i>EMA 20</button><button type="button" data-che="50" aria-pressed="true"><i style="background:#0fa3b1"></i>EMA 50</button><button type="button" data-che="100" aria-pressed="true"><i style="background:#a0703f"></i>EMA 100</button><button type="button" data-che="200" aria-pressed="true"><i style="background:var(--ink)"></i>EMA 200</button><button type="button" id="chMacd" aria-pressed="true"><svg class="i"><use href="#ic-macd"/></svg>MACD</button><button type="button" id="chRsi" aria-pressed="true"><svg class="i"><use href="#ic-rsi"/></svg>RSI</button>
     </div>
@@ -3647,8 +3647,8 @@ const CHART=(()=>{
   try{st.mag=localStorage.getItem(MGK)==='1'}catch(e){}
   /* EMA 20/50/100/200, MACD 12/26/9 and RSI 14; which ones show is a setting on this device */
   const IK='tradeDiary.chInd',EMAS=[[20,'#e6a800'],[50,'#0fa3b1'],[100,'#a0703f'],[200,'']],MC='#2f80ed',SC='#f2994a',RC='#8e5bd8';
-  st.ind=(()=>{const d={e:{20:1,50:1,100:1,200:1},m:1,r:1,a:0,p:1};let o=null;try{o=JSON.parse(localStorage.getItem(IK)||'null')}catch(e){}
-    if(o&&typeof o==='object'){for(const [n] of EMAS)d.e[n]=o.e&&o.e[n]===0?0:1;d.m=o.m===0?0:1;d.r=o.r===0?0:1;d.a=o.a===1?1:0;d.p=o.p===0?0:1}return d})();
+  st.ind=(()=>{const d={e:{20:1,50:1,100:1,200:1},m:1,r:1,a:0,p:0};let o=null;try{o=JSON.parse(localStorage.getItem(IK)||'null')}catch(e){}
+    if(o&&typeof o==='object'){for(const [n] of EMAS)d.e[n]=o.e&&o.e[n]===0?0:1;d.m=o.m===0?0:1;d.r=o.r===0?0:1;d.a=o.a===1?1:0;d.p=o.p===1&&!d.a?1:0}return d})();
   st.calc=null;st.ana=null;
   /* an EMA starts from the simple average of its first n closes, so it is missing before bar n-1. Its start still pulls on
      it for a while; `sure` is the first bar where that pull is under a tenth, from there on it matches a long-history chart
@@ -3998,9 +3998,9 @@ const CHART=(()=>{
   function clamp(){const n=st.bars.length;if(!n)return;
     const mn=Math.max(1.2,Math.min(6,PW()/(n+20)));st.bs=Math.min(40,Math.max(mn,st.bs));
     const vis=PW()/st.bs;st.rx=Math.min(n-1+vis*.6,Math.max(Math.min(n-1,8),st.rx))}
-  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+(anaOn()?Math.max(4,PW()/st.bs*.3):4);st.ps=1;st.po=0;st.cross=null;clamp()}
+  function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+(anaOn()||patOn()?Math.max(4,PW()/st.bs*.3):4);st.ps=1;st.po=0;st.cross=null;clamp()}
   /* the price axis: st.ps stretches it (1 = fit the candles on screen), st.po moves it up or down in parts of that fitted range */
-  const anaOn=()=>!!(st.ind&&st.ind.a&&st.ana);
+  const anaOn=()=>!!(st.ind&&st.ind.a&&st.ana),patOn=()=>!!(st.ind&&st.ind.p&&st.ana);
   const psClamp=()=>{st.ps=Math.min(10,Math.max(.3,st.ps));st.po=Math.min(3,Math.max(-3,st.po));if(Math.abs(st.ps-1)<.02&&Math.abs(st.po)<.005){st.ps=1;st.po=0}};
   const pFree=()=>st.ps!==1||st.po!==0;
   function range(){const b=st.bars,n=b.length,a=Math.max(0,Math.floor(iOf(0))),z=Math.min(n-1,Math.ceil(st.rx));
@@ -4104,18 +4104,10 @@ const CHART=(()=>{
       ctx.setLineDash([4,3]);ctx.strokeStyle=soft;for(const v of[70,30]){const y=Math.round(ym(v))+.5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke()}ctx.setLineDash([]);
       path(R.v,a1,z1,ym,RC,R.sure,1.6);ctx.restore();
       ctx.font=font;ctx.textAlign='left';ctx.fillStyle=soft;ctx.fillText('RSI 14',6,top+8);ctx.fillText('70',pw+6,ym(70));ctx.fillText('30',pw+6,ym(30))}
-    const PL=AN&&AN.plan,EC='#2f80ed',PT=AN&&AN.pat&&st.ind.p?AN.pat:null,PC='#c2419b';
-    if(AN){ctx.save();ctx.textBaseline='middle';ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
-      /* breaks: a dashed line from the swing to the bar that closed beyond it */
-      for(const x of AN.bos.slice(-5)){if(x.i1<a-2||x.i0>z+2)continue;const col=x.d>0?up:dn,y=Math.round(yOf(x.p))+.5,x0=xOf(x.i0),x1=xOf(x.i1);
-        ctx.setLineDash([5,3]);ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
-        ctx.font='600 10px Inter,"Noto Sans Thai",system-ui,sans-serif';ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(x.d>0?'ทะลุ':'หลุด',Math.min(Math.max((x0+x1)/2,14),pw-14),x.d>0?y-7:y+8)}
-      /* swing highs and lows: a small triangle, green when higher than the one before, red when lower */
-      if(st.bs>=1.8)for(const sw of AN.sw){if(sw.i<a||sw.i>z)continue;const x=xOf(sw.i),y=yOf(sw.p)+(sw.k==='h'?-7:7),r=Math.min(4.5,Math.max(3,st.bs*.6));
-        ctx.fillStyle=sw.up==null?soft:sw.up?up:dn;ctx.beginPath();
-        if(sw.k==='h'){ctx.moveTo(x-r,y-r*.9);ctx.lineTo(x+r,y-r*.9);ctx.lineTo(x,y+r*.6)}else{ctx.moveTo(x-r,y+r*.9);ctx.lineTo(x+r,y+r*.9);ctx.lineTo(x,y-r*.6)}ctx.fill()}
+    const PL=AN&&AN.plan,EC='#2f80ed',PT=patOn()&&!AN?st.ana.pat:null,PC='#c2419b';
+    if(PT){ctx.save();ctx.textBaseline='middle';ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
       /* the chart pattern: its lines, a thin line through its swings, the bar that broke out and its minimum target */
-      if(PT){const iE=PT.st==='brk'?PT.tb:n-1+Math.max(2,Math.round(10/st.bs));ctx.strokeStyle=PC;ctx.lineWidth=1.7;
+      {const iE=PT.st==='brk'?PT.tb:n-1+Math.max(2,Math.round(10/st.bs));ctx.strokeStyle=PC;ctx.lineWidth=1.7;
         for(const [i0,f] of PT.ls){ctx.beginPath();ctx.moveTo(xOf(i0),yOf(f(i0)));ctx.lineTo(xOf(iE),yOf(f(iE)));ctx.stroke()}
         ctx.globalAlpha=.6;ctx.lineWidth=1.2;ctx.beginPath();PT.pts.forEach((q,k)=>{const x=xOf(q.i),y=yOf(q.p);k?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
         ctx.setLineDash([2,3]);const yf=Math.round(yOf(PT.fl))+.5;ctx.beginPath();ctx.moveTo(xOf(PT.e),yf);ctx.lineTo(pw,yf);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
@@ -4128,6 +4120,16 @@ const CHART=(()=>{
         ctx.font='600 11px Inter,"Noto Sans Thai",system-ui,sans-serif';const tw=ctx.measureText(PT.th).width+8;let ty=yOf(mx)-16;if(ty<9)ty=yOf(mn)+16;
         const tx=Math.min(Math.max((xOf(PT.s)+xOf(PT.e))/2-tw/2,2),pw-tw-2);
         if(ty>8&&ty<pbA-8){ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(tx,ty-8,tw,16);ctx.globalAlpha=1;ctx.fillStyle=PC;ctx.textAlign='left';ctx.fillText(PT.th,tx+4,ty+.5)}}
+      ctx.restore()}
+    if(AN){ctx.save();ctx.textBaseline='middle';ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
+      /* breaks: a dashed line from the swing to the bar that closed beyond it */
+      for(const x of AN.bos.slice(-5)){if(x.i1<a-2||x.i0>z+2)continue;const col=x.d>0?up:dn,y=Math.round(yOf(x.p))+.5,x0=xOf(x.i0),x1=xOf(x.i1);
+        ctx.setLineDash([5,3]);ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
+        ctx.font='600 10px Inter,"Noto Sans Thai",system-ui,sans-serif';ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(x.d>0?'ทะลุ':'หลุด',Math.min(Math.max((x0+x1)/2,14),pw-14),x.d>0?y-7:y+8)}
+      /* swing highs and lows: a small triangle, green when higher than the one before, red when lower */
+      if(st.bs>=1.8)for(const sw of AN.sw){if(sw.i<a||sw.i>z)continue;const x=xOf(sw.i),y=yOf(sw.p)+(sw.k==='h'?-7:7),r=Math.min(4.5,Math.max(3,st.bs*.6));
+        ctx.fillStyle=sw.up==null?soft:sw.up?up:dn;ctx.beginPath();
+        if(sw.k==='h'){ctx.moveTo(x-r,y-r*.9);ctx.lineTo(x+r,y-r*.9);ctx.lineTo(x,y+r*.6)}else{ctx.moveTo(x-r,y+r*.9);ctx.lineTo(x+r,y+r*.9);ctx.lineTo(x,y-r*.6)}ctx.fill()}
       /* the plan: to the right of the newest bar, green from entry to target, red from entry to stop */
       if(PL){const x0=Math.min(pw-36,Math.max(0,xOf(n-1)+st.bs*.9)),ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
         ctx.globalAlpha=.14;ctx.fillStyle=up;ctx.fillRect(x0,Math.min(yt,ye),pw-x0,Math.abs(ye-yt));ctx.fillStyle=dn;ctx.fillRect(x0,Math.min(ye,ys),pw-x0,Math.abs(ys-ye));ctx.globalAlpha=1;
@@ -4142,18 +4144,19 @@ const CHART=(()=>{
       if(PL){const ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
         const tp='+'+nf2.format((PL.target/PL.entry-1)*100)+'%',sp='−'+nf2.format((1-PL.stop/PL.entry)*100)+'%';
         lab('เป้า '+fp(PL.target)+' '+tp,yt-9,up,1,1,yt<8?1:yt>pbA-8?-1:0);lab('เข้า '+fp(PL.entry),ye-9,EC,1,1,ye<8?1:ye>pbA-8?-1:0);lab('ตัดขาดทุน '+fp(PL.stop)+' '+sp,ys+9,dn,1,1,ys<8?1:ys>pbA-8?-1:0)}
-      /* the pattern's prices, after the plan's: its minimum target once broken out, the price that confirms it while it forms,
-         and the price that ends it */
-      if(PT){const pc=v=>(v>=L.c?'+':'−')+nf2.format(Math.abs(v/L.c-1)*100)+'%',pl=(t,v,bold)=>{const y=yOf(v);lab(t,y,PC,bold,1,y<8?1:y>pbA-8?-1:0)};
-        if(PT.st==='brk'){if(PT.T!=null)pl('เป้าแพทเทิร์น '+fp(PT.T)+' '+pc(PT.T),PT.T,1);if(PT.d>0)pl('จุดซื้อแพทเทิร์น '+fp(PT.lv),PT.lv,1)}
-        else{if(PT.bias>=0)pl((PT.bias?'ยืนยันเมื่อปิดเหนือ ':'ทะลุขึ้นเมื่อปิดเหนือ ')+fp(PT.cu),PT.cu,1);if(PT.bias<=0)pl((PT.bias?'ยืนยันเมื่อปิดต่ำกว่า ':'หลุดลงเมื่อปิดต่ำกว่า ')+fp(PT.cd),PT.cd,1)}
-        if(PT.bias)pl('แพทเทิร์นเสีย '+fp(PT.fl),PT.fl)}
       /* labels for zones, gaps and Fibonacci: at the right edge, left out where they would sit on another label */
       for(const [arr,t,col] of[[AN.res,'แนวต้าน',dn],[AN.sup,'แนวรับ',up]])for(const q of arr){const y=(yOf(q.top)+yOf(q.bot))/2;if(y>4&&y<pbA-4)lab(t,y,col,1)}
       if(AN.fib)for(const l of AN.fib.lv){const y=yOf(l.p);if(y>4&&y<pbA-4)lab('Fib '+(+(l.f*100).toFixed(1))+'%',y,soft)}
       for(const f of AN.fvg){const y=(yOf(f.top)+yOf(f.bot))/2;if(y>4&&y<pbA-4)lab('ช่องว่าง',y,FV)}
       ctx.font=font;ctx.textBaseline='middle';
       if(PL)for(const [p,col] of[[PL.target,up],[PL.entry,EC],[PL.stop,dn]]){const y=yOf(p);if(y>9&&y<pb-9&&Math.abs(y-ly)>=16)tag(y,fp(p),col,'#fff')}}
+      /* the pattern's prices, its minimum target once broken out, the price that confirms it while it forms,
+         and the price that ends it */
+    if(PT){ctx.textBaseline='middle';const pc=v=>(v>=L.c?'+':'−')+nf2.format(Math.abs(v/L.c-1)*100)+'%',pl=(t,v,bold)=>{const y=yOf(v);lab(t,y,PC,bold,1,y<8?1:y>pbA-8?-1:0)};
+        if(PT.st==='brk'){if(PT.T!=null)pl('เป้าแพทเทิร์น '+fp(PT.T)+' '+pc(PT.T),PT.T,1);if(PT.d>0)pl('จุดซื้อแพทเทิร์น '+fp(PT.lv),PT.lv,1)}
+        else{if(PT.bias>=0)pl((PT.bias?'ยืนยันเมื่อปิดเหนือ ':'ทะลุขึ้นเมื่อปิดเหนือ ')+fp(PT.cu),PT.cu,1);if(PT.bias<=0)pl((PT.bias?'ยืนยันเมื่อปิดต่ำกว่า ':'หลุดลงเมื่อปิดต่ำกว่า ')+fp(PT.cd),PT.cd,1)}
+        if(PT.bias)pl('แพทเทิร์นเสีย '+fp(PT.fl),PT.fl);
+      ctx.font=font;for(const p of PT.st==='brk'?[PT.T]:[PT.bias>=0?PT.cu:null,PT.bias<=0?PT.cd:null])if(p!=null){const y=yOf(p);if(y>9&&y<pb-9&&Math.abs(y-ly)>=16)tag(y,fp(p),PC,'#fff')}}
     tag(Math.min(Math.max(ly,9),pb-9),fp(L.c),lc,'#fff');
     /* lines */
     ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();
@@ -4268,9 +4271,12 @@ const CHART=(()=>{
   const PTG={hs:'ความสูงจากหัวถึงเส้นคอ',ihs:'ความสูงจากหัวถึงเส้นคอ',dt:'ความสูงจากยอดถึงเส้นคอ',db:'ความสูงจากฐานถึงเส้นคอ',cup:'ความลึกของถ้วย',
     at:'ความกว้างตอนเริ่มสามเหลี่ยม',dtr:'ความกว้างตอนเริ่มสามเหลี่ยม',sym:'ความกว้างตอนเริ่มสามเหลี่ยม',rw:'ความกว้างตอนเริ่มลิ่ม',fw:'ความกว้างตอนเริ่มลิ่ม',
     bf:'ความยาวเสาธง',sf:'ความยาวเสาธง',pen:'ความยาวเสาธง'};
-  function patUI(A){if(A.n<60)return '';const T=A.pat,on=st.ind.p;
-    const head=`<p class="chpth"><span class="chak"><svg class="i"><use href="#ic-pat"/></svg>แพทเทิร์นกราฟ</span>${T?`<button type="button" class="chptb" id="chPatB" aria-pressed="${!!on}">${on?'ซ่อนเส้น':'แสดงเส้น'}</button>`:''}</p>`;
-    if(!T)return `<div class="chpt">${head}<p class="chpn">ไม่พบแพทเทิร์นกราฟที่ชัดเจนตอนนี้</p></div>`;
+  function patUI(){const el=$('chPat');if(!el)return;const A=st.ind.p&&st.ana;el.hidden=!A;if(!A){el.innerHTML='';return}const T=A.pat;
+    const head=`<p class="chah"><svg class="i chpi"><use href="#ic-pat"/></svg><b>Chart Pattern ${esc(st.sym)}</b></p>`,
+      foot=`<p class="chal"><span><i class="chlp"></i>เส้นแพทเทิร์น</span><span><i class="chlp d"></i>เป้าขั้นต่ำ</span><span><i class="chlp o"></i>จุดที่แพทเทิร์นเสีย</span><span><i class="chld"></i>วันที่ราคาปิดทะลุ</span></p>
+      <p class="chn">หาแพทเทิร์นจากจุดสูงต่ำของราคาปิดรายวันด้วยสูตร ไม่ใช่ AI และไม่การันตีกำไร จุดสูงหรือต่ำต้องรอ ${SWK} แท่งจึงยืนยัน ใช้กติกาเข้มงวดและแสดงแบบเดียวที่ใกล้ราคาตอนนี้ที่สุด แพทเทิร์นที่เสียแล้ว ถึงเป้าแล้ว หรือทะลุไปเกิน 10 วันจะไม่แสดง แต่ในข้อมูลราคาสุ่มก็ยังเจอราว 1 ใน 7 ครั้ง จึงใช้ประกอบการตัดสินใจเท่านั้น เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`;
+    if(A.n<60){el.innerHTML=`${head}<p class="chpn">ข้อมูลยังไม่ถึง 60 วัน จึงยังหาแพทเทิร์นไม่ได้</p>`;return}
+    if(!T){el.innerHTML=`${head}<p class="chpn">ไม่พบแพทเทิร์นกราฟที่ชัดเจนตอนนี้</p>${foot}`;return}
     const c0=st.bars[st.bars.length-1].c,pc=v=>(v>=c0?'+':'−')+nf2.format(Math.abs(v/c0-1)*100)+'%',cell=(k,v,cl,sm)=>`<div><span>${k}</span><b${cl?` class="${cl}"`:''}>${fp(v)}</b>${sm?`<small>${sm}</small>`:''}</div>`;
     let s1,g='',x=[];
     if(T.st==='brk'){const dt=thDate(st.bars[T.tb].t);
@@ -4286,26 +4292,25 @@ const CHART=(()=>{
         :T.bias<0?cell('ยืนยันเมื่อปิดต่ำกว่า',T.cd,'',pc(T.cd))+cell('แพทเทิร์นเสียถ้าปิดเหนือ',T.fl,'',pc(T.fl))
         :cell('ทะลุขึ้นเมื่อปิดเหนือ',T.cu,'',pc(T.cu))+cell('หลุดลงเมื่อปิดต่ำกว่า',T.cd,'',pc(T.cd));
       x.push('เส้นของแพทเทิร์นเลื่อนตามวัน ราคายืนยันเป็นค่าของเส้นในวันทำการถัดไป เป้าขั้นต่ำจะคำนวณให้หลังราคาปิดทะลุ')}
-    if(T.T!=null||T.st!=='brk')x.push('เป้าและจุดเสียของแพทเทิร์นแยกจากเป้าและตัดขาดทุนในแผนด้านบน');
-    const warn=T.bias<0?(A.plan?`ระวัง แผนด้านบนมีจุดเข้าตามกติกาแท็บคัดหุ้น แต่กราฟเป็นแพทเทิร์นขาลง${T.st==='brk'?'ที่หลุดลงแล้ว':'ที่กำลังก่อตัว'} สองอย่างนี้ขัดกัน`:'เป็นแพทเทิร์นขาลง ไม่ใช่จุดซื้อ'):'';
-    return `<div class="chpt">${head}<p><b>${esc(T.th)}</b> <span class="chen">${esc(T.en)}</span></p><p class="chap">${esc(s1)}</p>
+    if(T.T!=null||T.st!=='brk')x.push('เป้าและจุดเสียของแพทเทิร์นแยกจากตัดขาดทุนและเป้าในปุ่มวิเคราะห์ ซึ่งใช้ค่าที่ตั้งในแท็บคัดหุ้น');
+    const P=A.plan,warn=T.bias<0?(P?`ระวัง กราฟเป็นแพทเทิร์นขาลง${T.st==='brk'?'ที่หลุดลงแล้ว':'ที่กำลังก่อตัว'} แต่กติกาแท็บคัดหุ้นให้จุดเข้าที่ ${fp(P.entry)} (ดูได้ในปุ่มวิเคราะห์) สองอย่างนี้ขัดกัน`:'เป็นแพทเทิร์นขาลง ไม่ใช่จุดซื้อ'):'';
+    el.innerHTML=`${head}<p><b>${esc(T.th)}</b> <span class="chen">${esc(T.en)}</span></p><p class="chap">${esc(s1)}</p>
       ${warn?`<p class="alert lo chpw"><svg class="i"><use href="#ic-bell"/></svg><span>${esc(warn)}</span></p>`:''}
-      <div class="chag">${g}</div><ul class="chaw">${x.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`}
+      <div class="chag">${g}</div><ul class="chaw">${x.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${foot}`}
   function anaUI(){const el=$('chAna');if(!el)return;const A=st.ind.a&&st.ana;el.hidden=!A;if(!A){el.innerHTML='';return}const P=A.plan;
     const tri=(c,d)=>`<svg class="chlg" viewBox="0 0 10 10" aria-hidden="true"><path d="${d?'M1 2h8L5 8.5z':'M1 8h8L5 1.5z'}" fill="${c}"/></svg>`,bx=c=>`<i class="chlb" style="background:${c}"></i>`;
     el.innerHTML=`<p class="chah"><svg class="i"><use href="#ic-ana"/></svg><b>วิเคราะห์กราฟ ${esc(st.sym)}</b></p>
       ${A.struct?`<p><span class="chak">โครงสร้างราคา</span>${esc(A.struct)}</p>`:''}<p class="chap${P?'':' none'}">${esc(A.head)}</p>
       ${P?`<div class="chag"><div><span>จุดเข้า</span><b style="color:#2f80ed">${fp(P.entry)}</b></div><div><span>ตัดขาดทุน</span><b class="dn">${fp(P.stop)}</b><small>−${nf2.format((1-P.stop/P.entry)*100)}%</small></div><div><span>เป้า</span><b class="up">${fp(P.target)}</b><small>+${nf2.format((P.target/P.entry-1)*100)}%</small></div></div>
       <ul class="chaw">${A.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
-      ${patUI(A)}
-      ${A.n>=30?`<p class="chal"><span>${tri('var(--up)',1)}${tri('var(--up)')}จุดสูงหรือต่ำที่ยกตัวขึ้นจากครั้งก่อน</span><span>${tri('var(--dn)',1)}${tri('var(--dn)')}ที่ต่ำลงจากครั้งก่อน</span><span><b>ทะลุ</b> <b>หลุด</b> ราคาปิดผ่านจุดสูงหรือจุดต่ำเดิม</span><span>${bx('var(--up)')}แนวรับ</span><span>${bx('var(--dn)')}แนวต้าน</span><span>${bx('#7a6ff0')}ช่องว่าง: ช่องว่างราคาที่ยังไม่ถูกปิด</span>${A.fib?'<span><i class="chlf"></i>Fibonacci 38.2 50 61.8% ของขาล่าสุด</span>':''}${P?'<span>'+bx('var(--up)')+bx('var(--dn)')+'กล่องทางขวา แผนเข้า ตัดขาดทุน และเป้า</span>':''}${A.pat&&st.ind.p?'<span><i class="chlp"></i>เส้นแพทเทิร์นกราฟ จุดคือวันที่ทะลุ เส้นประคือเป้าขั้นต่ำ</span>':''}</p>`:''}
-      <p class="chn">เป็นแนวทางที่คำนวณด้วยสูตรจากราคาปิดรายวัน ไม่ใช่ AI และไม่การันตีกำไร จุดสูงหรือต่ำต้องรอ ${SWK} แท่งหลังจากนั้นจึงยืนยัน แท่งล่าสุดจึงยังไม่มีจุด ตัดขาดทุนและเป้ามาจากค่าที่ตั้งในแท็บคัดหุ้น แพทเทิร์นกราฟหาจากจุดสูงต่ำที่ยืนยันแล้วด้วยกติกาเข้มงวด แต่ในข้อมูลราคาสุ่มก็ยังเจอราว 1 ใน 7 ครั้ง จึงใช้ประกอบการตัดสินใจเท่านั้น เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`}
+      ${A.n>=30?`<p class="chal"><span>${tri('var(--up)',1)}${tri('var(--up)')}จุดสูงหรือต่ำที่ยกตัวขึ้นจากครั้งก่อน</span><span>${tri('var(--dn)',1)}${tri('var(--dn)')}ที่ต่ำลงจากครั้งก่อน</span><span><b>ทะลุ</b> <b>หลุด</b> ราคาปิดผ่านจุดสูงหรือจุดต่ำเดิม</span><span>${bx('var(--up)')}แนวรับ</span><span>${bx('var(--dn)')}แนวต้าน</span><span>${bx('#7a6ff0')}ช่องว่าง: ช่องว่างราคาที่ยังไม่ถูกปิด</span>${A.fib?'<span><i class="chlf"></i>Fibonacci 38.2 50 61.8% ของขาล่าสุด</span>':''}${P?'<span>'+bx('var(--up)')+bx('var(--dn)')+'กล่องทางขวา แผนเข้า ตัดขาดทุน และเป้า</span>':''}</p>`:''}
+      <p class="chn">เป็นแนวทางที่คำนวณด้วยสูตรจากราคาปิดรายวัน ไม่ใช่ AI และไม่การันตีกำไร จุดสูงหรือต่ำต้องรอ ${SWK} แท่งหลังจากนั้นจึงยืนยัน แท่งล่าสุดจึงยังไม่มีจุด ตัดขาดทุนและเป้ามาจากค่าที่ตั้งในแท็บคัดหุ้น เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`}
   function ui(){const el=$('chTools');if(!el)return;const s=selL(),ready=st.bars.length>0;
     for(const b of el.querySelectorAll('[data-chm]'))b.setAttribute('aria-pressed',b.dataset.chm===st.mode);
     for(const b of el.querySelectorAll('[data-chm],[data-chmag],[data-chclr]'))b.disabled=!ready;
     $('chMag').setAttribute('aria-pressed',st.mag);
     for(const b of document.querySelectorAll('#chInd [data-che]'))b.setAttribute('aria-pressed',!!st.ind.e[b.dataset.che]);
-    $('chAnaB').setAttribute('aria-pressed',!!st.ind.a);anaUI();
+    $('chAnaB').setAttribute('aria-pressed',!!st.ind.a);$('chPatB').setAttribute('aria-pressed',!!st.ind.p);anaUI();patUI();
     $('chMacd').setAttribute('aria-pressed',!!st.ind.m);$('chRsi').setAttribute('aria-pressed',!!st.ind.r);$('chWrap').classList.toggle('mac',!!st.ind.m);$('chWrap').classList.toggle('rsi',!!st.ind.r);
     const C=st.calc,lt=C&&st.bars.length?[...EMAS.filter(([n])=>st.ind.e[n]&&st.bars.length-1<C.sure[n]).map(([n])=>'EMA '+n),...(st.ind.m&&st.bars.length-1<C.macd.sure?['MACD']:[]),...(st.ind.r&&st.bars.length-1<C.rsi.sure?['RSI']:[])]:[];
     $('chIndN').textContent=C?(lt.length?`${lt.join(', ')} ยังมีข้อมูลย้อนหลังไม่พอให้นิ่ง จึงเป็นเส้นประทั้งเส้น ค่าเป็นค่าประมาณ อาจต่างจาก TradingView ได้หลายเปอร์เซ็นต์`:'ส่วนที่เป็นเส้นประคือช่วงต้นที่ข้อมูลยังน้อย ค่าอาจต่างจาก TradingView เล็กน้อย'):'';
@@ -4373,9 +4378,10 @@ const CHART=(()=>{
       st.cross=null;redraw();return}
     const c=e.target.closest('[data-chc]');if(c){const s=selL();if(s){push(snap());s.c=+c.dataset.chc;save()}else st.col=+c.dataset.chc;ui();redraw();return}
     if(e.target.closest('#chMag')){st.mag=!st.mag;try{localStorage.setItem(MGK,st.mag?'1':'0')}catch(x){}ui();toast(st.mag?'เปิดดูดเข้าแท่งแล้ว จุดของเส้นจะติดราคาเปิด สูง ต่ำ หรือปิดที่ใกล้ที่สุด':'ปิดดูดเข้าแท่งแล้ว');return}
-    if(e.target.closest('#chAnaB')){st.ind.a=st.ind.a?0:1;saveInd();if(st.bars.length&&st.ind.a){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
+    if(e.target.closest('#chAnaB')){st.ind.a=st.ind.a?0:1;if(st.ind.a)st.ind.p=0;saveInd();if(st.bars.length&&st.ind.a){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
       ui();redraw();if(st.ind.a)toast('เปิดวิเคราะห์กราฟแล้ว แผนและเหตุผลอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
-    if(e.target.closest('#chPatB')){st.ind.p=st.ind.p?0:1;saveInd();anaUI();redraw();return}
+    if(e.target.closest('#chPatB')){st.ind.p=st.ind.p?0:1;if(st.ind.p)st.ind.a=0;saveInd();if(st.bars.length&&st.ind.p){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
+      ui();redraw();if(st.ind.p)toast('เปิด Chart Pattern แล้ว ชื่อแพทเทิร์นและราคาสำคัญอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
     const ce=e.target.closest('[data-che]');if(ce){const k=ce.dataset.che;st.ind.e[k]=st.ind.e[k]?0:1;saveInd();ui();info();redraw();return}
     if(e.target.closest('#chMacd')){st.ind.m=st.ind.m?0:1;saveInd();ui();info();size();redraw();return}
     if(e.target.closest('#chRsi')){st.ind.r=st.ind.r?0:1;saveInd();ui();info();size();redraw();return}
