@@ -3509,7 +3509,7 @@ const AUTO=(()=>{
   // badge on a scan row: a one-day jump or a build-up, how long ago, and the price since then; faded once no heavy day has followed for a while
   const ago=n=>n?n+' วันทำการก่อน':'วันล่าสุด';
   function uvb(x){const w=x.fl;if(!w)return '';const c=w.ch,k=c>0?'up':c<0?'dn':'';
-    return `<span class="scb uv ${k}${uvNew(w)?'':' uvo'}">${icon('vsurge')}<span><i>${w.k==='b'?`วอลลุ่มสะสม ${w.n} วัน`:'วอลลุ่มพุ่ง'}</i> <i>${w.k==='b'?'เฉลี่ย ':''}${nf2.format(w.x)} เท่า${w.a===1?' (ปรับครึ่งวัน)':''}</i> <i>${w.k==='b'&&w.l?'ล่าสุด ':''}${ago(w.k==='b'?w.l:w.g)}</i> <i>${w.g?'ราคาตั้งแต่เริ่ม':'ราคา'} ${c>0?'+':''}${nf2.format(c)}%</i></span></span>`}
+    return `<span class="scb uv ${k}${uvNew(w)?'':' uvo'}">${icon('vsurge')}<span><i>${w.k==='b'?`วอลลุ่มสะสม ${w.n} วัน`:'วอลลุ่มพุ่ง'}</i> <i>${w.k==='b'?'เฉลี่ย ':''}${nf2.format(w.x)} เท่า${w.a===1?' (ปรับครึ่งวัน)':''}</i> <i>${w.k==='b'&&w.l?'ล่าสุด ':''}${ago(w.k==='b'?w.l:w.g)}</i> ${w.k==='j'&&w.l<w.g&&uvNew(w)?'<i>ยังเข้าอยู่</i> ':''}<i>${w.g?'ราคาตั้งแต่เริ่ม':'ราคา'} ${c>0?'+':''}${nf2.format(c)}%</i></span></span>`}
   const FLA={1:'ปรับตามวันเปิดครึ่งวันแล้ว',2:'ปรับตามวันที่ทั้งตลาดคึกคักแล้ว',3:'ปรับตามวันที่ทั้งตลาดเงียบมากแล้ว'};
   const flt=w=>{const [y,m,k]=w.d.split('-').map(Number);return `${w.k==='b'?'วอลลุ่มเริ่มเข้า':'วอลลุ่มพุ่ง'} ${esc(new Date(y,m-1,k).toLocaleDateString('th-TH',{day:'numeric',month:'short'}))} หลังช่วงเงียบ ${d.fl?d.fl.days:10} วัน${w.a?' ('+FLA[w.a]+')':''}`};
   const pc=v=>(v>0?'+':'')+nf2.format(v)+'%',usd2=v=>'$'+nf2.format(v);
