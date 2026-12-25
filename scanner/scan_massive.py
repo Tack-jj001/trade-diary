@@ -240,9 +240,10 @@ def fetch_splits(api, hist, today):
     st['splits'] = [s for s in st['splits'] if s[1] >= oldest]
 
 
-def series(hist, uni, since=''):
+def series(hist, uni, since='', dates=None):
     """Build per-symbol bars [(c, h, l, v, o)], oldest first, with stored splits applied.
-    Only days from `since` on, so the older year kept for the chart does not change the scan."""
+    Only days from `since` on, so the older year kept for the chart does not change the scan.
+    dates, when given, is filled with each symbol's list of days, matching its bars."""
     splits = {}
     for sym, ex, ratio in hist.state.get('splits', []):
         splits.setdefault(sym, []).append((ex, ratio))
@@ -265,6 +266,8 @@ def series(hist, uni, since=''):
             if k != 1.0:
                 h, l, c, v, o = (h * k if h else h), (l * k if l else l), c * k, (v / k if v else v), (o * k if o else o)
             bars.setdefault(sym, []).append((c, h, l, v, o))
+            if dates is not None:
+                dates.setdefault(sym, []).append(day)
     return bars, trading
 
 

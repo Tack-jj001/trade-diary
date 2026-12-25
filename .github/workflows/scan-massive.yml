@@ -23,4 +23,4 @@ jobs:
           restore-keys: scan-hist-
       - env:
           SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
-        run: python scanner/half_stats.py
+        run: python scanner/flow_stats.py
