@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#888;font:13px sans-serif"><div id=o style="background:#fff;padding:4px;white-space:pre-wrap"></div><div id=r style="display:flex;gap:8px;align-items:flex-start"></div><script>
+const P=new URLSearchParams(location.search),V={a:[['scan',393],['scan',320]],b:[['scan',393,1],['scan',320,1]],c:[['none',393],['old',320]]}[P.get('v')||'a'],W8=ms=>new Promise(r=>setTimeout(r,ms)),E={in:+P.get('i'),out:+P.get('x')};
+(async()=>{const before=JSON.stringify({...localStorage});for(const [d,w,dark] of V){const f=document.createElement('iframe');f.width=w;f.height=800;f.style.border=0;f.src='index.html?d='+d+'&n='+P.get('n');r.append(f);await new Promise(r=>f.onload=r);await W8(3000);
+const D=f.contentDocument,W=f.contentWindow,out=[],ok=(n,v)=>out.push((v?'ok ':'FAIL ')+n);if(dark)D.documentElement.dataset.theme='dark';
+const syms=q=>[...D.querySelectorAll(q+' .sa1 strong')].map(x=>x.textContent),lab=t=>[...D.querySelectorAll('label')].find(x=>x.textContent.includes(t));
+out.push(D.querySelector('.sauv').textContent.trim(),(D.querySelector('.saxh')||{}).textContent||'no group','rows '+syms('#saUx').length);
+if(d==='scan'){ok('counts',D.querySelector('.sauv b').textContent===E.in+' ตัว'&&D.querySelector('.saxh').textContent.includes(E.out+' ตัว'));ok('first 10',syms('#saUx').length===10);
+D.querySelector('#saUxAll').click();ok('see all '+syms('#saUx').length,syms('#saUx').length===E.out&&!D.querySelector('#saUxAll'));
+lab('วอลลุ่มเข้าผิดปกติใน').click();await W8(200);ok('chip',syms('#saList').length===Math.min(20,E.in));const B=[...D.querySelectorAll('.scb.uv')].map(x=>x.textContent);
+out.push('\n  '+[B.find(x=>/สะสม/.test(x)),B.find(x=>/ครึ่งวัน/.test(x)),B.find(x=>/วันก่อน/.test(x))].join(' | '));out.push('\n  '+D.querySelector('#saList .sar .meta').textContent);
+const M=[...D.querySelectorAll('.scb.uv')];out.push('tallest badge '+Math.max(...M.map(x=>Math.round(x.getBoundingClientRect().height))));
+D.querySelector('#saList .sar').scrollIntoView({block:'center'})}
+ok('nothing saved',W.localStorage!==localStorage&&JSON.stringify({...localStorage})===before);
+out.push('err '+W.TERR.length+' '+W.TERR.join('|'),'wide '+(D.documentElement.scrollWidth-D.documentElement.clientWidth),'spill '+[...D.querySelectorAll('.sar *,.saxh,.sauv,.sapn')].filter(e=>e.getBoundingClientRect().right>e.parentElement.getBoundingClientRect().right+1).length);
+o.textContent+=d+' '+w+(dark?' dark':'')+': '+out.join(' ; ')+'\n'}o.textContent+='DONE'})().catch(e=>o.textContent+=' STOPPED '+e+' '+e.stack)
+</script>
