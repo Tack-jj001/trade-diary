@@ -506,6 +506,15 @@ a.btn.pri{color:#fff}
 .chz{display:flex;align-items:center;gap:6px}.chz .btn{min-height:40px;min-width:44px;padding:0 9px;justify-content:center;font-size:13.5px;gap:4px;white-space:nowrap;flex:none}.chz .btn svg.i{width:20px;height:20px}
 .chzl{font-size:12.5px;color:var(--soft);margin-left:2px}.chzl+.btn{margin-left:-2px}.chz .chzf{margin-left:auto}
 .chind{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chly{margin:2px 0 10px}.chly .chrp{color:var(--ink);border-color:var(--ink);text-decoration:none}.chly .chrp .i{width:17px;height:17px}
+.chsum{position:absolute;left:8px;top:8px;z-index:2;max-width:min(64%,240px);background:var(--bg);background:color-mix(in srgb,var(--bg) 95%,transparent);border:1px solid var(--rule);border-radius:12px;padding:6px 9px 7px;font-size:12px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.chsum[hidden]{display:none}.chsum p{margin:2px 0 0;color:var(--soft)}.chsum .chsn{color:var(--ink);font-weight:600}
+.chsh{display:flex;align-items:center;justify-content:space-between;gap:6px}.chsh span{color:var(--soft)}.chsh b{font-size:13.5px}
+.chsx{border:0;background:none;color:var(--soft);width:30px;height:30px;margin:-7px -8px -7px 0;padding:0;display:grid;place-items:center;cursor:pointer}.chsx .i{width:15px;height:15px}
+.chsg{display:flex;gap:10px;margin-top:3px}.chsg span{display:flex;flex-direction:column;font-size:11px;color:var(--soft)}.chsg b{font-size:13px;color:var(--ink)}
+.chsum.mini{padding:0;border-radius:999px}.chsc{border:0;background:none;color:var(--ink);font:inherit;font-size:12.5px;min-height:32px;padding:0 11px 0 8px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}.chsc .i{width:16px;height:16px}
+.chsum.anim{animation:chsIn .5s ease 4s both}.chsum .chse{font-size:11.5px}@keyframes chsIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.chsum.anim{animation:none}}
 #chDlg .dh{gap:8px}#chDlg .dh>div{min-width:0;flex:1}
 .chab{min-height:38px;padding:0 11px;font-size:13.5px;gap:5px;white-space:nowrap;flex:none}.chab svg.i{width:19px;height:19px}.chab span+span{margin-left:-3px}@media(max-width:430px){.chab .chabl{display:none}}.chab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chan{border:1px solid var(--rule);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5}.chan[hidden]{display:none}.chan p{margin:0 0 6px}
@@ -536,6 +545,8 @@ a.btn.pri{color:#fff}
 <symbol id="ic-scan" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6L21 21"/><path d="M6.6 12.6l2.4-2.5 1.9 1.7 3-3.4"/></symbol><symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol><symbol id="ic-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.4-5.6"/></symbol><symbol id="ic-hold" viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/><circle cx="16" cy="8" r="1.4"/></symbol>
 <symbol id="ic-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol>
 <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="ic-redraw" viewBox="0 0 24 24"><path d="M3 19c2.5-.5 3.5-6 6.5-6s2.5 4 5.5 2.5"/><path d="M14.5 9.5l5-5 2 2-5 5-2.6.6z"/></symbol>
+<symbol id="ic-sum" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M7.5 10h9M7.5 14h5"/></symbol>
 <symbol id="ic-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
 <symbol id="ic-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
 <symbol id="ic-upa" viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></symbol>
@@ -767,7 +778,7 @@ a.btn.pri{color:#fff}
   <div class="dh"><div><h3 id="chT">กราฟ</h3><p class="chsub" id="chSub"></p></div><button type="button" class="btn chab" id="chAnaB" aria-pressed="false" aria-label="วิเคราะห์กราฟ"><svg class="i"><use href="#ic-ana"/></svg><span>วิเคราะห์</span><span class="chabl">กราฟ</span></button><button type="button" class="btn chab chvb" id="chVpB" aria-pressed="false" aria-label="Volume Profile และ VWAP"><svg class="i"><use href="#ic-vp"/></svg><span class="chabw">Volume Profile</span><span class="chabn">วอลุ่ม</span></button><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
   <div class="db chb">
     <p class="chi" id="chInfo" aria-live="polite"></p>
-    <div class="chw" id="chWrap"><canvas id="chCv" aria-label="กราฟแท่งเทียน ลากนิ้วเพื่อเลื่อนหรือวาดเส้น"></canvas><div class="chm" id="chMsg" hidden></div></div>
+    <div class="chw" id="chWrap"><canvas id="chCv" aria-label="กราฟแท่งเทียน ลากนิ้วเพื่อเลื่อนหรือวาดเส้น"></canvas><div class="chm" id="chMsg" hidden></div><div class="chsum" id="chSum" hidden></div></div>
     <div class="chz" id="chZoom" role="group" aria-label="ซูมกราฟ">
       <span class="chzl" aria-hidden="true">ซูม</span><button type="button" class="btn" data-chz="out" aria-label="ซูมออก เห็นแท่งเทียนมากขึ้น"><svg class="i"><use href="#ic-zout"/></svg></button><button type="button" class="btn" data-chz="in" aria-label="ซูมเข้า แท่งเทียนใหญ่ขึ้น"><svg class="i"><use href="#ic-zin"/></svg></button>
       <span class="chzl" aria-hidden="true">ราคา</span><button type="button" class="btn" data-chz="pd" aria-label="บีบแกนราคา เห็นช่วงราคากว้างขึ้น"><svg class="i"><use href="#ic-pdn"/></svg></button><button type="button" class="btn" data-chz="pu" aria-label="ยืดแกนราคา แท่งเทียนสูงขึ้น"><svg class="i"><use href="#ic-pup"/></svg></button>
@@ -3717,9 +3728,9 @@ const CHART=(()=>{
   try{st.mag=localStorage.getItem(MGK)==='1'}catch(e){}
   /* EMA 20/50/100/200, MACD 12/26/9 and RSI 14; which ones show is a setting on this device */
   const IK='tradeDiary.chInd',EMAS=[[20,'#e6a800'],[50,'#0fa3b1'],[100,'#a0703f'],[200,'']],MC='#2f80ed',SC='#f2994a',RC='#8e5bd8';
-  st.ind=(()=>{const d={e:{20:1,50:1,100:1,200:1},m:1,r:1,a:0,v:0};let o=null;try{o=JSON.parse(localStorage.getItem(IK)||'null')}catch(e){}
-    if(o&&typeof o==='object'){for(const [n] of EMAS)d.e[n]=o.e&&o.e[n]===0?0:1;d.m=o.m===0?0:1;d.r=o.r===0?0:1;d.a=o.a===1?1:0;d.v=o.v===1&&!d.a?1:0}return d})();
-  st.calc=null;st.ana=null;
+  st.ind=(()=>{const d={e:{20:1,50:1,100:1,200:1},m:1,r:1,a:0,v:0,L:{s:1,w:1,t:1,d:1,z:0,q:1,g:0,f:0,b:1,v:1,p:1},c:0};let o=null;try{o=JSON.parse(localStorage.getItem(IK)||'null')}catch(e){}
+    if(o&&typeof o==='object'){for(const [n] of EMAS)d.e[n]=o.e&&o.e[n]===0?0:1;d.m=o.m===0?0:1;d.r=o.r===0?0:1;d.a=o.a===1?1:0;d.v=o.v===1&&!d.a?1:0;if(o.L&&typeof o.L==='object')for(const k in d.L)if(o.L[k]===0||o.L[k]===1)d.L[k]=o.L[k];d.c=o.c===1?1:0}return d})();
+  st.calc=null;st.ana=null;st.anim=0;
   /* an EMA starts from the simple average of its first n closes, so it is missing before bar n-1. Its start still pulls on
      it for a while; `sure` is the first bar where that pull is under a tenth, from there on it matches a long-history chart
      closely. MACD's signal line is the 9-day simple average of the MACD line, as in CM_Ult_MacD_MTF. */
@@ -3745,24 +3756,42 @@ const CHART=(()=>{
     for(let i=1;i<=n;i++)s+=tr(i);s/=n;o[n]=s;for(let i=n+1;i<b.length;i++){s=(s*(n-1)+tr(i))/n;o[i]=s}return o}
   const smaAt=(c,n,i)=>{if(i+1<n)return null;let s=0;for(let j=i-n+1;j<=i;j++)s+=c[j];return s/n};
   function analyse(b){
-    const n=b.length,r={n,sw:[],bos:[],sup:[],res:[],fvg:[],fib:null,plan:null,dir:'',dirs:[],why:[],head:'',struct:''};
+    const n=b.length,r={n,sw:[],bos:[],sup:[],res:[],fvg:[],fib:null,plan:null,dir:'',dirs:[],why:[],head:'',struct:'',sd:[],liq:[],dem:[],sply:[],bsl:null,ssl:null,tl:[],short:'',eu:[],buy:[],div:[]};
     if(n<30){r.head=`ข้อมูลกราฟของ ${st.sym} มีแค่ ${n} วัน น้อยเกินกว่าจะหาจุดสูงจุดต่ำได้ ยังวิเคราะห์ไม่ได้`;return r}
-    const atr=atrOf(b,14),A=i=>atr[i]!=null?atr[i]:Math.max(b[i].h-b[i].l,b[i].c*.01),zs=[],fv=[];
+    const atr=atrOf(b,14),A=i=>atr[i]!=null?atr[i]:Math.max(b[i].h-b[i].l,b[i].c*.01),zs=[],fv=[],sd=r.sd,liq=r.liq;
+    /* EMA 20 and 50 "pointing up" on a day: both higher than 5 days before. It uses only the closes up to that day */
+    const cl0=b.map(x=>x.c),e20=emaOf(cl0,20,0),e50=emaOf(cl0,50,0);
+    r.eu=b.map((x,t)=>t>=5&&e50[t-5]!=null&&e20[t]>e20[t-5]&&e50[t]>e50[t-5]);r.buy=[];
+    r.emaNow={up:r.eu[n-1],e20:e20[n-1],e50:e50[n-1]};
     let lastH=null,lastL=null,prevH=null,prevL=null;
     for(let t=0;t<n;t++){const k=b[t];
       /* a close beyond the newest confirmed swing that is not yet broken */
-      if(lastH&&!lastH.br&&k.c>lastH.p){lastH.br=1;r.bos.push({d:1,i0:lastH.i,i1:t,p:lastH.p})}
+      if(lastH&&!lastH.br&&k.c>lastH.p){lastH.br=1;r.bos.push({d:1,i0:lastH.i,i1:t,p:lastH.p});
+        /* the clip's buy: a close above the newest confirmed swing high (resistance) while EMA 20 and 50 point up. Long only */
+        if(r.eu[t])r.buy.push({i:t,i0:lastH.i,p:lastH.p})}
       if(lastL&&!lastL.br&&k.c<lastL.p){lastL.br=1;r.bos.push({d:-1,i0:lastL.i,i1:t,p:lastL.p})}
       /* the direction as it stood at this bar's close, the same rule as r.dir below */
       {const lb=r.bos[r.bos.length-1],q=r.bos.slice(-3).map(x=>x.d);r.dirs[t]=!lb||lb.i1<t+1-60||(q.length===3&&q[0]!==q[1]&&q[1]!==q[2])?'side':lb.d>0?'up':'down'}
       for(const z of zs)if(z.end==null&&(z.s>0?k.c>z.top:k.c<z.bot))z.end=t;
       for(const f of fv)if(f.end==null&&t>f.i+1){if(f.d>0){if(k.l<=f.bot)f.end=t;else f.top=Math.min(f.top,k.l)}else{if(k.h>=f.top)f.end=t;else f.bot=Math.max(f.bot,k.h)}}
+      /* Supply/Demand: a base of 1 to 3 small-bodied bars, then a bar with a big body that closes beyond the whole base.
+         Demand runs from the base's lowest low up to its highest body; supply from its lowest body up to its highest high.
+         A zone ends when a close goes through its far edge; each new touch after price left it counts as a test. */
+      for(const z of sd)if(z.end==null){if(z.s<0?k.c<z.bot:k.c>z.top)z.end=t;else if(z.s<0?k.l<=z.top:k.h>=z.bot){if(!z.on){z.tests++;z.on=1}}else z.on=0}
+      /* BSL/SSL: a confirmed swing high (low) is taken once a later bar's high (low) goes past it */
+      for(const q of liq)if(q.sw==null&&(q.k==='h'?k.h>q.p:k.l<q.p))q.sw=t;
+      if(t>=2){const bd=k.c-k.o,ab=A(t-1);
+        if(Math.abs(bd)>=1.2*ab&&Math.abs(bd)>=.6*(k.h-k.l)){const bs=[];for(let j=t-1;j>=0&&bs.length<3;j--){if(Math.abs(b[j].c-b[j].o)<=.5*A(j))bs.push(j);else break}
+          if(bs.length){let lo=Infinity,hi=-Infinity,bt=-Infinity,bb=Infinity;for(const j of bs){const y=b[j];lo=Math.min(lo,y.l);hi=Math.max(hi,y.h);bt=Math.max(bt,y.o,y.c);bb=Math.min(bb,y.o,y.c)}
+            const i0=bs[bs.length-1];
+            if(bd>0&&k.c>hi){const top=Math.max(bt,lo+.1*ab);if(top-lo<=2*ab)sd.push({s:-1,i:i0,top,bot:lo,at:t,end:null,tests:0,on:1})}
+            else if(bd<0&&k.c<lo){const bot=Math.min(bb,hi-.1*ab);if(hi-bot<=2*ab)sd.push({s:1,i:i0,top:hi,bot,at:t,end:null,tests:0,on:1})}}}}
       if(t>=2){const a=b[t-2],g=.25*A(t);if(k.l-a.h>=g)fv.push({d:1,i:t-1,bot:a.h,top:k.l,end:null});else if(a.l-k.h>=g)fv.push({d:-1,i:t-1,bot:k.h,top:a.l,end:null})}
       const i=t-SWK;if(i<SWK)continue;const x=b[i];let isH=true,isL=true;
       for(let j=i-SWK;j<=i+SWK;j++){if(j===i)continue;if(j<i?b[j].h>=x.h:b[j].h>x.h)isH=false;if(j<i?b[j].l<=x.l:b[j].l<x.l)isL=false}
-      if(isH){const s={k:'h',i,p:x.h,at:t,up:prevH?x.h>prevH.p:null};r.sw.push(s);prevH=s;lastH={i,p:x.h,br:0};
+      if(isH){const s={k:'h',i,p:x.h,at:t,up:prevH?x.h>prevH.p:null};r.sw.push(s);prevH=s;lastH={i,p:x.h,br:0};liq.push({k:'h',i,p:x.h,at:t,sw:null});
         const th=Math.min(Math.max(x.h-Math.max(x.o,x.c),.25*A(i)),.8*A(i));zs.push({s:1,i,top:x.h,bot:x.h-th,end:null})}
-      if(isL){const s={k:'l',i,p:x.l,at:t,up:prevL?x.l>prevL.p:null};r.sw.push(s);prevL=s;lastL={i,p:x.l,br:0};
+      if(isL){const s={k:'l',i,p:x.l,at:t,up:prevL?x.l>prevL.p:null};r.sw.push(s);prevL=s;lastL={i,p:x.l,br:0};liq.push({k:'l',i,p:x.l,at:t,sw:null});
         const th=Math.min(Math.max(Math.min(x.o,x.c)-x.l,.25*A(i)),.8*A(i));zs.push({s:-1,i,top:x.l+th,bot:x.l,end:null})}
     }
     const L=b[n-1],c=L.c,cl=b.map(x=>x.c),at=A(n-1);
@@ -3776,6 +3805,15 @@ const CHART=(()=>{
     r.dir=!lb||lb.i1<n-60||alt?'side':lb.d>0?'up':'down';
     const lo60=Math.min(...b.slice(-60).map(x=>x.l)),hi60=Math.max(...b.slice(-60).map(x=>x.h));
     const sH=[...r.sw].reverse().find(s=>s.k==='h'),sL=[...r.sw].reverse().find(s=>s.k==='l');
+    /* Dow Theory: no direction means the price is moving sideways between the newest swing high and low, so it is skipped */
+    if(r.dir==='side'&&sH&&sL&&sH.p>sL.p)r.side={hi:sH.p,lo:sL.p,i0:Math.min(sH.i,sL.i)};
+    /* RSI 14 divergence on the newest two confirmed swing highs (lows): price higher but RSI lower means the buying is getting weaker,
+       price lower but RSI higher means the selling is getting weaker. The newer swing must be within 120 days, 5 to 80 days after the older */
+    const rs=rsiOf(cl0,14),RS=14+Math.ceil(Math.log(10)/Math.log(14/13));
+    const dv=k=>{const p=r.sw.filter(x=>x.k===k);if(p.length<2)return null;const s1=p[p.length-2],s2=p[p.length-1],v1=rs[s1.i],v2=rs[s2.i];
+      if(s1.i<RS||s2.i<n-120||s2.i-s1.i<5||s2.i-s1.i>80||v1==null||v2==null)return null;
+      return(k==='h'?s2.p>s1.p&&v2<v1:s2.p<s1.p&&v2>v1)?{k,i1:s1.i,p1:s1.p,v1,i2:s2.i,p2:s2.p,v2,at:s2.at}:null};
+    r.div=[dv('h'),dv('l')].filter(Boolean);
     r.struct=r.dir==='up'?`ขาขึ้น ราคาปิดทะลุจุดสูงเดิม ${fp(lb.p)} เมื่อ ${thDate(b[lb.i1].t)}`
       :r.dir==='down'?`ขาลง ราคาปิดหลุดจุดต่ำเดิม ${fp(lb.p)} เมื่อ ${thDate(b[lb.i1].t)}`
       :`ยังไม่มีทิศทางชัด ราคาแกว่งราว ${fp(lo60)} ถึง ${fp(hi60)} ใน ${Math.min(n,60)} วันล่าสุด`;
@@ -3783,18 +3821,42 @@ const CHART=(()=>{
     if(r.dir!=='side'){const up=r.dir==='up',s0=[...r.sw].reverse().find(s=>s.k===(up?'l':'h')&&s.i<lb.i1);
       if(s0){let e=s0.i;for(let j=s0.i;j<n;j++)if(up?b[j].h>b[e].h:b[j].l<b[e].l)e=j;const a=s0.p,z=up?b[e].h:b[e].l;
         if(Math.abs(z-a)>at)r.fib={up,i0:s0.i,a,z,lv:[.382,.5,.618].map(f=>({f,p:z-(z-a)*f}))}}}
-    if(n<60){r.head=`ข้อมูลกราฟของ ${st.sym} มีแค่ ${n} วัน ยังน้อยเกินกว่าจะวางแผนเทรด ดูจุดสูงต่ำและแนวรับแนวต้านไปก่อน`;return r}
+    /* CHoCH: a break against the direction of the break before it */
+    for(let j=1;j<r.bos.length;j++)r.bos[j].ch=r.bos[j].d!==r.bos[j-1].d;
+    /* Supply above the last close and Demand below it (or around it), still holding, the nearest two of each, overlapping ones joined */
+    const pickZ=sg=>{const o=sd.filter(z=>z.end==null&&z.at>=n-250&&(sg>0?z.top>c:z.bot<c)).sort((x,y)=>sg>0?x.bot-y.bot:y.top-x.top),m=[];
+      for(const z of o){const p=m[m.length-1];if(p&&(sg>0?z.bot<=p.top:z.top>=p.bot)){p.top=Math.max(p.top,z.top);p.bot=Math.min(p.bot,z.bot);p.i=Math.min(p.i,z.i);p.tests=Math.max(p.tests,z.tests)}else if(m.length<2)m.push({...z});else break}return m};
+    r.sply=pickZ(1);r.dem=pickZ(-1);
+    /* the nearest swing high above (low below) the last close that no bar has gone past yet; others within a quarter of a day's range join it */
+    const lq=k=>{const o=liq.filter(q=>q.k===k&&q.sw==null&&q.i>=n-250&&(k==='h'?q.p>c:q.p<c)).sort((x,y)=>k==='h'?x.p-y.p:y.p-x.p);if(!o.length)return null;
+      const eq=o.filter(q=>Math.abs(q.p-o[0].p)<=.25*at);return{k,p:k==='h'?Math.max(...eq.map(q=>q.p)):Math.min(...eq.map(q=>q.p)),pts:eq.map(q=>q.i),n:eq.length}};
+    r.bsl=lq('h');r.ssl=lq('l');
+    /* trendline: through two confirmed swing lows, the newer one higher (or two highs, the newer one lower), at least 8 bars apart,
+       no close beyond the line from the first point to the last bar, and no wick far through it between the two points */
+    const tline=k=>{const pts=r.sw.filter(x=>x.k===k&&x.i>=n-250);
+      for(let a2=pts.length-1;a2>=Math.max(1,pts.length-4);a2--){const q2=pts[a2];if(q2.i<n-120)break;
+        for(let a1=a2-1;a1>=Math.max(0,a2-8);a1--){const q1=pts[a1];if(q2.i-q1.i<8||(k==='l'?q2.p<=q1.p:q2.p>=q1.p))continue;
+          const sl=(q2.p-q1.p)/(q2.i-q1.i),f=i=>q1.p+sl*(i-q1.i);let ok=true;
+          for(let j=q1.i;j<n&&ok;j++){const v=f(j);if(k==='l'?b[j].c<v:b[j].c>v)ok=false;else if(j<q2.i&&(k==='l'?b[j].l<v-.3*A(j):b[j].h>v+.3*A(j)))ok=false}
+          if(!ok)continue;
+          return{k,i0:q1.i,p0:q1.p,i1:q2.i,p1:q2.p,sl,now:f(n-1),touch:pts.filter(x=>x.i>=q1.i&&Math.abs(x.p-f(x.i))<=.3*A(x.i)).length}}}return null};
+    if(r.dir!=='down'){const x=tline('l');if(x)r.tl.push(x)}
+    if(r.dir!=='up'){const x=tline('h');if(x)r.tl.push(x)}
+    if(n<60){r.head=`ข้อมูลกราฟของ ${st.sym} มีแค่ ${n} วัน ยังน้อยเกินกว่าจะวางแผนเทรด ดูจุดสูงต่ำและแนวรับแนวต้านไปก่อน`;r.short=`ข้อมูลมีแค่ ${n} วัน ต้องมีอย่างน้อย 60 วัน`;return r}
     /* the plan uses the same buy points as the คัดหุ้น tab: the highest high of the 30 days before the last bar (buy within 5% of it),
        or a pullback to the 20, 50 or 100 day simple average (within 3%); stop and target come from the same settings */
     const s=m=>smaAt(cl,m,n-1),s50=s(50),s200=s(200);
     const piv=Math.max(...b.slice(-31,-1).map(x=>x.h)),ext=(c/piv-1)*100;
     let ma=null;for(const m of[20,50,100]){const v=s(m);if(v==null)continue;const gp=(c/v-1)*100;if(!ma||Math.abs(gp)<Math.abs(ma.gap))ma={m,v,gap:gp}}
-    const cand=[];
-    if(r.dir!=='down'&&ext>=-5&&ext<=5&&(s50==null||c>s50))cand.push({k:'brk',e:piv});
+    const cand=[];let brkW=0;
+    if(r.dir!=='down'&&ext>=-5&&ext<=5&&(s50==null||c>s50)){if(r.eu[n-1])cand.push({k:'brk',e:piv});else brkW=1}
     if(r.dir==='up'&&ma&&Math.abs(ma.gap)<=3&&(s200==null||c>s200))cand.push({k:'pb',e:ma.v,ma});
     cand.sort((x,y)=>Math.abs(x.e/c-1)-Math.abs(y.e/c-1));
     const pk=cand[0];
+    if(!pk&&brkW){r.short=`ใกล้ทะลุ ${fp(piv)} แต่ EMA 20/50 ยังไม่ชี้ขึ้น`;
+      r.head=`ยังไม่มีจุดเข้า ราคาใกล้จุดสูงสุด 30 วัน ${fp(piv)} แล้ว แต่เส้น EMA 20 (${fp(e20[n-1])}) และ EMA 50 (${fp(e50[n-1])}) ยังไม่ชี้ขึ้นทั้งคู่ รอให้ทั้งสองเส้นสูงกว่าเมื่อ 5 วันก่อน`;return r}
     if(!pk){
+      r.short=r.dir==='down'?`ขาลง${sH?` รอราคาปิดเหนือ ${fp(sH.p)}`:''}`:r.dir==='side'?`ยังไม่มีทิศทาง รอทะลุ ${fp(piv)}`:s200!=null&&c<s200&&!(ext>=-5&&ext<=5)?`ราคาอยู่ใต้เส้นค่าเฉลี่ย 200 วัน ${fp(s200)}`:ext>5?`ราคาวิ่งไกลแล้ว ${nf2.format(ext)}% เหนือจุดสูงเดิม รอย่อ`:`ราคาอยู่กลางทาง รอทะลุ ${fp(piv)}`;
       r.head=r.dir==='down'?`ยังไม่มีจุดเข้า เพราะโครงสร้างเป็นขาลง${sH?` รอให้ราคาปิดเหนือจุดสูงล่าสุด ${fp(sH.p)} ก่อน`:''}`
         :r.dir==='side'?`ยังไม่มีจุดเข้า ราคายังแกว่งไม่มีทิศทาง รอให้ราคาเข้าใกล้จุดสูงสุด 30 วัน ${fp(piv)} แล้วทะลุขึ้นไป`
         :s200!=null&&c<s200&&!(ext>=-5&&ext<=5)?`ยังไม่มีจุดเข้า ขาขึ้นระยะสั้นแต่ราคายังอยู่ใต้เส้นค่าเฉลี่ย 200 วัน (${fp(s200)})`
@@ -3802,12 +3864,13 @@ const CHART=(()=>{
         :`ยังไม่มีจุดเข้า ขาขึ้นแต่ราคาอยู่กลางทาง ต่ำกว่าจุดสูงสุด 30 วัน ${nf2.format(-ext)}% และห่างเส้นค่าเฉลี่ยเกิน 3% รอทะลุ ${fp(piv)}${ma?` หรือย่อถึงเส้น ${ma.m} วัน ราว ${fp(ma.v)}`:''}`;
       return r}
     const P=RISK.plan(pk.e),sp=(1-P.stop/P.entry)*100,rr=(P.target-P.entry)/(P.entry-P.stop);
-    r.plan={...P,k:pk.k,sp,rr};
+    r.plan={...P,k:pk.k,sp,rr};r.short=pk.k==='brk'?'ซื้อตอนทะลุ':'ซื้อตอนย่อ';
     r.head=pk.k==='brk'?(ext>=0?`ซื้อตอนทะลุ ราคาทะลุจุดสูงสุด 30 วันก่อนหน้าแล้ว ${nf2.format(ext)}% ยังไม่เกิน 5% ตามกติกา`:`ซื้อตอนทะลุ ราคาอยู่ต่ำกว่าจุดสูงสุด 30 วันก่อนหน้า ${nf2.format(-ext)}% เข้าเมื่อทะลุ ${fp(piv)}`)
       :`ซื้อตอนย่อ ราคา${pk.ma.gap>=0?'สูงกว่า':'ต่ำกว่า'}เส้นค่าเฉลี่ย ${pk.ma.m} วัน ${nf2.format(Math.abs(pk.ma.gap))}% ${pk.ma.gap>=0?'เข้าเมื่อย่อลงถึงเส้น':'เข้าเมื่อกลับขึ้นเหนือเส้น'}`;
     const w=r.why;
     w.push(pk.k==='brk'?`จุดเข้า ${fp(P.entry)} คือราคาสูงสุดของ 30 วันก่อนแท่งล่าสุด แบบเดียวกับโหมดซื้อตอนทะลุในแท็บคัดหุ้น`
       :`จุดเข้า ${fp(P.entry)} คือเส้นค่าเฉลี่ยธรรมดา ${pk.ma.m} วัน (SMA ไม่ใช่เส้น EMA บนกราฟ) แบบเดียวกับโหมดซื้อตอนย่อในแท็บคัดหุ้น`);
+    if(pk.k==='brk')w.push(`เส้น EMA 20 (${fp(e20[n-1])}) และ EMA 50 (${fp(e50[n-1])}) ชี้ขึ้นทั้งคู่ สูงกว่าเมื่อ 5 วันก่อน ตามเงื่อนไขซื้อตอนทะลุ`);
     w.push(`ตัดขาดทุน ${fp(P.stop)} ต่ำกว่าจุดเข้า ${nf2.format(sp)}% และเป้า ${fp(P.target)} ได้ ${nf2.format(rr)} เท่าของความเสี่ยง ตามค่าที่ตั้งในแท็บคัดหุ้น`);
     const lowS=[...r.sw].reverse().find(s=>s.k==='l'&&s.p<P.entry);
     if(lowS)w.push(lowS.p>P.stop?`จุดต่ำล่าสุด ${fp(lowS.p)} (${thDate(b[lowS.i].t)}) อยู่เหนือจุดตัดขาดทุน ถ้าราคาปิดต่ำกว่าจุดนี้ ขาขึ้นเริ่มเสีย`
@@ -3820,9 +3883,9 @@ const CHART=(()=>{
     return r}
   /* ----- ผลย้อนหลัง: the plan's buy rule run again on every past day of this stock, with only the bars up to that day ----- */
   /* the same buy point as the plan in analyse, for the day d */
-  function pickAt(b,cl,dir,d){const c=cl[d],s50=smaAt(cl,50,d),s200=smaAt(cl,200,d);let piv=-Infinity;for(let j=d-30;j<d;j++)if(b[j].h>piv)piv=b[j].h;const ext=(c/piv-1)*100;
+  function pickAt(b,cl,dir,d,eu){const c=cl[d],s50=smaAt(cl,50,d),s200=smaAt(cl,200,d);let piv=-Infinity;for(let j=d-30;j<d;j++)if(b[j].h>piv)piv=b[j].h;const ext=(c/piv-1)*100;
     let ma=null;for(const m of[20,50,100]){const v=smaAt(cl,m,d);if(v==null)continue;const gp=(c/v-1)*100;if(!ma||Math.abs(gp)<Math.abs(ma.gap))ma={m,v,gap:gp}}
-    const cand=[];if(dir!=='down'&&ext>=-5&&ext<=5&&(s50==null||c>s50))cand.push({k:'brk',e:piv});
+    const cand=[];if(dir!=='down'&&eu&&ext>=-5&&ext<=5&&(s50==null||c>s50))cand.push({k:'brk',e:piv});
     if(dir==='up'&&ma&&Math.abs(ma.gap)<=3&&(s200==null||c>s200))cand.push({k:'pb',e:ma.v});
     cand.sort((x,y)=>Math.abs(x.e/c-1)-Math.abs(y.e/c-1));return cand[0]||null}
   /* A plan made at a day's close is bought on the next bar: above that close it is a buy stop (filled when the high reaches it,
@@ -3831,13 +3894,13 @@ const CHART=(()=>{
      at the open, and a bar that touches both counts as the stop. A run of days in a row that give this kind of plan is one
      entry, and no new entry while one is held. Trades still held at the last bar stay open. */
   const BTMIN=10;
-  function backtest(b,dirs,k,spP,rr){const n=b.length,cl=b.map(x=>x.c),sp=spP/100,tr=[];let pos=null,run=false,used=false,pend=null;
+  function backtest(b,dirs,eu,k,spP,rr){const n=b.length,cl=b.map(x=>x.c),sp=spP/100,tr=[];let pos=null,run=false,used=false,pend=null;
     for(let i=59;i<n;i++){const x=b[i];
       if(pend){const e=pend.e;let F=null;if(pend.stp){if(x.h>=e)F=Math.max(x.o,e)}else if(x.l<=e)F=Math.min(x.o,e);
         if(F!=null){pos={d:i-1,f:i,F,s:F*(1-sp),T:F*(1+rr*sp),x:null,ex:null,r:null};tr.push(pos);used=true;if(x.l<=pos.s){pos.x=i;pos.ex=pos.s;pos.r='s';pos=null}}pend=null}
       else if(pos&&i>pos.f){let ex=null,r=null;if(x.o<=pos.s){ex=x.o;r='s'}else if(x.o>=pos.T){ex=x.o;r='t'}else if(x.l<=pos.s){ex=pos.s;r='s'}else if(x.h>=pos.T){ex=pos.T;r='t'}
         if(r){pos.x=i;pos.ex=ex;pos.r=r;pos=null}}
-      const pk=dirs[i]?pickAt(b,cl,dirs[i],i):null;
+      const pk=dirs[i]?pickAt(b,cl,dirs[i],i,eu[i]):null;
       if(!pk||pk.k!==k){run=false;used=false;continue}
       if(!run){run=true;used=false}
       if(!used&&!pos){const e=Math.round(pk.e*100)/100;pend={e,stp:e>=cl[i]}}}
@@ -4057,24 +4120,44 @@ const CHART=(()=>{
       ctx.strokeStyle=rule;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,0);ctx.lineTo(Math.round(x)+.5,ph);ctx.stroke();
       ctx.fillStyle=nm?ink:soft;ctx.fillText(lab,x,ph+AY/2)}
     const AN=anaOn()?st.ana:null,pbA=pBot()-volH(),FV='#7a6ff0',labs=[];
+    /* the analysis draws itself in, one layer after another, after the button is pressed: each layer that is on takes 0.7 s and starts
+       when the one before it is done (the plan is made when the button is pressed, see animPlan) */
+    const now=performance.now(),AP=st.animP||{ad:{},end:0};if(st.anim&&(!AN||now-st.anim>AP.end+250))st.anim=0;if(st.anim)redraw();
+    const LY=k=>!!(st.ind.L&&st.ind.L[k]),
+      pr=k=>{if(!st.anim)return 1;const v=(now-st.anim-(AP.ad[k]||0))/700;return v<=0?0:v>=1?1:1-Math.pow(1-v,3)};
+    const TLC=ink,LQC='#1f9bd1',rgba=(c,al)=>{const t=String(c).trim(),m=/^#([0-9a-f]{6})$/i.exec(t);if(m){const v=parseInt(m[1],16);return `rgba(${v>>16},${v>>8&255},${v&255},${al})`}const q=/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(t);return q?`rgba(${q[1]},${q[2]},${q[3]},${al})`:t};
+    /* a small pill label at a point, and the pen tip that leads a line while it is being drawn */
+    /* pills don't sit on each other: a pill that would cover one already drawn moves away from its line, and is left out if there is no room */
+    const pls=[],pill2=(txt,cx,cy,col,al,dir)=>{if(al<=0)return;ctx.font='600 9.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w=ctx.measureText(txt).width+10,h=14,x=Math.min(Math.max(cx-w/2,1),pw-w-1);
+      let y=null;for(const off of[0,dir*16,dir*32]){const yy=Math.min(Math.max(cy+off,h/2+1),pbA-h/2-1);if(!pls.some(r=>x<r.x+r.w+2&&x+w+2>r.x&&yy-h/2<r.y+h/2+1&&yy+h/2+1>r.y-h/2)){y=yy;break}}
+      if(y==null)return;pls.push({x,y,w});
+      ctx.globalAlpha=.92*al;ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y-h/2,w,h,h/2):ctx.rect(x,y-h/2,w,h);ctx.fill();ctx.globalAlpha=.75*al;ctx.strokeStyle=col;ctx.lineWidth=1;ctx.stroke();
+      ctx.globalAlpha=al;ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x+w/2,y+.5);ctx.globalAlpha=1};
+    const pen=(x,y,col)=>{ctx.save();ctx.globalAlpha=.25;ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle=bg;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();ctx.stroke();ctx.restore()};
+    const dot=(x,y,col,al)=>{ctx.globalAlpha=al;ctx.fillStyle=bg;ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(x,y,3.2,0,7);ctx.fill();ctx.stroke();ctx.globalAlpha=1};
+    let LA=1;
     /* a label with a pale backing, moved up or down a little, or left out, so labels never sit on each other */
     const colL=Math.max(0,xOf(n-1)+st.bs*.9);
     /* labels sit right-aligned in the empty column to the right of the newest bar, so they never cover candles; only the plan's labels may go further left */
-    const lab=(txt,y,col,bold,must,arrow)=>{ctx.font=(bold?'600 ':'')+'10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const aw=arrow?9:0,tw=ctx.measureText(txt).width+8+aw,h=15,x=pw-3;
+    const lab=(txt,y,col,bold,must,arrow)=>{ctx.font=(bold?'600 ':'')+'10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const aw=arrow?9:0,tw=ctx.measureText(txt).width+10+aw,h=15,x=pw-3;
       if(!must&&x-tw<colL-2)return false;
       const y0=Math.min(Math.max(y,h/2+1),pbA-h/2-1);for(const dy of must?[0,-15,15,-30,30,-45,45]:[0]){const yy=Math.min(Math.max(y0+dy,h/2+1),pbA-h/2-1),x0=x-tw;
         if(labs.some(q=>x0<q[0]+q[2]&&x0+tw>q[0]&&yy-h/2<q[1]+h/2&&yy+h/2>q[1]-h/2))continue;labs.push([x0,yy,tw]);
-        ctx.globalAlpha=.86;ctx.fillStyle=bg;ctx.fillRect(x0,yy-h/2,tw,h);ctx.globalAlpha=1;ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,x0+4+aw,yy+.5);
-        if(arrow){const cx=x0+7,cy=yy;ctx.beginPath();if(arrow>0){ctx.moveTo(cx-3.5,cy+2.5);ctx.lineTo(cx+3.5,cy+2.5);ctx.lineTo(cx,cy-3)}else{ctx.moveTo(cx-3.5,cy-2.5);ctx.lineTo(cx+3.5,cy-2.5);ctx.lineTo(cx,cy+3)}ctx.fill()}return true}
+        ctx.globalAlpha=.9*LA;ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect?ctx.roundRect(x0,yy-h/2,tw,h,h/2):ctx.rect(x0,yy-h/2,tw,h);ctx.fill();ctx.globalAlpha=.55*LA;ctx.strokeStyle=col;ctx.lineWidth=1;ctx.stroke();
+        ctx.globalAlpha=LA;ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,x0+5+aw,yy+.5);
+        if(arrow){const cx=x0+7,cy=yy;ctx.beginPath();if(arrow>0){ctx.moveTo(cx-3.5,cy+2.5);ctx.lineTo(cx+3.5,cy+2.5);ctx.lineTo(cx,cy-3)}else{ctx.moveTo(cx-3.5,cy-2.5);ctx.lineTo(cx+3.5,cy-2.5);ctx.lineTo(cx,cy+3)}ctx.fill()}ctx.globalAlpha=1;return true}
       return false};
     if(AN){ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
-      const box=(i,top,bot,col,al)=>{const x0=Math.max(0,xOf(i)-st.bs/2),y0=yOf(top),y1=yOf(bot);if(y1<0||y0>pbA||x0>=pw)return;
-        ctx.globalAlpha=al;ctx.fillStyle=col;ctx.fillRect(x0,y0,pw-x0,Math.max(2,y1-y0));ctx.globalAlpha=.5;ctx.strokeStyle=col;ctx.beginPath();
-        ctx.moveTo(x0,Math.round(y0)+.5);ctx.lineTo(pw,Math.round(y0)+.5);ctx.moveTo(x0,Math.round(y1)+.5);ctx.lineTo(pw,Math.round(y1)+.5);ctx.stroke();ctx.globalAlpha=1};
-      for(const z of AN.res)box(z.i,z.top,z.bot,dn,.13);for(const z of AN.sup)box(z.i,z.top,z.bot,up,.13);
-      for(const f of AN.fvg)box(f.i,f.top,f.bot,FV,.12);
-      if(AN.fib){const F=AN.fib,x0=Math.max(0,xOf(F.i0));ctx.setLineDash([2,3]);ctx.strokeStyle=soft;ctx.globalAlpha=.8;
-        for(const l of F.lv){const y=Math.round(yOf(l.p))+.5;if(y<0||y>pbA)continue;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(pw,y);ctx.stroke()}
+      /* a zone from its first bar to the right edge; it grows to the right while its layer draws in. Supply and Demand fade from strong to pale */
+      const box=(i,top,bot,col,al,grad,P)=>{if(P<=0)return;const x0=Math.max(0,xOf(i)-st.bs/2),y0=yOf(top),y1=yOf(bot);if(y1<0||y0>pbA||x0>=pw)return;const x1=x0+(pw-x0)*P;
+        if(grad){const g=ctx.createLinearGradient(x0,0,pw,0);g.addColorStop(0,rgba(col,.34));g.addColorStop(1,rgba(col,.07));ctx.fillStyle=g;ctx.globalAlpha=1}else{ctx.globalAlpha=al;ctx.fillStyle=col}
+        ctx.fillRect(x0,y0,x1-x0,Math.max(2,y1-y0));ctx.globalAlpha=grad?.75:.5;ctx.strokeStyle=col;ctx.lineWidth=grad?1.3:1;ctx.beginPath();
+        ctx.moveTo(x0,Math.round(y0)+.5);ctx.lineTo(x1,Math.round(y0)+.5);ctx.moveTo(x0,Math.round(y1)+.5);ctx.lineTo(x1,Math.round(y1)+.5);ctx.stroke();ctx.globalAlpha=1;ctx.lineWidth=1};
+      if(LY('z')){const P=pr('z');for(const z of AN.res)box(z.i,z.top,z.bot,dn,.13,0,P);for(const z of AN.sup)box(z.i,z.top,z.bot,up,.13,0,P)}
+      if(LY('d')){const P=pr('d');for(const z of AN.sply)box(z.i,z.top,z.bot,dn,0,1,P);for(const z of AN.dem)box(z.i,z.top,z.bot,up,0,1,P)}
+      if(LY('g')){const P=pr('g');for(const f of AN.fvg)box(f.i,f.top,f.bot,FV,.12,0,P)}
+      if(AN.fib&&LY('f')&&pr('f')>0){const F=AN.fib,x0=Math.max(0,xOf(F.i0)),P=pr('f');ctx.setLineDash([2,3]);ctx.strokeStyle=soft;ctx.globalAlpha=.8*P;
+        for(const l of F.lv){const y=Math.round(yOf(l.p))+.5;if(y<0||y>pbA)continue;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x0+(pw-x0)*P,y);ctx.stroke()}
         ctx.setLineDash([]);ctx.globalAlpha=1}
       ctx.restore()}
     /* volume */
@@ -4132,22 +4215,62 @@ const CHART=(()=>{
       ctx.save();ctx.beginPath();ctx.rect(0,top,pw,bot-top);ctx.clip();
       ctx.globalAlpha=.07;ctx.fillStyle=RC;ctx.fillRect(0,ym(70),pw,ym(30)-ym(70));ctx.globalAlpha=1;
       ctx.setLineDash([4,3]);ctx.strokeStyle=soft;for(const v of[70,30]){const y=Math.round(ym(v))+.5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke()}ctx.setLineDash([]);
-      path(R.v,a1,z1,ym,RC,R.sure,1.6);ctx.restore();
+      path(R.v,a1,z1,ym,RC,R.sure,1.6);
+      /* the same divergence on RSI: a line between the RSI values on the days of the two swings, with the values written */
+      if(AN&&AN.div&&LY('v')&&pr('v')>0){const P=pr('v');ctx.font='600 10px Inter,"Noto Sans Thai",system-ui,sans-serif';ctx.textBaseline='middle';
+        for(const d of AN.div){const col=d.k==='h'?dn:up,xa=xOf(d.i1),ya=ym(d.v1),xb=xOf(d.i2),yb=ym(d.v2);
+          ctx.strokeStyle=col;ctx.lineWidth=2;ctx.globalAlpha=.9;ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xa+(xb-xa)*P,ya+(yb-ya)*P);ctx.stroke();ctx.lineWidth=1;ctx.globalAlpha=P;
+          for(const [x,y,v,last] of[[xa,ya,d.v1,0],[xb,yb,d.v2,1]]){if(last&&P<1)continue;ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill();
+            ctx.textAlign='center';ctx.fillText(v.toFixed(1),x,Math.min(Math.max(y+(d.k==='h'?-9:9),top+7),bot-7))}ctx.globalAlpha=1}}
+      ctx.restore();
       ctx.font=font;ctx.textAlign='left';ctx.fillStyle=soft;ctx.fillText('RSI 14',6,top+8);ctx.fillText('70',pw+6,ym(70));ctx.fillText('30',pw+6,ym(30))}
     const PL=AN&&AN.plan,EC='#2f80ed';
     if(AN){ctx.save();ctx.textBaseline='middle';ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
       /* breaks: a dashed line from the swing to the bar that closed beyond it */
-      for(const x of AN.bos.slice(-5)){if(x.i1<a-2||x.i0>z+2)continue;const col=x.d>0?up:dn,y=Math.round(yOf(x.p))+.5,x0=xOf(x.i0),x1=xOf(x.i1);
-        ctx.setLineDash([5,3]);ctx.strokeStyle=col;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;
-        ctx.font='600 10px Inter,"Noto Sans Thai",system-ui,sans-serif';ctx.fillStyle=col;ctx.textAlign='center';ctx.fillText(x.d>0?'ทะลุ':'หลุด',Math.min(Math.max((x0+x1)/2,14),pw-14),x.d>0?y-7:y+8)}
-      /* swing highs and lows: a small triangle, green when higher than the one before, red when lower */
-      if(st.bs>=1.8)for(const sw of AN.sw){if(sw.i<a||sw.i>z)continue;const x=xOf(sw.i),y=yOf(sw.p)+(sw.k==='h'?-7:7),r=Math.min(4.5,Math.max(3,st.bs*.6));
-        ctx.fillStyle=sw.up==null?soft:sw.up?up:dn;ctx.beginPath();
-        if(sw.k==='h'){ctx.moveTo(x-r,y-r*.9);ctx.lineTo(x+r,y-r*.9);ctx.lineTo(x,y+r*.6)}else{ctx.moveTo(x-r,y+r*.9);ctx.lineTo(x+r,y+r*.9);ctx.lineTo(x,y-r*.6)}ctx.fill()}
-      /* the plan: to the right of the newest bar, green from entry to target, red from entry to stop */
-      if(PL){const x0=Math.min(pw-36,Math.max(0,xOf(n-1)+st.bs*.9)),ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
-        ctx.globalAlpha=.14;ctx.fillStyle=up;ctx.fillRect(x0,Math.min(yt,ye),pw-x0,Math.abs(ye-yt));ctx.fillStyle=dn;ctx.fillRect(x0,Math.min(ye,ys),pw-x0,Math.abs(ys-ye));ctx.globalAlpha=1;
-        ctx.lineWidth=1.6;for(const [y,col] of[[yt,up],[ys,dn],[ye,EC]]){ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x0,Math.round(y)+.5);ctx.lineTo(pw,Math.round(y)+.5);ctx.stroke()}ctx.lineWidth=1}
+      /* breaks: a dashed line from the swing to the bar that closed beyond it, BOS with the trend, CHoCH against the break before it */
+      const PS=pr('s'),bp=[];
+      if(LY('s')&&PS>0)for(const x of AN.bos.slice(-5)){if(x.i1<a-2||x.i0>z+2)continue;const col=x.d>0?up:dn,y=Math.round(yOf(x.p))+.5,x0=xOf(x.i0),x1=x0+(xOf(x.i1)-x0)*PS;
+        ctx.setLineDash([5,3]);ctx.strokeStyle=col;ctx.globalAlpha=PS;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;ctx.globalAlpha=1;
+        bp.push([x.ch?'CHoCH':'BOS',(x0+xOf(x.i1))/2,x.d>0?y-9:y+9,col,PS,x.d>0?-1:1])}
+      /* swing highs and lows: the newest six get HH, HL, LH or LL, older ones a small triangle; green when higher than the one before, red when lower */
+      if(LY('s')&&PS>0&&st.bs>=1.8){const nw=new Set(AN.sw.slice(-6));for(const sw of AN.sw){if(sw.i<a||sw.i>z)continue;const x=xOf(sw.i),col=sw.up==null?soft:sw.up?up:dn;
+        if(nw.has(sw)&&sw.up!=null){pill2(sw.k==='h'?(sw.up?'HH':'LH'):(sw.up?'HL':'LL'),x,yOf(sw.p)+(sw.k==='h'?-11:11),col,PS,sw.k==='h'?-1:1);continue}
+        const y=yOf(sw.p)+(sw.k==='h'?-7:7),r=Math.min(4.5,Math.max(3,st.bs*.6));ctx.globalAlpha=PS;ctx.fillStyle=col;ctx.beginPath();
+        if(sw.k==='h'){ctx.moveTo(x-r,y-r*.9);ctx.lineTo(x+r,y-r*.9);ctx.lineTo(x,y+r*.6)}else{ctx.moveTo(x-r,y+r*.9);ctx.lineTo(x+r,y+r*.9);ctx.lineTo(x,y-r*.6)}ctx.fill();ctx.globalAlpha=1}}
+      for(const q of bp)pill2(...q);
+      /* Dow Theory: each swing high joined to the next one, and each low to the next, green when higher, red when lower;
+         when there is no direction, two dashed lines at the newest swing high and low mark the sideways range */
+      if(LY('w')&&pr('w')>0){const P=pr('w');ctx.lineWidth=1.4;
+        for(const k of['h','l']){const p=AN.sw.filter(x=>x.k===k);for(let j=1;j<p.length;j++){const s1=p[j-1],s2=p[j];if(s2.i<a||s1.i>z)continue;
+          const xa=xOf(s1.i),ya=yOf(s1.p),xb=xOf(s2.i),yb=yOf(s2.p);ctx.strokeStyle=s2.p>s1.p?up:dn;ctx.globalAlpha=.75;ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xa+(xb-xa)*P,ya+(yb-ya)*P);ctx.stroke()}
+          for(const x of p)if(x.i>=a&&x.i<=z)dot(xOf(x.i),yOf(x.p),x.up==null?soft:x.up?up:dn,P)}
+        ctx.globalAlpha=1;ctx.lineWidth=1;
+        if(AN.side){const S=AN.side,x0=Math.max(0,xOf(S.i0)),x1=x0+(pw-x0)*P,y1=Math.round(yOf(S.hi))+.5,y2=Math.round(yOf(S.lo))+.5;
+          ctx.globalAlpha=.07*P;ctx.fillStyle=soft;ctx.fillRect(x0,y1,x1-x0,y2-y1);ctx.globalAlpha=.9;ctx.setLineDash([6,4]);ctx.strokeStyle=soft;ctx.lineWidth=1.4;
+          for(const y of[y1,y2]){ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke()}ctx.setLineDash([]);ctx.lineWidth=1;ctx.globalAlpha=1;
+          if(P>=1)pill2('ราคาออกข้าง ข้ามไปก่อน',(x0+pw)/2,(y1+y2)/2,soft,1,1)}}
+      /* the clip's buy: under the bar that closed above resistance while EMA 20 and 50 pointed up */
+      if(LY('b')&&pr('b')>0){const P=pr('b');for(const x of AN.buy){if(x.i<a||x.i>z)continue;const cx=xOf(x.i),y=yOf(b[x.i].l)+9,r2=4.5;
+        ctx.globalAlpha=P;ctx.fillStyle=EC;ctx.beginPath();ctx.moveTo(cx,y-r2);ctx.lineTo(cx+r2,y+r2*.8);ctx.lineTo(cx-r2,y+r2*.8);ctx.fill();ctx.globalAlpha=1;
+        pill2('ซื้อ',cx,y+15,EC,P,1)}}
+      /* RSI divergence on the price: a line over the two highs (under the two lows) */
+      if(LY('v')&&pr('v')>0){const P=pr('v');for(const d of AN.div){const col=d.k==='h'?dn:up,o=d.k==='h'?-7:7,xa=xOf(d.i1),ya=yOf(d.p1)+o,xb=xOf(d.i2),yb=yOf(d.p2)+o;
+        ctx.strokeStyle=col;ctx.lineWidth=2;ctx.globalAlpha=.9;ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xa+(xb-xa)*P,ya+(yb-ya)*P);ctx.stroke();ctx.lineWidth=1;ctx.globalAlpha=1;
+        if(P>=1)pill2(d.k==='h'?'แรงซื้อเริ่มอ่อน':'แรงขายเริ่มอ่อน',(xa+xb)/2,(ya+yb)/2+(d.k==='h'?-12:12),col,1,d.k==='h'?-1:1)}}
+      /* trendline: from its first point on through the newest bar and a little past it, with a soft glow */
+      if(LY('t')&&pr('t')>0){const P=pr('t');for(const T of AN.tl){const e=n-1+6,xa=xOf(T.i0),ya=yOf(T.p0),xe=xOf(e),ye2=yOf(T.p0+T.sl*(e-T.i0)),xb=xa+(xe-xa)*P,yb=ya+(ye2-ya)*P;
+        ctx.save();ctx.shadowColor=rgba(TLC,.55);ctx.shadowBlur=6;ctx.strokeStyle=TLC;ctx.globalAlpha=.85;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xb,yb);ctx.stroke();ctx.restore();
+        for(const [ii,pp] of[[T.i0,T.p0],[T.i1,T.p1]])if(xOf(ii)<=xb+.5)dot(xOf(ii),yOf(pp),TLC,1);if(P<1)pen(xb,yb,TLC)}}
+      /* BSL above and SSL below: a dotted line from the untaken swing points to the right edge */
+      if(LY('q')&&pr('q')>0){const P=pr('q');for(const Q of[AN.bsl,AN.ssl]){if(!Q)continue;const xa=xOf(Math.min(...Q.pts)),y=Math.round(yOf(Q.p))+.5,xb=xa+(pw-xa)*P;
+        ctx.setLineDash([2,3]);ctx.strokeStyle=LQC;ctx.lineWidth=1.5;ctx.globalAlpha=.95;ctx.beginPath();ctx.moveTo(xa,y);ctx.lineTo(xb,y);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1;ctx.globalAlpha=1;
+        for(const ii of Q.pts)if(xOf(ii)<=xb+.5)dot(xOf(ii),yOf(Q.k==='h'?b[ii].h:b[ii].l),LQC,1);if(P<1)pen(xb,y,LQC)}}
+      /* the plan: to the right of the newest bar, green from entry to target, red from entry to stop, strongest at the entry */
+      if(PL&&LY('p')&&pr('p')>0){const P=pr('p'),x0=Math.min(pw-36,Math.max(0,xOf(n-1)+st.bs*.9)),x1=x0+(pw-x0)*P,ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
+        let g=ctx.createLinearGradient(0,ye,0,yt);g.addColorStop(0,rgba(up,.30));g.addColorStop(1,rgba(up,.08));ctx.fillStyle=g;ctx.fillRect(x0,Math.min(yt,ye),x1-x0,Math.abs(ye-yt));
+        g=ctx.createLinearGradient(0,ye,0,ys);g.addColorStop(0,rgba(dn,.30));g.addColorStop(1,rgba(dn,.08));ctx.fillStyle=g;ctx.fillRect(x0,Math.min(ye,ys),x1-x0,Math.abs(ys-ye));
+        ctx.lineWidth=1.6;for(const [y,col] of[[yt,up],[ys,dn],[ye,EC]]){ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(x0,Math.round(y)+.5);ctx.lineTo(x1,Math.round(y)+.5);ctx.stroke()}ctx.lineWidth=1;
+        if(P>=1&&ye-yt>=40&&x1-x0>=64){ctx.font='600 11px Inter,"Noto Sans Thai",system-ui,sans-serif';ctx.fillStyle=up;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('แผนซื้อ RR 1 : '+nf2.format(PL.rr),(x0+x1)/2,(ye+yt)/2)}}
       ctx.restore();
     }
     /* last close */
@@ -4155,15 +4278,18 @@ const CHART=(()=>{
     if(ly>0&&ly<pb){ctx.setLineDash([3,3]);ctx.strokeStyle=lc;ctx.beginPath();ctx.moveTo(0,Math.round(ly)+.5);ctx.lineTo(pw,Math.round(ly)+.5);ctx.stroke();ctx.setLineDash([])}
     /* analysis labels go over the last-close line; plan prices go on the price scale unless they would hide the last close */
     if(AN){ctx.textBaseline='middle';
-      if(PL){const ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
+      if(PL&&LY('p')){LA=pr('p');const ye=yOf(PL.entry),ys=yOf(PL.stop),yt=yOf(PL.target);
         const tp='+'+nf2.format((PL.target/PL.entry-1)*100)+'%',sp='−'+nf2.format((1-PL.stop/PL.entry)*100)+'%';
         lab('เป้า '+fp(PL.target)+' '+tp,yt-9,up,1,1,yt<8?1:yt>pbA-8?-1:0);lab('เข้า '+fp(PL.entry),ye-9,EC,1,1,ye<8?1:ye>pbA-8?-1:0);lab('ตัดขาดทุน '+fp(PL.stop)+' '+sp,ys+9,dn,1,1,ys<8?1:ys>pbA-8?-1:0)}
       /* labels for zones, gaps and Fibonacci: at the right edge, left out where they would sit on another label */
-      for(const [arr,t,col] of[[AN.res,'แนวต้าน',dn],[AN.sup,'แนวรับ',up]])for(const q of arr){const y=(yOf(q.top)+yOf(q.bot))/2;if(y>4&&y<pbA-4)lab(t,y,col,1)}
-      if(AN.fib)for(const l of AN.fib.lv){const y=yOf(l.p);if(y>4&&y<pbA-4)lab('Fib '+(+(l.f*100).toFixed(1))+'%',y,soft)}
-      for(const f of AN.fvg){const y=(yOf(f.top)+yOf(f.bot))/2;if(y>4&&y<pbA-4)lab('ช่องว่าง',y,FV)}
-      ctx.font=font;ctx.textBaseline='middle';
-      if(PL)for(const [p,col] of[[PL.target,up],[PL.entry,EC],[PL.stop,dn]]){const y=yOf(p);if(y>9&&y<pb-9&&Math.abs(y-ly)>=16)tag(y,fp(p),col,'#fff')}}
+      LA=pr('q');if(LY('q'))for(const Q of[AN.bsl,AN.ssl])if(Q){const y=yOf(Q.p);if(y>4&&y<pbA-4)lab((Q.k==='h'?'BSL ':'SSL ')+fp(Q.p),y,LQC,1,1)}
+      LA=pr('d');if(LY('d'))for(const [arr,t,col] of[[AN.sply,'Supply',dn],[AN.dem,'Demand',up]])for(const q of arr){const y=(yOf(q.top)+yOf(q.bot))/2;if(y>4&&y<pbA-4)lab(t,y,col,1)}
+      LA=pr('t');if(LY('t'))for(const T of AN.tl){const y=yOf(T.now);if(y>4&&y<pbA-4)lab('เทรนด์ไลน์',y,TLC,1)}
+      LA=pr('z');if(LY('z'))for(const [arr,t,col] of[[AN.res,'แนวต้าน',dn],[AN.sup,'แนวรับ',up]])for(const q of arr){const y=(yOf(q.top)+yOf(q.bot))/2;if(y>4&&y<pbA-4)lab(t,y,col,1)}
+      LA=pr('f');if(AN.fib&&LY('f'))for(const l of AN.fib.lv){const y=yOf(l.p);if(y>4&&y<pbA-4)lab('Fib '+(+(l.f*100).toFixed(1))+'%',y,soft)}
+      LA=pr('g');if(LY('g'))for(const f of AN.fvg){const y=(yOf(f.top)+yOf(f.bot))/2;if(y>4&&y<pbA-4)lab('FVG',y,FV)}
+      LA=1;ctx.font=font;ctx.textBaseline='middle';
+      if(PL&&LY('p')&&pr('p')>=1)for(const [p,col] of[[PL.target,up],[PL.entry,EC],[PL.stop,dn]]){const y=yOf(p);if(y>9&&y<pb-9&&Math.abs(y-ly)>=16)tag(y,fp(p),col,'#fff')}}
     /* Volume Profile and VWAP labels at the right, and their prices on the scale unless they would hide the last close or each other */
     if(VP){ctx.textBaseline='middle';const tg=[];
       if(VP.tot>0){const y=yOf(VP.pocP);lab('POC '+fp(VP.pocP),y,PCC,1,1,y<8?1:y>pbA-8?-1:0);
@@ -4346,7 +4472,7 @@ const CHART=(()=>{
   let btC=null;
   const rset=()=>{const r=prefs.scanRisk||{};return{sp:+r.stopPct>0&&+r.stopPct<50?+r.stopPct:7,rr:+r.rr>0&&+r.rr<=20?+r.rr:3}};
   function btUI(A,P){const b=st.bars,n=b.length;if(!A.dirs||n<61)return'';const R=rset(),key=[st.tok,n,P.k,R.sp,R.rr].join('|');
-    if(!btC||btC.key!==key){btC=backtest(b,A.dirs,P.k,R.sp,R.rr);btC.key=key}const T=btC,done=T.win+T.loss,be=100/(1+R.rr),f=nf2.format;
+    if(!btC||btC.key!==key){btC=backtest(b,A.dirs,A.eu,P.k,R.sp,R.rr);btC.key=key}const T=btC,done=T.win+T.loss,be=100/(1+R.rr),f=nf2.format;
     let h=`<div class="chbt"><p class="chah"><b>ผลย้อนหลังของจุดเข้าแบบ${P.k==='brk'?'ซื้อตอนทะลุ':'ซื้อตอนย่อ'}ใน ${esc(st.sym)}</b></p>
       <p class="chvs">จากข้อมูล ${esc(thDate(b[0].t))} ถึง ${esc(thDate(b[n-1].t))} ตัดขาดทุน ${f(R.sp)}% เป้า ${f(R.rr)} เท่า ตามค่าที่ตั้งในแท็บคัดหุ้น</p>`;
     if(!T.tr.length)h+='<p>ในช่วงนี้ไม่เคยมีวันที่เข้าเงื่อนไขแบบนี้ แล้วราคาถึงจุดเข้าในวันทำการถัดไป</p>';
@@ -4355,14 +4481,52 @@ const CHART=(()=>{
         :`<p class="chbw">จบแล้วแค่ ${done} ครั้ง น้อยเกินกว่าจะเชื่อถือได้ จึงยังไม่คิดเป็นเปอร์เซ็นต์ (ต้องจบอย่างน้อย ${BTMIN} ครั้ง)</p><p>จุดคุ้มทุนของเป้า ${f(R.rr)} เท่าคือถึงเป้า ${f(be)}% ของครั้งที่จบแล้ว</p>`}
     h+=`<p class="chn">นับจากราคาย้อนหลังของหุ้นตัวนี้ตัวเดียว ทุกวันใช้แค่ข้อมูลถึงวันนั้นหาจุดเข้าด้วยกติกาเดียวกับด้านบน แล้วซื้อในวันทำการถัดไปถ้าราคาถึงจุดเข้า ตัดขาดทุนและเป้าคิดจากราคาที่ซื้อได้ วันที่เข้าเงื่อนไขติดกันนับเป็นครั้งเดียว และไม่ซื้อซ้ำระหว่างที่ยังถืออยู่ ถ้าวันเดียวกันแตะทั้งเป้าและจุดตัด หรือวันที่ซื้อแตะจุดตัด นับเป็นโดนตัด ถ้าราคาเปิดกระโดดผ่านจุดตัดใช้ราคาเปิด เป็นผลในอดีต ไม่รวมค่าธรรมเนียม และไม่ได้บอกว่าจะเกิดแบบนี้อีก</p></div>`;
     return h}
-  function anaUI(){const el=$('chAna');if(!el)return;const A=st.ind.a&&st.ana;el.hidden=!A;if(!A){el.innerHTML='';return}const P=A.plan;
+  /* the layers of วิเคราะห์กราฟ that can be shown or hidden, in the order they draw in */
+  const LYK=[['s','โครงสร้าง HH LL BOS','var(--ink)'],['w','Dow Theory','linear-gradient(90deg,var(--up) 50%,var(--dn) 50%)'],['t','เทรนด์ไลน์','var(--ink)'],['d','Supply/Demand','linear-gradient(90deg,var(--dn) 50%,var(--up) 50%)'],['q','BSL/SSL','#1f9bd1'],
+    ['g','FVG','#7a6ff0'],['f','Fibonacci','var(--soft)'],['z','แนวรับแนวต้าน','var(--soft)'],['b','จุดซื้อ EMA 20/50','#2f80ed'],['v','RSI Divergence','#8e5bd8'],['p','แผนเทรด','linear-gradient(90deg,var(--up) 50%,var(--dn) 50%)']];
+  /* the order the layers draw in; layers in one group draw together, and a group with nothing on is skipped so there is no pause */
+  const AORD=[['s'],['w'],['t'],['d','z'],['q'],['g','f'],['b'],['v'],['p']];
+  function animPlan(){const ad={};let k=0;for(const g of AORD){for(const x of g)ad[x]=k*750;if(g.some(x=>st.ind.L[x]))k++}return{ad,end:Math.max(0,k*750-50)}}
+  function startAnim(show){const w=$('chWrap');if(show&&w){const r=w.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)w.scrollIntoView({behavior:'smooth',block:'start'})}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.anim=0;redraw();return}st.animP=animPlan();st.anim=performance.now()+(show?350:0);
+    const s=$('chSum');if(s){s.classList.remove('anim');s.style.animationDelay=Math.max(0,st.animP.end+(show?350:0)-500)+'ms';void s.offsetWidth;s.classList.add('anim')}redraw()}
+  /* the card over the chart: trend, entry, stop and RR, or why there is no entry */
+  function sumUI(){const el=$('chSum');if(!el)return;const A=st.ind.a&&st.ana;el.hidden=!A||A.n<30;if(el.hidden){el.innerHTML='';return}
+    el.classList.toggle('mini',!!st.ind.c);
+    if(st.ind.c){el.innerHTML=`<button type="button" class="chsc" data-chsum="1" aria-label="แสดงการ์ดสรุป"><svg class="i"><use href="#ic-sum"/></svg>สรุป</button>`;return}
+    const P=A.plan,dt=A.dir==='up'?['ขาขึ้น','up']:A.dir==='down'?['ขาลง','dn']:['ไม่มีทิศทาง',''];
+    el.innerHTML=`<div class="chsh"><span>แนวโน้ม <b class="${dt[1]}">${dt[0]}</b></span><button type="button" class="chsx" data-chsum="0" aria-label="ซ่อนการ์ดสรุป"><svg class="i"><use href="#ic-x"/></svg></button></div>`
+      +(P?`<p class="chsn">${esc(A.short)}</p><div class="chsg"><span>เข้า<b style="color:#2f80ed">${fp(P.entry)}</b></span><span>ตัดขาดทุน<b class="dn">${fp(P.stop)}</b></span><span>RR<b>1 : ${nf2.format(P.rr)}</b></span></div>`
+        :`<p class="chsn">ยังไม่มีจุดเข้า</p><p>${esc(A.short||A.head)}</p>`)
+      +(A.emaNow&&A.n>=60?`<p class="chse">EMA 20 และ 50 ${A.emaNow.up?'<b class="up">ชี้ขึ้น</b>':'<b class="dn">ยังไม่ชี้ขึ้นทั้งคู่</b>'}</p>`:'')
+      +(A.div||[]).filter(d=>d.i2>=A.n-60).map(d=>`<p class="chse"><b class="${d.k==='h'?'dn':'up'}">${d.k==='h'?'แรงซื้อเริ่มอ่อน':'แรงขายเริ่มอ่อน'}</b> RSI ${nf2.format(d.v1)} เป็น ${nf2.format(d.v2)}</p>`).join('')}
+  function anaUI(){sumUI();const el=$('chAna');if(!el)return;const A=st.ind.a&&st.ana;el.hidden=!A;if(!A){el.innerHTML='';return}const P=A.plan;
     const tri=(c,d)=>`<svg class="chlg" viewBox="0 0 10 10" aria-hidden="true"><path d="${d?'M1 2h8L5 8.5z':'M1 8h8L5 1.5z'}" fill="${c}"/></svg>`,bx=c=>`<i class="chlb" style="background:${c}"></i>`;
+    const ky=[];
+    for(const [z,t] of[[A.sply[0],'Supply'],[A.dem[0],'Demand']])if(z)ky.push(`${t} ใกล้สุด ${fp(z.bot)} ถึง ${fp(z.top)} เกิดเมื่อ ${thDate(st.bars[z.i].t)}${z.tests?` ราคากลับมาแตะแล้ว ${z.tests} ครั้ง`:' ราคายังไม่กลับมาแตะ'}`);
+    for(const Q of[A.bsl,A.ssl])if(Q)ky.push(`${Q.k==='h'?'BSL':'SSL'} ${fp(Q.p)} ${Q.k==='h'?'จุดสูง':'จุดต่ำ'}ที่ราคายังไม่เคยผ่าน${Q.n>1?` มี ${Q.n} จุดใกล้กัน`:''}`);
+    if(A.side)ky.push(`ราคาออกข้างระหว่าง ${fp(A.side.lo)} ถึง ${fp(A.side.hi)} ตาม Dow Theory ข้ามไปก่อน รอราคาปิดหลุดกรอบ`);
+    {const lb=A.buy&&A.buy[A.buy.length-1];if(lb)ky.push(`จุดซื้อล่าสุด ${thDate(st.bars[lb.i].t)} ราคาปิดทะลุแนวต้าน ${fp(lb.p)} ขณะ EMA 20 และ 50 ชี้ขึ้น`)}
+    for(const d of A.div||[])ky.push(d.k==='h'?`แรงซื้อเริ่มอ่อน ราคาทำจุดสูง ${fp(d.p2)} (${thDate(st.bars[d.i2].t)}) สูงกว่า ${fp(d.p1)} แต่ RSI ลดจาก ${nf2.format(d.v1)} เป็น ${nf2.format(d.v2)} ถ้าถืออยู่ พิจารณาขายทำกำไร`
+      :`แรงขายเริ่มอ่อน ราคาทำจุดต่ำ ${fp(d.p2)} (${thDate(st.bars[d.i2].t)}) ต่ำกว่า ${fp(d.p1)} แต่ RSI เพิ่มจาก ${nf2.format(d.v1)} เป็น ${nf2.format(d.v2)}`);
+    for(const T of A.tl)ky.push(`เทรนด์ไลน์${T.k==='l'?'ขาขึ้นใต้ราคา':'ขาลงเหนือราคา'} วันล่าสุดอยู่ที่ ${fp(T.now)} ลากจาก ${thDate(st.bars[T.i0].t)} แตะ ${T.touch} จุด`);
     el.innerHTML=`<p class="chah"><svg class="i"><use href="#ic-ana"/></svg><b>วิเคราะห์กราฟ ${esc(st.sym)}</b></p>
+      ${A.n>=30?`<div class="chind chly" role="group" aria-label="สิ่งที่แสดงบนกราฟ แตะเพื่อซ่อนหรือแสดง">${LYK.map(([k,t,c])=>`<button type="button" data-chl="${k}" aria-pressed="${!!st.ind.L[k]}"><i style="background:${c}"></i>${t}</button>`).join('')}<button type="button" class="chrp" data-chrp="1"><svg class="i"><use href="#ic-redraw"/></svg>วาดใหม่</button></div>`:''}
       ${A.struct?`<p><span class="chak">โครงสร้างราคา</span>${esc(A.struct)}</p>`:''}<p class="chap${P?'':' none'}">${esc(A.head)}</p>
       ${P?`<div class="chag"><div><span>จุดเข้า</span><b style="color:#2f80ed">${fp(P.entry)}</b></div><div><span>ตัดขาดทุน</span><b class="dn">${fp(P.stop)}</b><small>−${nf2.format((1-P.stop/P.entry)*100)}%</small></div><div><span>เป้า</span><b class="up">${fp(P.target)}</b><small>+${nf2.format((P.target/P.entry-1)*100)}%</small></div></div>
       <ul class="chaw">${A.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${btUI(A,P)}`:''}
-      ${A.n>=30?`<p class="chal"><span>${tri('var(--up)',1)}${tri('var(--up)')}จุดสูงหรือต่ำที่ยกตัวขึ้นจากครั้งก่อน</span><span>${tri('var(--dn)',1)}${tri('var(--dn)')}ที่ต่ำลงจากครั้งก่อน</span><span><b>ทะลุ</b> <b>หลุด</b> ราคาปิดผ่านจุดสูงหรือจุดต่ำเดิม</span><span>${bx('var(--up)')}แนวรับ</span><span>${bx('var(--dn)')}แนวต้าน</span><span>${bx('#7a6ff0')}ช่องว่าง: ช่องว่างราคาที่ยังไม่ถูกปิด</span>${A.fib?'<span><i class="chlf"></i>Fibonacci 38.2 50 61.8% ของขาล่าสุด</span>':''}${P?'<span>'+bx('var(--up)')+bx('var(--dn)')+'กล่องทางขวา แผนเข้า ตัดขาดทุน และเป้า</span>':''}</p>`:''}
-      <p class="chn">เป็นแนวทางที่คำนวณด้วยสูตรจากราคาปิดรายวัน ไม่ใช่ AI และไม่การันตีกำไร จุดสูงหรือต่ำต้องรอ ${SWK} แท่งหลังจากนั้นจึงยืนยัน แท่งล่าสุดจึงยังไม่มีจุด ตัดขาดทุนและเป้ามาจากค่าที่ตั้งในแท็บคัดหุ้น เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`}
+      ${ky.length?`<p><span class="chak">จุดสำคัญบนกราฟ</span></p><ul class="chaw">${ky.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+      ${A.n>=30?`<ul class="chaw chlg2">
+        <li><b>HH HL</b> จุดสูงและจุดต่ำที่ยกตัวขึ้นจากครั้งก่อน (สีเขียว) <b>LH LL</b> ที่ต่ำลงจากครั้งก่อน (สีแดง) ป้ายติดเฉพาะ 6 จุดล่าสุด จุดเก่ากว่าเป็นสามเหลี่ยมเล็ก</li>
+        <li><b>BOS</b> ราคาปิดทะลุจุดสูงหรือหลุดจุดต่ำเดิมไปทางเดียวกับครั้งก่อน <b>CHoCH</b> ทะลุสวนทางครั้งก่อน เป็นสัญญาณแรกว่าทิศทางอาจเปลี่ยน</li>
+        <li><b>เทรนด์ไลน์</b> เส้นผ่านจุดต่ำ 2 จุดที่ยกตัว (หรือจุดสูง 2 จุดที่ต่ำลง) ห่างกันอย่างน้อย 8 วัน และยังไม่มีวันไหนปิดทะลุเส้น</li>
+        <li><b>Supply</b> (แดง) และ <b>Demand</b> (เขียว) ช่วงที่ราคาพักเป็นแท่งเล็ก 1 ถึง 3 วันก่อนพุ่งแรงด้วยแท่งเดียว ยังไม่มีวันไหนปิดทะลุโซน แสดงฝั่งละไม่เกิน 2 โซนที่ใกล้ราคาที่สุด</li>
+        <li><b>Dow Theory</b> เส้นต่อจุดสูงกับจุดสูงถัดไป และจุดต่ำกับจุดต่ำถัดไป (เขียวคือยกตัว แดงคือต่ำลง) จุดสูงและจุดต่ำยกตัวทั้งคู่คือขาขึ้น ต่ำลงทั้งคู่คือขาลง ถ้ายังไม่มีทิศทาง เส้นประ 2 เส้นคือกรอบราคาออกข้าง ให้ข้ามไปก่อน</li>
+        <li><b>ซื้อ</b> (สามเหลี่ยมสีน้ำเงินใต้แท่ง) วันที่ราคาปิดทะลุจุดสูงล่าสุด (แนวต้าน) ขณะเส้น EMA 20 และ 50 ชี้ขึ้นทั้งคู่ คือสูงกว่าเมื่อ 5 วันก่อน ไม่มีฝั่งขายชอร์ต</li>
+        <li><b>RSI Divergence</b> ราคาทำจุดสูงใหม่แต่ RSI 14 ต่ำลง แปลว่าแรงซื้อเริ่มอ่อน ใช้เป็นสัญญาณพิจารณาขายทำกำไร ราคาทำจุดต่ำใหม่แต่ RSI สูงขึ้น แปลว่าแรงขายเริ่มอ่อน เส้นขีดทั้งบนกราฟราคาและบนช่อง RSI พร้อมค่า RSI</li>
+        <li><b>BSL</b> จุดสูงเหนือราคาที่ยังไม่มีแท่งไหนผ่าน <b>SSL</b> จุดต่ำใต้ราคาที่ยังไม่มีแท่งไหนหลุด มักมีคำสั่งตัดขาดทุนรออยู่ ราคาจึงมักวิ่งไปแตะ</li>
+        <li><b>FVG</b> ช่องว่างราคาที่ยังไม่ถูกปิด${A.fib?' · <b>Fib</b> 38.2 50 61.8% ของขาล่าสุด':''}${P?' · <b>กล่องเขียวแดง</b> แผนเข้า ตัดขาดทุน และเป้า':''}</li></ul>`:''}
+      <p class="chn">เป็นแนวทางที่คำนวณด้วยสูตรจากแท่งรายวัน ไม่ใช่ AI และไม่การันตีกำไร ทุกเส้นและโซนใช้เฉพาะข้อมูลถึงวันที่มันเกิด ไม่ได้ทำนายราคา จุดสูงหรือต่ำต้องรอ ${SWK} แท่งหลังจากนั้นจึงยืนยัน แท่งล่าสุดจึงยังไม่มีจุด ตัดขาดทุนและเป้ามาจากค่าที่ตั้งในแท็บคัดหุ้น เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`}
   function ui(){const el=$('chTools');if(!el)return;const s=selL(),ready=st.bars.length>0;if(st.mode==='v'&&!vpOn())st.mode='p';
     for(const b of el.querySelectorAll('[data-chm]'))b.setAttribute('aria-pressed',b.dataset.chm===st.mode);
     for(const b of el.querySelectorAll('[data-chm],[data-chmag],[data-chclr]'))b.disabled=!ready;
@@ -4407,7 +4571,7 @@ const CHART=(()=>{
     if(!r.bars.length){msg('nosym');ui();return}
     st.bars=r.bars;st.map=new Map(r.bars.map((b,i)=>[b.t,i]));st.last=r.last;st.calc=calc(r.bars);st.ana=analyse(r.bars);msg('');
     $('chSub').textContent=`แท่งรายวัน ${r.bars.length} วัน ตั้งแต่ ${thDate(r.bars[0].t)} ถึง ${thDate(r.bars[r.bars.length-1].t)} · ราคาปิดสิ้นวัน ไม่ใช่ราคาสด`;
-    size();reset();draw();info();ui();
+    size();reset();draw();info();ui();if(st.ind.a)startAnim();
   }
   async function pwGo(){const i=$('chPw'),pw=i?i.value:'';if(!pw)return;$('chPwGo').disabled=true;
     try{await getKey(pw);try{localStorage.setItem(PK,pw)}catch(e){}load()}
@@ -4441,7 +4605,10 @@ const CHART=(()=>{
     const c=e.target.closest('[data-chc]');if(c){const s=selL();if(s){push(snap());s.c=+c.dataset.chc;save()}else st.col=+c.dataset.chc;ui();redraw();return}
     if(e.target.closest('#chMag')){st.mag=!st.mag;try{localStorage.setItem(MGK,st.mag?'1':'0')}catch(x){}ui();toast(st.mag?'เปิดดูดเข้าแท่งแล้ว จุดของเส้นจะติดราคาเปิด สูง ต่ำ หรือปิดที่ใกล้ที่สุด':'ปิดดูดเข้าแท่งแล้ว');return}
     if(e.target.closest('#chAnaB')){st.ind.a=st.ind.a?0:1;if(st.ind.a){st.ind.v=0;if(st.mode==='v')st.mode='p'}saveInd();if(st.bars.length&&st.ind.a){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
-      ui();redraw();if(st.ind.a)toast('เปิดวิเคราะห์กราฟแล้ว แผนและเหตุผลอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
+      ui();redraw();if(st.ind.a){startAnim();toast('เปิดวิเคราะห์กราฟแล้ว แผนและเหตุผลอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน')}return}
+    const ly=e.target.closest('[data-chl]');if(ly){const k=ly.dataset.chl;st.ind.L[k]=st.ind.L[k]?0:1;saveInd();anaUI();redraw();return}
+    if(e.target.closest('[data-chrp]')){startAnim(1);return}
+    const sm=e.target.closest('[data-chsum]');if(sm){st.ind.c=sm.dataset.chsum==='1'?0:1;saveInd();sumUI();return}
     if(e.target.closest('#chVpB')){st.ind.v=st.ind.v?0:1;if(st.ind.v)st.ind.a=0;else if(st.mode==='v')st.mode='p';saveInd();st.vpa=null;
       if(st.bars.length&&st.ind.v){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
       ui();redraw();if(st.ind.v)toast('เปิด Volume Profile แล้ว ตัวเลขและคำอธิบายอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
