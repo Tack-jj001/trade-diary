@@ -4325,7 +4325,7 @@ const CHART=(()=>{
        Supply, BSL and the stop); then the bull cheers when there is a plan, or the bear holds up "ยังไม่ซื้อ", and both walk to
        the bottom left corner, where they stand from then on. They are only painted on the chart, so they never take a touch */
     if(AN&&AN.n>=30&&LY('m')){
-      const zs=Math.min(.8,Math.max(.5,pbA/330)),home={u:[8+13*zs,pb-3],e:[8+42*zs,pb-3]},T=st.chr?now-st.chr:Infinity,dt=Math.min(.05,Math.max(0,(now-(MZ.last||now))/1000));MZ.last=now;
+      const zs=Math.min(.85,Math.max(.5,pbA/330)),pv=pBot()-2,home={u:[8+13*zs,pv],e:[8+42*zs,pv]},T=st.chr?now-st.chr:Infinity,dt=Math.min(.05,Math.max(0,(now-(MZ.last||now))/1000));MZ.last=now;
       if(!MZ.pos)MZ.pos={u:{x:home.u[0],y:home.u[1],f:1},e:{x:home.e[0],y:home.e[1],f:-1}};
       const along=(pts,P)=>{if(!pts.length)return null;if(pts.length===1)return pts[0];const v=P*(pts.length-1),j=Math.min(pts.length-2,Math.floor(v)),q=v-j;return[pts[j][0]+(pts[j+1][0]-pts[j][0])*q,pts[j][1]+(pts[j+1][1]-pts[j][1])*q]},
         lerp2=(p1,p2,P)=>[p1[0]+(p2[0]-p1[0])*P,p1[1]+(p2[1]-p1[1])*P],newest=arr=>arr&&arr.length?arr.reduce((m,q)=>q.i>m.i?q:m):null;
@@ -4349,14 +4349,14 @@ const CHART=(()=>{
       else if(T<AP.end+MZF){mode='end';tg=PL?{u:{p:'c'},e:{p:'i'}}:{u:{p:'i'},e:{p:'g'}}}
       else if(T!==Infinity){mode='walk';tg={u:{f:home.u,p:'i'},e:{f:home.e,p:PL?'i':'g'}}}
       else tg={u:{f:home.u,p:'i'},e:{f:home.e,p:PL?'i':'g'}};
-      const cx=(x,y)=>[Math.min(Math.max(x,10*zs),pw-10*zs),Math.min(Math.max(y,62*zs),pb-1)],dr=[];
+      const cx=(x,y,lo)=>[Math.min(Math.max(x,10*zs),pw-10*zs),Math.min(Math.max(y,62*zs),lo||pb-1)],dr=[];
       for(const c of['e','u']){const P0=MZ.pos[c],o=tg[c]||{p:'i'};let x=P0.x,y=P0.y,face=P0.f;
-        const ft=o.t?cx(o.t[0]-24*zs,o.t[1]+3*zs):o.f?cx(o.f[0],o.f[1]):[x,y];
+        const ft=o.t?cx(o.t[0]-24*zs,o.t[1]+3*zs):o.f?cx(o.f[0],o.f[1],o.f===home.u||o.f===home.e?pv:0):[x,y];
         if(mode==='rest'||!dt){x=ft[0];y=ft[1]}else{const k2=1-Math.exp(-dt*11);x+=(ft[0]-x)*k2;y+=(ft[1]-y)*k2}
         const vx=dt?(x-P0.x)/dt:0,sp=dt?Math.hypot(x-P0.x,y-P0.y)/dt:0,ot=MZ.pos[c==='u'?'e':'u'];
         if(o.t)face=1;else if(Math.abs(vx)>25)face=vx>0?1:-1;else if(mode==='rest'||sp<8)face=o.p==='g'&&mode!=='rest'?1:(ot.x>=x?1:-1);
         P0.x=x;P0.y=y;P0.f=face;dr.push([c,x,y,face,o.p||'i',sp>30&&o.p!=='c'?Math.floor(now/120)%2:2])}
-      ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();ctx.textBaseline='middle';
+      ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pv+2);ctx.clip();ctx.textBaseline='middle';
       for(const [c,x,y0,face,pose,fr] of dr){const im=mzImg(c,pose,fr);if(!im)continue;let y=y0;
         const tc=(T-AP.end)/1000;if(pose==='c'&&mode==='end')y-=Math.abs(Math.sin(tc*Math.PI*2.6))*9*zs;
         ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.drawImage(im,-30*zs,-64*zs,60*zs,70*zs);ctx.restore();
