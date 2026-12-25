@@ -836,7 +836,7 @@ a.btn.pri{color:#fff}
 
 <div id="toast" role="status" hidden><span id="toastMsg"></span><button id="toastUndo" hidden>เลิกทำ</button></div>
 
-<script>/* test page only: made-up data, made-up key, one made-up holding */try{if(!localStorage.getItem('tdTestSeeded4')){localStorage.setItem('tradeDiary.scanPass','demo-chart-1234');localStorage.setItem('tradeDiary.chInd',JSON.stringify({e:{20:1,50:1,100:1,200:1},m:1,r:1,a:0,p:1}));localStorage.setItem('tradeDiary.v1',JSON.stringify({trades:[{id:'tt1',sym:'S001',side:'buy',shares:100,price:50,date:'2026-12-01',cur:'USD',at:1}],prices:{}}));localStorage.setItem('tdTestSeeded4','1')}}catch(e){}window.__C=()=>CHART;window.__E=[];addEventListener('error',e=>window.__E.push(String(e.message)));</script>
+<script>/* test page only: made-up data, made-up key, one made-up holding */try{if(!localStorage.getItem('tdTestSeeded4')){localStorage.setItem('tradeDiary.scanPass','demo-chart-1234');localStorage.setItem('tradeDiary.chInd',JSON.stringify({e:{20:1,50:1,100:1,200:1},m:1,r:1,a:0,p:1}));localStorage.setItem('tradeDiary.v1',JSON.stringify({trades:[{id:'tt1',sym:'S001',side:'buy',shares:100,price:50,date:'2026-12-01',cur:'USD',at:1}],prices:{}}));localStorage.setItem('tdTestSeeded4','1')}}catch(e){}window.__E=[];addEventListener('error',e=>window.__E.push(String(e.message)));</script>
 <script>
 /*CALC*/
 const EPS=1e-9;
@@ -4402,7 +4402,7 @@ const CHART=(()=>{
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^chR[ETS]$/.test(e.target.id)){e.preventDefault();e.target.blur();return}if(e.key!=='Enter')return;if(e.target.id==='chSym'){e.preventDefault();const v=e.target.value.trim().toUpperCase();if(v)open(v)}else if(e.target.id==='chPw'){e.preventDefault();pwGo()}});
   $('chDlg').addEventListener('close',()=>{P.clear();g=null;st.tok++});
   const btn=(sym,lab)=>okSym(sym)&&!/\.BK$/.test(sym)?`<button type="button" class="btn" data-chart="${esc(sym)}">${icon('candle')}${lab||'กราฟ ตีเส้น'}</button>`:'';
-  window.__ST=st;window.__G=l=>{const G=rrG(l);return{...G,yOf:yOf}};return{open,btn,_st:st,_bucket:bucket};
+  window.__ST=st;window.__C=()=>CHART;window.__G=l=>{const G=rrG(l);return{...G,yOf:yOf}};return{open,btn,_st:st,_bucket:bucket};
 })();
 OF.init();window.__OF=OF;MU.init();
 render();
