@@ -3728,9 +3728,9 @@ const CHART=(()=>{
   try{st.mag=localStorage.getItem(MGK)==='1'}catch(e){}
   /* EMA 20/50/100/200, MACD 12/26/9 and RSI 14; which ones show is a setting on this device */
   const IK='tradeDiary.chInd',EMAS=[[20,'#e6a800'],[50,'#0fa3b1'],[100,'#a0703f'],[200,'']],MC='#2f80ed',SC='#f2994a',RC='#8e5bd8';
-  st.ind=(()=>{const d={e:{20:1,50:1,100:1,200:1},m:1,r:1,a:0,v:0,L:{s:1,w:1,t:1,d:1,z:0,q:1,g:0,f:0,b:1,v:1,p:1},c:0};let o=null;try{o=JSON.parse(localStorage.getItem(IK)||'null')}catch(e){}
+  st.ind=(()=>{const d={e:{20:1,50:1,100:1,200:1},m:1,r:1,a:0,v:0,L:{s:1,w:1,t:1,d:1,z:0,q:1,g:0,f:0,b:1,v:1,p:1,m:1},c:0};let o=null;try{o=JSON.parse(localStorage.getItem(IK)||'null')}catch(e){}
     if(o&&typeof o==='object'){for(const [n] of EMAS)d.e[n]=o.e&&o.e[n]===0?0:1;d.m=o.m===0?0:1;d.r=o.r===0?0:1;d.a=o.a===1?1:0;d.v=o.v===1&&!d.a?1:0;if(o.L&&typeof o.L==='object')for(const k in d.L)if(o.L[k]===0||o.L[k]===1)d.L[k]=o.L[k];d.c=o.c===1?1:0}return d})();
-  st.calc=null;st.ana=null;st.anim=0;
+  st.calc=null;st.ana=null;st.anim=0;st.chr=0;
   /* an EMA starts from the simple average of its first n closes, so it is missing before bar n-1. Its start still pulls on
      it for a while; `sure` is the first bar where that pull is under a tenth, from there on it matches a long-history chart
      closely. MACD's signal line is the 9-day simple average of the MACD line, as in CM_Ult_MacD_MTF. */
@@ -4097,6 +4097,27 @@ const CHART=(()=>{
     if(!pal||palK!==k){pal={};palK=k;const p=document.createElement('i');p.style.cssText='position:absolute;width:0;height:0;overflow:hidden;visibility:hidden';(cv&&cv.parentNode||document.body).appendChild(p);
       for(const v of ['--ink','--soft','--rule','--up','--dn','--bg']){p.style.color='var('+v+')';pal[v]=getComputedStyle(p).color}p.remove()}
     return pal[n]||''};
+
+  /* the bull and the bear who draw the analysis in: the same pair as the home page's mini office (the bull from the trading room,
+     the bear from the analysis room), drawn once as pictures in a few poses: i standing, d drawing with a pencil, c cheering,
+     g holding up a sign; frame 0 and 1 step, 2 stands */
+  const MZ={img:{},pos:null,last:0},MZF=1500;
+  function mzSVG(kind,pose,f){const bu=kind==='u',fur=bu?'#B5643A':'#7A5230',suit=bu?'#3A5A8C':'#56607A',tie=bu?'#2FA866':'#E0524F',sn=bu?'#EFC3A0':'#D8B28A',pc=bu?'#2FA866':'#E0524F';
+    const la=f===0?-1.8:0,lb=f===1?-1.8:0,bob=f<2?-.7:0,A={i:[6,-6],d:[14,-55],c:[155,-155],g:[10,-170]}[pose]||[6,-6];
+    const arm=(sx,a)=>`<g transform="rotate(${a} ${sx} -19)"><rect x="${sx-2}" y="-21" width="4" height="11" rx="2" fill="${suit}"/><circle cx="${sx}" cy="-9.5" r="2.4" fill="${fur}"/></g>`;
+    let g=`<ellipse cx="0" cy="0" rx="9" ry="3" fill="#000" opacity=".22"/><rect x="-6" y="${-9+la}" width="4.5" height="9" rx="2" fill="#20232A"/><rect x="1.5" y="${-9+lb}" width="4.5" height="9" rx="2" fill="#20232A"/><g transform="translate(0 ${bob})">`;
+    g+=`<path d="M-9 -8 Q-9 -24 0 -24 Q9 -24 9 -8 Z" fill="${suit}"/><path d="M-3 -24 L0 -18 L3 -24 Z" fill="#fff"/><path d="M-1.4 -21 L1.4 -21 L1 -12 L0 -10.5 L-1 -12 Z" fill="${tie}"/>`;
+    g+=arm(-9.5,A[0]);
+    if(pose==='d'){const hx=17.3,hy=-13.6,tx=24,ty=-3,L=Math.hypot(tx-hx,ty-hy),ux=(tx-hx)/L,uy=(ty-hy)/L,bx=tx-ux*3.4,by=ty-uy*3.4,sx=hx-ux*3,sy=hy-uy*3,nx=-uy*1.5,ny=ux*1.5,f2=v=>v.toFixed(2);
+      g+=`<line x1="${f2(sx)}" y1="${f2(sy)}" x2="${f2(bx)}" y2="${f2(by)}" stroke="${pc}" stroke-width="3"/><line x1="${f2(sx)}" y1="${f2(sy)}" x2="${f2(sx+ux*1.3)}" y2="${f2(sy+uy*1.3)}" stroke="#F4A6B8" stroke-width="3"/>`+
+        `<path d="M${f2(bx+nx)} ${f2(by+ny)} L${f2(bx-nx)} ${f2(by-ny)} L${tx} ${ty} Z" fill="#F2D2A0"/><path d="M${f2(tx-ux*1.2+nx*.4)} ${f2(ty-uy*1.2+ny*.4)} L${f2(tx-ux*1.2-nx*.4)} ${f2(ty-uy*1.2-ny*.4)} L${tx} ${ty} Z" fill="#2A2A2A"/>`}
+    g+=arm(9.5,A[1]);
+    if(bu)g+=`<path d="M-8 -37 Q-15 -40 -14 -48 Q-11 -42 -5 -41 Z" fill="#F4E7C9" stroke="#CDBA8E" stroke-width=".6"/><path d="M8 -37 Q15 -40 14 -48 Q11 -42 5 -41 Z" fill="#F4E7C9" stroke="#CDBA8E" stroke-width=".6"/><ellipse cx="-11" cy="-34" rx="4" ry="2.2" fill="${fur}" transform="rotate(-20 -11 -34)"/><ellipse cx="11" cy="-34" rx="4" ry="2.2" fill="${fur}" transform="rotate(20 11 -34)"/><circle cx="0" cy="-33" r="10" fill="${fur}"/><path d="M-4 -42 Q0 -45 4 -42 Q2 -39 0 -40 Q-2 -39 -4 -42Z" fill="#6E3A1F"/><ellipse cx="0" cy="-27.5" rx="7" ry="4.6" fill="${sn}"/><ellipse cx="-2.6" cy="-27.5" rx="1.1" ry="1.5" fill="#5B2E18"/><ellipse cx="2.6" cy="-27.5" rx="1.1" ry="1.5" fill="#5B2E18"/><path d="M-2.4 -23.4 A2.4 2.4 0 0 0 2.4 -23.4" fill="none" stroke="#D9A53A" stroke-width="1"/>`;
+    else g+=`<circle cx="-8" cy="-41" r="4" fill="${fur}"/><circle cx="8" cy="-41" r="4" fill="${fur}"/><circle cx="-8" cy="-41" r="2" fill="${sn}"/><circle cx="8" cy="-41" r="2" fill="${sn}"/><circle cx="0" cy="-33" r="10" fill="${fur}"/><ellipse cx="0" cy="-28.5" rx="5.4" ry="4" fill="${sn}"/><ellipse cx="0" cy="-30" rx="2.2" ry="1.5" fill="#2A1A10"/><path d="M0 -28.5 V-27 M-1.6 -26.6 Q0 -25.4 1.6 -26.6" fill="none" stroke="#2A1A10" stroke-width=".7" stroke-linecap="round"/>`;
+    g+=`<circle cx="-3.6" cy="-35" r="1.3" fill="#1D1D22"/><circle cx="3.6" cy="-35" r="1.3" fill="#1D1D22"/><circle cx="-3.2" cy="-35.5" r=".4" fill="#fff"/><circle cx="4" cy="-35.5" r=".4" fill="#fff"/><ellipse cx="-6.2" cy="-30.5" rx="1.8" ry="1" fill="#FF9AA8" opacity=".7"/><ellipse cx="6.2" cy="-30.5" rx="1.8" ry="1" fill="#FF9AA8" opacity=".7"/>`;
+    if(!bu)g+=`<circle cx="-3.6" cy="-35" r="2.6" fill="none" stroke="#1D1D22" stroke-width=".7"/><circle cx="3.6" cy="-35" r="2.6" fill="none" stroke="#1D1D22" stroke-width=".7"/><path d="M-1 -35 H1" stroke="#1D1D22" stroke-width=".7"/>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -64 60 70" width="240" height="280">${g}</g></svg>`}
+  function mzImg(kind,pose,f){const k=kind+pose+f;let im=MZ.img[k];if(!im){im=new Image();im.onload=()=>redraw();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mzSVG(kind,pose,f));MZ.img[k]=im}return im.complete&&im.naturalWidth?im:null}
   function draw(){raf=0;if(!ctx||!W||!H)return;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     const b=st.bars,n=b.length;if(!n)return;
@@ -4122,9 +4143,9 @@ const CHART=(()=>{
     const AN=anaOn()?st.ana:null,pbA=pBot()-volH(),FV='#7a6ff0',labs=[];
     /* the analysis draws itself in, one layer after another, after the button is pressed: each layer that is on takes 0.7 s and starts
        when the one before it is done (the plan is made when the button is pressed, see animPlan) */
-    const now=performance.now(),AP=st.animP||{ad:{},end:0};if(st.anim&&(!AN||now-st.anim>AP.end+250))st.anim=0;if(st.anim)redraw();
+    const now=performance.now(),AP=st.animP||{ad:{},end:0};if(st.anim&&(!AN||now-st.anim>AP.end+250))st.anim=0;if(st.chr&&(!AN||!(st.ind.L&&st.ind.L.m)||now-st.chr>AP.end+MZF+2600))st.chr=0;if(st.anim||st.chr)redraw();
     const LY=k=>!!(st.ind.L&&st.ind.L[k]),
-      pr=k=>{if(!st.anim)return 1;const v=(now-st.anim-(AP.ad[k]||0))/700;return v<=0?0:v>=1?1:1-Math.pow(1-v,3)};
+      pr=k=>{if(!st.anim)return 1;const v=(now-st.anim-(AP.ad[k]||0))/MZD;return v<=0?0:v>=1?1:1-Math.pow(1-v,3)};
     const TLC=ink,LQC='#1f9bd1',rgba=(c,al)=>{const t=String(c).trim(),m=/^#([0-9a-f]{6})$/i.exec(t);if(m){const v=parseInt(m[1],16);return `rgba(${v>>16},${v>>8&255},${v&255},${al})`}const q=/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(t);return q?`rgba(${q[1]},${q[2]},${q[3]},${al})`:t};
     /* a small pill label at a point, and the pen tip that leads a line while it is being drawn */
     /* pills don't sit on each other: a pill that would cover one already drawn moves away from its line, and is left out if there is no room */
@@ -4298,6 +4319,53 @@ const CHART=(()=>{
       ctx.font=font;ctx.textBaseline='middle';const used=[ly];for(const l of st.lines)if(l.k==='r')used.push(yOf(l.tp),yOf(l.a.p),yOf(l.sl));
       for(const [p,col] of tg){const y=yOf(p);if(y>9&&y<pb-9&&used.every(u=>Math.abs(y-u)>=18)){tag(y,fp(p),col,'#fff');used.push(y)}}}
     tag(Math.min(Math.max(ly,9),pb-9),fp(L.c),lc,'#fff');
+    /* the bull and the bear: while a layer draws in, the one whose side it is walks to the tip of the line or zone that is growing
+       and draws it with a pencil (the bull the rising lows, Demand, SSL, the buy marker and the target; the bear the falling highs,
+       Supply, BSL and the stop); then the bull cheers when there is a plan, or the bear holds up "ยังไม่ซื้อ", and both walk to
+       the bottom left corner, where they stand from then on. They are only painted on the chart, so they never take a touch */
+    if(AN&&AN.n>=30&&LY('m')){
+      const zs=Math.min(.8,Math.max(.5,pbA/330)),home={u:[8+13*zs,pb-3],e:[8+42*zs,pb-3]},T=st.chr?now-st.chr:Infinity,dt=Math.min(.05,Math.max(0,(now-(MZ.last||now))/1000));MZ.last=now;
+      if(!MZ.pos)MZ.pos={u:{x:home.u[0],y:home.u[1],f:1},e:{x:home.e[0],y:home.e[1],f:-1}};
+      const along=(pts,P)=>{if(!pts.length)return null;if(pts.length===1)return pts[0];const v=P*(pts.length-1),j=Math.min(pts.length-2,Math.floor(v)),q=v-j;return[pts[j][0]+(pts[j+1][0]-pts[j][0])*q,pts[j][1]+(pts[j+1][1]-pts[j][1])*q]},
+        lerp2=(p1,p2,P)=>[p1[0]+(p2[0]-p1[0])*P,p1[1]+(p2[1]-p1[1])*P],newest=arr=>arr&&arr.length?arr.reduce((m,q)=>q.i>m.i?q:m):null;
+      /* each target is {t:tip} for drawing (the pencil's point goes there) or {f:feet} for walking, standing or the sign */
+      let tg={u:null,e:null},mode='rest';
+      if(T<0)tg={u:{f:home.u,p:'i'},e:{f:home.e,p:'i'}},mode='walk';
+      else if(T<AP.end){mode='draw';let g0=null,t0=0;for(const g of AORD){if(!g.some(x=>LY(x)))continue;const t=AP.ad[g[0]]||0;if(T>=t){g0=g;t0=t}}
+        if(g0){const k=g0.find(x=>LY(x)),v=Math.min(1,Math.max(0,(T-t0)/MZD)),P=1-Math.pow(1-v,3),D=q=>q?{t:q,p:'d'}:null;
+          const zt=q=>{if(!q)return null;const x0=Math.max(0,xOf(q.i)-st.bs/2);return[x0+(pw-x0)*P,(yOf(q.top)+yOf(q.bot))/2]};
+          if(k==='s'){const pts=kk=>AN.sw.filter(x=>x.k===kk&&x.i>=a&&x.i<=z).map(x=>[xOf(x.i),yOf(x.p)]);tg={u:D(along(pts('l'),P)),e:D(along(pts('h'),P))}}
+          else if(k==='w'){if(AN.side){const S=AN.side,x0=Math.max(0,xOf(S.i0)),x=x0+(pw-x0)*P;tg={u:D([x,yOf(S.lo)]),e:D([x,yOf(S.hi)])}}
+            else{const two=kk=>{const q=AN.sw.filter(x=>x.k===kk);return q.length>=2?lerp2([xOf(q[q.length-2].i),yOf(q[q.length-2].p)],[xOf(q[q.length-1].i),yOf(q[q.length-1].p)],P):null};tg={u:D(two('l')),e:D(two('h'))}}}
+          else if(k==='t'){const T0=AN.tl[AN.tl.length-1];if(T0){const e2=n-1+6,xa=xOf(T0.i0),ya=yOf(T0.p0),q=[xa+(xOf(e2)-xa)*P,ya+(yOf(T0.p0+T0.sl*(e2-T0.i0))-ya)*P];if(T0.sl>=0)tg.u=D(q);else tg.e=D(q)}}
+          else if(k==='d'||k==='z'){tg=LY('d')?{u:D(zt(newest(AN.dem))),e:D(zt(newest(AN.sply)))}:{u:D(zt(newest(AN.sup))),e:D(zt(newest(AN.res)))}}
+          else if(k==='q'){const lq=Q=>Q?[xOf(Math.min(...Q.pts))+(pw-xOf(Math.min(...Q.pts)))*P,yOf(Q.p)]:null;tg={u:D(lq(AN.ssl)),e:D(lq(AN.bsl))}}
+          else if(k==='g'||k==='f'){if(LY('g'))tg.u=D(zt(newest(AN.fvg)));else if(AN.fib){const F=AN.fib,x0=Math.max(0,xOf(F.i0)),l=F.lv[Math.floor(F.lv.length/2)];tg.u=D([x0+(pw-x0)*P,yOf(l.p)])}}
+          else if(k==='b'){const q=AN.buy.filter(x=>x.i>=a&&x.i<=z);if(q.length){const x=q[q.length-1];tg.u=D([xOf(x.i),yOf(b[x.i].l)+9])}}
+          else if(k==='v'){const d=AN.div[AN.div.length-1];if(d){const o=d.k==='h'?-7:7,q=lerp2([xOf(d.i1),yOf(d.p1)+o],[xOf(d.i2),yOf(d.p2)+o],P);if(d.k==='h')tg.e=D(q);else tg.u=D(q)}}
+          else if(k==='p'){if(PL){const x0=Math.min(pw-36,Math.max(0,xOf(n-1)+st.bs*.9)),x1=x0+(pw-x0)*P;tg={u:D([x1,yOf(PL.target)]),e:D([x1,yOf(PL.stop)])}}
+            else tg.e={f:[xOf(n-1)-18*zs,yOf(L.c)+34*zs],p:'g'}}}}
+      else if(T<AP.end+MZF){mode='end';tg=PL?{u:{p:'c'},e:{p:'i'}}:{u:{p:'i'},e:{p:'g'}}}
+      else if(T!==Infinity){mode='walk';tg={u:{f:home.u,p:'i'},e:{f:home.e,p:PL?'i':'g'}}}
+      else tg={u:{f:home.u,p:'i'},e:{f:home.e,p:PL?'i':'g'}};
+      const cx=(x,y)=>[Math.min(Math.max(x,10*zs),pw-10*zs),Math.min(Math.max(y,62*zs),pb-1)],dr=[];
+      for(const c of['e','u']){const P0=MZ.pos[c],o=tg[c]||{p:'i'};let x=P0.x,y=P0.y,face=P0.f;
+        const ft=o.t?cx(o.t[0]-24*zs,o.t[1]+3*zs):o.f?cx(o.f[0],o.f[1]):[x,y];
+        if(mode==='rest'||!dt){x=ft[0];y=ft[1]}else{const k2=1-Math.exp(-dt*11);x+=(ft[0]-x)*k2;y+=(ft[1]-y)*k2}
+        const vx=dt?(x-P0.x)/dt:0,sp=dt?Math.hypot(x-P0.x,y-P0.y)/dt:0,ot=MZ.pos[c==='u'?'e':'u'];
+        if(o.t)face=1;else if(Math.abs(vx)>25)face=vx>0?1:-1;else if(mode==='rest'||sp<8)face=o.p==='g'&&mode!=='rest'?1:(ot.x>=x?1:-1);
+        P0.x=x;P0.y=y;P0.f=face;dr.push([c,x,y,face,o.p||'i',sp>30&&o.p!=='c'?Math.floor(now/120)%2:2])}
+      ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();ctx.textBaseline='middle';
+      for(const [c,x,y0,face,pose,fr] of dr){const im=mzImg(c,pose,fr);if(!im)continue;let y=y0;
+        const tc=(T-AP.end)/1000;if(pose==='c'&&mode==='end')y-=Math.abs(Math.sin(tc*Math.PI*2.6))*9*zs;
+        ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.drawImage(im,-30*zs,-64*zs,60*zs,70*zs);ctx.restore();
+        if(pose==='c'&&mode==='end'&&tc<1.5){const cols=[up,'#F2C14E',EC,'#e0457b'];for(let i=0;i<14;i++){const vx2=Math.cos(i*2.4)*70*zs,vy=-(90+(i%4)*18)*zs,px=x+vx2*tc,py=y-44*zs+vy*tc+120*zs*tc*tc;
+          ctx.globalAlpha=Math.max(0,1-tc/1.5);ctx.fillStyle=cols[i%4];ctx.fillRect(px-1.6,py-1,3.2,2)}ctx.globalAlpha=1}
+        if(pose==='g'){const hx=x+face*11.15*zs,hy=y-28.4*zs,txt='ยังไม่ซื้อ';ctx.font='600 10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w2=ctx.measureText(txt).width+12,h2=17;
+          const bx=Math.min(Math.max(hx-w2/2,1),pw-w2-1),by=Math.max(1,hy-16*zs-h2);ctx.strokeStyle='#8A6A44';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx,hy+1);ctx.lineTo(hx,by+h2);ctx.stroke();
+          ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,w2,h2,5):ctx.rect(bx,by,w2,h2);ctx.fill();ctx.strokeStyle=dn;ctx.lineWidth=1.5;ctx.stroke();ctx.lineWidth=1;
+          ctx.fillStyle=dn;ctx.textAlign='center';ctx.fillText(txt,bx+w2/2,by+h2/2+.5)}}
+      ctx.restore();ctx.font=font;ctx.textBaseline='middle'}
     /* lines */
     ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();
     for(const l of st.lines){if(l.k==='r'||l.k==='v')continue;const on=l.id===st.sel;ctx.strokeStyle=COL[l.c];ctx.lineWidth=on?3:2;ctx.beginPath();
@@ -4483,12 +4551,12 @@ const CHART=(()=>{
     return h}
   /* the layers of วิเคราะห์กราฟ that can be shown or hidden, in the order they draw in */
   const LYK=[['s','โครงสร้าง HH LL BOS','var(--ink)'],['w','Dow Theory','linear-gradient(90deg,var(--up) 50%,var(--dn) 50%)'],['t','เทรนด์ไลน์','var(--ink)'],['d','Supply/Demand','linear-gradient(90deg,var(--dn) 50%,var(--up) 50%)'],['q','BSL/SSL','#1f9bd1'],
-    ['g','FVG','#7a6ff0'],['f','Fibonacci','var(--soft)'],['z','แนวรับแนวต้าน','var(--soft)'],['b','จุดซื้อ EMA 20/50','#2f80ed'],['v','RSI Divergence','#8e5bd8'],['p','แผนเทรด','linear-gradient(90deg,var(--up) 50%,var(--dn) 50%)']];
+    ['g','FVG','#7a6ff0'],['f','Fibonacci','var(--soft)'],['z','แนวรับแนวต้าน','var(--soft)'],['b','จุดซื้อ EMA 20/50','#2f80ed'],['v','RSI Divergence','#8e5bd8'],['p','แผนเทรด','linear-gradient(90deg,var(--up) 50%,var(--dn) 50%)'],['m','กระทิงกับหมี','linear-gradient(90deg,#B5643A 50%,#7A5230 50%)']];
   /* the order the layers draw in; layers in one group draw together, and a group with nothing on is skipped so there is no pause */
-  const AORD=[['s'],['w'],['t'],['d','z'],['q'],['g','f'],['b'],['v'],['p']];
-  function animPlan(){const ad={};let k=0;for(const g of AORD){for(const x of g)ad[x]=k*750;if(g.some(x=>st.ind.L[x]))k++}return{ad,end:Math.max(0,k*750-50)}}
+  const AORD=[['s'],['w'],['t'],['d','z'],['q'],['g','f'],['b'],['v'],['p']],MZS=1250,MZD=1170;
+  function animPlan(){const ad={};let k=0;for(const g of AORD){for(const x of g)ad[x]=k*MZS;if(g.some(x=>st.ind.L[x]))k++}return{ad,end:Math.max(0,k*MZS-80)}}
   function startAnim(show){const w=$('chWrap');if(show&&w){const r=w.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)w.scrollIntoView({behavior:'smooth',block:'start'})}
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.anim=0;redraw();return}st.animP=animPlan();st.anim=performance.now()+(show?350:0);
+    MZ.pos=null;MZ.last=0;if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.anim=0;st.chr=0;redraw();return}st.animP=animPlan();st.anim=performance.now()+(show?350:0);st.chr=st.anim;
     const s=$('chSum');if(s){s.classList.remove('anim');s.style.animationDelay=Math.max(0,st.animP.end+(show?350:0)-500)+'ms';void s.offsetWidth;s.classList.add('anim')}redraw()}
   /* the card over the chart: trend, entry, stop and RR, or why there is no entry */
   function sumUI(){const el=$('chSum');if(!el)return;const A=st.ind.a&&st.ana;el.hidden=!A||A.n<30;if(el.hidden){el.innerHTML='';return}
