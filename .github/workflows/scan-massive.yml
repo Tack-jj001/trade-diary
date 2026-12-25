@@ -1,79 +1,26 @@
 name: Daily stock scan (Massive)
-
-# Massive's free plan publishes each trading day after 8:15 PM New York time.
-# 01:30 UTC, Tuesday to Saturday, is after that all year (about 8:30 AM in Bangkok).
-# GitHub sometimes skips a scheduled run, so backup runs follow the same day and on
-# Sunday and Monday. A backup run that finds the day already scanned ends without a commit.
-# "Run workflow" on the Actions page runs it now.
-# Needs two repository secrets: MASSIVE_API_KEY and SCAN_PASSWORD.
-# The same run writes the diary's chart candles to data/chart, encrypted with SCAN_PASSWORD.
-# After the results are pushed, it reads each result's market cap and industry (Ticker Overview,
-# 5 a minute on the free plan) and pushes them as a second commit; later runs fill the rest.
+# Branch-only: counts for choosing a threshold. Writes nothing and saves nothing.
 on:
-  schedule:
-    - cron: '30 1 * * 2-6'
-    - cron: '17 4,9,14 * * 2-6'
-    - cron: '17 2,12 * * 0,1'
   workflow_dispatch:
-
 permissions:
-  contents: write
-
+  contents: read
 concurrency:
-  group: daily-scan-massive
-  cancel-in-progress: false
-
+  group: vol-stats
 jobs:
-  scan:
+  stats:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Note the start time
-        run: echo "SCAN_JOB_T0=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install the encryption library
-        run: python -m pip install --disable-pip-version-check 'cryptography>=42,<51'
-      - name: Restore saved price history (encrypted)
-        uses: actions/cache/restore@v4
+      - run: python -m pip install --disable-pip-version-check 'cryptography>=42,<51'
+      - uses: actions/cache/restore@v4
         with:
           path: .scan-history
-          key: scan-hist-${{ github.run_id }}
+          key: scan-hist-none
           restore-keys: scan-hist-
-      - name: Scan US stocks with the Trend Template
-        env:
-          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+      - env:
           SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
-        run: python scanner/scan_massive.py data/scan.enc.json
-      - name: Save results
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/scan.enc.json
-          if [ -d data/chart ]; then git add -A data/chart; fi
-          if git diff --cached --quiet; then echo "No change"; exit 0; fi
-          git commit -m "Daily scan $(date -u +%Y-%m-%d)"
-          git pull --rebase origin main
-          git push
-      - name: Add company market cap and industry (after the results are saved)
-        continue-on-error: true
-        env:
-          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
-          SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
-        run: python scanner/scan_massive.py --info data/scan.enc.json
-      - name: Save company info
-        continue-on-error: true
-        run: |
-          git add data/scan.enc.json
-          if git diff --cached --quiet; then echo "No change"; exit 0; fi
-          git commit -m "Company info $(date -u +%Y-%m-%d)"
-          git pull --rebase origin main
-          git push
-      - name: Keep price history for the next run, even after a partial run
-        if: always() && hashFiles('.scan-history/salt') != ''
-        uses: actions/cache/save@v4
-        with:
-          path: .scan-history
-          key: scan-hist-${{ github.run_id }}
+        run: python scanner/vol_stats.py
