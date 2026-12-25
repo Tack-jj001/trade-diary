@@ -368,6 +368,7 @@ a.btn.pri{color:#fff}
 .sainf .i{width:15px;height:15px;color:var(--accent)}
 .sainf b{color:var(--ink,inherit);font-weight:600}
 .sar .btn:disabled{opacity:.55;cursor:default}
+@media(max-width:374px){.sar.uvr .sa1{grid-column:1/-1}.sar.uvr .sab{grid-row:2/span 2}}
 .sam{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .saseg{margin-top:12px}
 .saon{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;font-size:13.5px;color:var(--soft)}
@@ -3606,7 +3607,7 @@ const AUTO=(()=>{
     const chg=x.chg==null?'':` <span class="${x.chg>0?'up':x.chg<0?'dn':'flat'}">${x.chg>0?'+':''}${nf2.format(x.chg)}%</span>`;
     const bits=[x.name?esc(x.name):'',buy,x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':'',x.rsi!=null?'RSI '+Math.round(x.rsi):'',x.fl?flt(x.fl):'',x.rv!=null?(x.fl?'วันล่าสุดยังไม่ปรับ ':'วอลลุ่ม ')+nf2.format(x.rv)+' เท่าของค่าเฉลี่ย':''].filter(Boolean).join(' · ');
     const inf=[x.ind?`<span>${icon('office')}${esc(x.ind)}</span>`:'',x.mc?`<span>${icon('mcap')}Market Cap <b>${money(x.mc)}</b></span>`:''].filter(Boolean).join(' ');
-    return `<div class="sar${inf?' sa3':''}"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}${x.gc!=null&&x.gc<=GCD?`<span class="scb g">Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}</span>`:''}${uvb(x)}${rz(x,m,b)}${x.gx?'<span class="scb">ไม่ผ่าน Trend Template</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
+    return `<div class="sar${inf?' sa3':''}${x.fl?' uvr':''}"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}${x.gc!=null&&x.gc<=GCD?`<span class="scb g">Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}</span>`:''}${uvb(x)}${rz(x,m,b)}${x.gx?'<span class="scb">ไม่ผ่าน Trend Template</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
       <p class="meta">${bits}</p>${inf?`<p class="meta sainf">${inf}</p>`:''}
       <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a>${CHART.btn(x.sym,'กราฟในแอป')}</div></div>`;
   }
