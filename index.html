@@ -325,10 +325,10 @@ a.btn.pri{color:#fff}
 .scb{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--soft);display:inline-flex;gap:4px;align-items:center}
 .scb svg.i{width:14px;height:14px;color:inherit}
 .scb.g{background:var(--upbg);color:var(--up);border-color:transparent}
-.scb.uv{color:#fff;border-color:transparent;background:#5a6472;border-radius:14px;line-height:1.45}.scb.uv i{font-style:normal;white-space:nowrap}.scb.uv svg.i{flex:none}.scb.uv.up{background:#0e7a3c}.scb.uv.dn{background:#c4232b}
+.scb.uv{color:#fff;border-color:transparent;background:#5a6472;border-radius:14px;line-height:1.45}.scb.uv i{font-style:normal;white-space:nowrap}.scb.uv svg.i{flex:none}.scb.uv.up{background:#0e7a3c}.scb.uv.dn{background:#c4232b}.scb.uv.uvo{background:none;border-color:currentColor;color:var(--soft)}.scb.uv.uvo.up{color:var(--up)}.scb.uv.uvo.dn{color:var(--dn)}
 .sauv{margin:6px 0 0;display:flex;gap:6px;align-items:flex-start}.sauv svg.i{width:18px;height:18px;flex:none;margin-top:2px;color:var(--accent)}
 .saxh{display:flex;align-items:center;gap:8px;margin:22px 0 4px;padding-top:16px;border-top:2px solid var(--rule);font-size:16px;font-weight:700;scroll-margin-top:90px;outline:none}.saxh svg.i{width:20px;height:20px;flex:none;color:var(--accent)}
-.sar.sax{grid-template-columns:minmax(0,1fr)}.saxh+.meta{margin-bottom:12px}.sax .sab{grid-area:auto;flex-direction:row;margin-top:6px}.sax .sab .btn{flex:1 1 auto;padding:0 8px}.saxf b{color:var(--ink,inherit)}.saxf summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.sar.sax{grid-template-columns:minmax(0,1fr)}.saxh+.meta{margin-bottom:12px}.sax .sab{grid-area:auto;flex-direction:row;margin-top:6px}.sax .sab .btn{flex:1 1 auto;padding:0 8px}.saxf b{color:var(--ink,inherit)}.saxf summary,.uvd summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
 .scb.zn{background:#0b6e75;color:#fff;border-color:transparent}.scb.zr{background:#8c6200;color:#fff;border-color:transparent}
 .scx{margin-left:auto;width:40px;height:40px;border-radius:12px;border:0;background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--soft)}
 .scl{margin-top:10px;border-top:1px solid var(--rule);padding-top:6px}
@@ -363,7 +363,8 @@ a.btn.pri{color:#fff}
 .sainf .i{width:15px;height:15px;color:var(--accent)}
 .sainf b{color:var(--ink,inherit);font-weight:600}
 .sar .btn:disabled{opacity:.55;cursor:default}
-.sam{display:flex;justify-content:center;margin-top:8px}
+@media(max-width:480px){.sar.uvr .sa1{grid-column:1/-1}.sar.uvr .sab{grid-row:2/span 2}}
+.sam{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 .saseg{margin-top:12px}
 .saon{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;font-size:13.5px;color:var(--soft)}
 .saon svg{width:16px;height:16px;color:var(--teal)}
@@ -3371,7 +3372,7 @@ const RISK=(()=>{
   return{plan,size,cardBits,render};
 })();
 const AUTO=(()=>{
-  const SRC='data/scan.json',ENC='data/scan.enc.json',PK='tradeDiary.scanPass',PAGE=20,UXP=10,okSym=s=>/^[A-Z][A-Z0-9.\-]{0,9}$/.test(s);
+  const SRC='data/scan.json',ENC='data/scan.enc.json',PK='tradeDiary.scanPass',PAGE=20,UXP=5,okSym=s=>/^[A-Z][A-Z0-9.\-]{0,9}$/.test(s);
   let st='idle',d=null,shown=PAGE,q='',k1='',k2='',loadedAt=0,box=null,bad=false,busy=false;
   const b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
   async function unlockWith(pw,j){
@@ -3393,8 +3394,11 @@ const AUTO=(()=>{
   // the day's high and low, so a touch of the buy price during the day counts too
   function hls(o){const m=new Map();if(!o||typeof o!=='object'||Array.isArray(o))return m;let n=0;
     for(const k in o){if(n>=15000)break;const v=o[k];if(okSym(k)&&Array.isArray(v)&&fin(v[0])&&fin(v[1])&&v[1]>0&&v[1]<=v[0]){m.set(k,[v[0],v[1]]);n++}}return m}
-  // the unusual-volume rule this scan used: times the average, calm limit, quiet days, the market's own median
-  function uvr(o){return o&&fin(o.x)&&o.x>0&&fin(o.calm)&&fin(o.days)&&fin(o.mv)?{x:o.x,calm:o.calm,days:o.days,mv:o.mv}:null}
+  // volume that came in after a quiet spell: the rule this scan used, and one stock's own mark:
+  // k 'j' one-day jump or 'b' build-up, n days since it began (1 is the last day), d that day, x times normal,
+  // q the quiet days before, ch price change since, a how the days were adjusted (1 short day, 2 busy market, 3 very slow market)
+  function flr(o){return o&&fin(o.x)&&o.x>0&&fin(o.calm)&&fin(o.days)&&fin(o.win)&&fin(o.build)&&fin(o.heavy)&&fin(o.min)&&fin(o.new)?{x:o.x,calm:o.calm,days:o.days,win:o.win,build:o.build,heavy:o.heavy,min:o.min,nw:o.new}:null}
+  function fl1(o){return o&&(o.k==='j'||o.k==='b')&&[o.n,o.g,o.l].every(v=>Number.isInteger(v)&&v>=0&&v<=30)&&fin(o.e)&&fin(o.x)&&o.x>0&&fin(o.q)&&fin(o.ch)&&typeof o.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(o.d)?{k:o.k,n:o.n,g:o.g,l:o.l,e:o.e,x:o.x,q:o.q,ch:o.ch,d:o.d,a:[1,2,3].includes(o.a)?o.a:0}:null}
   // company facts from Massive's Ticker Overview: [weighted shares, market cap, SIC code]
   function infs(o){const m=new Map();if(!o||typeof o!=='object'||Array.isArray(o))return m;let n=0;
     for(const k in o){if(n>=15000)break;const v=o[k];if(okSym(k)&&Array.isArray(v)&&fin(v[0])&&v[0]>=0&&fin(v[1])&&v[1]>=0&&Number.isInteger(v[2])&&v[2]>=0&&v[2]<10000){m.set(k,[v[0],v[1],v[2]]);n++}}return m}
@@ -3407,13 +3411,13 @@ const AUTO=(()=>{
     if(!j||j.v!==1||!Array.isArray(j.stocks))return null;
     const stocks=j.stocks.filter(x=>x&&typeof x.sym==='string'&&okSym(x.sym)&&fin(x.px)&&fin(x.rs)).slice(0,2000).map(x=>({
       sym:x.sym,name:typeof x.name==='string'?x.name.slice(0,60):'',rs:Math.round(x.rs),px:x.px,
-      chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null,s20:fin(x.s20)&&x.s20>0?x.s20:null,s50:fin(x.s50)&&x.s50>0?x.s50:null,s100:fin(x.s100)&&x.s100>0?x.s100:null,s200:fin(x.s200)&&x.s200>0?x.s200:null,rsi:fin(x.rsi)?x.rsi:null,rv:fin(x.rv)?x.rv:null,ham:x.ham===1?1:x.ham===0?0:null,u50:x.u50===true,gc:Number.isInteger(x.gc)&&x.gc>=1&&x.gc<=30?x.gc:null,gx:x.gx===true,uv:fin(x.uv)&&x.uv>=0&&fin(x.rv)?x.uv:null}));
+      chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null,s20:fin(x.s20)&&x.s20>0?x.s20:null,s50:fin(x.s50)&&x.s50>0?x.s50:null,s100:fin(x.s100)&&x.s100>0?x.s100:null,s200:fin(x.s200)&&x.s200>0?x.s200:null,rsi:fin(x.rsi)?x.rsi:null,rv:fin(x.rv)?x.rv:null,ham:x.ham===1?1:x.ham===0?0:null,u50:x.u50===true,gc:Number.isInteger(x.gc)&&x.gc>=1&&x.gc<=30?x.gc:null,gx:x.gx===true,fl:fl1(x.fl)}));
     // unusual volume on stocks that did not pass the scan, with the rules each one fails; null in results saved before this
-    const ux=Array.isArray(j.uvx)?j.uvx.filter(x=>x&&typeof x.sym==='string'&&okSym(x.sym)&&fin(x.px)&&fin(x.rs)&&fin(x.rv)&&fin(x.uv)&&Array.isArray(x.fail)).slice(0,300).map(x=>({
-      sym:x.sym,name:typeof x.name==='string'?x.name.slice(0,60):'',rs:Math.round(x.rs),px:x.px,chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,rv:x.rv,uv:x.uv,fail:FO.filter(n=>x.fail.includes(n))})):null;
+    const ux=flr(j.fl)&&Array.isArray(j.uvx)?j.uvx.filter(x=>x&&typeof x.sym==='string'&&okSym(x.sym)&&fin(x.px)&&fin(x.rs)&&fl1(x.fl)&&Array.isArray(x.fail)).slice(0,600).map(x=>({
+      sym:x.sym,name:typeof x.name==='string'?x.name.slice(0,60):'',rs:Math.round(x.rs),px:x.px,chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,fl:fl1(x.fl),fail:FO.filter(n=>x.fail.includes(n))})):null;
     const inf=infs(j.info);for(const x of stocks.concat(ux||[])){const v=inf.get(x.sym);if(!v)continue;const mc=v[0]>0?v[0]*x.px:v[1];x.mc=fin(mc)&&mc>0&&mc<1e15?mc:null;x.ind=ind(v[2])}
     const day=typeof j.asOf==='string'&&/^\d{4}-\d\d-\d\d$/.test(j.asOf)?j.asOf:'';
-    return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.filter(x=>!x.u50&&!x.gx).length,below50:stocks.filter(x=>x.u50).length,golden:stocks.filter(x=>x.gc!=null&&x.gc<=GCD).length,uv:uvr(j.uv),stocks,ux,mkt:mk(j.mkt),cl:cls(j.close),hl:hls(j.hl),src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
+    return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.filter(x=>!x.u50&&!x.gx).length,below50:stocks.filter(x=>x.u50).length,golden:stocks.filter(x=>x.gc!=null&&x.gc<=GCD).length,fl:flr(j.fl),stocks,ux,mkt:mk(j.mkt),cl:cls(j.close),hl:hls(j.hl),src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
   }
   async function load(){
     st='loading';k1='';render();
@@ -3439,8 +3443,8 @@ const AUTO=(()=>{
   const TG={rs:'RS 90 ขึ้นไป',ent:'ใกล้จุดเข้า ไม่เกิน 5%',nm:'ใกล้เส้นค่าเฉลี่ย ไม่เกิน 3%',u50:'ยอมให้ราคาอยู่ใต้เส้น 50 วัน'};
   const MD={brk:'ซื้อตอนทะลุจุดสูงสุด',pb:'ซื้อตอนย่อใกล้เส้นค่าเฉลี่ย'},MAS=[20,50,100];
   // chart patterns from the daily scan; each one ticked must pass (AND)
-  const GCD=10,PT={uv:'วอลลุ่มพุ่งผิดปกติหลังเงียบ',bo:'ใกล้จุดสูงสุด 3% + วอลลุ่ม 1.5 เท่า',tr:'เส้น 20 > 50 > 200 วัน',hm:'แท่ง Hammer',os:'RSI ต่ำกว่า 30 เหนือเส้น 200 วัน',gc:'Golden Cross เส้น 10, 20, 50 ตัดขึ้นเหนือเส้น 200 ใน 10 วัน'};
-  const ptOk=(x,k)=>k==='uv'?x.uv!=null:k==='bo'?x.fromHi!=null&&x.fromHi<=3&&x.rv!=null&&x.rv>=1.5:k==='tr'?x.s20>0&&x.s50>0&&x.s200>0&&x.s20>x.s50&&x.s50>x.s200:k==='hm'?x.ham===1:k==='os'?x.rsi!=null&&x.rsi<30&&x.s200>0&&x.px>x.s200:k==='gc'?x.gc!=null&&x.gc>=1&&x.gc<=GCD:true;
+  const GCD=10,PT={uv:'วอลลุ่มเข้าผิดปกติใน 10 วันล่าสุด',bo:'ใกล้จุดสูงสุด 3% + วอลลุ่ม 1.5 เท่า',tr:'เส้น 20 > 50 > 200 วัน',hm:'แท่ง Hammer',os:'RSI ต่ำกว่า 30 เหนือเส้น 200 วัน',gc:'Golden Cross เส้น 10, 20, 50 ตัดขึ้นเหนือเส้น 200 ใน 10 วัน'};
+  const ptOk=(x,k)=>k==='uv'?x.fl!=null:k==='bo'?x.fromHi!=null&&x.fromHi<=3&&x.rv!=null&&x.rv>=1.5:k==='tr'?x.s20>0&&x.s50>0&&x.s200>0&&x.s20>x.s50&&x.s50>x.s200:k==='hm'?x.ham===1:k==='os'?x.rsi!=null&&x.rsi<30&&x.s200>0&&x.px>x.s200:k==='gc'?x.gc!=null&&x.gc>=1&&x.gc<=GCD:true;
   // the eight scan rules, worded as failed; FO is the order they are told in
   const FO=[1,5,3,8,7,6,4,2],FT={1:'ราคาต่ำกว่าเส้น 150 หรือ 200 วัน',5:'ราคาต่ำกว่าเส้น 50 วัน',3:'เส้น 200 วันยังไม่ชี้ขึ้น',7:'ต่ำกว่าจุดสูงสุดเกิน 40%',6:'สูงจากจุดต่ำสุดไม่ถึง 30%',4:'เส้น 50 วันยังไม่อยู่เหนือเส้น 150 และ 200 วัน',2:'เส้น 150 วันยังไม่อยู่เหนือเส้น 200 วัน'};
   const ftx=(x,n)=>n===8?`RS ${x.rs} ต่ำกว่า 70`:FT[n];
@@ -3466,7 +3470,8 @@ const AUTO=(()=>{
       <p class="scs sabh">ตัวกรอง</p><div class="seg seg3 scg" role="radiogroup" aria-label="ตัวกรองผลสแกน">${Object.keys(FL).map((k,i)=>`<input type="radio" name="safilt" id="saF${i}" value="${k}"${f===k?' checked':''}><label for="saF${i}">${FL[k]}</label>`).join('')}</div>
       <div class="satg" role="group" aria-label="ตัวกรองเพิ่ม">${(m==='pb'?['rs','nm','u50']:['rs','ent']).map(k=>`<label><input type="checkbox" name="satg" value="${k}"${t[k]?' checked':''}>${icon('ok')}${TG[k]}</label>`).join('')}</div>
       <p class="scs sabh">แพทเทิร์น</p><div class="satg" role="group" aria-label="แพทเทิร์นกราฟ">${Object.keys(PT).map(k=>`<label><input type="checkbox" name="sapt" value="${k}"${t[k]?' checked':''}>${icon('ok')}${PT[k]}</label>`).join('')}</div>
-      <p class="meta sapn">ติ๊กหลายอัน หุ้นต้องเข้าทุกอันที่ติ๊ก · วอลลุ่มพุ่งหลังเงียบ คือวันล่าสุดซื้อขาย ${nf2.format(d.uv?d.uv.x:2)} เท่าของค่าเฉลี่ย 50 วันขึ้นไป โดย 10 วันก่อนหน้าเฉลี่ยไม่เกิน 1 เท่า และไม่มีวันไหนเกิน 1.5 เท่า · ไม่มีแพทเทิร์นกระโดดเปิดสูงพร้อมข่าว เพราะต้องใช้ราคาระหว่างวัน</p>
+      <p class="meta sapn">ติ๊กหลายอัน หุ้นต้องเข้าทุกอันที่ติ๊ก · ไม่มีแพทเทิร์นกระโดดเปิดสูงพร้อมข่าว เพราะต้องใช้ราคาระหว่างวัน</p>
+      <details class="meta uvd"><summary>เกณฑ์วอลลุ่มเข้าผิดปกติ</summary>${uvRule()}</details>
       <p class="saon">${saon(t)}</p>`}
   const watch=()=>{const p=prefs.scan;return new Set(p&&Array.isArray(p.items)?p.items.map(x=>x&&x.sym):[])};
   const nextRun=t=>{const x=new Date(t);x.setUTCHours(1,30,0,0);if(x.getTime()<=t)x.setUTCDate(x.getUTCDate()+1);while(x.getUTCDay()<2)x.setUTCDate(x.getUTCDate()+1);return x};
@@ -3494,14 +3499,19 @@ const AUTO=(()=>{
     return `<div class="card"><h2 class="sah">${icon('scan')}ผลสแกนทั้งตลาดล่าสุด</h2>
       <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ โดยผ่อนข้อห่างจุดสูงสุดเป็นไม่เกิน 40% เรียงตามความแข็งแรง RS จากมากไปน้อย ${!d||d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}${st==='loading'||st==='idle'?'':runHTML()}</div>`;
   }
-  // unusual volume after a quiet spell: the count for the last day, and the rule behind it
-  function uvHTML(){const u=d.uv;if(!u)return '<p class="meta sauv">'+icon('vsurge')+'<span>ป้ายวอลลุ่มพุ่งผิดปกติจะขึ้นหลังสแกนรอบหน้า</span></p>';
-    const n=d.stocks.filter(x=>x.uv!=null&&!x.u50&&!x.gx).length;
-    const why=u.mv<.6?' วันนั้นทั้งตลาดซื้อขายน้อยกว่าปกติมาก อาจเป็นวันเปิดครึ่งวัน':u.x>2.2?` วันนั้นทั้งตลาดวอลลุ่มสูง จึงใช้เกณฑ์ ${nf2.format(u.x)} เท่าแทน 2 เท่า`:'';
-    return `<p class="meta sauv">${icon('vsurge')}<span>วอลลุ่มพุ่งผิดปกติหลังเงียบ <b>${n?n.toLocaleString('th-TH')+' ตัว':'ไม่มี'}</b>${n?' ดูป้ายในช่องหุ้น หรือติ๊กในแพทเทิร์น':d.ux?' ในหุ้นที่ผ่านสแกน':''}${d.ux&&d.ux.length?` · <button class="saclr" type="button" data-saux>ไม่ผ่านสแกนอีก ${d.ux.length.toLocaleString('th-TH')} ตัว</button>`:''}${why}</span></p>`}
-  // badge on a scan row: how many times the average, and which way the price went that day
-  function uvb(x){if(x.uv==null)return '';const c=x.chg,k=c>0?'up':c<0?'dn':'';
-    return `<span class="scb uv ${k}">${icon('vsurge')}<span><i>วอลลุ่มพุ่ง</i> <i>${nf2.format(x.rv)} เท่า</i> <i>${c==null?'':k==='up'?'ราคาขึ้น':k==='dn'?'ราคาลง':'ราคาไม่ขยับ'}</i></span></span>`}
+  // volume that came in over the last days after a quiet spell: the rule in words, and the count
+  function uvRule(){const u=d.fl||{x:2,calm:1.5,days:10,win:10,build:1.5,heavy:1.5,min:3};
+    return `วอลลุ่มเข้าผิดปกติ คือใน ${u.win} วันทำการล่าสุดมีวันที่ซื้อขายพุ่ง ${nf2.format(u.x)} เท่าของค่าเฉลี่ย 50 วันก่อนหน้าขึ้นไป หรือสะสม ${u.min} วันขึ้นไป วันละ ${nf2.format(u.heavy)} เท่าขึ้นไป ไม่ต้องติดกัน แต่เฉลี่ยทั้งช่วงโดยไม่นับวันที่มากสุดต้องยังถึง ${nf2.format(u.build)} เท่า และ ${u.days} วันก่อนวอลลุ่มเข้าต้องเงียบ (เฉลี่ยไม่เกิน 1 เท่า ไม่มีวันไหนเกิน ${nf2.format(u.calm)} เท่า) วันเปิดครึ่งวันและวันที่ทั้งตลาดซื้อขายหนัก เทียบกับวอลลุ่มทั้งตลาดของวันนั้นด้วย ป้ายที่มีแต่เส้นขอบคือไม่มีวอลลุ่มเข้าเพิ่มมา ${u.nw||3} วันทำการแล้ว`}
+  const uvNew=w=>w.l<d.fl.nw,uvBy=(a,b)=>uvNew(b.fl)-uvNew(a.fl)||b.fl.e-a.fl.e;
+  function uvHTML(){const u=d.fl;if(!u)return '<p class="meta sauv">'+icon('vsurge')+'<span>ป้ายวอลลุ่มเข้าผิดปกติจะขึ้นหลังสแกนรอบหน้า</span></p>';
+    const a=d.stocks.filter(x=>x.fl&&!x.u50&&!x.gx),n=a.length,h=a.filter(x=>uvNew(x.fl)).length;
+    return `<p class="meta sauv">${icon('vsurge')}<span>วอลลุ่มเข้าผิดปกติใน ${u.win} วันทำการล่าสุด <b>${n?n.toLocaleString('th-TH')+' ตัว':'ไม่มี'}</b>${n?`${h?` ยังเข้าอยู่ใน ${u.nw} วันล่าสุด ${h.toLocaleString('th-TH')} ตัว`:''} ติ๊กในแพทเทิร์นเพื่อเรียงตัวล่าสุดและแรงสุดขึ้นก่อน`:' ในหุ้นที่ผ่านสแกน'}${d.ux&&d.ux.length?` · <button class="saclr" type="button" data-saux>ไม่ผ่านสแกนอีก ${d.ux.length.toLocaleString('th-TH')} ตัว</button>`:''}</span></p>`}
+  // badge on a scan row: a one-day jump or a build-up, how long ago, and the price since then; faded once no heavy day has followed for a while
+  const ago=n=>n?n+' วันทำการก่อน':'วันล่าสุด';
+  function uvb(x){const w=x.fl;if(!w)return '';const c=w.ch,k=c>0?'up':c<0?'dn':'';
+    return `<span class="scb uv ${k}${uvNew(w)?'':' uvo'}">${icon('vsurge')}<span><i>${w.k==='b'?`วอลลุ่มสะสม ${w.n} วัน`:'วอลลุ่มพุ่ง'}</i> <i>${w.k==='b'?'เฉลี่ย ':''}${nf2.format(w.x)} เท่า${w.a===1?' (ปรับครึ่งวัน)':''}</i> <i>${w.k==='b'&&w.l?'ล่าสุด ':''}${ago(w.k==='b'?w.l:w.g)}</i> ${w.k==='j'&&w.l<w.g&&uvNew(w)?'<i>ยังเข้าอยู่</i> ':''}<i>${w.g?'ราคาตั้งแต่เริ่ม':'ราคา'} ${c>0?'+':''}${nf2.format(c)}%</i></span></span>`}
+  const FLA={1:'ปรับตามวันเปิดครึ่งวันแล้ว',2:'ปรับตามวันที่ทั้งตลาดคึกคักแล้ว',3:'ปรับตามวันที่ทั้งตลาดเงียบมากแล้ว'};
+  const flt=w=>{const [y,m,k]=w.d.split('-').map(Number);return `${w.k==='b'?'วอลลุ่มเริ่มเข้า':'วอลลุ่มพุ่ง'} ${esc(new Date(y,m-1,k).toLocaleDateString('th-TH',{day:'numeric',month:'short'}))} หลังช่วงเงียบ ${d.fl?d.fl.days:10} วัน${w.a?' ('+FLA[w.a]+')':''}`};
   const pc=v=>(v>0?'+':'')+nf2.format(v)+'%',usd2=v=>'$'+nf2.format(v);
   // an index has points, the SPY fund has dollars
   const mpx=m=>m.sym==='SPY'?usd2:(v=>nf2.format(v));
@@ -3595,16 +3605,16 @@ const AUTO=(()=>{
     const b=m==='pb'?nearMA(x,ms):null,sg=v=>(v>0?'+':'')+nf2.format(v)+'%';
     const buy=m==='pb'?(b?`จุดซื้อ $${nf2.format(b.v)} เส้น ${b.n} วัน (ราคาห่างเส้น ${sg(b.gap)})`:'ยังไม่มีค่าเส้นค่าเฉลี่ย รอผลสแกนรอบหน้า'):(x.pivot?'จุดซื้อ $'+nf2.format(x.pivot)+(x.ext>0?' (เลยมาแล้ว '+nf2.format(x.ext)+'%)':''):'');
     const chg=x.chg==null?'':` <span class="${x.chg>0?'up':x.chg<0?'dn':'flat'}">${x.chg>0?'+':''}${nf2.format(x.chg)}%</span>`;
-    const bits=[x.name?esc(x.name):'',buy,x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':'',x.rsi!=null?'RSI '+Math.round(x.rsi):'',x.rv!=null?'วอลลุ่ม '+nf2.format(x.rv)+' เท่าของค่าเฉลี่ย'+(x.uv!=null?` ทั้งที่ ${d.uv?d.uv.days:10} วันก่อนหน้าเงียบ เฉลี่ย ${nf2.format(x.uv)} เท่า`:''):''].filter(Boolean).join(' · ');
+    const bits=[x.name?esc(x.name):'',buy,x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':'',x.rsi!=null?'RSI '+Math.round(x.rsi):'',x.fl?flt(x.fl):'',x.rv!=null?(x.fl?'วันล่าสุดยังไม่ปรับ ':'วอลลุ่ม ')+nf2.format(x.rv)+' เท่าของค่าเฉลี่ย':''].filter(Boolean).join(' · ');
     const inf=[x.ind?`<span>${icon('office')}${esc(x.ind)}</span>`:'',x.mc?`<span>${icon('mcap')}Market Cap <b>${money(x.mc)}</b></span>`:''].filter(Boolean).join(' ');
-    return `<div class="sar${inf?' sa3':''}"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}${x.gc!=null&&x.gc<=GCD?`<span class="scb g">Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}</span>`:''}${uvb(x)}${rz(x,m,b)}${x.gx?'<span class="scb">ไม่ผ่าน Trend Template</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
+    return `<div class="sar${inf?' sa3':''}${x.fl?' uvr':''}"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}${x.gc!=null&&x.gc<=GCD?`<span class="scb g">Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}</span>`:''}${uvb(x)}${rz(x,m,b)}${x.gx?'<span class="scb">ไม่ผ่าน Trend Template</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
       <p class="meta">${bits}</p>${inf?`<p class="meta sainf">${inf}</p>`:''}
       <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a>${CHART.btn(x.sym,'กราฟในแอป')}</div></div>`;
   }
   // a stock with unusual volume that did not pass the scan: what it failed, no buy point and no plan
   function uxRow(x){
     const chg=x.chg==null?'':` <span class="${x.chg>0?'up':x.chg<0?'dn':'flat'}">${x.chg>0?'+':''}${nf2.format(x.chg)}%</span>`;
-    const bits=[x.name?esc(x.name):'',x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':'',`${d.uv?d.uv.days:10} วันก่อนหน้าเงียบ เฉลี่ย ${nf2.format(x.uv)} เท่า`].filter(Boolean).join(' · ');
+    const bits=[x.name?esc(x.name):'',x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':'',flt(x.fl)].filter(Boolean).join(' · ');
     const inf=[x.ind?`<span>${icon('office')}${esc(x.ind)}</span>`:'',x.mc?`<span>${icon('mcap')}Market Cap <b>${money(x.mc)}</b></span>`:''].filter(Boolean).join(' ');
     const f=x.fail.map(n=>ftx(x,n)),why=f.slice(0,3).join(' · ');
     return `<div class="sar sax"><div class="sa1"><strong>${esc(x.sym)}</strong>${uvb(x)}<span>$${nf2.format(x.px)}${chg}</span></div>
@@ -3617,27 +3627,28 @@ const AUTO=(()=>{
   function uxList(inF,qq){
     const el=$('saUx');if(!el)return;
     if(!d.ux){el.innerHTML='';k4='';return}
-    const up=new Set(inF.filter(x=>x.uv!=null).map(x=>x.sym)),rest=d.ux.filter(x=>!up.has(x.sym)),dup=d.ux.length-rest.length,all=qq?rest.filter(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq)):rest;
+    const up=new Set(inF.filter(x=>x.fl).map(x=>x.sym)),rest=d.ux.filter(x=>!up.has(x.sym)),dup=d.ux.length-rest.length,all=qq?rest.filter(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq)):rest;
     const key=[d.day,qq,uxN,all.map(x=>x.sym+(x.mc||'')).join(','),dup].join('|');if(key===k4&&el.childElementCount)return;k4=key;
-    el.innerHTML=`<h3 class="saxh" id="saUxH" tabindex="-1">${icon('vsurge')}วอลลุ่มพุ่ง แต่ไม่ผ่านสแกน${rest.length?` ${rest.length.toLocaleString('th-TH')} ตัว`:''}</h3>
-      <p class="meta">กลุ่มนี้ไม่ใช่หุ้นที่ระบบคัดให้ จึงไม่มีจุดซื้อหรือแผนเทรด ใช้เกณฑ์วอลลุ่มเดียวกับป้ายด้านบน ราคา $5 ขึ้นไป ซื้อขายเฉลี่ยวันละ 2 แสนหุ้นขึ้นไป เรียงจากวอลลุ่มพุ่งมากสุด ตัวกรองด้านบนไม่มีผลกับกลุ่มนี้${dup?` · อีก ${dup} ตัวอยู่ในรายการด้านบนแล้ว`:''}</p>`+
-      (all.length?all.slice(0,uxN).map(uxRow).join('')+(all.length>uxN?`<div class="sam"><button class="btn" id="saUxMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-uxN)} ตัว (เหลือ ${all.length-uxN})</button></div>`:''):`<div class="empty">${qq&&rest.length?'ไม่พบหุ้นนี้ในกลุ่มนี้':dup?'ทุกตัวอยู่ในรายการด้านบนแล้ว':'วันนั้นไม่มีหุ้นนอกผลสแกนที่เข้าเกณฑ์'}</div>`);
+    el.innerHTML=`<h3 class="saxh" id="saUxH" tabindex="-1">${icon('vsurge')}วอลลุ่มเข้า แต่ไม่ผ่านสแกน${rest.length?` ${rest.length.toLocaleString('th-TH')} ตัว`:''}</h3>
+      <p class="meta">กลุ่มนี้ไม่ใช่หุ้นที่ระบบคัดให้ จึงไม่มีจุดซื้อหรือแผนเทรด ใช้เกณฑ์วอลลุ่มเดียวกับป้ายด้านบน ราคา $5 ขึ้นไป ซื้อขายเฉลี่ยวันละ 2 แสนหุ้นขึ้นไป เรียงตัวที่วอลลุ่มยังเข้าอยู่ใน ${d.fl?d.fl.nw:3} วันล่าสุดขึ้นก่อน แล้วเรียงจากวอลลุ่มที่เกินปกติมากสุด ตัวกรองด้านบนไม่มีผลกับกลุ่มนี้${dup?` · อีก ${dup} ตัวอยู่ในรายการด้านบนแล้ว`:''}</p>`+
+      (all.length?all.slice(0,uxN).map(uxRow).join('')+(all.length>UXP?`<div class="sam">${all.length>uxN?`<button class="btn" id="saUxMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-uxN)} ตัว (เหลือ ${all.length-uxN})</button>`:''}${uxN>UXP?`<button class="btn" id="saUxLess">ย่อเหลือ ${UXP} ตัว</button>`:''}</div>`:''):`<div class="empty">${qq&&rest.length?'ไม่พบหุ้นนี้ในกลุ่มนี้':dup?'ทุกตัวอยู่ในรายการด้านบนแล้ว':'ไม่มีหุ้นนอกผลสแกนที่เข้าเกณฑ์'}</div>`);
   }
   function list(){
     if(st==='ok'&&d&&!d.stocks.length)uxList([],'');
     const el=$('saList');if(!el||!d)return;
-    const w=watch(),qq=q.trim().toUpperCase(),f=filt(),t=tog(),m=mode(),ms=mas(),inF=d.stocks.filter(x=>pass(x,f,t,m,ms)),all=qq?inF.filter(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq)):inF;
+    const w=watch(),qq=q.trim().toUpperCase(),f=filt(),t=tog(),m=mode(),ms=mas(),inF=d.stocks.filter(x=>pass(x,f,t,m,ms)),all=qq?inF.filter(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq)):inF.slice();
+    if(t.uv&&d.fl)all.sort(uvBy);   // latest and strongest volume first
     uxList(inF,qq);
     const key=[f,t.rs,t.ent,t.nm,t.u50,Object.keys(PT).map(k=>t[k]?1:0).join(''),m,ms.join('-'),qq,shown,all.length,[...w].join(',')].join('|');if(key===k2&&el.childElementCount)return;k2=key;
     const so=document.querySelector('#scanAuto .saon');if(so)so.innerHTML=saon(t);
     const c=$('saCount');if(c){const on=[f!=='all'?FL[f]:''].concat(tgOn(t,m).map(k=>k==='nm'?TG.nm.replace('เส้นค่าเฉลี่ย','เส้น '+ms.join('/')+' วัน'):TG[k]||PT[k])).filter(Boolean);
       c.innerHTML=on.length?`เหลือ ${inF.length.toLocaleString('th-TH')} ตัว จาก ${base(t,m).length.toLocaleString('th-TH')} ตัว (${esc(on.join(' + '))})${f!=='all'||tgOn(t,m).some(k=>k!=='u50')?' <button class="saclr" type="button" data-saclr>ล้างตัวกรอง</button>':''}`:`แสดงทั้งหมด ${inF.length.toLocaleString('th-TH')} ตัว`}
-    el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym),m,ms)).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):`<div class="empty">${qq?(d.ux&&d.ux.some(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq))?'หุ้นนี้ไม่ผ่านสแกน ดูในกลุ่มวอลลุ่มพุ่งด้านล่าง':'ไม่พบหุ้นนี้ในผลสแกนชุดนี้'):`ไม่มีหุ้นในผลสแกนชุดนี้ที่ผ่านตัวกรองที่ติ๊กไว้ครบทุกข้อ ลองเอาบางข้อออก${inF.length||!(f!=='all'||tgOn(t,m).some(k=>k!=='u50'))?'':`<br><button class="btn saclrb" type="button" data-saclr>${icon('x')}ล้างตัวกรองทั้งหมด</button>`}`}</div>`;
+    el.innerHTML=all.length?all.slice(0,shown).map(x=>rowHTML(x,w.has(x.sym),m,ms)).join('')+(all.length>shown?`<div class="sam"><button class="btn" id="saMore">แสดงเพิ่มอีก ${Math.min(PAGE,all.length-shown)} ตัว (เหลือ ${all.length-shown})</button></div>`:''):`<div class="empty">${qq?(d.ux&&d.ux.some(x=>x.sym.startsWith(qq)||x.name.toUpperCase().includes(qq))?'หุ้นนี้ไม่ผ่านสแกน ดูในกลุ่มวอลลุ่มเข้าด้านล่าง':'ไม่พบหุ้นนี้ในผลสแกนชุดนี้'):`ไม่มีหุ้นในผลสแกนชุดนี้ที่ผ่านตัวกรองที่ติ๊กไว้ครบทุกข้อ ลองเอาบางข้อออก${inF.length||!(f!=='all'||tgOn(t,m).some(k=>k!=='u50'))?'':`<br><button class="btn saclrb" type="button" data-saclr>${icon('x')}ล้างตัวกรองทั้งหมด</button>`}`}</div>`;
   }
   function render(){
     const t=$('scanAuto');if(!t)return;
     if((view==='scan'||!!getPw())&&(st==='idle'||(st!=='loading'&&Date.now()-loadedAt>30*60e3))){load();return}
-    const key=st+'|'+bad+'|'+busy+'|'+(d?d.day+d.count+d.src+(d.uv?'u':'')+(d.ux?'x'+d.ux.length:''):'');
+    const key=st+'|'+bad+'|'+busy+'|'+(d?d.day+d.count+d.src+(d.fl?'u':'')+(d.ux?'x'+d.ux.length:''):'');
     if(key!==k1){t.innerHTML=head();k1=key;k2='';k4='';const i=$('saQ');if(i)i.value=q}
     list();chk();
   }
@@ -3657,6 +3668,7 @@ const AUTO=(()=>{
     const a=e.target.closest('[data-scauto]');if(a){add(a.dataset.scauto);return}
     if(e.target.closest('#saMore')){shown+=PAGE;list();return}
     if(e.target.closest('#saUxMore')){uxN+=PAGE;list();return}
+    if(e.target.closest('#saUxLess')){uxN=UXP;list();const h=$('saUxH');if(h)h.scrollIntoView({block:'start'});return}
     if(e.target.closest('[data-saux]')){const h=$('saUxH');if(h){h.scrollIntoView({block:'start',behavior:'smooth'});h.focus({preventScroll:true})}return}
     if(e.target.closest('#saRetry')){load();return}
     if(e.target.closest('[data-saclr]')){fo='all';const t=tog();to={};for(const k in t)to[k]=k==='u50'?t.u50:false;q='';k1='';shown=PAGE;save();render();toast('ล้างตัวกรองแล้ว แสดงผลสแกนทั้งหมด');return}
