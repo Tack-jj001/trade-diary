@@ -520,7 +520,10 @@ def info_main(dst):
     cache = hist.state.setdefault('info', {})
     syms = [x['sym'] for x in stocks if isinstance(x, dict) and isinstance(x.get('sym'), str)]
     first = [s for s, x in zip(syms, stocks) if not x.get('u50') and not x.get('gx')]
-    order = first + [s for s in syms if s not in set(first)]
+    # then the unusual-volume stocks outside the scan, then the rest
+    extra = [x['sym'] for x in prev.get('uvx') or [] if isinstance(x, dict) and isinstance(x.get('sym'), str)]
+    order = list(dict.fromkeys(first + extra + syms))
+    syms = order
 
     def due(s):
         r = cache.get(s)
@@ -603,6 +606,8 @@ def main(dst):
     stale = stale or (bool(prev) and 'hl' not in prev)
     # results saved before the unusual-volume mark are scanned once more
     stale = stale or (bool(prev) and 'uv' not in prev)
+    # and those saved before the unusual-volume stocks outside the scan were kept
+    stale = stale or (bool(prev) and 'uvx' not in prev)
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         chart_step(api, hist, uni, password, today, t0)
@@ -628,7 +633,8 @@ def main(dst):
     for x in out['stocks']:
         if x['sym'] not in out['close']:
             x.pop('uv', None)  # did not trade on the last day, so its last bar is an older one
-    out['info'] = info_rows(hist, [x['sym'] for x in out['stocks']])
+    out['uvx'] = [x for x in out['uvx'] if x['sym'] in out['close']]
+    out['info'] = info_rows(hist, [x['sym'] for x in out['stocks'] + out['uvx']])
     salt = os.urandom(16)
     k = kdf(password, salt)
     iv = os.urandom(12)
@@ -639,7 +645,8 @@ def main(dst):
     print(f"Scan for the last trading day: {len(got)} stocks measured out of {current} listed in history, "
           f"{out['liquid']} liquid, {out['count']} pass, {out.get('below50', 0)} more just under the 50-day line, "
           f"{len(out['close'])} closes and {len(out['hl'])} day ranges kept, market check {'done' if mkt else 'missing'}, {out.get('golden', 0)} with a Golden Cross "
-          f"in the last {scan.GC_DAYS} days, {sum(1 for x in out['stocks'] if 'uv' in x)} with unusual volume after a quiet spell "
+          f"in the last {scan.GC_DAYS} days, {sum(1 for x in out['stocks'] if 'uv' in x and not x.get('u50') and not x.get('gx'))} with unusual volume after a quiet spell "
+          f"and {len(out['uvx'])} more outside the scan "
           f"(at {out['uv']['x']} times, market median {out['uv']['mv']}), in {int(time.time() - t0)}s")
     chart_step(api, hist, uni, password, today, t0)
 
