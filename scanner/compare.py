@@ -11,3 +11,4 @@ print('TOTALS same stocks rows', f(a, 'stocks') == f(b, 'stocks'), 'same outside
 import collections
 A, B = ({x['sym']: x for x in o['stocks']} for o in (a, b)); c = collections.Counter(k for s in A.keys() & B.keys() for k in A[s].keys() | B[s].keys() if A[s].get(k) != B[s].get(k))
 print('TOTALS rows', len(A), len(B), 'only live', len(A.keys() - B.keys()), 'only preview', len(B.keys() - A.keys()), 'fields that differ', dict(c), 'same order', list(A) == list(B), 'types', {type(A[s].get(k)).__name__ + '/' + type(B[s].get(k)).__name__ for s in A.keys() & B.keys() for k in c if A[s].get(k) != B[s].get(k)})
+print('TOTALS p12 largest gap', max(abs(A[s]['p12'] - B[s]['p12']) for s in A if 'p12' in A[s] and 'p12' in B[s]))
