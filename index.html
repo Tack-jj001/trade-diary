@@ -4325,14 +4325,11 @@ const CHART=(()=>{
        the bottom left corner, where they stand from then on. They are only painted on the chart, so they never take a touch */
     if(AN&&AN.n>=30&&LY('m')){
       const zs=Math.min(.85,Math.max(.5,pbA/330)),pv=pBot()-2,home={u:[8+13*zs,pv],e:[8+42*zs,pv]},T=st.chr?now-st.chr:Infinity,dt=Math.min(.05,Math.max(0,(now-(MZ.last||now))/1000));MZ.last=now;
-      if(!MZ.pos)MZ.pos={u:{x:home.u[0],y:home.u[1],f:1},e:{x:home.e[0],y:home.e[1],f:-1}};
+      const out=[-40*zs,pv];if(!MZ.pos)MZ.pos={u0:{x:home.u[0],y:home.u[1],f:1},e0:{x:home.e[0],y:home.e[1],f:-1},u1:{x:out[0],y:out[1],f:1},e1:{x:out[0],y:out[1],f:1}};
       const along=(pts,P)=>{if(!pts.length)return null;if(pts.length===1)return pts[0];const v=P*(pts.length-1),j=Math.min(pts.length-2,Math.floor(v)),q=v-j;return[pts[j][0]+(pts[j+1][0]-pts[j][0])*q,pts[j][1]+(pts[j+1][1]-pts[j][1])*q]},
         lerp2=(p1,p2,P)=>[p1[0]+(p2[0]-p1[0])*P,p1[1]+(p2[1]-p1[1])*P],newest=arr=>arr&&arr.length?arr.reduce((m,q)=>q.i>m.i?q:m):null;
       /* each target is {t:tip} for drawing (the pencil's point goes there) or {f:feet} for walking, standing or the sign */
-      let tg={u:null,e:null},mode='rest';
-      if(T<0)tg={u:{f:home.u,p:'i'},e:{f:home.e,p:'i'}},mode='walk';
-      else if(T<AP.end){mode='draw';let g0=null,t0=0;for(const g of AORD){if(!g.some(x=>LY(x)))continue;const t=AP.ad[g[0]]||0;if(T>=t){g0=g;t0=t}}
-        if(g0){const k=g0.find(x=>LY(x)),v=Math.min(1,Math.max(0,(T-t0)/MZD)),P=1-Math.pow(1-v,3),D=q=>q?{t:q,p:'d'}:null;
+      const gT=(g0,P)=>{let tg={u:null,e:null};const k=g0.find(x=>LY(x)),D=q=>q?{t:q,p:'d'}:null;
           const zt=q=>{if(!q)return null;const x0=Math.max(0,xOf(q.i)-st.bs/2);return[x0+(pw-x0)*P,(yOf(q.top)+yOf(q.bot))/2]};
           if(k==='s'){const pts=kk=>AN.sw.filter(x=>x.k===kk&&x.i>=a&&x.i<=z).map(x=>[xOf(x.i),yOf(x.p)]);tg={u:D(along(pts('l'),P)),e:D(along(pts('h'),P))}}
           else if(k==='w'){if(AN.side){const S=AN.side,x0=Math.max(0,xOf(S.i0)),x=x0+(pw-x0)*P;tg={u:D([x,yOf(S.lo)]),e:D([x,yOf(S.hi)])}}
@@ -4344,20 +4341,26 @@ const CHART=(()=>{
           else if(k==='b'){const q=AN.buy.filter(x=>x.i>=a&&x.i<=z);if(q.length){const x=q[q.length-1];tg.u=D([xOf(x.i),yOf(b[x.i].l)+9])}}
           else if(k==='v'){const d=AN.div[AN.div.length-1];if(d){const o=d.k==='h'?-7:7,q=lerp2([xOf(d.i1),yOf(d.p1)+o],[xOf(d.i2),yOf(d.p2)+o],P);if(d.k==='h')tg.e=D(q);else tg.u=D(q)}}
           else if(k==='p'){if(PL){const x0=Math.min(pw-36,Math.max(0,xOf(n-1)+st.bs*.9)),x1=x0+(pw-x0)*P;tg={u:D([x1,yOf(PL.target)]),e:D([x1,yOf(PL.stop)])}}
-            else tg.e={f:[xOf(n-1)-18*zs,yOf(L.c)+34*zs],p:'g'}}}}
-      else if(T<AP.end+MZF){mode='end';tg=PL?{u:{p:'c'},e:{p:'i'}}:{u:{p:'i'},e:{p:'g'}}}
-      else if(T!==Infinity){mode='walk';tg={u:{f:home.u,p:'i'},e:{f:home.e,p:PL?'i':'g'}}}
-      else tg={u:{f:home.u,p:'i'},e:{f:home.e,p:PL?'i':'g'}};
+            else tg.e={f:[xOf(n-1)-18*zs,yOf(L.c)+34*zs],p:'g'}}
+        return tg};
+      /* two bulls and two bears take turns: one draws the layer, the other walks ahead to where the next layer starts */
+      let tg={},mode='rest';const off=c=>({f:out,p:'i',x:1});
+      if(T<0)tg={u0:{f:home.u,p:'i'},e0:{f:home.e,p:'i'}},mode='walk';
+      else if(T<AP.end){mode='draw';const GS=AORD.filter(g=>g.some(x=>LY(x))),G=GS.length;let gi=-1,t0=0;GS.forEach((g,j)=>{const t=AP.ad[g[0]]||0;if(T>=t){gi=j;t0=t}});
+        if(gi>=0){const v=Math.min(1,Math.max(0,(T-t0)/MZD)),P=1-Math.pow(1-v,3),cur=gT(GS[gi],P),nx=gi+1<G?gT(GS[gi+1],0):{u:null,e:null},w=(G-1-gi)%2;
+          for(const sd of['u','e']){tg[sd+w]=cur[sd];const q=nx[sd];tg[sd+(1-w)]=q?(q.t?{f:[q.t[0]-24*zs,q.t[1]+3*zs],p:'i'}:{f:q.f,p:'i'}):null}}}
+      else if(T<AP.end+MZF){mode='end';tg=PL?{u0:{p:'c'},u1:{p:'c'},e0:{p:'i'},e1:{p:'i'}}:{u0:{p:'i'},u1:{p:'i'},e0:{p:'g'},e1:{p:'i'}}}
+      else{if(T!==Infinity)mode='walk';tg={u0:{f:home.u,p:'i'},e0:{f:home.e,p:PL?'i':'g'},u1:off(),e1:off()}}
       const cx=(x,y,lo)=>[Math.min(Math.max(x,10*zs),pw-10*zs),Math.min(Math.max(y,62*zs),lo||pb-1)],dr=[];
-      for(const c of['e','u']){const P0=MZ.pos[c],o=tg[c]||{p:'i'};let x=P0.x,y=P0.y,face=P0.f;
-        const ft=o.t?cx(o.t[0]-24*zs,o.t[1]+3*zs):o.f?cx(o.f[0],o.f[1],o.f===home.u||o.f===home.e?pv:0):[x,y];
+      for(const c of['e1','u1','e0','u0']){const P0=MZ.pos[c],o=tg[c]||{p:'i'};let x=P0.x,y=P0.y,face=P0.f;
+        const ft=o.x?o.f:o.t?cx(o.t[0]-24*zs,o.t[1]+3*zs):o.f?cx(o.f[0],o.f[1],o.f===home.u||o.f===home.e?pv:0):[x,y];
         if(mode==='rest'||!dt){x=ft[0];y=ft[1]}else{const k2=1-Math.exp(-dt*11);x+=(ft[0]-x)*k2;y+=(ft[1]-y)*k2}
-        const vx=dt?(x-P0.x)/dt:0,sp=dt?Math.hypot(x-P0.x,y-P0.y)/dt:0,ot=MZ.pos[c==='u'?'e':'u'];
+        const vx=dt?(x-P0.x)/dt:0,sp=dt?Math.hypot(x-P0.x,y-P0.y)/dt:0,ot=MZ.pos[(c[0]==='u'?'e':'u')+c[1]];
         if(o.t)face=1;else if(Math.abs(vx)>25)face=vx>0?1:-1;else if(mode==='rest'||sp<8)face=o.p==='g'&&mode!=='rest'?1:(ot.x>=x?1:-1);
         P0.x=x;P0.y=y;P0.f=face;dr.push([c,x,y,face,o.p||'i',sp>30&&o.p!=='c'?Math.floor(now/120)%2:2])}
       ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pv+2);ctx.clip();ctx.textBaseline='middle';
-      for(const [c,x,y0,face,pose,fr] of dr){const im=mzImg(c,pose,fr);if(!im)continue;let y=y0;
-        const tc=(T-AP.end)/1000;if(pose==='c'&&mode==='end')y-=Math.abs(Math.sin(tc*Math.PI*2.6))*9*zs;
+      for(const [c,x,y0,face,pose,fr] of dr){if(x<-36*zs)continue;const im=mzImg(c[0],pose,fr);if(!im)continue;let y=y0;
+        const tc=(T-AP.end)/1000;if(pose==='c'&&mode==='end')y-=Math.abs(Math.sin(tc*Math.PI*2.6+(c[1]==='1'?.9:0)))*9*zs;
         ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.drawImage(im,-30*zs,-64*zs,60*zs,70*zs);ctx.restore();
         const cq=tc*1500/MZF;if(pose==='c'&&mode==='end'&&cq<1.5){const cols=[up,'#F2C14E',EC,'#e0457b'];for(let i=0;i<18;i++){const vx2=Math.cos(i*2.4)*70*zs,vy=-(90+(i%4)*18)*zs,px=x+vx2*cq,py=y-44*zs+vy*cq+120*zs*cq*cq;
           ctx.globalAlpha=Math.max(0,1-cq/1.5);ctx.fillStyle=cols[i%4];ctx.save();ctx.translate(px,py);ctx.rotate(i+cq*6);ctx.fillRect(-2.4,-1.4,4.8,2.8);ctx.restore()}ctx.globalAlpha=1}
