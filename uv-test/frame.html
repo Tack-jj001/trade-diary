@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><title>t</title><body style="margin:0;background:#888;font:13px sans-serif"><div id=o style="background:#fff;padding:4px;white-space:pre-wrap"></div><div id=r style="display:flex;gap:8px;align-items:flex-start"></div><script>
+const P=new URLSearchParams(location.search),V={a:[['scan',393],['scan',320]],b:[['big',393,1],['big',320]],c:[['half',393],['old',393]],d:[['big',320,1]]}[P.get('v')||'a'],W8=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{for(const [d,w,dark] of V){const f=document.createElement('iframe');f.width=w;f.height=800;f.style.border=0;f.src='index.html?d='+d;r.append(f);await new Promise(r=>f.onload=r);await W8(1500);
+const D=f.contentDocument,W=f.contentWindow,out=[],ok=(n,v)=>out.push((v?'ok ':'FAIL ')+n);if(dark)D.documentElement.dataset.theme='dark';
+[...D.querySelectorAll('nav button')].find(x=>x.textContent.includes('คัดหุ้น')).click();await W8(1300);
+const syms=q=>[...D.querySelectorAll(q+' .sa1 strong')].map(x=>x.textContent),rows=()=>D.querySelectorAll('.sax').length,lab=t=>[...D.querySelectorAll('label')].find(x=>x.textContent.includes(t)),
+ dupes=()=>{const a=new Set(syms('#saList'));return syms('#saUx').filter(s=>a.has(s))},title=()=>(D.querySelector('.saxh')||{}).textContent||'none';
+out.push(D.querySelector('.sauv').textContent.trim(),title(),'rows '+rows());
+if(d==='scan'||d==='big'){const tot=+(D.querySelector('[data-saux]').textContent.match(/\d+/)||[])[0];
+ ok('first page 10',rows()===10);ok('no twice',!dupes().length);ok('title count',title().includes(tot+' ตัว'));
+ while(D.querySelector('#saUxMore')){D.querySelector('#saUxMore').click()}ok('all rows '+rows(),rows()===tot);
+ ok('no plan or add on group',!D.querySelector('.sax [data-scauto]')&&![...D.querySelectorAll('.sax')].some(x=>x.textContent.includes('จุดซื้อ')));
+ ok('every row says what failed',[...D.querySelectorAll('.saxf')].every(x=>/ไม่ผ่าน [1-8] จาก 8 ข้อ .+/.test(x.textContent)));
+ const gc=lab('Golden Cross เส้น');gc.click();await W8(200);ok('gc: no twice, '+title(),!dupes().length&&title().includes((tot-1)+' ตัว')&&D.querySelector('#saUx').textContent.includes('อีก 1 ตัวอยู่ในรายการด้านบนแล้ว'));lab('Golden Cross เส้น').click();
+ lab('ซื้อตอนย่อใกล้').click();await W8(200);lab('ยอมให้ราคาอยู่ใต้').click();await W8(200);while(D.querySelector('#saMore'))D.querySelector('#saMore').click();ok('pullback u50: no twice, '+title(),!dupes().length&&title().includes((tot-1)+' ตัว'));lab('ยอมให้ราคาอยู่ใต้').click();lab('ซื้อตอนทะลุ').click();await W8(200);
+ lab('วอลลุ่มพุ่งผิดปกติหลังเงียบ').click();await W8(200);ok('volume chip: '+D.querySelector('#saCount').textContent.slice(0,24),syms('#saList').length===4&&rows()===tot);lab('วอลลุ่มพุ่งผิดปกติหลังเงียบ').click();await W8(200);
+ const s1=syms('#saUx')[2],Q=D.querySelector('#saQ'),ty=v=>{Q.value=v;Q.dispatchEvent(new W.Event('input',{bubbles:true}))};ty(s1);await W8(100);ok('search finds it',syms('#saUx').join()===s1&&D.querySelector('#saList').textContent.includes('ไม่ผ่านสแกน'));ty('');await W8(100);
+ const det=[...D.querySelectorAll('.saxf details')][0];if(det)det.open=true;
+ const bt=D.querySelector('.sax [data-chart],.sax button');out.push('chart button '+(bt?bt.textContent.trim():'MISSING'));
+ D.querySelector('[data-saux]').click();await W8(1500);const hb=D.querySelector('.saxh').getBoundingClientRect(),nb=D.querySelector('.tabs').getBoundingClientRect();ok('jump lands under the tabs',hb.top>=nb.bottom-1&&hb.top<nb.bottom+80);
+}else{const e=D.querySelector('.saxh')||D.querySelector('.sauv');e.scrollIntoView({block:'center'})}
+const pr=e=>e.parentElement.getBoundingClientRect().right+1;
+out.push('err '+W.TERR.length+' '+W.TERR.join('|'),'wide '+(D.documentElement.scrollWidth-D.documentElement.clientWidth),'spill '+[...D.querySelectorAll('.sax *,.saxh,.sauv')].filter(e=>e.getBoundingClientRect().right>pr(e)).length);
+o.textContent+=d+' '+w+': '+out.join(' ; ')+'\n'}o.textContent+='DONE'})().catch(e=>o.textContent+=' STOPPED '+e)
+</script>
