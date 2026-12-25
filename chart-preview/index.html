@@ -513,7 +513,7 @@ a.btn.pri{color:#fff}
 .chsx{border:0;background:none;color:var(--soft);width:30px;height:30px;margin:-7px -8px -7px 0;padding:0;display:grid;place-items:center;cursor:pointer}.chsx .i{width:15px;height:15px}
 .chsg{display:flex;gap:10px;margin-top:3px}.chsg span{display:flex;flex-direction:column;font-size:11px;color:var(--soft)}.chsg b{font-size:13px;color:var(--ink)}
 .chsum.mini{padding:0;border-radius:999px}.chsc{border:0;background:none;color:var(--ink);font:inherit;font-size:12.5px;min-height:32px;padding:0 11px 0 8px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}.chsc .i{width:16px;height:16px}
-.chsum.anim{animation:chsIn .45s ease 1.6s both}@keyframes chsIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.chsum.anim{animation:chsIn .5s ease 4s both}@keyframes chsIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.chsum.anim{animation:none}}
 #chDlg .dh{gap:8px}#chDlg .dh>div{min-width:0;flex:1}
 .chab{min-height:38px;padding:0 11px;font-size:13.5px;gap:5px;white-space:nowrap;flex:none}.chab svg.i{width:19px;height:19px}.chab span+span{margin-left:-3px}@media(max-width:430px){.chab .chabl{display:none}}.chab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -4103,10 +4103,10 @@ const CHART=(()=>{
       ctx.strokeStyle=rule;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,0);ctx.lineTo(Math.round(x)+.5,ph);ctx.stroke();
       ctx.fillStyle=nm?ink:soft;ctx.fillText(lab,x,ph+AY/2)}
     const AN=anaOn()?st.ana:null,pbA=pBot()-volH(),FV='#7a6ff0',labs=[];
-    /* the analysis draws itself in, one layer after another, after the button is pressed */
-    const now=performance.now();if(st.anim&&(!AN||now-st.anim>2400))st.anim=0;if(st.anim)redraw();
-    const LY=k=>!!(st.ind.L&&st.ind.L[k]),AD={s:0,t:350,d:700,z:700,q:1000,g:1200,f:1350,p:1550},
-      pr=k=>{if(!st.anim)return 1;const v=(now-st.anim-AD[k])/550;return v<=0?0:v>=1?1:1-Math.pow(1-v,3)};
+    /* the analysis draws itself in, one layer after another, after the button is pressed: each layer takes 0.7 s and starts when the one before it is done, about 4.5 s in all */
+    const now=performance.now();if(st.anim&&(!AN||now-st.anim>4700))st.anim=0;if(st.anim)redraw();
+    const LY=k=>!!(st.ind.L&&st.ind.L[k]),AD={s:0,t:750,d:1500,z:1500,q:2250,g:3000,f:3000,p:3750},
+      pr=k=>{if(!st.anim)return 1;const v=(now-st.anim-AD[k])/700;return v<=0?0:v>=1?1:1-Math.pow(1-v,3)};
     const TLC=ink,LQC='#1f9bd1',rgba=(c,al)=>{const t=String(c).trim(),m=/^#([0-9a-f]{6})$/i.exec(t);if(m){const v=parseInt(m[1],16);return `rgba(${v>>16},${v>>8&255},${v&255},${al})`}const q=/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(t);return q?`rgba(${q[1]},${q[2]},${q[3]},${al})`:t};
     /* a small pill label at a point, and the pen tip that leads a line while it is being drawn */
     /* pills don't sit on each other: a pill that would cover one already drawn moves away from its line, and is left out if there is no room */
