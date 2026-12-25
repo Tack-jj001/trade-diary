@@ -24,7 +24,7 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 WORKERS = int(os.environ.get('SCAN_WORKERS', '4'))
 RATE = float(os.environ.get('SCAN_RATE', '6'))          # requests per second, all workers together
 MAX_SYMBOLS = int(os.environ.get('SCAN_MAX', '0'))      # 0 means no limit (for testing)
-MIN_PRICE, MIN_VOL50, MIN_RS, MAX_OUT, MAX_UVX = 5.0, 200_000, 70, 2000, 300
+MIN_PRICE, MIN_VOL50, MIN_RS, MAX_OUT, MAX_UVX = 5.0, 200_000, 70, 2000, 600
 # 'pivot' is the highest high of the 30 trading days before the last bar: a buy point when price breaks above it.
 SKIP_NAME = re.compile(r'\b(warrants?|units?|rights?|preferred|notes?|debentures?|subordinated|depositary shares? representing)\b', re.I)
 
@@ -123,17 +123,20 @@ def bars(sym):
     return rows, last
 
 
-# Unusual volume after a quiet spell ('uv'). A surge may have started on any of the last UV_WIN trading
-# days, not only on the last one. Before its first day the UV_DAYS days must have been quiet: each at or
-# under UV_CALM times the stock's own average and together no more than it. That average is taken over the
-# UV_BASE days before the surge began, so the surge never lifts the bar it is measured against. Then either
-#   'j' (jump)  the first day traded at least UV_X times the average, or
-#   'b' (build) at least UV_MIN days in, the days average UV_BUILD times or more even without the busiest one,
-#               and the first of them was already UV_FROM times.
+# Unusual volume after a quiet spell. Volume 'comes in' on a day at or over UV_HEAVY times the stock's own
+# average, when the UV_DAYS days before it were quiet: none over UV_CALM times and together no more than the
+# average. The average is taken over the UV_BASE days before that day, so the volume that comes in never lifts
+# the bar it is measured against. That first day must lie within the last UV_WIN trading days. Then either
+#   'b' (build) UV_MIN or more days since then were heavy. Lighter days may lie between them, but the days from
+#               the first heavy one to the last must still average UV_BUILD times without the busiest day, or
+#   'j' (jump)  one of the days traded at least UV_X times the average.
+# Without that average, three heavy days with gaps come up as often as in the same volumes shuffled.
 # Every volume is first divided by market_factor() of its day.
-UV_X, UV_CALM, UV_DAYS, UV_BASE = 2.0, 1.5, 10, 50
-UV_WIN, UV_BUILD, UV_MIN, UV_FROM = 5, 1.5, 3, 1.2
-UV_NEED = 10 + UV_DAYS + UV_BASE   # bars a stock needs for flow(), for windows up to 10 days
+UV_X, UV_HEAVY, UV_CALM, UV_DAYS, UV_BASE = 2.0, 1.5, 1.5, 10, 50
+UV_WIN, UV_BUILD, UV_MIN = 10, 1.5, 3
+UV_NEED = UV_WIN + UV_DAYS + UV_BASE   # bars a stock needs for flow()
+# After this many days without a heavy one, another within a week is no likelier than for any stock.
+UV_NEW = 3
 GC_DAYS = 10   # a Golden Cross counts when it started within this many trading days
 
 
@@ -217,21 +220,20 @@ def market_medians(bars, dates, days):
     return {d: statistics.median(v) if v else 1.0 for d, v in got.items()}
 
 
-def flow(rows, f, win=None, build=None):
-    """Volume that came in over the last days after a quiet spell, or None. rows are bars, oldest first,
-    f the market factor of each of the last UV_NEED bars. Returns kind, n (days since it began, the last
-    day being 1), x (times the average: the first day for 'j', all days together for 'b'), pre (the quiet
-    days, times the average), since (price change from the close before it began) and extra (volume above
-    normal, in normal days; for sorting)."""
-    win, build = win or UV_WIN, build or UV_BUILD
+def flow(rows, f):
+    """Volume that came in over the last UV_WIN days after a quiet spell, or None. rows are bars, oldest first,
+    f the market factor of each of the last UV_NEED bars. Returns kind, at (the heavy days that make the mark,
+    as places from the end: -1 is the last bar), end (the latest heavy day), x (times the average: that day for 'j', from the first heavy
+    day to the last for 'b'), pre (the quiet days, times the average), since (price change from the close
+    before the first of those days) and extra (volume above normal, in normal days; for sorting)."""
     if len(rows) < UV_NEED + 1 or len(f) < UV_NEED:
         return None
     rows = rows[-UV_NEED - 1:]
     f = f[-UV_NEED:]
     a = [(r[3] or 0) / k for r, k in zip(rows[1:], f)]
-    for n in range(win, 0, -1):
+    for n in range(UV_WIN, 0, -1):
         base = sum(a[-n - UV_BASE:-n]) / UV_BASE
-        if base <= 0:
+        if base <= 0 or a[-n] / base < UV_HEAVY:
             continue
         pre = [v / base for v in a[-n - UV_DAYS:-n]]
         q = sum(pre) / UV_DAYS
@@ -244,18 +246,26 @@ def flow(rows, f, win=None, build=None):
             if p <= 2 / 3:
                 k *= p
             r.append(a[i] / base * k)
-        rest = (sum(r) - max(r)) / (n - 1) if n > 1 else 0
-        kind = 'b' if n >= UV_MIN and r[0] >= UV_FROM and rest >= build else 'j' if r[0] >= UV_X else None
-        if kind:
-            return {'kind': kind, 'n': n, 'x': sum(r) / n if kind == 'b' else r[0], 'pre': q,
-                    'since': rows[-1][0] / rows[-n - 1][0] - 1 if rows[-n - 1][0] else 0, 'extra': sum(r) - n}
+        heavy = [i for i, v in enumerate(r) if v >= UV_HEAVY]
+        if not heavy:
+            continue
+        span = r[heavy[0]:heavy[-1] + 1]
+        if len(heavy) >= UV_MIN and (sum(span) - max(span)) / (len(span) - 1) >= UV_BUILD:
+            kind, x, at = 'b', sum(span) / len(span), [i - n for i in heavy]
+        elif max(r) >= UV_X:
+            kind, x, at = 'j', max(r), [r.index(max(r)) - n]
+        else:
+            continue
+        was = rows[at[0] - 1][0]
+        return {'kind': kind, 'at': at, 'end': heavy[-1] - n, 'x': x, 'pre': q,
+                'since': rows[-1][0] / was - 1 if was else 0, 'extra': sum(r[i] - 1 for i in heavy)}
     return None
 
 
 def mark_flows(got, bars, dates, trading):
     """Set m['flow'] on every measured stock whose volume came in after a quiet spell. Days are counted on
-    the market's calendar. 'adj' says how a day that decides the mark was adjusted: 1 short day,
-    2 busy market, 3 very slow market."""
+    the market's calendar: 'day' is the jump, or the first day of a build-up, 'ago' the trading days since it
+    and 'last' those since the latest heavy day (0 is the last day). 'adj' says how a day that decides the mark was adjusted: 1 short day, 2 busy market, 3 very slow market."""
     last = trading[-1]
     mv = market_medians(bars, dates, trading[-UV_NEED - 5:])
     fac = {d: market_factor(d, v) for d, v in mv.items()}
@@ -266,16 +276,17 @@ def mark_flows(got, bars, dates, trading):
         w = flow(bars[s], [fac[d] for d in ds])
         if not w:
             continue
-        w['day'] = ds[-w['n']]
-        w['n'] = sum(1 for d in trading[-UV_WIN - 5:] if d >= w['day'])
-        near = ds[-w['n']:] if w['kind'] == 'b' else [w['day']]
+        near = [ds[i] for i in w['at']]
+        since = lambda day: sum(1 for d in trading[-UV_WIN - 5:] if d > day)
+        w['day'], w['ago'], w['last'] = near[0], since(near[0]), since(ds[w['end']])
         w['adj'] = next((k for k, t in ((1, lambda d: early_close(d)), (2, lambda d: fac[d] > 1.25), (3, lambda d: fac[d] < 1))
                          if any(t(d) for d in near)), 0)
         m['flow'] = w
 
 
 def flow_out(w):
-    return {'d': w['day'], 'a': w['adj'], 'k': w['kind'], 'n': w['n'], 'x': round(w['x'], 2), 'q': round(w['pre'], 2), 'ch': round(w['since'] * 100, 2)}
+    return {'d': w['day'], 'g': w['ago'], 'l': w['last'], 'a': w['adj'], 'k': w['kind'], 'n': len(w['at']), 'x': round(w['x'], 2),
+            'q': round(w['pre'], 2), 'ch': round(w['since'] * 100, 2), 'e': round(w['extra'], 1)}
 
 
 def rsi(c, n=14):
@@ -388,7 +399,7 @@ def build(uni, universe_count, got, read, asof, source):
                 'sym': s, 'name': uni[s]['name'], 'ex': uni[s]['ex'], 'rs': m['rs'],
                 'px': round(m['px'], 2), 'chg': round((m['px'] / m['prev'] - 1) * 100, 2),
                 'fromHi': round((1 - m['px'] / m['hi']) * 100, 1), 'p12': round(m['p12'] * 100, 1),
-                'rv': round(m['rv'] or 0, 2), 'fl': flow_out(m['flow']), '_e': m['flow']['extra'],
+                'rv': round(m['rv'] or 0, 2), 'fl': flow_out(m['flow']),
                 'fail': failed(m) + ([8] if m['rs'] < MIN_RS else []),
             })
         # Stocks that fail only rule 5 (price dipped under the 50-day average) are kept for the pullback mode, marked u50.
@@ -421,15 +432,14 @@ def build(uni, universe_count, got, read, asof, source):
             if gx:
                 passed[-1]['gx'] = True
     passed.sort(key=lambda x: (-x['rs'], x['fromHi'], x['sym']))
-    outside.sort(key=lambda x: (-x['_e'], x['sym']))
-    for x in outside:
-        del x['_e']
+    # volume that came in over the last UV_NEW days first, then the most volume above normal
+    outside.sort(key=lambda x: (x['fl']['l'] >= UV_NEW, -x['fl']['e'], x['sym']))
     return {
         'v': 1, 'at': datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
         'asOf': asof,
         'universe': universe_count, 'read': read, 'liquid': n, 'count': sum(1 for x in passed if not x.get('u50') and not x.get('gx')), 'below50': sum(1 for x in passed if x.get('u50')),
         'golden': sum(1 for x in passed if x.get('gc')), 'gcDays': GC_DAYS,
-        'fl': {'x': UV_X, 'calm': UV_CALM, 'days': UV_DAYS, 'win': UV_WIN, 'build': UV_BUILD},
+        'fl': {'x': UV_X, 'calm': UV_CALM, 'days': UV_DAYS, 'win': UV_WIN, 'build': UV_BUILD, 'heavy': UV_HEAVY, 'min': UV_MIN, 'new': UV_NEW},
         'rules': {'minPrice': MIN_PRICE, 'minVol50': MIN_VOL50, 'minRS': MIN_RS},
         'source': source,
         'stocks': passed[:MAX_OUT],

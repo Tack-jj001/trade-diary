@@ -26,5 +26,5 @@ old = lambda k: {x['sym'] for x in prev.get('stocks', []) if not x.get('u50') an
 print('TOTALS', last, 'saved', prev.get('asOf'), 'pass', out['count'], 'saved pass', prev.get('count'), 'same stocks', {x['sym'] for x in S} == old(0), 'golden', out['golden'], prev.get('golden'), 'below50', out['below50'], prev.get('below50'))
 for nm, L in (('scan', [x['fl'] for x in S if 'fl' in x]), ('other rows', [x['fl'] for x in out['stocks'] if 'fl' in x and x not in S]), ('outside', [x['fl'] for x in out['uvx']])):
     c = lambda k: dict(sorted(collections.Counter(x[k] for x in L).items()))
-    print('TOTALS', nm, len(L), 'kind', c('k'), 'days', c('n'), 'adj', c('a'), 'up/down since', sum(x['ch'] > 0 for x in L), sum(x['ch'] < 0 for x in L), 'x range', [round(v, 1) for v in sorted(x['x'] for x in L)][::max(1, len(L) // 8)])
+    print('TOTALS', nm, len(L), 'kind', c('k'), 'heavy days', c('n'), 'since last heavy', c('l'), 'since start', c('g'), 'adj', c('a'), 'up/down since', sum(x['ch'] > 0 for x in L), sum(x['ch'] < 0 for x in L), 'x range', [round(v, 1) for v in sorted(x['x'] for x in L)][::max(1, len(L) // 8)])
 print('TOTALS outside with company info', sum(x['sym'] in out['info'] for x in out['uvx']), 'days', {d: round(v, 2) for d, v in scan.market_medians(bars, dates, tr[-10:]).items()})
