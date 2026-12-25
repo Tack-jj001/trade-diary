@@ -1,6 +1,6 @@
 <!doctype html><meta charset=utf-8><body style="margin:0;background:#888;font:13px sans-serif"><div id=o style="background:#fff;padding:4px;white-space:pre-wrap"></div><div id=r style="display:flex;gap:8px;align-items:flex-start"></div><script>
-const P=new URLSearchParams(location.search),V={a:[['scan',393],['scan',320]],b:[['scan',393,1],['scan',320,1]],c:[['none',393],['old',320]],p:[['scan',393],['scan',393]]}[P.get('v')||'a'],W8=ms=>new Promise(r=>setTimeout(r,ms)),E={in:+P.get('i'),out:+P.get('x')};
-if(P.get('v')==='p'){o.style.display='none';r.style.cssText='display:flex;gap:14px;justify-content:center;padding:0'}
+const P=new URLSearchParams(location.search),V={a:[['scan',393],['scan',320]],b:[['scan',393,1],['scan',320,1]],c:[['none',393],['old',320]],p:[['scan',393]],q:[['scan',393]]}[P.get('v')||'a'],W8=ms=>new Promise(r=>setTimeout(r,ms)),E={in:+P.get('i'),out:+P.get('x')};
+if(/[pq]/.test(P.get('v'))){o.style.display='none';r.style.cssText='display:flex;gap:14px;justify-content:center;padding:0'}
 (async()=>{const before=JSON.stringify({...localStorage});for(const [d,w,dark] of V){const f=document.createElement('iframe');f.width=w;f.height=800;f.style.border=0;f.src='index.html?d='+d+'&n='+P.get('n');r.append(f);await new Promise(r=>f.onload=r);await W8(3000);
 f.contentDocument.documentElement.style.scrollbarWidth='none';const D=f.contentDocument,W=f.contentWindow,out=[],ok=(n,v)=>out.push((v?'ok ':'FAIL ')+n);if(dark)D.documentElement.dataset.theme='dark';
 const syms=q=>[...D.querySelectorAll(q+' .sa1 strong')].map(x=>x.textContent),lab=t=>[...D.querySelectorAll('label')].find(x=>x.textContent.includes(t));
@@ -10,7 +10,7 @@ D.querySelector('#saUxAll').click();ok('see all '+syms('#saUx').length,syms('#sa
 lab('วอลลุ่มเข้าผิดปกติใน').click();await W8(200);ok('chip',syms('#saList').length===Math.min(20,E.in));const B=[...D.querySelectorAll('.scb.uv')].map(x=>x.textContent);
 out.push('\n  '+[B.find(x=>/สะสม/.test(x)),B.find(x=>/ครึ่งวัน/.test(x)),B.find(x=>/วันก่อน/.test(x))].join(' | '));out.push('\n  '+D.querySelector('#saList .sar .meta').textContent);
 const M=[...D.querySelectorAll('.scb.uv')];out.push('tallest badge '+Math.max(...M.map(x=>Math.round(x.getBoundingClientRect().height))));
-if(P.get('v')==='p'){f.height=852;f.style.borderRadius='0';const g=r.children.length===2;(g?D.querySelector('.saxh'):D.querySelector('#saCount')).scrollIntoView({block:'start'})}else D.querySelector('#saList .sar').scrollIntoView({block:'center'})}
+if(/[pq]/.test(P.get('v'))){f.height=852;const b=D.body.firstElementChild;b.style.position='sticky';b.style.top=0;b.style.zIndex=99;const t=P.get('v')==='q'?D.querySelector('.saxh'):D.querySelector('#saList .sar');t.scrollIntoView({block:'start'});W.scrollBy(0,-b.offsetHeight-(P.get('v')==='q'?100:10))}else D.querySelector('#saList .sar').scrollIntoView({block:'center'})}
 ok('nothing saved',W.localStorage!==localStorage&&JSON.stringify({...localStorage})===before);
 out.push('err '+W.TERR.length+' '+W.TERR.join('|'),'wide '+(D.documentElement.scrollWidth-D.documentElement.clientWidth),'spill '+[...D.querySelectorAll('.sar *,.saxh,.sauv,.sapn')].filter(e=>e.getBoundingClientRect().right>e.parentElement.getBoundingClientRect().right+1).length);
 o.textContent+=d+' '+w+(dark?' dark':'')+': '+out.join(' ; ')+'\n'}o.textContent+='DONE'})().catch(e=>o.textContent+=' STOPPED '+e+' '+e.stack)
