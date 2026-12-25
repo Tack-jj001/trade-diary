@@ -601,6 +601,8 @@ def main(dst):
     stale = stale or (bool(prev) and 'golden' not in prev)
     # results saved before the day's high and low were kept are scanned once more
     stale = stale or (bool(prev) and 'hl' not in prev)
+    # results saved before the unusual-volume mark are scanned once more
+    stale = stale or (bool(prev) and 'uv' not in prev)
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         chart_step(api, hist, uni, password, today, t0)
@@ -623,6 +625,9 @@ def main(dst):
         out['mkt'] = mkt
     out['close'] = closes(hist, uni, last)
     out['hl'] = highlow(hist, uni, last)
+    for x in out['stocks']:
+        if x['sym'] not in out['close']:
+            x.pop('uv', None)  # did not trade on the last day, so its last bar is an older one
     out['info'] = info_rows(hist, [x['sym'] for x in out['stocks']])
     salt = os.urandom(16)
     k = kdf(password, salt)
@@ -634,7 +639,8 @@ def main(dst):
     print(f"Scan for the last trading day: {len(got)} stocks measured out of {current} listed in history, "
           f"{out['liquid']} liquid, {out['count']} pass, {out.get('below50', 0)} more just under the 50-day line, "
           f"{len(out['close'])} closes and {len(out['hl'])} day ranges kept, market check {'done' if mkt else 'missing'}, {out.get('golden', 0)} with a Golden Cross "
-          f"in the last {scan.GC_DAYS} days, in {int(time.time() - t0)}s")
+          f"in the last {scan.GC_DAYS} days, {sum(1 for x in out['stocks'] if 'uv' in x)} with unusual volume after a quiet spell "
+          f"(at {out['uv']['x']} times, market median {out['uv']['mv']}), in {int(time.time() - t0)}s")
     chart_step(api, hist, uni, password, today, t0)
 
 
