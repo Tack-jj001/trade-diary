@@ -8,3 +8,6 @@ for n, o in (('live', a), ('preview', b)):
     print('TOTALS', n, o['asOf'], 'pass', o['count'], 'scan', len(F), 'recent', sum(f['l'] < 3 for f in F), 'build', sum(f['k'] == 'b' for f in F), 'outside', len(U), o['uvxAll'], 'recent', sum(f['l'] < 3 for f in U), 'build', sum(f['k'] == 'b' for f in U), 'info', len(o['info']), 'market', bool(o.get('mkt')), 'rule', o['fl'])
 f = lambda o, k: [{q: v for q, v in x.items()} for x in o[k]]
 print('TOTALS same stocks rows', f(a, 'stocks') == f(b, 'stocks'), 'same outside rows', f(a, 'uvx') == f(b, 'uvx'), 'closes', a['close'] == b['close'])
+import collections
+A, B = ({x['sym']: x for x in o['stocks']} for o in (a, b)); c = collections.Counter(k for s in A.keys() & B.keys() for k in A[s].keys() | B[s].keys() if A[s].get(k) != B[s].get(k))
+print('TOTALS rows', len(A), len(B), 'only live', len(A.keys() - B.keys()), 'only preview', len(B.keys() - A.keys()), 'fields that differ', dict(c), 'same order', list(A) == list(B), 'types', {type(A[s].get(k)).__name__ + '/' + type(B[s].get(k)).__name__ for s in A.keys() & B.keys() for k in c if A[s].get(k) != B[s].get(k)})
