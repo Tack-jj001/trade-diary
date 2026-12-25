@@ -123,6 +123,10 @@ def bars(sym):
     return rows, last
 
 
+# Unusual volume after a quiet spell ('uv'): the last day trades at least UV_X times the stock's own
+# average of the 50 days before it, while each of the UV_DAYS days before stayed at or under UV_CALM
+# times that average and together averaged no more than it. Chosen from 120 past scans (Jul to Dec 2026).
+UV_X, UV_CALM, UV_DAYS = 2.0, 1.5, 10
 GC_DAYS = 10   # a Golden Cross counts when it started within this many trading days
 
 
@@ -166,10 +170,31 @@ def measure(rows):
         'pivot': max(hi[-31:-1]) if len(hi) > 31 else max(hi[:-1]),
         'p12': perf(252), 'score': 0.4 * perf(63) + 0.2 * perf(126) + 0.2 * perf(189) + 0.2 * perf(252),
         'rsi': rsi(c), 'rv': (vol[-1] / sma(vol, 50, len(vol) - 1)) if (sma(vol, 50, len(vol) - 1) or 0) > 0 else None,
+        'quiet': quiet(vol),
         'ham': hammer(rows[-1]),
         'gc': gc_days(c),
     }
     return m
+
+
+def quiet(vol):
+    """Average volume of the UV_DAYS days before the last bar, as a multiple of the 50-day average
+    'rv' is measured against. None when that spell was not quiet."""
+    a = sma(vol, 50, len(vol) - 1)
+    if not a:
+        return None
+    p = [v / a for v in vol[-1 - UV_DAYS:-1]]
+    q = sum(p) / len(p)
+    return q if q <= 1 and max(p) <= UV_CALM else None
+
+
+def surge(m, need):
+    """True when the last day's volume is unusual after a quiet spell."""
+    if m.get('quiet') is None or m.get('rv') is None or m['rv'] < need:
+        return False
+    # a split the data missed cuts the price and lifts the share count by the same factor
+    p = m['px'] / m['prev'] if m['prev'] else 1
+    return p > 2 / 3 or m['rv'] * p >= need
 
 
 def rsi(c, n=14):
@@ -264,6 +289,12 @@ def build(uni, universe_count, got, read, asof, source):
     for i, s in enumerate(order):
         liquid[s]['rs'] = max(1, min(99, int(round(1 + 98 * i / max(1, n - 1)))))
 
+    # On days when the whole market trades far more than usual (options expiry, index changes)
+    # most stocks would pass, so the bar rises with the market's own median.
+    rvs = sorted(m['rv'] for m in liquid.values() if m.get('rv') is not None)
+    mv = rvs[len(rvs) // 2] if rvs else 1.0
+    need = UV_X * max(1.0, mv)
+
     passed = []
     for s, m in liquid.items():
         strict = m['rs'] >= MIN_RS and template(m)
@@ -286,6 +317,8 @@ def build(uni, universe_count, got, read, asof, source):
                 passed[-1]['rsi'] = round(m['rsi'], 1)
             if m.get('rv') is not None:
                 passed[-1]['rv'] = round(m['rv'], 2)
+            if surge(m, need):
+                passed[-1]['uv'] = round(m['quiet'], 2)
             if m.get('ham') is not None:
                 passed[-1]['ham'] = 1 if m['ham'] else 0
             if loose:
@@ -300,6 +333,7 @@ def build(uni, universe_count, got, read, asof, source):
         'asOf': asof,
         'universe': universe_count, 'read': read, 'liquid': n, 'count': sum(1 for x in passed if not x.get('u50') and not x.get('gx')), 'below50': sum(1 for x in passed if x.get('u50')),
         'golden': sum(1 for x in passed if x.get('gc')), 'gcDays': GC_DAYS,
+        'uv': {'x': round(need, 2), 'calm': UV_CALM, 'days': UV_DAYS, 'mv': round(mv, 2)},
         'rules': {'minPrice': MIN_PRICE, 'minVol50': MIN_VOL50, 'minRS': MIN_RS},
         'source': source,
         'stocks': passed[:MAX_OUT],

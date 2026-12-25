@@ -325,6 +325,8 @@ a.btn.pri{color:#fff}
 .scb{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--soft);display:inline-flex;gap:4px;align-items:center}
 .scb svg.i{width:14px;height:14px;color:inherit}
 .scb.g{background:var(--upbg);color:var(--up);border-color:transparent}
+.scb.uv{color:#fff;border-color:transparent;background:#5a6472;border-radius:14px;line-height:1.45}.scb.uv i{font-style:normal;white-space:nowrap}.scb.uv svg.i{flex:none}.scb.uv.up{background:#0e7a3c}.scb.uv.dn{background:#c4232b}
+.sauv{margin:6px 0 0;display:flex;gap:6px;align-items:flex-start}.sauv svg.i{width:18px;height:18px;flex:none;margin-top:2px;color:var(--accent)}
 .scb.zn{background:#0b6e75;color:#fff;border-color:transparent}.scb.zr{background:#8c6200;color:#fff;border-color:transparent}
 .scx{margin-left:auto;width:40px;height:40px;border-radius:12px;border:0;background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--soft)}
 .scl{margin-top:10px;border-top:1px solid var(--rule);padding-top:6px}
@@ -562,6 +564,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-out" viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="ic-div" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/></symbol>
 <symbol id="ic-risk" viewBox="0 0 24 24"><path d="M3 5l5 6 4-3 6 7"/><path d="M15 15h3v-3"/><path d="M3 20h18" stroke-dasharray="2.5 2.5"/></symbol>
+<symbol id="ic-vsurge" viewBox="0 0 24 24"><path d="M3 20.5h18"/><path d="M5.5 20.5v-3M9.5 20.5v-2.5M13.5 20.5v-3" stroke-width="2.6"/><path d="M18 20.5V4" stroke-width="4"/><path d="M8 11.5l3-3 3 3" /></symbol>
 <symbol id="ic-bars" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20v-7M11 20V6M16 20v-9M20 20v-5"/></symbol>
 <symbol id="ic-dash" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6.5 16l3.5-4.2 3 2.6 4.5-5.6"/><path d="M15 8.8h2.5v2.5"/></symbol>
 <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
@@ -3388,6 +3391,8 @@ const AUTO=(()=>{
   // the day's high and low, so a touch of the buy price during the day counts too
   function hls(o){const m=new Map();if(!o||typeof o!=='object'||Array.isArray(o))return m;let n=0;
     for(const k in o){if(n>=15000)break;const v=o[k];if(okSym(k)&&Array.isArray(v)&&fin(v[0])&&fin(v[1])&&v[1]>0&&v[1]<=v[0]){m.set(k,[v[0],v[1]]);n++}}return m}
+  // the unusual-volume rule this scan used: times the average, calm limit, quiet days, the market's own median
+  function uvr(o){return o&&fin(o.x)&&o.x>0&&fin(o.calm)&&fin(o.days)&&fin(o.mv)?{x:o.x,calm:o.calm,days:o.days,mv:o.mv}:null}
   // company facts from Massive's Ticker Overview: [weighted shares, market cap, SIC code]
   function infs(o){const m=new Map();if(!o||typeof o!=='object'||Array.isArray(o))return m;let n=0;
     for(const k in o){if(n>=15000)break;const v=o[k];if(okSym(k)&&Array.isArray(v)&&fin(v[0])&&v[0]>=0&&fin(v[1])&&v[1]>=0&&Number.isInteger(v[2])&&v[2]>=0&&v[2]<10000){m.set(k,[v[0],v[1],v[2]]);n++}}return m}
@@ -3400,10 +3405,10 @@ const AUTO=(()=>{
     if(!j||j.v!==1||!Array.isArray(j.stocks))return null;
     const stocks=j.stocks.filter(x=>x&&typeof x.sym==='string'&&okSym(x.sym)&&fin(x.px)&&fin(x.rs)).slice(0,2000).map(x=>({
       sym:x.sym,name:typeof x.name==='string'?x.name.slice(0,60):'',rs:Math.round(x.rs),px:x.px,
-      chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null,s20:fin(x.s20)&&x.s20>0?x.s20:null,s50:fin(x.s50)&&x.s50>0?x.s50:null,s100:fin(x.s100)&&x.s100>0?x.s100:null,s200:fin(x.s200)&&x.s200>0?x.s200:null,rsi:fin(x.rsi)?x.rsi:null,rv:fin(x.rv)?x.rv:null,ham:x.ham===1?1:x.ham===0?0:null,u50:x.u50===true,gc:Number.isInteger(x.gc)&&x.gc>=1&&x.gc<=30?x.gc:null,gx:x.gx===true}));
+      chg:fin(x.chg)?x.chg:null,fromHi:fin(x.fromHi)?x.fromHi:null,p12:fin(x.p12)?x.p12:null,pivot:fin(x.pivot)&&x.pivot>0?x.pivot:null,ext:fin(x.ext)?x.ext:null,s20:fin(x.s20)&&x.s20>0?x.s20:null,s50:fin(x.s50)&&x.s50>0?x.s50:null,s100:fin(x.s100)&&x.s100>0?x.s100:null,s200:fin(x.s200)&&x.s200>0?x.s200:null,rsi:fin(x.rsi)?x.rsi:null,rv:fin(x.rv)?x.rv:null,ham:x.ham===1?1:x.ham===0?0:null,u50:x.u50===true,gc:Number.isInteger(x.gc)&&x.gc>=1&&x.gc<=30?x.gc:null,gx:x.gx===true,uv:fin(x.uv)&&x.uv>=0&&fin(x.rv)?x.uv:null}));
     const inf=infs(j.info);for(const x of stocks){const v=inf.get(x.sym);if(!v)continue;const mc=v[0]>0?v[0]*x.px:v[1];x.mc=fin(mc)&&mc>0&&mc<1e15?mc:null;x.ind=ind(v[2])}
     const day=typeof j.asOf==='string'&&/^\d{4}-\d\d-\d\d$/.test(j.asOf)?j.asOf:'';
-    return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.filter(x=>!x.u50&&!x.gx).length,below50:stocks.filter(x=>x.u50).length,golden:stocks.filter(x=>x.gc!=null&&x.gc<=GCD).length,stocks,mkt:mk(j.mkt),cl:cls(j.close),hl:hls(j.hl),src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
+    return{day,read:fin(j.read)?j.read:0,universe:fin(j.universe)?j.universe:0,count:fin(j.count)?j.count:stocks.filter(x=>!x.u50&&!x.gx).length,below50:stocks.filter(x=>x.u50).length,golden:stocks.filter(x=>x.gc!=null&&x.gc<=GCD).length,uv:uvr(j.uv),stocks,mkt:mk(j.mkt),cl:cls(j.close),hl:hls(j.hl),src:typeof j.source==='string'&&/Massive/.test(j.source)?'Massive':'Yahoo Finance'};
   }
   async function load(){
     st='loading';k1='';render();
@@ -3429,8 +3434,8 @@ const AUTO=(()=>{
   const TG={rs:'RS 90 ขึ้นไป',ent:'ใกล้จุดเข้า ไม่เกิน 5%',nm:'ใกล้เส้นค่าเฉลี่ย ไม่เกิน 3%',u50:'ยอมให้ราคาอยู่ใต้เส้น 50 วัน'};
   const MD={brk:'ซื้อตอนทะลุจุดสูงสุด',pb:'ซื้อตอนย่อใกล้เส้นค่าเฉลี่ย'},MAS=[20,50,100];
   // chart patterns from the daily scan; each one ticked must pass (AND)
-  const GCD=10,PT={bo:'ใกล้จุดสูงสุด 3% + วอลลุ่ม 1.5 เท่า',tr:'เส้น 20 > 50 > 200 วัน',hm:'แท่ง Hammer',os:'RSI ต่ำกว่า 30 เหนือเส้น 200 วัน',gc:'Golden Cross เส้น 10, 20, 50 ตัดขึ้นเหนือเส้น 200 ใน 10 วัน'};
-  const ptOk=(x,k)=>k==='bo'?x.fromHi!=null&&x.fromHi<=3&&x.rv!=null&&x.rv>=1.5:k==='tr'?x.s20>0&&x.s50>0&&x.s200>0&&x.s20>x.s50&&x.s50>x.s200:k==='hm'?x.ham===1:k==='os'?x.rsi!=null&&x.rsi<30&&x.s200>0&&x.px>x.s200:k==='gc'?x.gc!=null&&x.gc>=1&&x.gc<=GCD:true;
+  const GCD=10,PT={uv:'วอลลุ่มพุ่งผิดปกติหลังเงียบ',bo:'ใกล้จุดสูงสุด 3% + วอลลุ่ม 1.5 เท่า',tr:'เส้น 20 > 50 > 200 วัน',hm:'แท่ง Hammer',os:'RSI ต่ำกว่า 30 เหนือเส้น 200 วัน',gc:'Golden Cross เส้น 10, 20, 50 ตัดขึ้นเหนือเส้น 200 ใน 10 วัน'};
+  const ptOk=(x,k)=>k==='uv'?x.uv!=null:k==='bo'?x.fromHi!=null&&x.fromHi<=3&&x.rv!=null&&x.rv>=1.5:k==='tr'?x.s20>0&&x.s50>0&&x.s200>0&&x.s20>x.s50&&x.s50>x.s200:k==='hm'?x.ham===1:k==='os'?x.rsi!=null&&x.rsi<30&&x.s200>0&&x.px>x.s200:k==='gc'?x.gc!=null&&x.gc>=1&&x.gc<=GCD:true;
   let fo='',to=null,mo='',mo2=null;
   const filt=()=>{if(FL[fo])return fo;const p=prefs.scanAuto;return p&&FL[p.f]?p.f:'all'};
   const tog=()=>{if(to)return to;const p=prefs.scanAuto,o={rs:!!(p&&p.rs===true),ent:!!(p&&p.ent===true),nm:!!(p&&p.nm===true),u50:!!(p&&p.u50===true)};for(const k in PT)o[k]=!!(p&&p[k]===true);return o};
@@ -3453,7 +3458,7 @@ const AUTO=(()=>{
       <p class="scs sabh">ตัวกรอง</p><div class="seg seg3 scg" role="radiogroup" aria-label="ตัวกรองผลสแกน">${Object.keys(FL).map((k,i)=>`<input type="radio" name="safilt" id="saF${i}" value="${k}"${f===k?' checked':''}><label for="saF${i}">${FL[k]}</label>`).join('')}</div>
       <div class="satg" role="group" aria-label="ตัวกรองเพิ่ม">${(m==='pb'?['rs','nm','u50']:['rs','ent']).map(k=>`<label><input type="checkbox" name="satg" value="${k}"${t[k]?' checked':''}>${icon('ok')}${TG[k]}</label>`).join('')}</div>
       <p class="scs sabh">แพทเทิร์น</p><div class="satg" role="group" aria-label="แพทเทิร์นกราฟ">${Object.keys(PT).map(k=>`<label><input type="checkbox" name="sapt" value="${k}"${t[k]?' checked':''}>${icon('ok')}${PT[k]}</label>`).join('')}</div>
-      <p class="meta sapn">ติ๊กหลายอัน หุ้นต้องเข้าทุกอันที่ติ๊ก · ไม่มีแพทเทิร์นกระโดดเปิดสูงพร้อมข่าว เพราะต้องใช้ราคาระหว่างวัน</p>
+      <p class="meta sapn">ติ๊กหลายอัน หุ้นต้องเข้าทุกอันที่ติ๊ก · วอลลุ่มพุ่งหลังเงียบ คือวันล่าสุดซื้อขาย ${nf2.format(d.uv?d.uv.x:2)} เท่าของค่าเฉลี่ย 50 วันขึ้นไป โดย 10 วันก่อนหน้าเฉลี่ยไม่เกิน 1 เท่า และไม่มีวันไหนเกิน 1.5 เท่า · ไม่มีแพทเทิร์นกระโดดเปิดสูงพร้อมข่าว เพราะต้องใช้ราคาระหว่างวัน</p>
       <p class="saon">${saon(t)}</p>`}
   const watch=()=>{const p=prefs.scan;return new Set(p&&Array.isArray(p.items)?p.items.map(x=>x&&x.sym):[])};
   const nextRun=t=>{const x=new Date(t);x.setUTCHours(1,30,0,0);if(x.getTime()<=t)x.setUTCDate(x.getUTCDate()+1);while(x.getUTCDay()<2)x.setUTCDate(x.getUTCDate()+1);return x};
@@ -3475,12 +3480,20 @@ const AUTO=(()=>{
       <label class="saf">รหัสเปิดผลสแกน<input class="px" id="saPw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></label>
       <div class="sam"><button class="btn" id="saOpen"${busy?' disabled':''}>${icon('ok')}${busy?'กำลังเปิด':'เปิดผลสแกน'}</button></div>`;
     else if(st==='err')body='<p class="meta saw">โหลดผลสแกนไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่</p><div class="sam"><button class="btn" id="saRetry">'+icon('sync')+'ลองใหม่</button></div>';
-    else body=mktHTML()+`<p class="meta sad">ผลสแกนจากราคาปิด${d.day?esc(thDay(d.day)):'วันที่ไม่ทราบ'} ตามเวลาอเมริกา ผลชุดนี้ค้างไว้ให้ดูจนสแกนรอบถัดไป ${esc(nextTxt())} น.</p><p class="meta">ผ่านครบ 8 ข้อ ${d.count.toLocaleString('th-TH')} ตัว จากที่อ่านได้ ${d.read.toLocaleString('th-TH')} ตัว${d.below50?` · อีก ${d.below50.toLocaleString('th-TH')} ตัวราคาอยู่ใต้เส้น 50 วัน ดูได้ในโหมดซื้อตอนย่อ`:''}${d.golden?` · Golden Cross ใน ${GCD} วัน ${d.golden.toLocaleString('th-TH')} ตัว ติ๊กในแพทเทิร์นเพื่อดู`:''}</p>`+
+    else body=mktHTML()+`<p class="meta sad">ผลสแกนจากราคาปิด${d.day?esc(thDay(d.day)):'วันที่ไม่ทราบ'} ตามเวลาอเมริกา ผลชุดนี้ค้างไว้ให้ดูจนสแกนรอบถัดไป ${esc(nextTxt())} น.</p><p class="meta">ผ่านครบ 8 ข้อ ${d.count.toLocaleString('th-TH')} ตัว จากที่อ่านได้ ${d.read.toLocaleString('th-TH')} ตัว${d.below50?` · อีก ${d.below50.toLocaleString('th-TH')} ตัวราคาอยู่ใต้เส้น 50 วัน ดูได้ในโหมดซื้อตอนย่อ`:''}${d.golden?` · Golden Cross ใน ${GCD} วัน ${d.golden.toLocaleString('th-TH')} ตัว ติ๊กในแพทเทิร์นเพื่อดู`:''}</p>`+uvHTML()+
       (old(d.day)?`<p class="alert lo saw">${icon('bell')}<span>ผลสแกนนี้เก่ากว่าปกติ ระบบสแกนรายวันอาจหยุดทำงาน</span></p>`:'')+
       (d.stocks.length?segHTML()+`<p class="meta sac" id="saCount"></p><label class="saf">ค้นหาในผลสแกน<input class="px" id="saQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><div id="saList" class="sal"></div>`:'<div class="empty">ผลสแกนชุดนี้ไม่มีหุ้นที่ผ่านครบ 8 ข้อ</div>');
     return `<div class="card"><h2 class="sah">${icon('scan')}ผลสแกนทั้งตลาดล่าสุด</h2>
       <p class="meta">หุ้นอเมริกาที่ผ่าน Trend Template ครบ 8 ข้อ โดยผ่อนข้อห่างจุดสูงสุดเป็นไม่เกิน 40% เรียงตามความแข็งแรง RS จากมากไปน้อย ${!d||d.src==='Massive'?'ราคาปิดจาก Massive แบบฟรี อัปเดตวันละครั้งหลังตลาดปิด':'ข้อมูลราคาฟรีจาก Yahoo Finance อาจช้าหรือคลาดได้'}</p>${body}${st==='loading'||st==='idle'?'':runHTML()}</div>`;
   }
+  // unusual volume after a quiet spell: the count for the last day, and the rule behind it
+  function uvHTML(){const u=d.uv;if(!u)return '<p class="meta sauv">'+icon('vsurge')+'<span>ป้ายวอลลุ่มพุ่งผิดปกติจะขึ้นหลังสแกนรอบหน้า</span></p>';
+    const n=d.stocks.filter(x=>x.uv!=null&&!x.u50&&!x.gx).length;
+    const why=u.mv<.6?' วันนั้นทั้งตลาดซื้อขายน้อยกว่าปกติมาก อาจเป็นวันเปิดครึ่งวัน':u.x>2.2?` วันนั้นทั้งตลาดวอลลุ่มสูง จึงใช้เกณฑ์ ${nf2.format(u.x)} เท่าแทน 2 เท่า`:'';
+    return `<p class="meta sauv">${icon('vsurge')}<span>วอลลุ่มพุ่งผิดปกติหลังเงียบ <b>${n?n.toLocaleString('th-TH')+' ตัว':'ไม่มี'}</b>${n?' ดูป้ายในช่องหุ้น หรือติ๊กในแพทเทิร์น':''}${why}</span></p>`}
+  // badge on a scan row: how many times the average, and which way the price went that day
+  function uvb(x){if(x.uv==null)return '';const c=x.chg,k=c>0?'up':c<0?'dn':'';
+    return `<span class="scb uv ${k}">${icon('vsurge')}<span><i>วอลลุ่มพุ่ง</i> <i>${nf2.format(x.rv)} เท่า</i> <i>${c==null?'':k==='up'?'ราคาขึ้น':k==='dn'?'ราคาลง':'ราคาไม่ขยับ'}</i></span></span>`}
   const pc=v=>(v>0?'+':'')+nf2.format(v)+'%',usd2=v=>'$'+nf2.format(v);
   // an index has points, the SPY fund has dollars
   const mpx=m=>m.sym==='SPY'?usd2:(v=>nf2.format(v));
@@ -3574,9 +3587,9 @@ const AUTO=(()=>{
     const b=m==='pb'?nearMA(x,ms):null,sg=v=>(v>0?'+':'')+nf2.format(v)+'%';
     const buy=m==='pb'?(b?`จุดซื้อ $${nf2.format(b.v)} เส้น ${b.n} วัน (ราคาห่างเส้น ${sg(b.gap)})`:'ยังไม่มีค่าเส้นค่าเฉลี่ย รอผลสแกนรอบหน้า'):(x.pivot?'จุดซื้อ $'+nf2.format(x.pivot)+(x.ext>0?' (เลยมาแล้ว '+nf2.format(x.ext)+'%)':''):'');
     const chg=x.chg==null?'':` <span class="${x.chg>0?'up':x.chg<0?'dn':'flat'}">${x.chg>0?'+':''}${nf2.format(x.chg)}%</span>`;
-    const bits=[x.name?esc(x.name):'',buy,x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':'',x.rsi!=null?'RSI '+Math.round(x.rsi):'',x.rv!=null?'วอลลุ่ม '+nf2.format(x.rv)+' เท่าของค่าเฉลี่ย':''].filter(Boolean).join(' · ');
+    const bits=[x.name?esc(x.name):'',buy,x.fromHi!=null?'ห่างจุดสูงสุด '+nf2.format(x.fromHi)+'%':'',x.p12!=null?'1 ปี '+(x.p12>0?'+':'')+nf2.format(x.p12)+'%':'',x.rsi!=null?'RSI '+Math.round(x.rsi):'',x.rv!=null?'วอลลุ่ม '+nf2.format(x.rv)+' เท่าของค่าเฉลี่ย'+(x.uv!=null?` ทั้งที่ ${d.uv?d.uv.days:10} วันก่อนหน้าเงียบ เฉลี่ย ${nf2.format(x.uv)} เท่า`:''):''].filter(Boolean).join(' · ');
     const inf=[x.ind?`<span>${icon('office')}${esc(x.ind)}</span>`:'',x.mc?`<span>${icon('mcap')}Market Cap <b>${money(x.mc)}</b></span>`:''].filter(Boolean).join(' ');
-    return `<div class="sar${inf?' sa3':''}"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}${x.gc!=null&&x.gc<=GCD?`<span class="scb g">Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}</span>`:''}${rz(x,m,b)}${x.gx?'<span class="scb">ไม่ผ่าน Trend Template</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
+    return `<div class="sar${inf?' sa3':''}"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}${x.gc!=null&&x.gc<=GCD?`<span class="scb g">Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}</span>`:''}${uvb(x)}${rz(x,m,b)}${x.gx?'<span class="scb">ไม่ผ่าน Trend Template</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
       <p class="meta">${bits}</p>${inf?`<p class="meta sainf">${inf}</p>`:''}
       <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a>${CHART.btn(x.sym,'กราฟในแอป')}</div></div>`;
   }
@@ -3592,7 +3605,7 @@ const AUTO=(()=>{
   function render(){
     const t=$('scanAuto');if(!t)return;
     if((view==='scan'||!!getPw())&&(st==='idle'||(st!=='loading'&&Date.now()-loadedAt>30*60e3))){load();return}
-    const key=st+'|'+bad+'|'+busy+'|'+(d?d.day+d.count+d.src:'');
+    const key=st+'|'+bad+'|'+busy+'|'+(d?d.day+d.count+d.src+(d.uv?'u':''):'');
     if(key!==k1){t.innerHTML=head();k1=key;k2='';const i=$('saQ');if(i)i.value=q}
     list();chk();
   }
