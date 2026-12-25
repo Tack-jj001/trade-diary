@@ -252,8 +252,30 @@ def flow(rows, f, win=None, build=None):
     return None
 
 
+def mark_flows(got, bars, dates, trading):
+    """Set m['flow'] on every measured stock whose volume came in after a quiet spell. Days are counted on
+    the market's calendar. 'adj' says how a day that decides the mark was adjusted: 1 short day,
+    2 busy market, 3 very slow market."""
+    last = trading[-1]
+    mv = market_medians(bars, dates, trading[-UV_NEED - 5:])
+    fac = {d: market_factor(d, v) for d, v in mv.items()}
+    for s, m in got.items():
+        ds = dates[s][-UV_NEED:]
+        if ds[-1] != last or ds[0] < trading[-UV_NEED - 5]:
+            continue   # did not trade on the last day, or skips days often
+        w = flow(bars[s], [fac[d] for d in ds])
+        if not w:
+            continue
+        w['day'] = ds[-w['n']]
+        w['n'] = sum(1 for d in trading[-UV_WIN - 5:] if d >= w['day'])
+        near = ds[-w['n']:] if w['kind'] == 'b' else [w['day']]
+        w['adj'] = next((k for k, t in ((1, lambda d: early_close(d)), (2, lambda d: fac[d] > 1.25), (3, lambda d: fac[d] < 1))
+                         if any(t(d) for d in near)), 0)
+        m['flow'] = w
+
+
 def flow_out(w):
-    return {'k': w['kind'], 'n': w['n'], 'x': round(w['x'], 2), 'q': round(w['pre'], 2), 'ch': round(w['since'] * 100, 2)}
+    return {'d': w['day'], 'a': w['adj'], 'k': w['kind'], 'n': w['n'], 'x': round(w['x'], 2), 'q': round(w['pre'], 2), 'ch': round(w['since'] * 100, 2)}
 
 
 def rsi(c, n=14):
@@ -411,7 +433,7 @@ def build(uni, universe_count, got, read, asof, source):
         'rules': {'minPrice': MIN_PRICE, 'minVol50': MIN_VOL50, 'minRS': MIN_RS},
         'source': source,
         'stocks': passed[:MAX_OUT],
-        'uvx': outside[:MAX_UVX],
+        'uvx': outside[:MAX_UVX], 'uvxAll': len(outside),
     }
 
 

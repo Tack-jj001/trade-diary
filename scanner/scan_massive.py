@@ -593,7 +593,8 @@ def main(dst):
     new = fetch_days(api, hist, uni, today, t0)
     fetch_splits(api, hist, today)
     hist.save_state()
-    bars, trading = series(hist, uni, (today - datetime.timedelta(days=DAYS)).isoformat())
+    dates = {}
+    bars, trading = series(hist, uni, (today - datetime.timedelta(days=DAYS)).isoformat(), dates)
     print(f'History: {len(trading)} trading days stored, {new} days fetched this run, {api.calls} requests.')
     if len(trading) < MIN_TRADING_DAYS:
         raise Stop(f'Only {len(trading)} trading days stored so far; {MIN_TRADING_DAYS} are needed. Run the workflow again to continue.')
@@ -607,10 +608,8 @@ def main(dst):
     stale = stale or (bool(prev) and 'golden' not in prev)
     # results saved before the day's high and low were kept are scanned once more
     stale = stale or (bool(prev) and 'hl' not in prev)
-    # results saved before the unusual-volume mark are scanned once more
-    stale = stale or (bool(prev) and 'uv' not in prev)
-    # and those saved before the unusual-volume stocks outside the scan were kept
-    stale = stale or (bool(prev) and 'uvx' not in prev)
+    # results saved before unusual volume was measured over several days are scanned once more
+    stale = stale or (bool(prev) and 'fl' not in prev)
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         chart_step(api, hist, uni, password, today, t0)
@@ -622,6 +621,7 @@ def main(dst):
         m = scan.measure(rows)
         if m:
             got[sym] = m
+    scan.mark_flows(got, bars, dates, trading)
     current = sum(1 for s in bars if s in uni)
     out = scan.build(uni, len(uni), got, len(got), last, 'Nasdaq Trader symbol lists, Massive daily market summary')
     mkt = index_market(api, today, last, pm if pm.get('sym') == 'IXIC' else None)
@@ -633,10 +633,6 @@ def main(dst):
         out['mkt'] = mkt
     out['close'] = closes(hist, uni, last)
     out['hl'] = highlow(hist, uni, last)
-    for x in out['stocks']:
-        if x['sym'] not in out['close']:
-            x.pop('uv', None)  # did not trade on the last day, so its last bar is an older one
-    out['uvx'] = [x for x in out['uvx'] if x['sym'] in out['close']]
     out['info'] = info_rows(hist, [x['sym'] for x in out['stocks'] + out['uvx']])
     salt = os.urandom(16)
     k = kdf(password, salt)
@@ -648,9 +644,8 @@ def main(dst):
     print(f"Scan for the last trading day: {len(got)} stocks measured out of {current} listed in history, "
           f"{out['liquid']} liquid, {out['count']} pass, {out.get('below50', 0)} more just under the 50-day line, "
           f"{len(out['close'])} closes and {len(out['hl'])} day ranges kept, market check {'done' if mkt else 'missing'}, {out.get('golden', 0)} with a Golden Cross "
-          f"in the last {scan.GC_DAYS} days, {sum(1 for x in out['stocks'] if 'uv' in x and not x.get('u50') and not x.get('gx'))} with unusual volume after a quiet spell "
-          f"and {len(out['uvx'])} more outside the scan "
-          f"(at {out['uv']['x']} times, market median {out['uv']['mv']}), in {int(time.time() - t0)}s")
+          f"in the last {scan.GC_DAYS} days, {sum(1 for x in out['stocks'] if 'fl' in x and not x.get('u50') and not x.get('gx'))} with volume coming in "
+          f"over the last {scan.UV_WIN} days after a quiet spell and {out['uvxAll']} more outside the scan, in {int(time.time() - t0)}s")
     chart_step(api, hist, uni, password, today, t0)
 
 
