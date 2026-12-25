@@ -3493,7 +3493,7 @@ const AUTO=(()=>{
     let body;
     if(st==='loading'||st==='idle')body='<div class="empty">กำลังโหลดผลสแกน</div>';
     else if(st==='none')body='<p class="meta saw">ยังไม่มีผลสแกน ระบบจะสแกนหุ้นอเมริกาทั้งตลาดให้ทุกวันหลังตลาดปิด ผลจะขึ้นราว 8 โมงครึ่งเวลาไทย</p>';
-    else if(st==='lock')body=`<p class="meta saw">${bad?'รหัสไม่ถูก หรือรหัสใน GitHub ถูกเปลี่ยน ลองใส่ใหม่อีกครั้ง':'ผลสแกนล็อกไว้ด้วยรหัสที่คุณตั้งใน GitHub ชื่อ SCAN_PASSWORD ใส่ครั้งเดียว เครื่องนี้จะจำไว้'}</p>
+    else if(st==='lock')body=`<p class="meta saw">${bad?'รหัสไม่ถูก หรือรหัสใน GitHub ถูกเปลี่ยน ลองใส่ใหม่อีกครั้ง':'ใส่รหัสเดียวกับที่ใช้เปิดผลสแกนในแอปจริง หน้าตัวอย่างไม่จำรหัสไว้ ถ้าเปิดหน้านี้ใหม่อาจต้องใส่อีกครั้ง'}</p>
       <label class="saf">รหัสเปิดผลสแกน<input class="px" id="saPw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"></label>
       <div class="sam"><button class="btn" id="saOpen"${busy?' disabled':''}>${icon('ok')}${busy?'กำลังเปิด':'เปิดผลสแกน'}</button></div>`;
     else if(st==='err')body='<p class="meta saw">โหลดผลสแกนไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่</p><div class="sam"><button class="btn" id="saRetry">'+icon('sync')+'ลองใหม่</button></div>';
