@@ -15,6 +15,9 @@ s = re.sub(r'<link rel="manifest"[^>]*>\n|<meta name="(apple-mobile-web-app-capa
 s = s.replace('href="icon-', 'href="../icon-').replace("DIR='data/chart/'", "DIR='../data/chart/'").replace('<title>Trading Journal</title>', '<title>ตัวอย่าง Trading Journal</title>')
 note = 'หน้าตัวอย่าง ยังไม่ใช่แอปจริง ' + ('หุ้นและตัวเลขทั้งหมดในหน้านี้สมมติขึ้น' if kind == 'test' else 'หุ้นเป็นผลจริงจากราคาปิด 24 ธ.ค. ไม้และรายการของคุณไม่ถูกดึงมาหรือแก้ไข สิ่งที่กดในหน้านี้ไม่ถูกบันทึก')
 s = re.sub(r'<body([^>]*)>', lambda m: f'<body{m.group(1)}><div class="pvb">{note}</div>', s, count=1)
+if kind == 'real':
+    t = 'ผลสแกนล็อกไว้ด้วยรหัสที่คุณตั้งใน GitHub ชื่อ SCAN_PASSWORD ใส่ครั้งเดียว เครื่องนี้จะจำไว้'; assert s.count(t) == 1
+    s = s.replace(t, 'ใส่รหัสเดียวกับที่ใช้เปิดผลสแกนในแอปจริง หน้าตัวอย่างไม่จำรหัสไว้ ถ้าเปิดหน้านี้ใหม่อาจต้องใส่อีกครั้ง')
 if kind == 'test': s = s.replace("ENC='data/scan.enc.json'", "ENC='data/'+(new URLSearchParams(location.search).get('d')||'scan')+'.enc.json'")
 i = s.rindex('</body>')
 s = s[:i] + "<script>addEventListener('load',()=>setTimeout(()=>{const b=document.querySelector('.tabs button[data-v=\"scan\"]');if(b)b.click()},150))</script>\n" + s[i:]
