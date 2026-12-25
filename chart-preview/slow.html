@@ -4360,8 +4360,8 @@ const CHART=(()=>{
       for(const [c,x,y0,face,pose,fr] of dr){const im=mzImg(c,pose,fr);if(!im)continue;let y=y0;
         const tc=(T-AP.end)/1000;if(pose==='c'&&mode==='end')y-=Math.abs(Math.sin(tc*Math.PI*2.6))*9*zs;
         ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.drawImage(im,-30*zs,-64*zs,60*zs,70*zs);ctx.restore();
-        if(pose==='c'&&mode==='end'&&tc<1.5){const cols=[up,'#F2C14E',EC,'#e0457b'];for(let i=0;i<14;i++){const vx2=Math.cos(i*2.4)*70*zs,vy=-(90+(i%4)*18)*zs,px=x+vx2*tc,py=y-44*zs+vy*tc+120*zs*tc*tc;
-          ctx.globalAlpha=Math.max(0,1-tc/1.5);ctx.fillStyle=cols[i%4];ctx.fillRect(px-1.6,py-1,3.2,2)}ctx.globalAlpha=1}
+        const cq=tc*1500/MZF;if(pose==='c'&&mode==='end'&&cq<1.5){const cols=[up,'#F2C14E',EC,'#e0457b'];for(let i=0;i<18;i++){const vx2=Math.cos(i*2.4)*70*zs,vy=-(90+(i%4)*18)*zs,px=x+vx2*cq,py=y-44*zs+vy*cq+120*zs*cq*cq;
+          ctx.globalAlpha=Math.max(0,1-cq/1.5);ctx.fillStyle=cols[i%4];ctx.save();ctx.translate(px,py);ctx.rotate(i+cq*6);ctx.fillRect(-2.4,-1.4,4.8,2.8);ctx.restore()}ctx.globalAlpha=1}
         if(pose==='g'){const hx=x+face*11.15*zs,hy=y-28.4*zs,txt='ยังไม่ซื้อ';ctx.font='600 10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w2=ctx.measureText(txt).width+12,h2=17;
           const bx=Math.min(Math.max(hx-w2/2,1),pw-w2-1),by=Math.max(1,hy-16*zs-h2);ctx.strokeStyle='#8A6A44';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx,hy+1);ctx.lineTo(hx,by+h2);ctx.stroke();
           ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,w2,h2,5):ctx.rect(bx,by,w2,h2);ctx.fill();ctx.strokeStyle=dn;ctx.lineWidth=1.5;ctx.stroke();ctx.lineWidth=1;
