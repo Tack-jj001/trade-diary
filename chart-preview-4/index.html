@@ -539,7 +539,7 @@ a.btn.pri{color:#fff}
 @media(max-width:400px){.chz{gap:4px}.chz .btn{min-width:40px;padding:0 6px}.chzl{font-size:12px}}
 </style>
 </head>
-<body><div style="position:sticky;top:0;z-index:50;background:#1f2a44;color:#fff;font:600 13px/1.35 system-ui,sans-serif;padding:7px 12px;text-align:center">หน้าตัวอย่าง ราคาเป็นข้อมูลสมมุติ แตะปุ่ม “กราฟ ตีเส้น” ที่หุ้นในพอร์ตเพื่อดูการวิเคราะห์ ไม่กระทบข้อมูลในแอปจริง<span style="display:block;color:#9fe3b4">รุ่นกระทิงกับหมีขนฟูยาว วาดช้าลงราว 20 วินาที แตะกราฟครั้งเดียวเพื่อข้ามไปดูผล</span><span id="prvErr" style="display:block;color:#ffb4b4"></span></div>
+<body><div style="position:sticky;top:0;z-index:50;background:#1f2a44;color:#fff;font:600 13px/1.35 system-ui,sans-serif;padding:7px 12px;text-align:center">หน้าตัวอย่าง ราคาเป็นข้อมูลสมมุติ แตะปุ่ม “กราฟ ตีเส้น” ที่หุ้นในพอร์ตเพื่อดูการวิเคราะห์ ไม่กระทบข้อมูลในแอปจริง<span style="display:block;color:#9fe3b4">รุ่นกระทิงกับหมีแบบในรูปที่ส่งมา ขยับแขน หัว ขา หาง อิสระ วาดราว 20 วินาที แตะกราฟครั้งเดียวเพื่อข้ามไปดูผล</span><span id="prvErr" style="display:block;color:#ffb4b4"></span></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="ic-scan" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6L21 21"/><path d="M6.6 12.6l2.4-2.5 1.9 1.7 3-3.4"/></symbol><symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol><symbol id="ic-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.4-5.6"/></symbol><symbol id="ic-hold" viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/><circle cx="16" cy="8" r="1.4"/></symbol>
@@ -4172,96 +4172,116 @@ const CHART=(()=>{
      the bear from the analysis room), drawn once as pictures in a few poses: i standing, d drawing with a pencil, c cheering,
      g holding up a sign; frame 0 and 1 step, 2 stands */
   const MZ={img:{},pos:null,last:0},MZF=1500,EZ=v=>v<.5?4*v*v*v:1-Math.pow(2-2*v,3)/2;
-  /* the chart's bull and bear: round plush dolls with long thick fur drawn strand by strand, big heads, sparkly eyes and pink cheeks,
-     the bull in a green suit and the bear in a red one. Only the chart uses these; the office keeps its own (PLUSH).
-     Frames 0-7 are one walking step cycle (legs lift in turn, the body bobs and the fur sways a little), 8 is standing still */
   const MZA=(()=>{
     const hx=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]},mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
     const lt=(c,t)=>mix(c,'#ffffff',t),dk=(c,t)=>mix(c,'#000000',t),F=v=>(+v).toFixed(2);
-    const PAL={u:{fur:'#B9703F',suit:'#2E9A5E',tie:'#F2C14E',pc:'#2FA866',sn:'#F6DDBF',horn:'#F7EDD6',ear:'#F3AFA8',tuft:'#7E4220'},
-      e:{fur:'#8E5C36',suit:'#D8433C',tie:'#F4E3B5',pc:'#E0524F',sn:'#EDD0A6',ear:'#F2B0A8',tuft:'#5E3B20',horn:'#F7EDD6'}};
+    const PAL={u:{fur:'#8C4A2C',suit:'#3A3D42',tie:'#1FA24E',pc:'#2FA866',mz:'#E8A096',ear:'#E59A8E',horn:'#E6D5B0',hoof:'#4A2E22'},
+      e:{fur:'#B8743A',suit:'#243766',tie:'#D0262F',pc:'#E0524F',mz:'#E2B07A',ear:'#8E5326'}};
     const rnd=s=>()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;
-    /* one lock of fur: a tapered strand from (x,y) along angle a, w wide at the root, l long, bent sideways by cu, its tip pushed sideways by the sway */
-    const lk=(x,y,a,l,w,cu,sw)=>{const ux=Math.cos(a),uy=Math.sin(a),nx=-uy,ny=ux,tx=x+ux*l+sw*l*.3,ty=y+uy*l,cx=x+ux*l*.55+nx*cu+sw*l*.12,cy=y+uy*l*.55+ny*cu,h=w/2;
-      return`M${F(x+nx*h)} ${F(y+ny*h)}Q${F(cx+nx*h*.55)} ${F(cy+ny*h*.55)} ${F(tx)} ${F(ty)}Q${F(cx-nx*h*.55)} ${F(cy-ny*h*.55)} ${F(x-nx*h)} ${F(y-ny*h)}Z`};
-    /* a fur ball: a shaded oval covered in long locks that hang out past its edge, darker underneath and lighter on the lit top left */
-    function ball(id,c,cx,cy,rx,ry,o){const R=rnd(o.seed||7),n=o.n||24,L=o.len||3,sw=o.sw||0,dr=o.droop==null?.45:o.droop,lo=o.floor==null?1e9:o.floor,W=o.w||1.6,tb=o.tb||0;
-      const T=[dk(c.fur,.34),dk(c.fur,.14),c.fur,lt(c.fur,.22),lt(c.fur,.42)],d=['','','','',''];
-      for(let ring=0;ring<2;ring++)for(let i=0;i<n;i++){const a=(i+ring*.5)/n*Math.PI*2+(R()-.5)*.3,ca=Math.cos(a),sa=Math.sin(a),k0=ring?.55:.74,bx=cx+rx*k0*ca,by=cy+ry*k0*sa;
-        let vx=ca*ry,vy=sa*rx;const m=Math.hypot(vx,vy);vx/=m;vy/=m;vy+=dr*(.6+.6*Math.max(0,sa));const mm=Math.hypot(vx,vy);vx/=mm;vy/=mm;
-        let l=L*(ring?.85:1)*(.85+R()*.35)+(ring?rx*.18:0);if(by+vy*l>lo)l=Math.max(.5,(lo-by)/Math.max(.25,vy));
-        const lit=-ca*.7-sa*.7,t=Math.max(0,Math.min(4,Math.round(1.6+tb+lit*1.6+ring*.7+(R()-.5)*1.1)));
-        d[t]+=lk(bx,by,Math.atan2(vy,vx),l,W*(.85+R()*.3),(i%2?1:-1)*(.3+R()*.4)*L*.3,sw)}
-      return`<ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx*.9)}" ry="${F(ry*.9)}" fill="url(#${id}f)"/>`+d.map((q,i)=>q?`<path d="${q}" fill="${T[i]}"/>`:'').join('')}
-    /* fur lying on the head: locks flowing out and down from the crown, skipping the face */
-    function coat(c,cx,cy,rx,ry,sw,seed,fx,fy,frx,fry){const R=rnd(seed),T=[dk(c.fur,.16),c.fur,lt(c.fur,.24),lt(c.fur,.46)],d=['','','',''];
-      for(let k=0;k<170;k++){const x=cx+(R()*2-1)*rx*.85,y=cy+(R()*2-1)*ry*.85;if(((x-cx)/rx)**2+((y-cy)/ry)**2>.62)continue;if(((x-fx)/frx)**2+((y-fy)/fry)**2<1)continue;
-        let vx=x-cx,vy=y-(cy-ry*1.15);const m=Math.hypot(vx,vy)||1;vx/=m;vy=vy/m+.9;const a=Math.atan2(vy,vx),l=3+R()*1.8,lit=-(x-cx)/rx-(y-cy)/ry;
-        d[Math.max(0,Math.min(3,Math.round(1.3+lit*1.2+(R()-.5)*1.2)))]+=lk(x,y,a,l,1.5+R()*.7,(R()-.5)*1.8,sw*.6)}
-      return d.map((q,i)=>q?`<path d="${q}" fill="${T[i]}"/>`:'').join('')}
-    function defs(id,c){const rg=(k,a,b,d,fx=.35,fy=.3)=>`<radialGradient id="${id}${k}" cx="${fx+.12}" cy="${fy+.14}" r=".75" fx="${fx}" fy="${fy}"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient>`;
-      return`<defs>${rg('f',lt(c.fur,.3),c.fur,dk(c.fur,.3))}${rg('s',lt(c.sn,.5),c.sn,dk(c.sn,.14),.4,.25)}${rg('c',lt(c.suit,.32),c.suit,dk(c.suit,.34),.32,.22)}${rg('e',lt(c.ear,.3),c.ear,dk(c.ear,.2))}`+
-        `<linearGradient id="${id}h" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${dk(c.horn,.14)}"/><stop offset=".6" stop-color="${c.horn}"/><stop offset="1" stop-color="#fff"/></linearGradient>`+
-        `<linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${lt(c.suit,.1)}"/><stop offset="1" stop-color="${dk(c.suit,.42)}"/></linearGradient>`+
-        `<radialGradient id="${id}g" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#5A3A24"/><stop offset=".5" stop-color="#22140E"/><stop offset="1" stop-color="#060405"/></radialGradient>`+
-        `<radialGradient id="${id}b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF7F98" stop-opacity=".9"/><stop offset="1" stop-color="#FF7F98" stop-opacity="0"/></radialGradient>`+
+    /* soft fur: short fine hairs standing out round the edge of an oval, and a light texture of hairs on it; sw makes them shiver */
+    function fuzz(c,cx,cy,rx,ry,o){const R=rnd(o.seed||5),n=o.n||60,L=o.len||1.5,sw=o.sw||0,lo=o.floor==null?1e9:o.floor;let d0='',d1='',d2='';
+      for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(R()-.5)*.08,ca=Math.cos(a),sa=Math.sin(a),bx=cx+rx*.94*ca,by=cy+ry*.94*sa;if(by>lo)continue;
+        let vx=ca*ry,vy=sa*rx;const m=Math.hypot(vx,vy);vx=vx/m+(R()-.5)*.5;vy=vy/m+(R()-.5)*.5+.15;const mm=Math.hypot(vx,vy),l=L*(.7+R()*.6);vx/=mm;vy/=mm;
+        const ex=bx+vx*l+sw*.35,ey=Math.min(lo,by+vy*l),q=`M${F(bx)} ${F(by)}L${F(ex)} ${F(ey)}`,lit=-ca-sa;
+        if(lit>.5)d2+=q;else if(lit<-.6)d0+=q;else d1+=q}
+      const w=o.w||.6;
+      return`<path d="${d0}" stroke="${dk(c.fur,.22)}" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="${d1}" stroke="${c.fur}" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="${d2}" stroke="${lt(c.fur,.25)}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`}
+    function tex(c,cx,cy,rx,ry,k,seed,sw,skip){const R=rnd(seed);let a='',b='';
+      for(let i=0;i<k;i++){const x=cx+(R()*2-1)*rx,y=cy+(R()*2-1)*ry;if(((x-cx)/rx)**2+((y-cy)/ry)**2>.8)continue;if(skip&&skip(x,y))continue;
+        const an=Math.PI/2+(x-cx)/rx*.6+(R()-.5)*.6,l=1+R()*.9,q=`M${F(x)} ${F(y)}l${F(Math.cos(an)*l+sw*.2)} ${F(Math.sin(an)*l)}`;if(R()<.5)a+=q;else b+=q}
+      return`<path d="${a}" stroke="${lt(c.fur,.3)}" stroke-width=".45" stroke-linecap="round" fill="none" opacity=".55"/><path d="${b}" stroke="${dk(c.fur,.25)}" stroke-width=".45" stroke-linecap="round" fill="none" opacity=".45"/>`}
+    const blob=(id,c,cx,cy,rx,ry,o)=>`<ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx)}" ry="${F(ry)}" fill="url(#${id}f)"/>`+fuzz(c,cx,cy,rx,ry,o);
+    function defs(id,c){const rg=(k,a,b,d,fx=.36,fy=.3)=>`<radialGradient id="${id}${k}" cx="${fx+.12}" cy="${fy+.14}" r=".75" fx="${fx}" fy="${fy}"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient>`;
+      return`<defs>${rg('f',lt(c.fur,.22),c.fur,dk(c.fur,.3))}${rg('m',lt(c.mz,.35),c.mz,dk(c.mz,.18),.4,.25)}${rg('e',lt(c.ear,.2),c.ear,dk(c.ear,.25))}`+
+        `<linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${lt(c.suit,.22)}"/><stop offset=".5" stop-color="${c.suit}"/><stop offset="1" stop-color="${dk(c.suit,.35)}"/></linearGradient>`+
+        `<linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dk(c.suit,.08)}"/><stop offset="1" stop-color="${dk(c.suit,.4)}"/></linearGradient>`+
+        (c.horn?`<linearGradient id="${id}h" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${dk(c.horn,.2)}"/><stop offset=".6" stop-color="${c.horn}"/><stop offset="1" stop-color="#FFF8E8"/></linearGradient>`:'')+
+        `<radialGradient id="${id}b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF7F90" stop-opacity=".75"/><stop offset="1" stop-color="#FF7F90" stop-opacity="0"/></radialGradient>`+
         `<radialGradient id="${id}o" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>`}
-    const SH=[[-10.2,-19.5],[10.2,-19.5]],AL=8.2;
-    /* the pencil: from the hand to the point at (24,-3), which is where the line being drawn ends */
+    const SH=[[-10.4,-21.6],[10.4,-21.6]],AL=9;
+    const hand=(j,ang)=>{const [px,py]=SH[j],r=ang*Math.PI/180;return[px-Math.sin(r)*AL,py+Math.cos(r)*AL]};
+    /* the pencil: from the hand to its point, which is where the line being drawn ends */
     function pencil(c,hx,hy,tx,ty){const L=Math.hypot(tx-hx,ty-hy),ux=(tx-hx)/L,uy=(ty-hy)/L,bx=tx-ux*3.6,by=ty-uy*3.6,sx=hx-ux*2.6,sy=hy-uy*2.6,nx=-uy*1.7,ny=ux*1.7;
       return`<line x1="${F(sx)}" y1="${F(sy)}" x2="${F(bx)}" y2="${F(by)}" stroke="${c.pc}" stroke-width="3.4" stroke-linecap="round"/><line x1="${F(sx+nx*.35)}" y1="${F(sy+ny*.35)}" x2="${F(bx+nx*.35)}" y2="${F(by+ny*.35)}" stroke="#fff" stroke-opacity=".4" stroke-width=".9"/>`+
         `<line x1="${F(sx)}" y1="${F(sy)}" x2="${F(sx+ux*1.4)}" y2="${F(sy+uy*1.4)}" stroke="#F4A6B8" stroke-width="3.4" stroke-linecap="round"/>`+
         `<path d="M${F(bx+nx)} ${F(by+ny)}L${F(bx-nx)} ${F(by-ny)}L${tx} ${ty}Z" fill="#F2D2A0"/><path d="M${F(tx-ux*1.3+nx*.42)} ${F(ty-uy*1.3+ny*.42)}L${F(tx-ux*1.3-nx*.42)} ${F(ty-uy*1.3-ny*.42)}L${tx} ${ty}Z" fill="#2A2A2A"/>`}
-    function arm(id,c,j,ang,sw,seed){const [px,py]=SH[j];return`<g transform="rotate(${F(ang)} ${px} ${py})"><rect x="${F(px-2.7)}" y="${F(py-1.6)}" width="5.4" height="${AL}" rx="2.7" fill="url(#${id}c)"/>`+
-        `<path d="M${F(px-2.5)} ${F(py+AL-2.4)}h5" stroke="${dk(c.suit,.35)}" stroke-width=".6"/>${ball(id,c,px,py+AL,3.1,3.1,{n:14,len:2.8,sw,seed,droop:.8,w:2,tb:.8})}</g>`}
-    const hand=(j,ang)=>{const [px,py]=SH[j],r=ang*Math.PI/180;return[px-Math.sin(r)*AL,py+Math.cos(r)*AL]};
-    function svg(kind,pose,f){const c=PAL[kind],bu=kind==='u',id='mz'+kind,ph=f<8?f*Math.PI/4:0,sn=Math.sin(ph),sw=f<8?sn*.9:0,
-        la=f<8?-1.8*Math.max(0,sn):0,lb=f<8?-1.8*Math.max(0,-sn):0,bob=f<8?-.75*Math.abs(sn):0,swing=f<8?7*sn:0;
-      const A={i:[10+swing,-10-swing],d:[10+swing,0],r:[10+swing,0],c:[150,-150],g:[10+swing,-160]}[pose]||[10,-10];
-      let g=defs(id,c)+`<ellipse cx="0" cy="0" rx="12.5" ry="3.4" fill="url(#${id}o)"/>`;
-      /* legs: short trousers and fluffy feet */
-      for(const [x,dy,sd] of[[-4.9,la,3],[4.9,lb,4]])g+=`<g transform="translate(0 ${F(dy)})"><rect x="${F(x-2.7)}" y="-8.2" width="5.4" height="6.4" rx="2.4" fill="url(#${id}l)"/>${ball(id,c,x,-2,3.9,2.4,{n:15,len:2.5,sw:sw*.6,seed:sd,droop:.35,floor:.4,w:2.1,tb:.6})}</g>`;
-      g+=`<g transform="translate(0 ${F(bob)})">`;
-      /* round chubby body in the suit: white shirt, tie, lapels and two buttons */
-      g+=`<ellipse cx="0" cy="-13.6" rx="11.3" ry="9.9" fill="url(#${id}c)"/><path d="M-8.6 -19.2Q-6.8 -22.2 -3 -22.9" stroke="#fff" stroke-opacity=".32" stroke-width="1.3" fill="none" stroke-linecap="round"/>`+
-        `<path d="M-3.9 -23.1L0 -14.6L3.9 -23.1Z" fill="#FAFAF6"/><path d="M-3.9 -23.1L-1.6 -12.6M3.9 -23.1L1.6 -12.6" stroke="${dk(c.suit,.42)}" stroke-width=".7" fill="none"/>`+
-        `<path d="M-1.5 -21.6L1.5 -21.6L1.1 -13.2L0 -11.6L-1.1 -13.2Z" fill="${c.tie}"/><path d="M-.6 -21L-.3 -14" stroke="#fff" stroke-opacity=".35" stroke-width=".55"/>`+
-        `<circle cx="0" cy="-8.9" r=".75" fill="${dk(c.suit,.45)}"/><circle cx="0" cy="-6.2" r=".75" fill="${dk(c.suit,.45)}"/><path d="M-8 -14.2h3.6" stroke="${dk(c.suit,.35)}" stroke-width=".7" stroke-linecap="round"/>`;
-      /* fur spilling out of the collar */
-      {const R=rnd(bu?11:12);let d1='',d2='';for(let i=0;i<15;i++){const x=-8.4+i*1.2+(R()-.5)*.5,y=-22.6+Math.abs(x)*.12,a=Math.PI/2+x*.07+(R()-.5)*.3,l=3.8+R()*2,s=lk(x,y,a,l,2.4,(i%2?1:-1)*.6,sw*.8);if(Math.abs(x)>3.6)d1+=s;else d2+=s}
-        g+=`<path d="${d1}" fill="${dk(c.fur,.1)}"/><path d="${d2}" fill="${lt(c.fur,.2)}"/>`}
-      const raised=pose==='c'||pose==='g'||pose==='r';
-      if(pose!=='c')g+=arm(id,c,0,A[0],sw,21);if(pose==='d'){const [hx2,hy2]=hand(1,-52);g+=pencil(c,hx2,hy2,24,-3)+arm(id,c,1,-52,sw,22)}else if(!raised)g+=arm(id,c,1,A[1],sw,22);
-      /* the head: ears or horns behind it, then the fur, the coat of strands on top, and the face */
-      const HX=0,HY=-35.4,HR=13.6,HV=12.6;
-      if(bu){for(const s of[-1,1])g+=`<path d="M${s*5.6} -45Q${s*12.6} -45.6 ${s*15.6} -52Q${s*15.4} -47.4 ${s*10.6} -42Z" fill="url(#${id}h)" stroke="${dk(c.horn,.32)}" stroke-width=".5"/>`+
-          `<g transform="rotate(${s*24} ${s*14.6} -37.4)">${ball(id,c,s*14.6,-37.4,5.2,2.8,{n:13,len:2.8,sw,seed:s>0?31:32,droop:.8,w:2.1})}<ellipse cx="${F(s*15.4)}" cy="-37.3" rx="2.9" ry="1.25" fill="url(#${id}e)"/></g>`}
-      else for(const s of[-1,1])g+=`${ball(id,c,s*10.4,-46.2,4.7,4.5,{n:14,len:2.8,sw,seed:s>0?33:34,droop:.5,w:2.2})}<circle cx="${F(s*10.1)}" cy="-45.8" r="2.4" fill="url(#${id}e)"/>`;
-      g+=ball(id,c,HX,HY,HR,HV,{n:42,len:5.8,sw,seed:bu?41:42,droop:.75,w:2.5});
-      g+=coat(c,HX,HY,HR,HV,sw,bu?51:52,0,-31,10.4,7.4);
-      g+=`<path d="M-9 -42.6Q-4.6 -47 1.6 -46.4" stroke="#fff" stroke-opacity=".3" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-      if(bu){const R=rnd(61);let d0='',d1='';for(let i=0;i<9;i++){const x=-3.4+i*.85,a=Math.PI/2+(x*.2)+(R()-.5)*.35,q=lk(x,-49.8+Math.abs(x)*.3,a,7+R()*2.2,2.3,(i%2?1:-1)*1.6,sw*1.2);if(i%2)d1+=q;else d0+=q}
-        g+=`<path d="${d0}" fill="${c.tuft}"/><path d="${d1}" fill="${lt(c.tuft,.25)}"/>`}
-      /* big sparkly eyes and pink cheeks */
-      for(const x of[-5.2,5.2])g+=`<ellipse cx="${x}" cy="-35.4" rx="2.95" ry="3.35" fill="url(#${id}g)"/><ellipse cx="${x}" cy="-34.2" rx="2.1" ry="1.5" fill="#8A5A3A" opacity=".35"/>`+
-        `<circle cx="${F(x+.95)}" cy="-36.6" r="1.2" fill="#fff"/><circle cx="${F(x-1.05)}" cy="-34" r=".55" fill="#fff" opacity=".9"/>`+
-        `<path d="M${F(x+1.9)} -39.6l.32 .78l.78 .32l-.78 .32l-.32 .78l-.32 -.78l-.78 -.32l.78 -.32Z" fill="#fff"/>`;
-      g+=`<ellipse cx="-9.2" cy="-30.4" rx="3" ry="1.9" fill="url(#${id}b)"/><ellipse cx="9.2" cy="-30.4" rx="3" ry="1.9" fill="url(#${id}b)"/>`;
-      if(bu)g+=`<ellipse cx="0" cy="-27.9" rx="7.2" ry="4.6" fill="url(#${id}s)"/><ellipse cx="-2.7" cy="-27.9" rx="1.2" ry="1.6" fill="#5B2E18"/><ellipse cx="2.7" cy="-27.9" rx="1.2" ry="1.6" fill="#5B2E18"/><ellipse cx="-2" cy="-30.8" rx="2.4" ry=".8" fill="#fff" opacity=".55"/>`+
-        `<path d="M-2.6 -24.1A2.6 2.6 0 0 0 2.6 -24.1" fill="none" stroke="#E2B14A" stroke-width="1.15"/><path d="M-1.8 -22.6A1.6 1.6 0 0 0 .4 -21.8" fill="none" stroke="#FFF1B8" stroke-width=".4"/>`;
-      else g+=`<ellipse cx="0" cy="-28.9" rx="5.6" ry="4.2" fill="url(#${id}s)"/><path d="M-2.5 -31.3Q0 -32.6 2.5 -31.3Q2.3 -29.2 0 -28.9Q-2.3 -29.2 -2.5 -31.3Z" fill="#2A1A10"/><ellipse cx="-.8" cy="-31.3" rx=".85" ry=".38" fill="#fff" opacity=".65"/>`+
-        `<path d="M0 -28.9V-27.5M-1.8 -27Q0 -25.6 1.8 -27" fill="none" stroke="#2A1A10" stroke-width=".7" stroke-linecap="round"/>`;
-      if(pose==='r'){const [hx2,hy2]=hand(1,-150);g+=pencil(c,hx2,hy2,20,-38)+arm(id,c,1,-150,sw,22)}else if(raised){if(pose==='c')g+=arm(id,c,0,A[0],sw,21);g+=arm(id,c,1,A[1],sw,22)}
-      return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -64 60 70" width="240" height="280">${g}</g></svg>`}
-    const SIGN=hand(1,-160);
-    return{svg,SIGN,TIP:{d:[24,-3],r:[20,-38]}}
+    /* an arm: suit sleeve, white cuff, then a furry paw (the bull's has a dark hoof tip) */
+    function arm(id,c,sw,seed){const px=0,py=0,y2=AL;
+      return`<g><rect x="${F(px-2.9)}" y="${F(py-1.8)}" width="5.8" height="${F(AL-.6)}" rx="2.8" fill="url(#${id}c)"/>`+
+        `<path d="M${F(px+1.6)} ${F(py+.5)}V${F(y2-3.4)}" stroke="${dk(c.suit,.3)}" stroke-width=".5" opacity=".6"/><rect x="${F(px-2.6)}" y="${F(y2-2.9)}" width="5.2" height="1.6" rx=".7" fill="#F7F7F2"/>`+
+        blob(id,c,px,y2+.6,2.9,2.7,{n:26,len:1.1,sw,seed,w:.5})+(c.hoof?`<path d="M${F(px-2.2)} ${F(y2+2)}Q${F(px)} ${F(y2+4.4)} ${F(px+2.2)} ${F(y2+2)}Q${F(px)} ${F(y2+3)} ${F(px-2.2)} ${F(y2+2)}Z" fill="${c.hoof}"/>`:'')+`</g>`}
+    /* parts: each is drawn on its own in the same 60 x 70 frame, so the chart can move them freely (arms swing and reach from the
+       shoulder, the head tilts on the neck, legs step, the bull's tail swishes) and blend smoothly between movements */
+    const NECK=-25,GRIP=25.6,PL=14.6;
+    function part(kind,name){const c=PAL[kind],bu=kind==='u',id='mz'+kind+name.replace(/[^a-z0-9]/gi,'');let g=defs(id,c);
+      if(name==='sh')g+=`<ellipse cx="0" cy="0" rx="12.5" ry="3.3" fill="url(#${id}o)"/>`;
+      else if(name==='tail'){if(!bu)return null;g+=`<path d="M8 -11Q15 -9 16.4 -14.6" stroke="${c.fur}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`+blob(id,c,16.6,-15.6,1.7,2.1,{n:16,len:1.3,seed:9,w:.55})}
+      else if(name==='leg'){const x=0;g+=`<rect x="${F(x-3.3)}" y="-9.6" width="6.6" height="8.4" rx="1.6" fill="url(#${id}l)"/><path d="M${F(x)} -9V-2.4" stroke="${dk(c.suit,.45)}" stroke-width=".4" opacity=".5"/>`;
+        g+=bu?`<path d="M${F(x-3.4)} -1.4Q${F(x-3.4)} -3 ${F(x-2)} -3H${F(x+2)}Q${F(x+3.4)} -3 ${F(x+3.4)} -1.4V-.2H${F(x-3.4)}Z" fill="${c.hoof}"/><path d="M${F(x)} -2.8V-.2" stroke="${dk(c.hoof,.4)}" stroke-width=".5"/><path d="M${F(x-2.6)} -2.4H${F(x-.6)}" stroke="#fff" stroke-opacity=".25" stroke-width=".5"/>`
+          :blob(id,c,x,-1.5,3.9,1.9,{n:28,len:1,seed:3,floor:.2,w:.5})}
+      else if(name==='body'){const sd=dk(c.suit,.42);
+        g+=`<path d="M-11.2 -21.6Q-11.6 -25 -7 -25.6H7Q11.6 -25 11.2 -21.6L11.8 -9.8Q11.8 -8 10 -8H-10Q-11.8 -8 -11.8 -9.8Z" fill="url(#${id}c)"/>`+
+        `<path d="M-4.6 -25.4L0 -16.6L4.6 -25.4Z" fill="#FAFAF6"/><path d="M-1.6 -23.8L1.6 -23.8L1.2 -15.6L0 -13.8L-1.2 -15.6Z" fill="${c.tie}"/><path d="M-1.7 -24.8H1.7L1.2 -23.2H-1.2Z" fill="${dk(c.tie,.15)}"/>`+
+        `<path d="M-4.8 -25.2L-1.4 -15.6L-2 -13L-6.6 -20.8L-4.9 -21.8L-6.4 -23.4Z" fill="${dk(c.suit,.12)}"/><path d="M4.8 -25.2L1.4 -15.6L2 -13L6.6 -20.8L4.9 -21.8L6.4 -23.4Z" fill="${dk(c.suit,.2)}"/>`+
+        `<path d="M-4.8 -25.2L-1.4 -15.6L-2 -13M4.8 -25.2L1.4 -15.6L2 -13" stroke="${sd}" stroke-width=".45" fill="none"/><path d="M0 -13.4V-8" stroke="${sd}" stroke-width=".45"/>`+
+        `<circle cx="1.1" cy="-12.2" r=".6" fill="${sd}"/><circle cx="1.1" cy="-9.9" r=".6" fill="${sd}"/><path d="M-9.4 -12.6H-5.6M5.6 -12.6H9.4" stroke="${sd}" stroke-width=".55" stroke-linecap="round"/>`+
+        (bu?'':`<path d="M5.4 -19.4L6.6 -20.6L7.6 -19.6L8.6 -20.4L8.8 -19.2Z" fill="#F4F1EA"/><path d="M5.2 -19.2H9" stroke="${sd}" stroke-width=".5"/>`)+
+        `<path d="M-9.6 -22.2Q-8.2 -24.4 -6 -24.6" stroke="#fff" stroke-opacity=".25" stroke-width="1" fill="none" stroke-linecap="round"/>`}
+      else if(name==='arm')g+=`<g transform="translate(0 -40)">${arm(id,c,0,21)}</g>`;
+      else if(name==='pen'){/* gripped at the origin, pointing down +y to its point at PL */
+        g+=`<g transform="translate(0 -40)"><line x1="0" y1="-2.6" x2="0" y2="${F(PL-3.6)}" stroke="${c.pc}" stroke-width="3.4" stroke-linecap="round"/><line x1=".6" y1="-2.4" x2=".6" y2="${F(PL-3.8)}" stroke="#fff" stroke-opacity=".4" stroke-width=".9"/>`+
+          `<line x1="0" y1="-2.6" x2="0" y2="-1.2" stroke="#F4A6B8" stroke-width="3.4" stroke-linecap="round"/><path d="M-1.7 ${F(PL-3.6)}L1.7 ${F(PL-3.6)}L0 ${F(PL)}Z" fill="#F2D2A0"/><path d="M-.72 ${F(PL-1.3)}L.72 ${F(PL-1.3)}L0 ${F(PL)}Z" fill="#2A2A2A"/></g>`}
+      else{/* head0/headA/headB (fur shiver either way), headC (eyes shut, for blinking) */
+        const sw=name==='headA'?-.9:name==='headB'?.9:0,shut=name==='headC',HY=-37.2,HR=13.4,HV=12.4;
+        if(bu){for(const s of[-1,1])g+=`<path d="M${s*6.6} -46.2Q${s*14.4} -46.6 ${s*15.6} -55.4Q${s*17.8} -49 ${s*13.4} -44.6Q${s*11.4} -42.6 ${s*8.4} -42.4Z" fill="url(#${id}h)" stroke="${dk(c.horn,.35)}" stroke-width=".4"/>`+
+            `<path d="M${s*9.8} -43.6Q${s*11.6} -44.4 ${s*12.6} -45.8" stroke="${dk(c.horn,.25)}" stroke-width=".4" fill="none"/>`+
+            `<g transform="rotate(${s*-14} ${s*14.6} -39.6)"><ellipse cx="${s*16.2}" cy="-39.6" rx="5.4" ry="2.9" fill="url(#${id}f)"/>${fuzz(c,s*16.2,-39.6,5.4,2.9,{n:30,len:.9,sw,seed:s>0?31:32,w:.45})}<ellipse cx="${F(s*16.8)}" cy="-39.4" rx="3.6" ry="1.6" fill="url(#${id}e)"/></g>`}
+        else for(const s of[-1,1])g+=blob(id,c,s*10.2,-47.4,4.8,4.6,{n:36,len:1.1,sw,seed:s>0?33:34,w:.5})+`<circle cx="${F(s*10)}" cy="-47" r="2.6" fill="url(#${id}e)"/>`;
+        g+=`<ellipse cx="0" cy="${HY}" rx="${HR}" ry="${HV}" fill="url(#${id}f)"/>`+tex(c,0,HY,HR,HV,150,bu?51:52,sw,(x,y)=>((x)/8.5)**2+((y+31)/6.5)**2<1||(Math.abs(Math.abs(x)-5.2)<3.6&&Math.abs(y+38.6)<3.8))+fuzz(c,0,HY,HR,HV,{n:150,len:1.7,sw,seed:bu?41:42,w:.6});
+        g+=`<path d="M-8.4 -44.6Q-4 -48.6 2.4 -47.8" stroke="#fff" stroke-opacity=".22" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+        if(bu)g+=`<path d="M-4.6 -47.4Q-4.4 -51.2 -1.4 -50.8Q-2.6 -52.8 .6 -52.6Q.2 -51 2.2 -51.6Q4.2 -51.8 4.4 -49.6Q5.6 -48.6 4.6 -47.2Q0 -48.6 -4.6 -47.4Z" fill="${lt(c.fur,.08)}"/><path d="M-2.6 -49.2Q-1.6 -50.2 -.4 -49.8M1 -50.2Q2.4 -50.8 3.4 -49.6" stroke="${dk(c.fur,.3)}" stroke-width=".45" fill="none" stroke-linecap="round"/>`;
+        for(const s of[-1,1]){const x=s*5.2;g+=`<path d="M${F(x-s*2.4)} -43.2Q${F(x)} -44.8 ${F(x+s*2.6)} -43.4" stroke="${dk(c.fur,.55)}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+          g+=shut?`<path d="M${F(x-2.9)} -38.4Q${x} -36.2 ${F(x+2.9)} -38.4" stroke="#2A170C" stroke-width=".9" fill="none" stroke-linecap="round"/>`:
+          `<ellipse cx="${x}" cy="-38.6" rx="3.1" ry="3.4" fill="#fff"/><ellipse cx="${x}" cy="-38.6" rx="3.1" ry="3.4" fill="none" stroke="${dk(c.fur,.5)}" stroke-width=".35"/>`+
+          `<circle cx="${F(x+s*.2)}" cy="-38.3" r="2.65" fill="#6B3A1C"/><circle cx="${F(x+s*.2)}" cy="-38.1" r="1.5" fill="#1C100A"/><circle cx="${F(x+s*.2-.2)}" cy="-37.1" r="1.6" fill="#A4652F" opacity=".35"/>`+
+          `<circle cx="${F(x+s*.2+.8)}" cy="-39.3" r=".85" fill="#fff"/><circle cx="${F(x+s*.2-.8)}" cy="-37.4" r=".38" fill="#fff" opacity=".9"/>`}
+        g+=`<ellipse cx="-9.4" cy="-33" rx="2.9" ry="1.8" fill="url(#${id}b)"/><ellipse cx="9.4" cy="-33" rx="2.9" ry="1.8" fill="url(#${id}b)"/>`;
+        if(bu)g+=`<ellipse cx="0" cy="-30.6" rx="7.4" ry="5.1" fill="url(#${id}m)"/><ellipse cx="-2.7" cy="-31.4" rx="1.3" ry="1.7" fill="${dk(c.mz,.5)}"/><ellipse cx="2.7" cy="-31.4" rx="1.3" ry="1.7" fill="${dk(c.mz,.5)}"/>`+
+          `<ellipse cx="-2" cy="-34.4" rx="2.6" ry=".8" fill="#fff" opacity=".45"/><path d="M-3.4 -27.8Q0 -26 3.4 -27.8" stroke="${dk(c.mz,.45)}" stroke-width=".6" fill="none" stroke-linecap="round"/>`;
+        else g+=`<ellipse cx="0" cy="-31.6" rx="6.6" ry="5" fill="url(#${id}m)"/><path d="M-2.6 -34.6Q0 -36 2.6 -34.6Q2.4 -32.4 0 -32Q-2.4 -32.4 -2.6 -34.6Z" fill="#2A1712"/><ellipse cx="-.8" cy="-34.7" rx=".9" ry=".4" fill="#fff" opacity=".6"/>`+
+          `<path d="M0 -32V-31M-3.4 -31Q0 -30.6 3.4 -31Q2.8 -27.6 0 -27.6Q-2.8 -27.6 -3.4 -31Z" fill="#7A2A26" stroke="#2A1712" stroke-width=".4"/><path d="M-1.9 -28.4Q0 -29.8 1.9 -28.4Q1 -27.7 0 -27.7Q-1 -27.7 -1.9 -28.4Z" fill="#E77F86"/><path d="M-2.6 -30.9H2.6" stroke="#fff" stroke-width=".55" opacity=".85"/>`}
+      return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -64 60 70" width="240" height="280">${g}</svg>`}
+    const PARTS=['sh','tail','leg','body','arm','pen','head0','headA','headB','headC'];
+    const rd=d=>d*Math.PI/180,rv=(a,L)=>[-Math.sin(rd(a))*L,Math.cos(rd(a))*L];
+    /* where the shoulders are for a given bob and breath, and where the pencil's point ends up for the right arm's angle */
+    const shY=(bob,br)=>bob+(-8+(SH[1][1]+8)*br);
+    function tip(aR,bob=0,br=1){const sy=shY(bob,br),h=rv(aR,AL),p=rv(aR+GRIP,PL);return[SH[1][0]+h[0]+p[0],sy+h[1]+p[1]]}
+    function handAt(aR,bob=0,br=1){const h=rv(aR,AL);return[SH[1][0]+h[0],shY(bob,br)+h[1]]}
+    /* draw one character from its parts. ctx is already at its feet, scaled to frame units (and mirrored when it faces left).
+       S: aL/aR arm angles, hd head tilt, hy head lag, ph step phase, amp step size 0-1, br breath, tl tail swing, pen, blink, fz fur 0-1 */
+    function rig(ctx,I,S){const d=(n,o=0)=>{const im=I(n);if(im)ctx.drawImage(im,-30,-64+o,60,70);return!!im};
+      if(!I('body')||!I('head0')||!I('arm')||!I('leg'))return false;
+      const sn=Math.sin(S.ph),la=-1.8*Math.max(0,sn)*S.amp,lb=-1.8*Math.max(0,-sn)*S.amp,bob=-.75*Math.abs(sn)*S.amp+(S.by||0),br=S.br||1;
+      ctx.save();ctx.scale(1-.04*Math.abs(sn)*S.amp,1);d('sh');ctx.restore();
+      if(I('tail')){ctx.save();ctx.translate(8,-11+bob);ctx.rotate(rd(S.tl||0));ctx.translate(-8,11);d('tail');ctx.restore()}
+      for(const [x,dy] of[[-4.8,la],[4.8,lb]]){ctx.save();ctx.translate(x,dy);d('leg');ctx.restore()}
+      ctx.save();ctx.translate(0,bob-8);ctx.scale(1+(1-br)*.8,br);ctx.translate(0,8);d('body');ctx.restore();
+      const sy=shY(bob,br),arm=(j,a,pen)=>{ctx.save();ctx.translate(SH[j][0],sy);ctx.rotate(rd(a));
+        if(pen){ctx.save();ctx.translate(0,AL);ctx.rotate(rd(GRIP));d('pen',40);ctx.restore()}d('arm',40);ctx.restore()},hi=a=>Math.abs(a)>95;
+      if(!hi(S.aL))arm(0,S.aL,false);if(!hi(S.aR))arm(1,S.aR,S.pen);
+      ctx.save();ctx.translate(0,NECK+bob+(S.hy||0));ctx.rotate(rd(S.hd||0));ctx.translate(0,-NECK);
+      if(S.blink&&I('headC'))d('headC');else{const f=S.fz==null?.5:S.fz;if(I('headA')&&I('headB')){d('headA');ctx.save();ctx.globalAlpha*=f;d('headB');ctx.restore()}else d('head0')}
+      ctx.restore();
+      if(hi(S.aL))arm(0,S.aL,false);if(hi(S.aR))arm(1,S.aR,S.pen);
+      return true}
+    return{part,PARTS,rig,tip,handAt,PAL,A:{d:-52,r:-150,g:-160},TIP:{d:tip(-52),r:tip(-150)},SIGN:handAt(-160)}
   })();
-  /* each picture is turned into a small bitmap once, so the chart only copies pixels while the pair moves */
-  function mzImg(kind,pose,f){const k=kind+pose+f;let im=MZ.img[k];
-    if(!im){im=MZ.img[k]={c:null};const i=new Image();i.onload=()=>{const c2=document.createElement('canvas');c2.width=180;c2.height=210;c2.getContext('2d').drawImage(i,0,0,180,210);im.c=c2;redraw()};
-      i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MZA.svg(kind,pose,f))}
+  /* each part is turned into a small bitmap once, so the chart only copies and turns pixels while the pair moves */
+  function mzPart(kind,n){const k=kind+n;let im=MZ.img[k];
+    if(!im){im=MZ.img[k]={c:null};const sv=MZA.part(kind,n);if(!sv)return null;const i=new Image();i.onload=()=>{const c2=document.createElement('canvas');c2.width=180;c2.height=210;c2.getContext('2d').drawImage(i,0,0,180,210);im.c=c2;redraw()};
+      i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv)}
     return im.c}
-  function mzWarm(){for(const k of['u','e']){for(const p of['i','d','r','g'])for(let f=0;f<9;f++)mzImg(k,p,f);mzImg(k,'c',8)}}
+  function mzWarm(){for(const k of['u','e'])for(const n of MZA.PARTS)mzPart(k,n)}
   function draw(){raf=0;if(!ctx||!W||!H)return;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     const b=st.bars,n=b.length;if(!n)return;
@@ -4490,7 +4510,7 @@ const CHART=(()=>{
       /* one bull and one bear. Each layer has three parts: a walk to where its lines start, the drawing, then a short stop. While a line draws
          the pencil's point stays on the line's end (both use the same slow, faster, slow easing); whoever has no line in the layer walks ahead
          to where its next one starts. Walking follows a soft spring, so they start and stop gently and never jump */
-      const TIP=MZA.TIP,
+      const TIP=MZA.TIP,A0=MZA.A,
         hold=(GI,sd)=>{let my=1e9,mx=1e9,any=false;for(let q=0;q<=10;q++){const t=gT(GI,q/10)[sd];if(t&&t.t){any=true;my=Math.min(my,t.t[1]);mx=Math.min(mx,t.t[0])}}
           if(!any)return null;const p=my<(54-3)*zs?'r':'d';return{p,f:mx<(TIP[p][0]+10)*zs?-1:1}},
         feet=(t,h)=>[t[0]-h.f*TIP[h.p][0]*zs,t[1]-TIP[h.p][1]*zs];
@@ -4499,32 +4519,50 @@ const CHART=(()=>{
       else if(T<AP.end){mode='draw';const G=AP.gs;let gi=-1;G.forEach((q,j)=>{if(T>=q.t)gi=j});
         if(gi>=0){const tw=T-G[gi].t,P=EZ(Math.min(1,Math.max(0,(tw-AP.WK)/AP.DR))),cur=gT(G[gi].g,P);
           for(const sd of['u','e']){const q=cur[sd];let o=null;
-            if(q&&q.t){const h=hold(G[gi].g,sd)||{p:'d',f:1};o={f:feet(q.t,h),p:h.p,face:h.f,lock:tw>=AP.WK}}
+            if(q&&q.t){const h=hold(G[gi].g,sd)||{p:'d',f:1};o={f:feet(q.t,h),t:q.t,p:h.p,face:h.f,lock:tw>=AP.WK}}
             else if(q&&q.f)o={f:q.f,p:q.p||'i'};
             else for(let j=gi+1;j<G.length&&!o;j++){const nq=gT(G[j].g,0)[sd];if(nq&&nq.t){const h=hold(G[j].g,sd)||{p:'d',f:1};o={f:feet(nq.t,h),p:'i'}}else if(nq&&nq.f)o={f:nq.f,p:'i'}}
             tg[sd+'0']=o}}}
       else if(T<AP.end+MZF){mode='end';tg=PL?{u0:{p:'c'},e0:{p:'i'}}:{u0:{p:'i'},e0:{p:'g'}}}
       else{if(T!==Infinity)mode='walk';tg={u0:{f:home.u,p:'i'},e0:{f:home.e,p:PL?'i':'g'}}}
+      /* every part moves on its own soft spring toward where the moment wants it (arms swing with the steps, reach for the line,
+         wave when cheering; the head tilts to watch the pencil and lags a touch behind each bounce; the bull's tail swishes; they
+         breathe and blink), so one movement flows into the next instead of switching between fixed poses */
+      const ts=now/1000,SPR=(p,v,t,w)=>{const e=Math.exp(-w*dt),x0=p-t,k=v+w*x0;return[t+(x0+k*dt)*e,(v-w*k*dt)*e]},
+        want=(p,P0,sd)=>{const sw=16*Math.sin(P0.ph)*P0.amp,id=mode==='rest'?0:2.5*Math.sin(ts*1.6+sd),hl=mode==='rest'?0:4*Math.sin(ts*1.3+sd);
+          if(p==='c')return[150+14*Math.sin(ts*8+sd),-150-14*Math.sin(ts*8+sd+1),6*Math.sin(ts*7)];
+          if(p==='d')return[10+sw+id,A0.d,7];if(p==='r')return[10+sw+id,A0.r,-8];if(p==='g')return[8+sw+id,A0.g,hl];
+          return[8+sw+id,-8-sw-id,hl+3*Math.sin(P0.ph)*P0.amp]};
       const cx=(x,y,lo)=>[Math.min(Math.max(x,10*zs),pw-10*zs),Math.min(Math.max(y,54*zs),lo||pb-1)],dr=[],WS=8.5;
-      for(const c of['e0','u0']){const P0=MZ.pos[c],o=tg[c]||{p:'i'};let x=P0.x,y=P0.y,face=P0.f,vx=P0.vx||0,vy=P0.vy||0;
-        const ft=o.f?(o.lock?[o.f[0],Math.min(o.f[1],pb-1)]:cx(o.f[0],o.f[1],o.f===home.u||o.f===home.e?pv:0)):[x,y];
-        if(mode==='rest'||!dt){x=ft[0];y=ft[1];vx=vy=0}
-        else if(o.lock){vx=(ft[0]-x)/dt;vy=(ft[1]-y)/dt;x=ft[0];y=ft[1]}
-        else{const e=Math.exp(-WS*dt),sp1=(p0,v0,t1)=>{const x0=p0-t1,k=v0+WS*x0;return[t1+(x0+k*dt)*e,(v0-WS*k*dt)*e]};[x,vx]=sp1(x,vx,ft[0]);[y,vy]=sp1(y,vy,ft[1])}
+      for(const c of['e0','u0']){const P0=MZ.pos[c],o=tg[c]||{p:'i'},sd=c[0]==='u'?1.7:0,p=o.p||'i',still=mode==='rest'||!dt;
+        if(P0.aL==null)Object.assign(P0,{aL:8,aR:p==='g'?A0.g:-8,hd:0,hy:0,ph:0,amp:0,v:{}});
+        const W2=want(p,P0,sd);[['aL',W2[0],9],['aR',W2[1],9],['hd',W2[2],6]].forEach(([k,t,w])=>{if(still){P0[k]=t;P0.v[k]=0}else[P0[k],P0.v[k]]=SPR(P0[k],P0.v[k]||0,t,w)});
+        const sn=Math.sin(P0.ph),bob=-.75*Math.abs(sn)*P0.amp,br=still?1:1+.014*Math.sin(ts*2.1+sd);
+        let x=P0.x,y=P0.y,face=P0.f,vx=P0.vx||0,vy=P0.vy||0;
+        if(o.face)face=o.face;
+        /* while drawing, the pencil's point sits exactly on the line's end, wherever the arm is right now */
+        const tl=o.lock&&o.t?MZA.tip(P0.aR,bob,br):null,
+          ft=tl?[o.t[0]-face*tl[0]*zs,Math.min(o.t[1]-tl[1]*zs,pb-1)]:o.f?cx(o.f[0],o.f[1],o.f===home.u||o.f===home.e?pv:0):[x,y];
+        if(still){x=ft[0];y=ft[1];vx=vy=0}
+        else if(tl){vx=(ft[0]-x)/dt;vy=(ft[1]-y)/dt;x=ft[0];y=ft[1]}
+        else{[x,vx]=SPR(x,vx,ft[0],WS);[y,vy]=SPR(y,vy,ft[1],WS)}
         const sp=Math.hypot(vx,vy),ot=MZ.pos[(c[0]==='u'?'e':'u')+c[1]],dist=Math.hypot(x-P0.x,y-P0.y);
-        if(o.face)face=o.face;else if(Math.abs(vx)>25)face=vx>0?1:-1;else if(mode==='rest'||sp<8)face=o.p==='g'&&mode!=='rest'?1:(ot.x>=x?1:-1);
-        /* turning round is a quick squeeze through the middle, not a flip; the legs step with the distance walked */
-        P0.fs=mode==='rest'||P0.fs==null||!dt?face:P0.fs+(face-P0.fs)*Math.min(1,dt*16);if(o.lock&&o.face)P0.fs=face;
-        let ph=P0.ph||0;if(mode==='rest')ph=0;else if(sp>6)ph=(ph+dist/(34*zs)*8)%8;else if(ph%4>.001)ph=Math.min(Math.ceil(ph/4-1e-6)*4,ph+dt*14)%8;
-        P0.x=x;P0.y=y;P0.f=face;P0.vx=vx;P0.vy=vy;P0.ph=ph;
-        dr.push([c,x,y,P0.fs,o.p||'i',(sp>6||ph%4>.001)&&o.p!=='c'?Math.floor(ph)%8:8])}
+        if(!o.face){if(Math.abs(vx)>25)face=vx>0?1:-1;else if(mode==='rest'||sp<8)face=p==='g'&&mode!=='rest'?1:(ot.x>=x?1:-1)}
+        /* turning round is a quick squeeze through the middle, not a flip; steps follow the distance walked and fade out softly */
+        P0.fs=still||P0.fs==null?face:P0.fs+(face-P0.fs)*Math.min(1,dt*16);if(tl)P0.fs=face;
+        if(still){P0.ph=0;P0.amp=0;P0.v.amp=0}else{P0.ph=(P0.ph+dist/(34*zs)*Math.PI*2)%(Math.PI*2);[P0.amp,P0.v.amp]=SPR(P0.amp,P0.v.amp||0,Math.min(1,sp/(45*zs)),7)}
+        const nb=-.75*Math.abs(Math.sin(P0.ph))*P0.amp;if(still){P0.hy=0;P0.v.hy=0}else{[P0.hy,P0.v.hy]=SPR(P0.hy,P0.v.hy||0,0,14);P0.hy+=(bob-nb)*.6}
+        P0.x=x;P0.y=y;P0.f=face;P0.vx=vx;P0.vy=vy;
+        dr.push([c,x,y,P0.fs,p,{aL:P0.aL,aR:P0.aR,hd:P0.hd,hy:P0.hy,ph:P0.ph,amp:P0.amp,br,pen:p==='d'||p==='r',
+          tl:still?0:10*Math.sin(ts*2.2+sd)+12*Math.sin(P0.ph)*P0.amp,fz:still?.5:.5+.5*Math.sin(ts*3.1+sd+P0.ph),blink:!still&&((now+sd*997)%3600)<130}])}
       ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pv+2);ctx.clip();ctx.textBaseline='middle';
-      for(const [c,x,y0,face,pose,fr] of dr){if(x<-36*zs)continue;const im=mzImg(c[0],pose,fr)||mzImg(c[0],pose,8)||mzImg(c[0],'i',8);if(!im)continue;let y=y0;
+      for(const [c,x,y0,face,pose,S] of dr){if(x<-36*zs)continue;let y=y0;
         const tc=(T-AP.end)/1000;if(pose==='c'&&mode==='end')y-=(1-Math.cos(tc*Math.PI*2.4))*2.6*zs;
-        ctx.save();ctx.translate(x,y);ctx.scale(Math.abs(face)<.06?.06*Math.sign(face||1):face,1);ctx.drawImage(im,-30*zs,-64*zs,60*zs,70*zs);ctx.restore();
+        const fs=Math.abs(face)<.06?.06*Math.sign(face||1):face;
+        ctx.save();ctx.translate(x,y);ctx.scale(fs*zs,zs);const ok=MZA.rig(ctx,n=>mzPart(c[0],n),S);ctx.restore();if(!ok)continue;
         const cq=tc*1500/MZF;if(pose==='c'&&mode==='end'&&cq<1.5){const cols=[up,'#F2C14E',EC,'#e0457b'];for(let i=0;i<18;i++){const vx2=Math.cos(i*2.4)*70*zs,vy=-(90+(i%4)*18)*zs,px=x+vx2*cq,py=y-44*zs+vy*cq+120*zs*cq*cq;
           ctx.globalAlpha=Math.max(0,1-cq/1.5);ctx.fillStyle=cols[i%4];ctx.save();ctx.translate(px,py);ctx.rotate(i+cq*6);ctx.fillRect(-2.4,-1.4,4.8,2.8);ctx.restore()}ctx.globalAlpha=1}
-        if(pose==='g'){const hx=x+face*MZA.SIGN[0]*zs,hy=y+MZA.SIGN[1]*zs,txt='ยังไม่ซื้อ';ctx.font='600 10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w2=ctx.measureText(txt).width+12,h2=17;
+        if(pose==='g'){const H2=MZA.handAt(S.aR,-.75*Math.abs(Math.sin(S.ph))*S.amp,S.br),hx=x+fs*H2[0]*zs,hy=y+H2[1]*zs,txt='ยังไม่ซื้อ';ctx.font='600 10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w2=ctx.measureText(txt).width+12,h2=17;
           const bx=Math.min(Math.max(hx-w2/2,1),pw-w2-1),by=Math.max(1,hy-16*zs-h2);ctx.strokeStyle='#8A6A44';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx,hy+1);ctx.lineTo(hx,by+h2);ctx.stroke();
           ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,w2,h2,5):ctx.rect(bx,by,w2,h2);ctx.fill();ctx.strokeStyle=dn;ctx.lineWidth=1.5;ctx.stroke();ctx.lineWidth=1;
           ctx.fillStyle=dn;ctx.textAlign='center';ctx.fillText(txt,bx+w2/2,by+h2/2+.5)}}
