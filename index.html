@@ -4669,7 +4669,7 @@ const CHART=(()=>{
   function vtTags(){const V=vtPlan().V,L=vtLX(),w=PW();return V&&V.tot>0?[[V.vah,0],[V.val,0],[V.pocP,34]].map(([p,k])=>[L+k-3,yOf(p)-9,w,yOf(p)+9]):[]}
   /* where the names of the prices to watch go: on or right beside their own line, at the spot that hides the fewest candles */
   function vtNm(){const pl=vtPlan(),L=vtLX(),used=vtTags(),o=[];ctx.save();ctx.font='600 9.5px Inter,"Noto Sans Thai",system-ui,sans-serif';
-    for(const l of pl.lv){const w=ctx.measureText(l.n).width+12,y=yOf(l.p);let B=null;for(const d of[0,-11,11])for(let x=L-6-w/2;x>=w/2+2;x-=6){const b=[x-w/2,y+d-8,x+w/2,y+d+8];let c=vtHid(...b)*2+Math.abs(d)*1.5+(L-x)*.12;for(const u of used)c+=vtLap(b,u)*6;for(const m of pl.lv)if(m!==l&&Math.abs(yOf(m.p)-y-d)<8)c+=60;if(!B||c<B[0])B=[c,x,y+d,b]}
+    for(const l of pl.lv){const w=ctx.measureText(l.n).width+12,y=yOf(l.p);let B=null;for(const d of[0,-11,11])for(let x=L-20-w/2;x>=w/2+2;x-=6){const b=[x-w/2,y+d-8,x+w/2,y+d+8];let c=vtHid(...b)*2+Math.abs(d)*1.5+(L-x)*.12;for(const u of used)c+=vtLap(b,u)*6;for(const m of pl.lv)if(m!==l&&Math.abs(yOf(m.p)-y-d)<8)c+=60;if(!B||c<B[0])B=[c,x,y+d,b]}
       if(!B)B=[0,w/2+2,y,[0,y-8,w,y+8]];used.push(B[3]);o.push([l,B[1],B[2],B[3]])}ctx.restore();return o}
   /* where each of them stands to point: left or right of the price, level with it or a step above or below (a dash then joins the pencil
      and the price), wherever the fewest candles and no price label end up behind them. Returns {f:feet, d:way they face} for both */
