@@ -165,6 +165,21 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 .fxv canvas{opacity:0}.fxv.live canvas{opacity:1}.fxv.live .fxs{opacity:0}
 .fxv .fxs{object-fit:contain;-webkit-user-drag:none;user-select:none}
 .fxv video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+.fxp .pu,.fxp .pe{position:absolute;bottom:0;height:100%;width:auto;aspect-ratio:6/7;transform-origin:50% 96%;transition:transform .6s ease;-webkit-user-drag:none;user-select:none}
+.fxp .pu{left:13%}.fxp .pe{right:13%}
+.fxp .spk{position:absolute;left:50%;top:30%;width:15%;margin-left:-7.5%;opacity:0}
+.fxp.s-even .pu{animation:fpU 1.8s ease-in-out infinite}
+.fxp.s-even .pe{animation:fpE 1.8s ease-in-out infinite}
+.fxp.s-even .spk{animation:fpS 1.8s ease-in-out infinite}
+@keyframes fpU{0%,100%{transform:translateX(0) rotate(5deg)}25%{transform:translateX(16%) rotate(11deg)}75%{transform:translateX(-4%) rotate(1deg)}}
+@keyframes fpE{0%,100%{transform:translateX(0) rotate(-5deg)}25%{transform:translateX(4%) rotate(-1deg)}75%{transform:translateX(-16%) rotate(-11deg)}}
+@keyframes fpS{0%,45%,55%,100%{opacity:0;transform:scale(.6)}22%,28%,72%,78%{opacity:1;transform:scale(1)}}
+.fxp.s-bull .pu{left:20%;animation:fpW .8s ease-in-out infinite alternate}
+.fxp.s-bull .pe{transform:translate(10%,4%) rotate(78deg)}
+.fxp.s-bear .pe{right:20%;animation:fpW .8s ease-in-out infinite alternate}
+.fxp.s-bear .pu{transform:translate(-10%,4%) rotate(-78deg)}
+@keyframes fpW{from{transform:translateY(0)}to{transform:translateY(-9%)}}
+@media(prefers-reduced-motion:reduce){.fxp .pu,.fxp .pe,.fxp .spk{animation:none!important}}
 .tag.open{background:var(--card);color:var(--accent);border:1px solid var(--rule)}
 .seg input:focus-visible+label{outline:3px solid var(--accent);outline-offset:-3px}
 .prev{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:15px}
@@ -525,6 +540,23 @@ a.btn.pri{color:#fff}
 .chaw{margin:0 0 8px;padding-left:18px}.chaw li{margin:0 0 3px}
 .chal{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--soft)}.chal span{display:inline-flex;align-items:center;gap:4px}.chal b{color:var(--ink);font-weight:600}
 .chvi{color:#c2419b}.chvs{font-size:13px;color:var(--soft);margin:2px 0 6px}#chVp .chag span,.chbt .chag span{line-height:1.3}.chva{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.chva .btn{min-height:40px;padding:0 10px;font-size:13.5px;gap:5px}.chva .btn svg.i{width:19px;height:19px}.chva .btn[aria-pressed=true]{background:#c2419b;border-color:#c2419b;color:#fff}
+.chiw{position:relative}.vxw{position:absolute;right:0;top:0;z-index:2;display:flex;gap:6px}.vxw[hidden]{display:none}.chiw.vp .chi::first-line{line-height:36px}.vxb{position:relative;min-height:34px;padding:0 12px 0 9px;display:inline-flex;align-items:center;gap:5px;border:1px solid #c2419b;border-radius:999px;background:var(--bg);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}.vxb::after{content:"";position:absolute;inset:-5px -3px}.vxb .i{width:18px;height:18px;color:#c2419b}
+.vtc{position:absolute;left:0;right:0;top:0;min-height:100%;z-index:3;display:flex;align-items:center;background:var(--bg);border:1.5px solid #7048e8;border-radius:14px;font-size:13.5px;line-height:1.45}.vtc[hidden]{display:none}
+.vtb{display:block;align-self:stretch;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:5px 34px 5px 12px;cursor:pointer}.vtb b{font-weight:700}.vtb .vtw{display:block;font-size:12.5px;color:#7048e8;color:color-mix(in srgb,#7048e8 60%,var(--ink))}.vtb .vtw small{margin-left:8px;font-weight:400;font-size:11.5px;color:var(--soft)}
+.vtc .vtx{position:absolute;right:0;top:0;width:34px;height:34px;border:0;background:none;color:var(--soft);padding:0;display:grid;place-items:center;cursor:pointer}.vtx::after{content:"";position:absolute;inset:-6px -6px -4px -4px}.vtx .i{width:15px;height:15px}
+.vtt{position:absolute;bottom:-7.5px;width:12px;height:12px;margin-left:-6px;background:var(--bg);border:solid #7048e8;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.vte{width:100%;padding:5px 12px 6px}.vte p{margin:0}.vte .vth{font-weight:700;padding-right:26px}.vtl{display:flex;flex-wrap:wrap;column-gap:14px}.vtr{white-space:nowrap}.vtr small{font-size:11.5px;color:var(--soft)}
+.vta{display:flex;align-items:center;gap:6px;margin-top:3px}.vta .vtn{flex:1;min-width:0;font-size:11px;line-height:1.32;color:var(--soft)}.vta .vxb{flex:none;box-shadow:none;min-height:32px;font-size:12.5px;padding:0 9px 0 6px;gap:4px}.vta .vxb .i{width:16px;height:16px}
+@media (max-width:389px){.vtc{font-size:12.5px;line-height:1.4}.vtl{column-gap:10px}}
+@media (prefers-reduced-motion:no-preference){.vtc.in>*{animation:vxO .3s ease-out}}
+#vxDlg{width:min(460px,100%)}#vxDlg[open]{display:flex;flex-direction:column}#vxDlg .dh{padding:10px 12px 10px 16px;flex:none}
+.vxs{display:grid;flex:0 1 auto;overflow:auto;overscroll-behavior:contain;padding:12px 16px 14px}.vxs>section{grid-area:1/1;display:flex;flex-direction:column;gap:10px}.vxs>section[inert]{visibility:hidden}
+.vxs h4{margin:0;font-size:17px;line-height:1.35}.vxs svg.vxg{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:14px;background:var(--bg)}.vxg text{font:600 12.5px Inter,"Noto Sans Thai",system-ui,sans-serif}
+.vxr{display:flex;align-items:center;gap:8px}.vxr img{width:88px;height:103px;margin:-12px -6px -8px;flex:none;object-fit:contain}.vxr.e{flex-direction:row-reverse}.vxr.e img{transform:scaleX(-1)}.vxr p{position:relative;flex:1;margin:0;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--rule);font-size:15px;line-height:1.5}
+.vxr p::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--card);border:solid var(--rule);border-width:0 0 1px 1px;transform:rotate(45deg)}.vxr.e p::before{left:auto;right:-6px;border-width:1px 1px 0 0}
+.vxs .vxn{margin:0;font-size:13px;line-height:1.5;color:var(--soft)}.vxf{flex:none;display:flex;gap:10px;padding:10px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--bg)}.vxf .btn{flex:1;justify-content:center;min-height:50px}.vxf .btn:disabled{opacity:.4}
+@media (max-height:740px){.vxs{padding:10px 16px 10px}.vxs>section{gap:7px}.vxs svg.vxg{height:166px}}@media (max-height:600px){.vxs svg.vxg{height:132px}.vxr img{width:70px;height:82px}}
+@media (prefers-reduced-motion:no-preference){.vxs>section:not([inert]) .vxa{animation:vxH .7s ease-out backwards;transform-box:fill-box;transform-origin:100% 50%}.vxs>section:not([inert]) .vxv{animation:vxV .7s ease-out backwards;transform-box:fill-box;transform-origin:50% 100%}.vxs>section:not([inert]) .vxo{animation:vxO .5s ease-out .5s backwards}}@keyframes vxH{from{transform:scaleX(0)}}@keyframes vxV{from{transform:scaleY(0)}}@keyframes vxO{from{opacity:0}}
 .chbt{border-top:1px solid var(--rule);margin:8px 0 6px;padding-top:8px}.chbt .chah{font-size:14px}.chbw{color:var(--dn);font-weight:600}
 #chDlg .dh h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:430px){#chDlg .dh{gap:6px}.chab{padding:0 9px;gap:4px}#chDlg .dh .x{width:40px;height:40px}.chtw{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}.chvb .chabn{display:none}.chvb span+span{margin-left:0}@media(max-width:430px){.chvb .chabw{display:none}.chvb .chabn{display:inline}}.chvb[aria-pressed=true]{background:#c2419b;border-color:#c2419b;color:#fff}
 .chlv{width:14px;height:10px;border-radius:2px;display:inline-block;background:var(--soft);opacity:.35}.chlv.a{background:#7048e8;opacity:.5}.chlpc{width:16px;border-top:2px solid #7048e8;display:inline-block}.chlpc.d{border-top-style:dashed}.chlw{width:16px;border-top:2px solid #c2419b;display:inline-block}.chlg{width:10px;height:10px}.chlb{width:14px;height:10px;border-radius:2px;opacity:.45;display:inline-block}.chlf{width:16px;border-top:2px dotted var(--soft);display:inline-block}
@@ -582,7 +614,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-bars" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20v-7M11 20V6M16 20v-9M20 20v-5"/></symbol>
 <symbol id="ic-dash" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6.5 16l3.5-4.2 3 2.6 4.5-5.6"/><path d="M15 8.8h2.5v2.5"/></symbol>
 <symbol id="ic-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
-<symbol id="ic-macd" viewBox="0 0 24 24"><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.5 12V8M9 12V5.5M12.5 12V9M16 12v3.5M19.5 12v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 15c3-6 6-9 9-7s5 7 9 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></symbol><symbol id="ic-rsi" viewBox="0 0 24 24"><path d="M3 6.5h2.5M8.5 6.5H11M14 6.5h2.5M19.5 6.5H21M3 17.5h2.5M8.5 17.5H11M14 17.5h2.5M19.5 17.5H21" stroke-width="1.5" opacity=".55"/><path d="M3 13.5c1.6-4.5 3.2-9 5.2-7.6s2.6 11.6 5 11.6 3.2-7 7.8-9"/></symbol><symbol id="ic-pup" viewBox="0 0 24 24"><path d="M4 12h16" opacity=".5"/><path d="M12 9.5V3M9 6l3-3 3 3M12 14.5V21M9 18l3 3 3-3"/></symbol><symbol id="ic-pdn" viewBox="0 0 24 24"><path d="M4 12h16" opacity=".5"/><path d="M12 3v6.5M9 6.5l3 3 3-3M12 21v-6.5M9 17.5l3-3 3 3"/></symbol><symbol id="ic-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M9.5 9.5v5M14.5 8v8" opacity=".6"/></symbol><symbol id="ic-vp" viewBox="0 0 24 24"><path d="M21 4.5h-4.5M21 9h-9M21 13.5h-12.5M21 18h-7" stroke-width="2.4"/><path d="M3 21V3" opacity=".45"/></symbol><symbol id="ic-vwa" viewBox="0 0 24 24"><path d="M6 3v18" stroke-dasharray="2.2 2.6" opacity=".6"/><path d="M6 16.5c2.5-.5 4-4.5 7-5.5s5-.5 8-4"/><circle cx="6" cy="16.5" r="2.2"/></symbol><symbol id="ic-ana" viewBox="0 0 24 24"><path d="M3 5h18M3 19h18" opacity=".45"/><path d="M4 15.5l4-4.5 3.5 3 4-5.5 2.5 2"/><circle cx="18.5" cy="10.5" r="2.1"/></symbol><symbol id="ic-rr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 13.5h17" stroke-width="2.6"/><path d="M12 10.5V6.2M9.8 8.4L12 6.2l2.2 2.2M12 16v2" opacity=".7"/></symbol><symbol id="ic-meas" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="1.6"/><path d="M6.5 7.5v3M10 7.5v4.5M13.5 7.5v3M17 7.5v4.5"/></symbol>
+<symbol id="ic-macd" viewBox="0 0 24 24"><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.5 12V8M9 12V5.5M12.5 12V9M16 12v3.5M19.5 12v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3 15c3-6 6-9 9-7s5 7 9 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></symbol><symbol id="ic-rsi" viewBox="0 0 24 24"><path d="M3 6.5h2.5M8.5 6.5H11M14 6.5h2.5M19.5 6.5H21M3 17.5h2.5M8.5 17.5H11M14 17.5h2.5M19.5 17.5H21" stroke-width="1.5" opacity=".55"/><path d="M3 13.5c1.6-4.5 3.2-9 5.2-7.6s2.6 11.6 5 11.6 3.2-7 7.8-9"/></symbol><symbol id="ic-pup" viewBox="0 0 24 24"><path d="M4 12h16" opacity=".5"/><path d="M12 9.5V3M9 6l3-3 3 3M12 14.5V21M9 18l3 3 3-3"/></symbol><symbol id="ic-pdn" viewBox="0 0 24 24"><path d="M4 12h16" opacity=".5"/><path d="M12 3v6.5M9 6.5l3 3 3-3M12 21v-6.5M9 17.5l3-3 3 3"/></symbol><symbol id="ic-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M9.5 9.5v5M14.5 8v8" opacity=".6"/></symbol><symbol id="ic-vp" viewBox="0 0 24 24"><path d="M21 4.5h-4.5M21 9h-9M21 13.5h-12.5M21 18h-7" stroke-width="2.4"/><path d="M3 21V3" opacity=".45"/></symbol><symbol id="ic-vpx" viewBox="0 0 24 24"><path d="M5 3.5h14a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-7.5L7 21v-4H5a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/><path d="M17.5 7.3h-4M17.5 10.3h-9M17.5 13.3h-6" stroke-width="1.9"/></symbol><symbol id="ic-vwa" viewBox="0 0 24 24"><path d="M6 3v18" stroke-dasharray="2.2 2.6" opacity=".6"/><path d="M6 16.5c2.5-.5 4-4.5 7-5.5s5-.5 8-4"/><circle cx="6" cy="16.5" r="2.2"/></symbol><symbol id="ic-ana" viewBox="0 0 24 24"><path d="M3 5h18M3 19h18" opacity=".45"/><path d="M4 15.5l4-4.5 3.5 3 4-5.5 2.5 2"/><circle cx="18.5" cy="10.5" r="2.1"/></symbol><symbol id="ic-rr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 13.5h17" stroke-width="2.6"/><path d="M12 10.5V6.2M9.8 8.4L12 6.2l2.2 2.2M12 16v2" opacity=".7"/></symbol><symbol id="ic-meas" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="1.6"/><path d="M6.5 7.5v3M10 7.5v4.5M13.5 7.5v3M17 7.5v4.5"/></symbol>
 <symbol id="ic-candle" viewBox="0 0 24 24"><rect x="4.5" y="7" width="5" height="8" rx="1"/><path d="M7 3.5V7M7 15v5"/><rect x="14.5" y="9.5" width="5" height="5.5" rx="1"/><path d="M17 5v4.5M17 15v4"/></symbol><symbol id="ic-trend" viewBox="0 0 24 24"><path d="M6.4 16.6L17.6 7.4"/><circle cx="4.8" cy="18" r="2"/><circle cx="19.2" cy="6" r="2"/></symbol><symbol id="ic-hline" viewBox="0 0 24 24"><path d="M3 12h7M14 12h7"/><circle cx="12" cy="12" r="2"/><path d="M5 6.5h4M15 17.5h4" opacity=".45"/></symbol><symbol id="ic-pan" viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17"/><path d="M9.5 6L12 3.5 14.5 6M9.5 18l2.5 2.5 2.5-2.5M6 9.5L3.5 12 6 14.5M18 9.5l2.5 2.5-2.5 2.5"/></symbol><symbol id="ic-undo" viewBox="0 0 24 24"><path d="M8.5 6.5L4 11l4.5 4.5"/><path d="M4 11h10.5a5 5 0 0 1 0 10H12"/></symbol><symbol id="ic-magnet" viewBox="0 0 24 24"><path d="M5 4h5v8a2 2 0 0 0 4 0V4h5v8a7 7 0 0 1-14 0z"/><path d="M5 8.5h5M14 8.5h5"/></symbol><symbol id="ic-ray" viewBox="0 0 24 24"><path d="M5.4 17.4L19 6"/><circle cx="4" cy="18.6" r="1.8"/><path d="M14 5.5h5.5V11"/></symbol>
 <symbol id="ic-pic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 7.5v9M12 9.5v8M16 6.5v7"/><rect x="6.8" y="9.5" width="2.4" height="4.5" rx=".5"/><rect x="10.8" y="12" width="2.4" height="3.5" rx=".5"/><rect x="14.8" y="8" width="2.4" height="3.5" rx=".5"/></symbol><symbol id="ic-picadd" viewBox="0 0 24 24"><path d="M13 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M7.5 10v7M11.5 12v6M15.5 14v3"/><rect x="6.3" y="12" width="2.4" height="3" rx=".5"/><rect x="10.3" y="13.5" width="2.4" height="2.5" rx=".5"/><path d="M19 2.5v6M16 5.5h6"/></symbol><symbol id="ic-cmp" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="18" height="7.5" rx="1.5"/><path d="M6 8l3-2 3 1 3-2.5 3 1.5M6 18.5l3-1 3 .8 3-3 3 1"/></symbol><symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="ic-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></symbol><symbol id="ic-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></symbol><symbol id="ic-al-up" viewBox="0 0 24 24"><path d="M3 20l5-5 4 3 4-6"/><path d="M16 12V3"/><path d="M16 3h5l-1.6 2.3L21 7.6h-5"/><path d="M3 21h18" opacity=".45"/></symbol><symbol id="ic-al-dn" viewBox="0 0 24 24"><path d="M2 10h3.5M8.5 10H12M15 10h3.5M21 10h1"/><path d="M3 4l5 3 3-2 6 13"/><path d="M13.5 17.6l3.6.9 1.4-3.5"/></symbol><symbol id="ic-al-snd" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol><symbol id="ic-al-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="ic-al-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16.2 9.6"/></symbol><symbol id="ic-acc" viewBox="0 0 24 24"><path d="M6.5 9.5h11v9.8a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7z"/><path d="M5 9.5h14"/><circle cx="12" cy="4.6" r="2.1"/><path d="M9.5 14h5M9.5 17.3h5"/></symbol><symbol id="ic-al-zone" viewBox="0 0 24 24"><path d="M2 14.5h2M7 14.5h2M12 14.5h2M17 14.5h2M22 14.5h0M2 20.5h20"/><path d="M3 4l5 3.5 3-2.2 5.6 10.2"/><path d="M13.7 15.6l3 .1.6-3"/></symbol><symbol id="ic-al-round" viewBox="0 0 24 24"><path d="M14.5 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h6"/><path d="M3 10h16M7.5 3v4M14.5 3v4"/><circle cx="17.5" cy="16.5" r="4.5"/><path d="M17.5 14.3v4.4M16 15.6h2.4a.9.9 0 0 1 0 1.8h-1.8a.9.9 0 0 0 0 1.8H19"/></symbol><symbol id="ic-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol><symbol id="ic-sheet" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></symbol><symbol id="ic-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2"/></symbol>
 </svg>
@@ -777,7 +809,7 @@ a.btn.pri{color:#fff}
 <dialog id="chDlg" aria-labelledby="chT">
   <div class="dh"><div><h3 id="chT">กราฟ</h3><p class="chsub" id="chSub"></p></div><button type="button" class="btn chab" id="chAnaB" aria-pressed="false" aria-label="วิเคราะห์กราฟ"><svg class="i"><use href="#ic-ana"/></svg><span>วิเคราะห์</span><span class="chabl">กราฟ</span></button><button type="button" class="btn chab chvb" id="chVpB" aria-pressed="false" aria-label="Volume Profile และ VWAP"><svg class="i"><use href="#ic-vp"/></svg><span class="chabw">Volume Profile</span><span class="chabn">วอลุ่ม</span></button><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
   <div class="db chb">
-    <p class="chi" id="chInfo" aria-live="polite"></p>
+    <div class="chiw" id="chIw"><p class="chi" id="chInfo" aria-live="polite"></p><div class="vxw" id="chVx" hidden><button type="button" class="vxb" data-vx><svg class="i"><use href="#ic-vpx"/></svg>อธิบาย</button><button type="button" class="vxb" data-vt="r"><svg class="i"><use href="#ic-redraw"/></svg>เล่าใหม่</button></div><div class="vtc" id="chVt" role="status" hidden></div></div>
     <div class="chw" id="chWrap"><canvas id="chCv" aria-label="กราฟแท่งเทียน ลากนิ้วเพื่อเลื่อนหรือวาดเส้น"></canvas><div class="chm" id="chMsg" hidden></div><div class="chsum" id="chSum" hidden></div></div>
     <div class="chz" id="chZoom" role="group" aria-label="ซูมกราฟ">
       <span class="chzl" aria-hidden="true">ซูม</span><button type="button" class="btn" data-chz="out" aria-label="ซูมออก เห็นแท่งเทียนมากขึ้น"><svg class="i"><use href="#ic-zout"/></svg></button><button type="button" class="btn" data-chz="in" aria-label="ซูมเข้า แท่งเทียนใหญ่ขึ้น"><svg class="i"><use href="#ic-zin"/></svg></button>
@@ -815,6 +847,12 @@ a.btn.pri{color:#fff}
     <p class="chn">แท่งเทียนรายวันจากราคาสิ้นวันของ Massive อัปเดตทุกเช้าราว 8:30 น. ย้อนหลังราว 2 ปี ดูได้ทุกหุ้นสามัญในตลาดสหรัฐ ไม่รวม ETF</p>
   </div>
 </dialog>
+<dialog id="vxDlg" aria-labelledby="vxT">
+  <div class="dh"><div><h3 id="vxT">Volume Profile อ่านยังไง</h3><p class="chsub" id="vxN" aria-live="polite"></p></div><button type="button" class="x" data-close aria-label="ปิดคำอธิบาย กลับไปที่กราฟ"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="vxs" id="vxS"></div>
+  <div class="vxf"><button type="button" class="btn" id="vxB"><svg class="i"><use href="#ic-back"/></svg>ย้อนกลับ</button><button type="button" class="btn pri" id="vxG"></button></div>
+</dialog>
+
 <dialog id="bakDlg" aria-labelledby="bakT">
   <div class="dh"><h3 id="bakT">โหลดไฟล์สำรอง</h3><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
   <div class="db">
@@ -900,7 +938,7 @@ let cash={},trades=[],prices={},plans={},flows={},snaps={},prefs={},rng='all',S=
 const NEAR=5,DAY=864e5,FX0=33.86;
 let inTHB=false;try{inTHB=localStorage.getItem('tradeDiary.view')==='THB'}catch(e){}
 /* ---------- prices from a Google Sheet: only on the standalone site, where nothing else can fetch for us ---------- */
-const SK='tradeDiary.sheet',SHON=!window.claude;
+const SPRB='px1/',SK='tradeDiary.sheet',SHON=!window.claude;
 const SH={cfg:null,busy:false,t:null};
 try{const c=JSON.parse(localStorage.getItem(SK));if(c&&typeof c.url==='string')SH.cfg=c}catch(e){}
 const shSave=()=>{try{SH.cfg?localStorage.setItem(SK,JSON.stringify(SH.cfg)):localStorage.removeItem(SK)}catch(e){}};
@@ -1947,60 +1985,20 @@ function renderFx(has,fx){
 }
 const PAL=['#0B7A75','#E0A43A','#4F7CC9','#C8553D','#7D5BBE','#5BA55B','#D06C9F','#8C7A4B','#3CA3B5','#B5652E'];
 /* ---------- total risk: what is lost if every held position hits its stop ---------- */
+/* home graph: the plush 3D bull and bear (same pictures as the chart) push each other while the portfolio is near even;
+   whoever is ahead cheers and the other falls over. Pictures only, no video, so it stays light on phones */
 const FXV=(()=>{
-  const BASE='fx/',VER='?v=2',NAMES=['bull','bear'],RM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-  let el=null,st='even',cur=null,vids={},gl=null,tex=null,c2=null,oc=null,img2=null,raf=0,seen=true,lastT=-1,failed=false;
+  let el=null,st='even';
+  const SPK='<svg class="spk" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9 L2 -2.6 L8.6 -3 L3.2 1 L5.6 7.6 L0 3.4 L-5.6 7.6 L-3.2 1 L-8.6 -3 L-2 -2.6 Z" fill="#FFD24A" stroke="#E08A1E" stroke-width="1"/><circle r="1.8" fill="#FFF6D0"/></svg>';
   function build(){
-    el=document.createElement('div');el.className='fxv';el.id='arena';el.setAttribute('role','img');
-    el.innerHTML='<canvas width="560" height="288" aria-hidden="true"></canvas><img class="fxs" alt="" aria-hidden="true" draggable="false" decoding="async">';
-    if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es){seen=e.isIntersecting;run()}}).observe(el);
-    document.addEventListener('visibilitychange',run);
-    if(window.matchMedia){const m=matchMedia('(prefers-reduced-motion: reduce)');m.addEventListener&&m.addEventListener('change',run)}
+    el=document.createElement('div');el.className='fxv fxp';el.id='arena';el.setAttribute('role','img');
+    el.innerHTML='<img class="pu" alt="" aria-hidden="true" draggable="false" decoding="async"><img class="pe" alt="" aria-hidden="true" draggable="false" decoding="async">'+SPK;
     return el}
-  function initGL(){
-    if(gl||c2)return true;if(failed)return false;
-    const c=el.querySelector('canvas');let g=null;
-    try{g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:false})}catch(e){}
-    if(!g){try{const o=document.createElement('canvas');o.width=560;o.height=576;oc=o.getContext('2d',{willReadFrequently:true});c2=c.getContext('2d');img2=c2.createImageData(560,288)}catch(e){}if(!c2||!oc){c2=null;failed=true;return false}return true}
-    const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o};
-    const p=g.createProgram();
-    g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
-    g.attachShader(p,sh(g.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float y=clamp(u.y,.002,.998)*.5;vec3 c=texture2D(t,vec2(u.x,y)).rgb;float a=texture2D(t,vec2(u.x,y+.5)).r;a=clamp((a-.03)/.94,0.,1.);gl_FragColor=vec4(min(c,vec3(a)),a);}'));
-    g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS)){failed=true;return false}
-    g.useProgram(p);const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
-    const l=g.getAttribLocation(p,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
-    tex=g.createTexture();g.bindTexture(g.TEXTURE_2D,tex);
-    for(const [k,v] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);
-    g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.clearColor(0,0,0,0);
-    c.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;failed=true;stopAll();el.classList.remove('live')});
-    gl=g;return true}
-  function vid(n){
-    if(vids[n])return vids[n];
-    const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;
-    v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('aria-hidden','true');
-    v.preload='auto';v.disablePictureInPicture=true;v.src=BASE+n+(v.canPlayType&&v.canPlayType('video/mp4; codecs="avc1.4D401E"')?'.mp4':'.webm')+VER;
-    v.addEventListener('ended',()=>{if(st==='even'&&cur===v){const o=vid(n==='bull'?'bear':'bull');o.currentTime=0;cur=o;tryPlay(o)}});
-    el.appendChild(v);return vids[n]=v}
-  function want(){return st==='bear'?'bear':st==='bull'?'bull':(cur&&cur===vids.bear?'bear':'bull')}
-  function tryPlay(v){const q=v.play();if(q&&q.catch)q.catch(e=>{if((e&&e.name==='AbortError')||cur!==v||!v.paused)return;toStill();document.addEventListener('pointerdown',()=>{failed=false;run()},{once:true})})}
-  function stopAll(){cancelAnimationFrame(raf);raf=0;for(const v of Object.values(vids))v.pause()}
-  function toStill(){stopAll();el.classList.remove('live')}
-  function draw(){
-    raf=requestAnimationFrame(draw);const v=cur;if(!v||!(gl||c2)||v.readyState<2)return;
-    if(v.currentTime===lastT&&el.classList.contains('live'))return;lastT=v.currentTime;
-    if(c2){try{oc.drawImage(v,0,0,560,576);const d=oc.getImageData(0,0,560,576).data,o=img2.data,N=560*288*4;for(let i=0;i<N;i+=4){const ar=d[N+i];let a=(ar-7.65)/239.7;if(a<=0){o[i+3]=0;continue}if(a>1)a=1;const k=255/Math.max(ar,1);o[i]=Math.min(255,d[i]*k);o[i+1]=Math.min(255,d[i+1]*k);o[i+2]=Math.min(255,d[i+2]*k);o[i+3]=a*255}c2.putImageData(img2,0,0)}catch(e){failed=true;toStill();return}el.classList.add('live');return}
-    gl.bindTexture(gl.TEXTURE_2D,tex);
-    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){failed=true;toStill();return}
-    gl.viewport(0,0,560,288);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);el.classList.add('live')}
   function run(){
-    if(!el)return;const n=want();el.querySelector('.fxs').src=BASE+n+'_still.webp'+VER;
-    const go=el.isConnected&&seen&&!document.hidden&&!RM()&&'IntersectionObserver' in window&&!failed;
-    if(!go||!initGL()){toStill();return}
-    const v=vid(n);for(const [k,o] of Object.entries(vids)){o.loop=st!=='even';if(o!==v){o.pause();if(st!=='even'){o.removeAttribute('src');try{o.load()}catch(e){}o.remove();delete vids[k]}}}
-    if(st==='even')vid(n==='bull'?'bear':'bull');
-    if(cur!==v){cur=v;lastT=-1}
-    tryPlay(v);if(!raf)raf=requestAnimationFrame(draw)}
-  return{el:()=>el||build(),set(s){const ch=s!==st;st=s;if(ch&&s!=='even'){cur=null}run()},run}
+    if(!el)return;
+    el.querySelector('.pu').src=SPRB+(st==='bull'?'uc2':'ui2')+'.webp';
+    el.querySelector('.pe').src=SPRB+(st==='bear'?'ec2':'ei2')+'.webp'}
+  return{el:()=>el||build(),set(s){st=s;run()},run}
 })();
 let FST=null;
 function FIGHT(g){
@@ -4167,22 +4165,15 @@ const CHART=(()=>{
       for(const v of ['--ink','--soft','--rule','--up','--dn','--bg']){p.style.color='var('+v+')';pal[v]=getComputedStyle(p).color}p.remove()}
     return pal[n]||''};
 
-  /* the bull and the bear who draw the analysis in: the same pair as the home page's mini office (the bull from the trading room,
-     the bear from the analysis room), drawn once as pictures in a few poses: i standing, d drawing with a pencil, c cheering,
-     g holding up a sign; frame 0 and 1 step, 2 stands */
-  const MZ={img:{},pos:null,last:0},MZF=1500;
-  function mzSVG(kind,pose,f){const bu=kind==='u',c=PLUSH.pal(kind,bu?{suit:'#3A5A8C'}:{suit:'#56607A'}),tie=bu?'#2FA866':'#E0524F',pc=bu?'#2FA866':'#E0524F';
-    const la=f===0?-1.8:0,lb=f===1?-1.8:0,bob=f<2?-.7:0,A={i:[6,-6],d:[14,-55],c:[155,-155],g:[10,-170]}[pose]||[6,-6];
-    const arm=(sx,a)=>`<g transform="rotate(${a} ${sx} -19)">${PLUSH.arm(c,sx)}</g>`;
-    let g=PLUSH.defs(c)+PLUSH.shadow(c)+PLUSH.leg(c,-6,la)+PLUSH.leg(c,1.5,lb)+`<g transform="translate(0 ${bob})">`+PLUSH.torso(c)+
-      `<path d="M-1.4 -21 L1.4 -21 L1 -12 L0 -10.5 L-1 -12 Z" fill="${tie}"/><path d="M-.6 -20.4 L-.3 -13" stroke="#fff" stroke-opacity=".3" stroke-width=".5"/>`;
-    g+=arm(-9.5,A[0]);
-    if(pose==='d'){const hx=17.3,hy=-13.6,tx=24,ty=-3,L=Math.hypot(tx-hx,ty-hy),ux=(tx-hx)/L,uy=(ty-hy)/L,bx=tx-ux*3.4,by=ty-uy*3.4,sx=hx-ux*3,sy=hy-uy*3,nx=-uy*1.5,ny=ux*1.5,f2=v=>v.toFixed(2);
-      g+=`<line x1="${f2(sx)}" y1="${f2(sy)}" x2="${f2(bx)}" y2="${f2(by)}" stroke="${pc}" stroke-width="3"/><line x1="${f2(sx+nx*.35)}" y1="${f2(sy+ny*.35)}" x2="${f2(bx+nx*.35)}" y2="${f2(by+ny*.35)}" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/><line x1="${f2(sx)}" y1="${f2(sy)}" x2="${f2(sx+ux*1.3)}" y2="${f2(sy+uy*1.3)}" stroke="#F4A6B8" stroke-width="3"/>`+
-        `<path d="M${f2(bx+nx)} ${f2(by+ny)} L${f2(bx-nx)} ${f2(by-ny)} L${tx} ${ty} Z" fill="#F2D2A0"/><path d="M${f2(tx-ux*1.2+nx*.4)} ${f2(ty-uy*1.2+ny*.4)} L${f2(tx-ux*1.2-nx*.4)} ${f2(ty-uy*1.2-ny*.4)} L${tx} ${ty} Z" fill="#2A2A2A"/>`}
-    g+=arm(9.5,A[1])+PLUSH.head(c,{glasses:!bu});
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -64 60 70" width="240" height="280">${g}</g></svg>`}
-  function mzImg(kind,pose,f){const k=kind+pose+f;let im=MZ.img[k];if(!im){im=new Image();im.onload=()=>redraw();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mzSVG(kind,pose,f));MZ.img[k]=im}return im.complete&&im.naturalWidth?im:null}
+  /* the bull and the bear who draw the analysis in: plush 3D dolls modelled and rendered in Blender, one picture per pose and step:
+     i standing, d drawing with a pencil, r reaching up with the pencil, c cheering, g holding up a sign; frame 0 and 1 step, 2 stands.
+     The Volume Profile pair and the office staff use pictures from the same folder */
+  const MZ={img:{},pos:null,last:0},MZF=1500,EZ=v=>v<.5?4*v*v*v:1-Math.pow(2-2*v,3)/2;
+  const MZA={TIP:{d:[23.5,-3.2],r:[20.5,-39.9]},SIGN:[13.5,-28.8]};
+  function mzImg(kind,pose,f){const k=kind+pose+f;let im=MZ.img[k];
+    if(!im){im=MZ.img[k]={c:null};const i=new Image();i.onload=()=>{im.c=i;redraw()};i.src=SPRB+k+'.webp'}
+    return im.c}
+  function mzWarm(){for(const k of['u','e']){for(const p of['i','d','r','g'])for(let f=0;f<3;f++)mzImg(k,p,f);mzImg(k,'c',2)}}
   function draw(){raf=0;if(!ctx||!W||!H)return;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     const b=st.bars,n=b.length;if(!n)return;
@@ -4208,9 +4199,9 @@ const CHART=(()=>{
     const AN=anaOn()?st.ana:null,pbA=pBot()-volH(),FV='#7a6ff0',labs=[];
     /* the analysis draws itself in, one layer after another, after the button is pressed: each layer that is on takes 0.7 s and starts
        when the one before it is done (the plan is made when the button is pressed, see animPlan) */
-    const now=performance.now(),AP=st.animP||{ad:{},end:0};if(st.anim&&(!AN||now-st.anim>AP.end+250))st.anim=0;if(st.chr&&(!AN||!(st.ind.L&&st.ind.L.m)||now-st.chr>AP.end+MZF+2600))st.chr=0;if(st.anim||st.chr)redraw();
+    const now=performance.now(),AP=st.animP||{ad:{},end:0,gs:[]};if(st.anim&&(!AN||now-st.anim>AP.end+250))st.anim=0;if(st.chr&&(!AN||!(st.ind.L&&st.ind.L.m)||now-st.chr>AP.end+MZF+2600))st.chr=0;if(st.anim||st.chr)redraw();
     const LY=k=>!!(st.ind.L&&st.ind.L[k]),
-      pr=k=>{if(!st.anim)return 1;const v=(now-st.anim-(AP.ad[k]||0))/MZD;return v<=0?0:v>=1?1:1-Math.pow(1-v,3)};
+      pr=k=>{if(!st.anim)return 1;const v=(now-st.anim-(AP.ad[k]||0))/(AP.DR||1);return v<=0?0:v>=1?1:EZ(v)};
     const TLC=ink,LQC='#1f9bd1',rgba=(c,al)=>{const t=String(c).trim(),m=/^#([0-9a-f]{6})$/i.exec(t);if(m){const v=parseInt(m[1],16);return `rgba(${v>>16},${v>>8&255},${v&255},${al})`}const q=/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(t);return q?`rgba(${q[1]},${q[2]},${q[3]},${al})`:t};
     /* a small pill label at a point, and the pen tip that leads a line while it is being drawn */
     /* pills don't sit on each other: a pill that would cover one already drawn moves away from its line, and is left out if there is no room */
@@ -4379,7 +4370,7 @@ const CHART=(()=>{
     /* Volume Profile and VWAP labels at the right, and their prices on the scale unless they would hide the last close or each other */
     if(VP){ctx.textBaseline='middle';const tg=[];
       if(VP.tot>0){const y=yOf(VP.pocP);lab('POC '+fp(VP.pocP),y,PCC,1,1,y<8?1:y>pbA-8?-1:0);
-        for(const [p,t] of[[VP.vah,'บนโซน 70% '],[VP.val,'ล่างโซน 70% ']]){const y2=yOf(p);if(y2>4&&y2<pbA-4)lab(t+fp(p),y2,PCC,0,1)}tg.push([VP.pocP,PCC])}
+        const vz=vzP(VP);for(const [p,t] of[[VP.vah,vz[0]],[VP.val,vz[1]]]){const y2=yOf(p);if(y2>4&&y2<pbA-4)lab(t+fp(p),y2,PCC,0,1)}tg.push([VP.pocP,PCC])}
       if(VW&&VW.v!=null){const y=yOf(VW.v);lab('VWAP '+fp(VW.v),y,VC,1,1,y<8?1:y>pbA-8?-1:0);tg.push([VW.v,VC])}
       ctx.font=font;ctx.textBaseline='middle';const used=[ly];for(const l of st.lines)if(l.k==='r')used.push(yOf(l.tp),yOf(l.a.p),yOf(l.sl));
       for(const [p,col] of tg){const y=yOf(p);if(y>9&&y<pb-9&&used.every(u=>Math.abs(y-u)>=18)){tag(y,fp(p),col,'#fff');used.push(y)}}}
@@ -4389,7 +4380,7 @@ const CHART=(()=>{
        Supply, BSL and the stop); then the bull cheers when there is a plan, or the bear holds up "ยังไม่ซื้อ", and both walk to
        the bottom left corner, where they stand from then on. They are only painted on the chart, so they never take a touch */
     if(AN&&AN.n>=30&&LY('m')){
-      const zs=Math.min(.85,Math.max(.5,pbA/330)),pv=pBot()-2,home={u:[8+13*zs,pv],e:[8+42*zs,pv]},T=st.chr?now-st.chr:Infinity,dt=Math.min(.05,Math.max(0,(now-(MZ.last||now))/1000));MZ.last=now;
+      const zs=Math.min(1,Math.max(.6,pbA/280)),pv=pBot()-2,home={u:[8+17*zs,pv],e:[8+52*zs,pv]},T=st.chr?now-st.chr:Infinity,dt=Math.min(.05,Math.max(0,(now-(MZ.last||now))/1000));MZ.last=now;
       if(!MZ.pos)MZ.pos={u0:{x:home.u[0],y:home.u[1],f:1},e0:{x:home.e[0],y:home.e[1],f:-1}};
       const along=(pts,P)=>{if(!pts.length)return null;if(pts.length===1)return pts[0];const v=P*(pts.length-1),j=Math.min(pts.length-2,Math.floor(v)),q=v-j;return[pts[j][0]+(pts[j+1][0]-pts[j][0])*q,pts[j][1]+(pts[j+1][1]-pts[j][1])*q]},
         lerp2=(p1,p2,P)=>[p1[0]+(p2[0]-p1[0])*P,p1[1]+(p2[1]-p1[1])*P],newest=arr=>arr&&arr.length?arr.reduce((m,q)=>q.i>m.i?q:m):null;
@@ -4408,32 +4399,49 @@ const CHART=(()=>{
           else if(k==='p'){if(PL){const x0=Math.min(pw-36,Math.max(0,xOf(n-1)+st.bs*.9)),x1=x0+(pw-x0)*P;tg={u:D([x1,yOf(PL.target)]),e:D([x1,yOf(PL.stop)])}}
             else tg.e={f:[xOf(n-1)-18*zs,yOf(L.c)+34*zs],p:'g'}}
         return tg};
-      /* one bull and one bear: whoever has no line in this layer walks ahead to where its next line starts */
+      /* one bull and one bear. Each layer has three parts: a walk to where its lines start, the drawing, then a short stop. While a line draws
+         the pencil's point stays on the line's end (both use the same slow, faster, slow easing); whoever has no line in the layer walks ahead
+         to where its next one starts. Walking follows a soft spring, so they start and stop gently and never jump */
+      const TIP=MZA.TIP,
+        hold=(GI,sd)=>{let my=1e9,mx=1e9,any=false;for(let q=0;q<=10;q++){const t=gT(GI,q/10)[sd];if(t&&t.t){any=true;my=Math.min(my,t.t[1]);mx=Math.min(mx,t.t[0])}}
+          if(!any)return null;const p=my<(54-3)*zs?'r':'d';return{p,f:mx<(TIP[p][0]+10)*zs?-1:1}},
+        feet=(t,h)=>[t[0]-h.f*TIP[h.p][0]*zs,t[1]-TIP[h.p][1]*zs];
       let tg={},mode='rest';
       if(T<0)tg={u0:{f:home.u,p:'i'},e0:{f:home.e,p:'i'}},mode='walk';
-      else if(T<AP.end){mode='draw';const GS=AORD.filter(g=>g.some(x=>LY(x))),G=GS.length;let gi=-1,t0=0;GS.forEach((g,j)=>{const t=AP.ad[g[0]]||0;if(T>=t){gi=j;t0=t}});
-        if(gi>=0){const v=Math.min(1,Math.max(0,(T-t0)/MZD)),P=1-Math.pow(1-v,3),cur=gT(GS[gi],P),nx=gi+1<G?gT(GS[gi+1],0):{u:null,e:null},nx2=gi+2<G?gT(GS[gi+2],0):{u:null,e:null},ah=q=>q?(q.t?{f:[q.t[0]-24*zs,q.t[1]+3*zs],p:'i'}:{f:q.f,p:'i'}):null;
-          for(const sd of['u','e'])tg[sd+'0']=cur[sd]||ah(nx[sd])||ah(nx2[sd])}}
+      else if(T<AP.end){mode='draw';const G=AP.gs;let gi=-1;G.forEach((q,j)=>{if(T>=q.t)gi=j});
+        if(gi>=0){const tw=T-G[gi].t,P=EZ(Math.min(1,Math.max(0,(tw-AP.WK)/AP.DR))),cur=gT(G[gi].g,P);
+          for(const sd of['u','e']){const q=cur[sd];let o=null;
+            if(q&&q.t){const h=hold(G[gi].g,sd)||{p:'d',f:1};o={f:feet(q.t,h),p:h.p,face:h.f,lock:tw>=AP.WK}}
+            else if(q&&q.f)o={f:q.f,p:q.p||'i'};
+            else for(let j=gi+1;j<G.length&&!o;j++){const nq=gT(G[j].g,0)[sd];if(nq&&nq.t){const h=hold(G[j].g,sd)||{p:'d',f:1};o={f:feet(nq.t,h),p:'i'}}else if(nq&&nq.f)o={f:nq.f,p:'i'}}
+            tg[sd+'0']=o}}}
       else if(T<AP.end+MZF){mode='end';tg=PL?{u0:{p:'c'},e0:{p:'i'}}:{u0:{p:'i'},e0:{p:'g'}}}
       else{if(T!==Infinity)mode='walk';tg={u0:{f:home.u,p:'i'},e0:{f:home.e,p:PL?'i':'g'}}}
-      const cx=(x,y,lo)=>[Math.min(Math.max(x,10*zs),pw-10*zs),Math.min(Math.max(y,62*zs),lo||pb-1)],dr=[];
-      for(const c of['e0','u0']){const P0=MZ.pos[c],o=tg[c]||{p:'i'};let x=P0.x,y=P0.y,face=P0.f;
-        const ft=o.x?o.f:o.t?cx(o.t[0]-24*zs,o.t[1]+3*zs):o.f?cx(o.f[0],o.f[1],o.f===home.u||o.f===home.e?pv:0):[x,y];
-        if(mode==='rest'||!dt){x=ft[0];y=ft[1]}else{const k2=1-Math.exp(-dt*11);x+=(ft[0]-x)*k2;y+=(ft[1]-y)*k2}
-        const vx=dt?(x-P0.x)/dt:0,sp=dt?Math.hypot(x-P0.x,y-P0.y)/dt:0,ot=MZ.pos[(c[0]==='u'?'e':'u')+c[1]];
-        if(o.t)face=1;else if(Math.abs(vx)>25)face=vx>0?1:-1;else if(mode==='rest'||sp<8)face=o.p==='g'&&mode!=='rest'?1:(ot.x>=x?1:-1);
-        P0.x=x;P0.y=y;P0.f=face;dr.push([c,x,y,face,o.p||'i',sp>30&&o.p!=='c'?Math.floor(now/120)%2:2])}
+      const cx=(x,y,lo)=>[Math.min(Math.max(x,10*zs),pw-10*zs),Math.min(Math.max(y,54*zs),lo||pb-1)],dr=[],WS=8.5;
+      for(const c of['e0','u0']){const P0=MZ.pos[c],o=tg[c]||{p:'i'};let x=P0.x,y=P0.y,face=P0.f,vx=P0.vx||0,vy=P0.vy||0;
+        const ft=o.f?(o.lock?[o.f[0],Math.min(o.f[1],pb-1)]:cx(o.f[0],o.f[1],o.f===home.u||o.f===home.e?pv:0)):[x,y];
+        if(mode==='rest'||!dt){x=ft[0];y=ft[1];vx=vy=0}
+        else if(o.lock){vx=(ft[0]-x)/dt;vy=(ft[1]-y)/dt;x=ft[0];y=ft[1]}
+        else{const e=Math.exp(-WS*dt),sp1=(p0,v0,t1)=>{const x0=p0-t1,k=v0+WS*x0;return[t1+(x0+k*dt)*e,(v0-WS*k*dt)*e]};[x,vx]=sp1(x,vx,ft[0]);[y,vy]=sp1(y,vy,ft[1])}
+        const sp=Math.hypot(vx,vy),ot=MZ.pos[(c[0]==='u'?'e':'u')+c[1]],dist=Math.hypot(x-P0.x,y-P0.y);
+        if(o.face)face=o.face;else if(Math.abs(vx)>25)face=vx>0?1:-1;else if(mode==='rest'||sp<8)face=o.p==='g'&&mode!=='rest'?1:(ot.x>=x?1:-1);
+        /* turning round is a quick squeeze through the middle, not a flip; the legs step with the distance walked */
+        P0.fs=mode==='rest'||P0.fs==null||!dt?face:P0.fs+(face-P0.fs)*Math.min(1,dt*16);if(o.lock&&o.face)P0.fs=face;
+        let ph=P0.ph||0;if(mode==='rest')ph=0;else if(sp>6)ph=(ph+dist/(34*zs)*8)%8;else if(ph%4>.001)ph=Math.min(Math.ceil(ph/4-1e-6)*4,ph+dt*14)%8;
+        P0.x=x;P0.y=y;P0.f=face;P0.vx=vx;P0.vy=vy;P0.ph=ph;
+        dr.push([c,x,y,P0.fs,o.p||'i',(sp>6||ph%4>.001)&&o.p!=='c'?Math.floor(ph)%8:8])}
       ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pv+2);ctx.clip();ctx.textBaseline='middle';
-      for(const [c,x,y0,face,pose,fr] of dr){if(x<-36*zs)continue;const im=mzImg(c[0],pose,fr);if(!im)continue;let y=y0;
-        const tc=(T-AP.end)/1000;if(pose==='c'&&mode==='end')y-=Math.abs(Math.sin(tc*Math.PI*2.6+(c[1]==='1'?.9:0)))*9*zs;
-        ctx.save();ctx.translate(x,y);ctx.scale(face,1);ctx.drawImage(im,-30*zs,-64*zs,60*zs,70*zs);ctx.restore();
+      for(const [c,x,y0,face,pose,fr] of dr){if(x<-36*zs)continue;const sf=fr>7?2:[0,0,2,2,1,1,2,2][fr],im=mzImg(c[0],pose,sf)||mzImg(c[0],pose,2)||mzImg(c[0],'i',2);if(!im)continue;let y=y0;
+        const tc=(T-AP.end)/1000;if(pose==='c'&&mode==='end')y-=(1-Math.cos(tc*Math.PI*2.4))*2.6*zs;
+        ctx.save();ctx.translate(x,y);ctx.scale(Math.abs(face)<.06?.06*Math.sign(face||1):face,1);ctx.drawImage(im,-30*zs,-64*zs,60*zs,70*zs);ctx.restore();
         const cq=tc*1500/MZF;if(pose==='c'&&mode==='end'&&cq<1.5){const cols=[up,'#F2C14E',EC,'#e0457b'];for(let i=0;i<18;i++){const vx2=Math.cos(i*2.4)*70*zs,vy=-(90+(i%4)*18)*zs,px=x+vx2*cq,py=y-44*zs+vy*cq+120*zs*cq*cq;
           ctx.globalAlpha=Math.max(0,1-cq/1.5);ctx.fillStyle=cols[i%4];ctx.save();ctx.translate(px,py);ctx.rotate(i+cq*6);ctx.fillRect(-2.4,-1.4,4.8,2.8);ctx.restore()}ctx.globalAlpha=1}
-        if(pose==='g'){const hx=x+face*11.15*zs,hy=y-28.4*zs,txt='ยังไม่ซื้อ';ctx.font='600 10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w2=ctx.measureText(txt).width+12,h2=17;
+        if(pose==='g'){const hx=x+face*MZA.SIGN[0]*zs,hy=y+MZA.SIGN[1]*zs,txt='ยังไม่ซื้อ';ctx.font='600 10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w2=ctx.measureText(txt).width+12,h2=17;
           const bx=Math.min(Math.max(hx-w2/2,1),pw-w2-1),by=Math.max(1,hy-16*zs-h2);ctx.strokeStyle='#8A6A44';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx,hy+1);ctx.lineTo(hx,by+h2);ctx.stroke();
           ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,w2,h2,5):ctx.rect(bx,by,w2,h2);ctx.fill();ctx.strokeStyle=dn;ctx.lineWidth=1.5;ctx.stroke();ctx.lineWidth=1;
           ctx.fillStyle=dn;ctx.textAlign='center';ctx.fillText(txt,bx+w2/2,by+h2/2+.5)}}
       ctx.restore();ctx.font=font;ctx.textBaseline='middle'}
+    if(VP)vtDraw(now,{pw,pb,pbA,ly,bg,up,dn,rgba,pen,pill2});
     /* lines */
     ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();
     for(const l of st.lines){if(l.k==='r'||l.k==='v')continue;const on=l.id===st.sel;ctx.strokeStyle=COL[l.c];ctx.lineWidth=on?3:2;ctx.beginPath();
@@ -4561,9 +4569,11 @@ const CHART=(()=>{
     if(k==='va'){if(cancel){st.lines=JSON.parse(G.before)}else{if(snap()!==G.before)push(G.before);st.mode='p';save();const V=vwNow();if(V)toast('เริ่มนับ VWAP ตั้งแต่ '+thDate(st.bars[V.s].t))}ui();redraw();return}
     if(k==='newh'){if(cancel){st.lines=st.lines.filter(l=>l!==G.l);st.sel=null;redraw();return}push(G.before);st.mode='p';save();ui();redraw();return}
     if(k==='hd'||k==='mv'){if(G.moved){push(G.before);save()}ui();redraw();return}
+    if(k==='pan'&&!G.moved&&!cancel&&skipAnim()){lastTap=0;return}
     if(k==='pan'&&!G.moved&&!cancel&&G.selR){st.sel=G.selR;st.meas=null;lastTap=0;ui();redraw();return}
     if(k==='pan'&&!G.moved&&!cancel){/* a tap: show that bar's prices; a second tap soon after goes back to the newest bars */
       const now=Date.now();if(now-lastTap<330&&Math.abs(p.x-lastTapX)<30){lastTap=0;reset();info();redraw();return}lastTap=now;lastTapX=p.x;
+      if(VT.k===1){vtNext();return}if(VT.k===2)vtBye();
       const i=Math.round(iOf(p.x));if(st.sel||st.meas){st.sel=null;st.meas=null;ui()}st.cross=i>=0&&i<st.bars.length?{i,y:null}:null;info();redraw()}
   }
 
@@ -4585,12 +4595,12 @@ const CHART=(()=>{
     return t}
   /* the written part of the analysis, under the zoom row */
   /* the Volume Profile and VWAP panel: what is counted, the prices, the VWAP buttons and what the lines mean */
-  function vpUI(){const el=$('chVp');if(!el)return;const on=vpOn();el.hidden=!on;if(!on){el.innerHTML='';return}
+  function vpUI(){const el=$('chVp');if(!el)return;const on=vpOn();el.hidden=!on;if(!on)vtOff();vtUI();if(!on){el.innerHTML='';return}
     const b=st.bars,n=b.length,c0=b[n-1].c,V=vpNow(),Wv=vwNow(),pc=v=>`${v>=c0?'+':'−'}${nf2.format(Math.abs(v/c0-1)*100)}% จากราคาปิด`;
-    let h=`<p class="chah"><svg class="i chvi"><use href="#ic-vp"/></svg><b>Volume Profile และ VWAP ${esc(st.sym)}</b></p>`;
+    let h=`<p class="chah"><svg class="i chvi"><use href="#ic-vp"/></svg><b>Volume Profile และ VWAP ${esc(st.sym)}</b></p><div class="chva"><button type="button" class="btn" data-vt="r"><svg class="i chvi"><use href="#ic-redraw"/></svg>ให้กระทิงกับหมีวิเคราะห์ ${esc(st.sym)}</button><button type="button" class="btn" data-vx><svg class="i chvi"><use href="#ic-vpx"/></svg>อธิบายวิธีอ่าน</button></div>`;
     if(V){h+=`<p class="chvs">นับวอลุ่มของแท่งที่เห็นบนจอ ${esc(thDate(b[V.a].t))} ถึง ${esc(thDate(b[V.z].t))} (${V.z-V.a+1} วันทำการ) เลื่อนหรือซูมกราฟแล้วจะนับใหม่${V.zero?` มี ${V.zero} วันที่ไม่มีข้อมูลวอลุ่ม จึงไม่ถูกนับ`:''}</p>`;
       h+=V.tot>0?`<div class="chag"><div><span>POC ราคาที่ซื้อขายมากสุด</span><b style="color:${PCC}">${fp(V.pocP)}</b><small>${pc(V.pocP)}</small></div><div><span>ขอบบนโซน 70%</span><b>${fp(V.vah)}</b><small>${pc(V.vah)}</small></div><div><span>ขอบล่างโซน 70%</span><b>${fp(V.val)}</b><small>${pc(V.val)}</small></div></div>
-        <p>ราคาปิดล่าสุด ${fp(c0)} อยู่${c0>V.vah?'เหนือโซน 70%':c0<V.val?'ใต้โซน 70%':'ในโซน 70%'}</p>`
+        <p>ราคาปิดล่าสุด ${fp(c0)} อยู่${c0>V.vah?'เหนือโซน 70%':c0<V.val?'ใต้โซน 70%':'ในโซน 70%'}${(L=>L.length?' ราคาที่ควรจับตา: '+L.map(l=>`${l.n} ${fp(l.p)}`).join(' และ '):'')(vtPlan().lv)}</p>`
         :'<p class="chvs">แท่งที่เห็นบนจอไม่มีข้อมูลวอลุ่ม จึงวาด Volume Profile ไม่ได้ ลองเลื่อนหรือซูมออก</p>'}
     h+=`<p><span class="chak">VWAP ราคาเฉลี่ยถ่วงด้วยวอลุ่ม</span>`;
     if(Wv&&Wv.v!=null){const d=(c0/Wv.v-1)*100;h+=`เริ่มนับ ${esc(thDate(b[Wv.s].t))}${Wv.old?' (วันที่เลือกเก่ากว่าข้อมูลที่มี จึงเริ่มที่แท่งแรก)':''} VWAP วันล่าสุด <b style="color:${VC}">${fp(Wv.v)}</b> ราคาปิดล่าสุด ${fp(c0)} ${d>=0?'สูงกว่า':'ต่ำกว่า'} VWAP <b class="${d>=0?'up':'dn'}">${nf2.format(Math.abs(d))}%</b></p>`}
@@ -4604,6 +4614,146 @@ const CHART=(()=>{
       <p class="chal"><span><i class="chlv"></i><i class="chlv a"></i>วอลุ่มตามราคา</span><span><i class="chlpc"></i>POC</span><span><i class="chlpc d"></i>ขอบโซน 70%</span><span><i class="chlw"></i>VWAP</span></p>
       <p class="chn">เป็นค่าประมาณจากแท่งรายวัน เพราะไม่มีข้อมูลการซื้อขายระหว่างวัน วอลุ่มของแต่ละวันถูกเกลี่ยเท่าๆ กันตั้งแต่ราคาต่ำสุดถึงสูงสุดของวันนั้น แล้วแบ่งช่วงราคาเป็น ${VPN} ช่อง จึงอาจต่างจาก TradingView ที่ใช้ข้อมูลละเอียดกว่า VWAP ใช้ราคา (สูง + ต่ำ + ปิด) ÷ 3 ของแต่ละวันคูณวอลุ่มวันนั้น วันที่ไม่มีข้อมูลวอลุ่มไม่ถูกนับ ราคาและวอลุ่มปรับตามการแตกหุ้นแล้ว เป็นข้อมูลประกอบ ไม่ใช่คำแนะนำให้ซื้อหรือขาย เส้นที่ตีเองไม่ถูกเปลี่ยน</p>`;
     el.innerHTML=h}
+  /* ----- the bull and the bear read the open stock's own Volume Profile: they walk out, point at its POC, its 70% zone, the last
+     close and the prices to watch on the real chart, and say what each means. Every word comes by rule from vpNow() and the last
+     close, so it follows a pan or a zoom; nothing here changes the profile. VT.k: 0 away, 1 talking, 2 done (summary card, the pair
+     rests in the bottom right corner, under the profile, where there are no candles), 3 walking off ----- */
+  const VT={k:0,i:0,t:0,last:0,rest:0,pos:null,pl:null,html:'',done:new Set()},VTMIN=20,vtCalm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function vtPlan(){const V=vpNow(),b=st.bars,n=b.length;if(!V)return{key:'',st:[],lv:[],end:{t:'',n:''}};if(VT.pl&&VT.pl.key===V.key)return VT.pl;
+    const c=b[n-1].c,S=esc(st.sym),d=V.z-V.a+1-V.zero,B=v=>`<b>${fp(v)}</b>`,pc=v=>nf2.format(Math.abs(v)*100)+'%',o={key:V.key,V,c,lv:[],st:[],end:null};
+    if(!(V.tot>0)){o.st=[{w:'e',g:'',h:`แท่งที่เห็นบนจอไม่มีข้อมูลวอลุ่ม ยังวิเคราะห์ ${S} ไม่ได้`}];o.end={t:`${S} ยังวิเคราะห์ไม่ได้`,n:'แท่งที่เห็นบนจอไม่มีข้อมูลวอลุ่ม ลองเลื่อนหรือซูมออก'}}
+    else if(d<VTMIN){o.st=[{w:'u',g:'poc',h:`บนจอนี้ ${S} ซื้อขายกันมากสุดแถว ${B(V.pocP)} เส้นม่วงนี้คือ POC`},{w:'e',g:'zone',h:`แต่มีวอลุ่มแค่ ${d} วัน น้อยเกินกว่าจะบอกแนวรับแนวต้านได้`}];
+      o.end={t:`${S} ข้อมูลบนจอน้อยไป`,n:`มีวอลุ่มแค่ ${d} วัน ลองซูมออกให้เห็นอย่างน้อย ${VTMIN} วัน`}}
+    else{const k=c>V.vah?1:c<V.val?-1:0,A=k<0?'e':'u',Z=k<0?'u':'e',old=V.z<n-1?`จอนี้นับถึง ${esc(thShort(b[V.z].t))} `:'';
+      o.lv=k>0?[{p:V.vah,w:'e',s:1,n:'แนวรับแรก'},{p:V.pocP,w:'u',s:1,n:'แนวรับถัดไป'}]:k<0?[{p:V.val,w:'u',s:0,n:'แนวต้านแรก'},{p:V.pocP,w:'e',s:0,n:'แนวต้านถัดไป'}]:[{p:V.vah,w:'e',s:0,n:'แนวต้าน'},{p:V.val,w:'u',s:1,n:'แนวรับ'}];
+      const dp=c/V.pocP-1;
+      o.st=[{w:A,g:'poc',h:`${old}${S} ซื้อขายกันมากสุดแถว ${B(V.pocP)} เส้นม่วงนี้คือ POC`},
+        {w:Z,g:'zone',h:`วอลุ่มราว 70% อยู่ที่ราคา ${B(V.val)} ถึง ${B(V.vah)} ช่วงนี้คือโซน 70%`},
+        {w:A,g:'now',h:k>0?`ราคาปิดล่าสุด ${B(c)} อยู่<b>เหนือโซน</b> ${pc(c/V.vah-1)} วอลุ่มส่วนใหญ่ซื้อขายกันที่ราคาต่ำกว่านี้`
+          :k<0?`ราคาปิดล่าสุด ${B(c)} อยู่<b>ใต้โซน</b> ${pc(1-c/V.val)} วอลุ่มส่วนใหญ่ซื้อขายกันที่ราคาสูงกว่านี้`
+          :`ราคาปิดล่าสุด ${B(c)} อยู่<b>ในโซน</b> ${Math.abs(dp)<.00005?'ตรงกับ POC':`${dp>0?'สูงกว่า':'ต่ำกว่า'} POC ${pc(dp)}`} เป็นช่วงที่คนซื้อขายกันมาก`},
+        {w:Z,g:'lv',h:k>0?`แต่ถ้าย่อลงมา จับตา ${B(V.vah)} เป็นแนวรับแรก ถัดไปคือ POC ${B(V.pocP)}`:k<0?`ถ้าเด้งขึ้น จับตา ${B(V.val)} เป็นแนวต้านแรก ถัดไปคือ POC ${B(V.pocP)}`
+          :`ถ้าขึ้น จับตา ${B(V.vah)} เป็นแนวต้าน ถ้าลง จับตา ${B(V.val)} เป็นแนวรับ`}];
+      o.end={t:`${S} อยู่${k>0?'เหนือ':k<0?'ใต้':'ใน'}โซน 70%`,n:`ประมาณจากแท่งรายวันที่เห็นบนจอ${V.zero?` ไม่นับ ${V.zero} วันที่ไม่มีวอลุ่ม`:''} ไม่ใช่สัญญาณซื้อ`}}
+    for(const x of o.st)x.ms=2200+52*x.h.replace(/<[^>]*>/g,'').length;
+    VT.pl=o;return o}
+  /* left edge of the zone edge names, with the long names (a) or the short ones (b). The short ones, without "70%", are drawn when the
+     long ones would sit on the last candle; the pencils keep pointing left of where the long ones would be, clear of that candle */
+  const VZL=['บนโซน 70% ','ล่างโซน 70% '],VZS=['บนโซน ','ล่างโซน '],vzX=(V,z)=>{ctx.save();ctx.font='10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w=Math.max(ctx.measureText(z[0]+fp(V.vah)).width,ctx.measureText(z[1]+fp(V.val)).width);ctx.restore();return PW()-13-w},
+    vzP=V=>vzX(V,VZL)<xOf(st.bars.length-1)+st.bs/2+2?VZS:VZL,vtLX=long=>{const V=vtPlan().V;return!V||!(V.tot>0)?PW()-90:vzX(V,long?VZL:vzP(V))};
+  const vtZ=()=>Math.min(.85,Math.max(.5,(pBot()-volH())/330));
+  /* where both stand at a moment of the talk: {t:tip} points the pencil there, {f:feet} stands */
+  function vtTo(T){const zs=vtZ(),pl=vtPlan(),pw=PW(),pv=pBot()-2,o={u:{f:[pw-10-44*zs,pv]},e:{f:[pw-10-14*zs,pv]}};if(VT.k===3)return{u:{f:[pw+42*zs,pv]},e:{f:[pw+72*zs,pv]}};
+    const s=VT.k===1&&pl.st[VT.i];if(!s||!s.g)return o;const V=pl.V,X=vtLX(1)-9,ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},n=st.bars.length;
+    if(s.g==='poc')o[s.w]={t:[pw*.24+(X-pw*.24)*ez((T-500)/1500),yOf(V.pocP)]};
+    else if(s.g==='zone')o[s.w]={t:[X,yOf(V.vah)+(yOf(V.val)-yOf(V.vah))*ez((T-1700)/1300)]};
+    else if(s.g==='now'){const x=xOf(n-1);o[s.w]={t:[x>pw-4?X:Math.max(30*zs,x),yOf(pl.c)]}}
+    else for(const l of pl.lv)o[l.w]={t:[X,yOf(l.p)]}
+    return o}
+  /* how much of the candles a box would hide, in px */
+  function vtHid(x0,y0,x1,y1){let a=0;for(let i=Math.max(0,Math.ceil(iOf(x0))),z=Math.min(st.bars.length-1,Math.floor(iOf(x1)));i<=z;i++){const b=st.bars[i],h=Math.min(y1,yOf(b.l)+1)-Math.max(y0,yOf(b.h)-1);if(h>0)a+=h*Math.max(1,st.bs)}return a}
+  const vtLap=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  /* the price labels at the right edge of the chart, which nobody may stand on */
+  function vtTags(){const V=vtPlan().V,L=vtLX(),w=PW();return V&&V.tot>0?[[V.vah,0],[V.val,0],[V.pocP,34]].map(([p,k])=>[L+k-3,yOf(p)-9,w,yOf(p)+9]):[]}
+  /* where the names of the prices to watch go: on or right beside their own line, at the spot that hides the fewest candles */
+  function vtNm(){const pl=vtPlan(),L=vtLX(1),used=vtTags(),o=[];ctx.save();ctx.font='600 9.5px Inter,"Noto Sans Thai",system-ui,sans-serif';
+    for(const l of pl.lv){const w=ctx.measureText(l.n).width+12,y=yOf(l.p);let B=null;for(const d of[0,-11,11])for(let x=L-20-w/2;x>=w/2+2;x-=6){const b=[x-w/2,y+d-8,x+w/2,y+d+8];let c=vtHid(...b)*2+Math.abs(d)*1.5+(L-x)*.12;for(const u of used)c+=vtLap(b,u)*6;for(const m of pl.lv)if(m!==l&&Math.abs(yOf(m.p)-y-d)<8)c+=60;if(!B||c<B[0])B=[c,x,y+d,b]}
+      if(!B)B=[0,w/2+2,y,[0,y-8,w,y+8]];used.push(B[3]);o.push([l,B[1],B[2],B[3]])}ctx.restore();return o}
+  /* where each of them stands to point: left or right of the price, level with it or a step above or below (a dash then joins the pencil
+     and the price), wherever the fewest candles and no price label end up behind them. Returns {f:feet, d:way they face} for both */
+  function vtSpots(to,zs){const s=vtPlan().st[VT.i],r={},pw=PW(),pv=pBot()-2,X=vtLX(1),lv=s&&s.g==='lv',used=[...vtTags(),...(lv?vtNm().map(q=>q[3]):[])];
+    for(const c of s&&s.w==='e'?['e','u']:['u','e']){const o=to[c];if(!o.t){r[c]={f:o.f,d:0};continue}let B=null;const now=s&&s.g==='now';
+      for(const [d,k] of now?[[1,0],[-1,0],[1,40]]:[[1,0],[1,44],[1,88]])for(const m of[0,18,-18,36,-36,54,-54,72,-72,90,-90]){const x=o.t[0]-d*((now?st.bs*.6+2:0)+(24+k)*zs),y=o.t[1]+3*zs+m*zs;
+        if(x<28*zs||x>pw-24*zs||y<62*zs||y>pv)continue;const b=[x-21*zs,y-61*zs,x+21*zs,y+3];let q=vtHid(...b)+Math.abs(m)*1.6*zs+k*1.6*zs+(d<0?70:0)+Math.max(0,b[2]-X)*(d<0?.8:6);for(const u of used)q+=vtLap(b,u)*6;if(!B||q<B[0])B=[q,x,y,d,b]}
+      if(!B){const x=Math.min(Math.max(o.t[0]-24*zs,30*zs),pw-10*zs),y=Math.min(Math.max(o.t[1]+3*zs,62*zs),pv);B=[0,x,y,1,[x-21*zs,y-61*zs,x+21*zs,y]]}
+      used.push(B[4]);r[c]={f:[B[1],B[2]],d:B[3],o:[B[1]-o.t[0],B[2]-o.t[1]]}}
+    return r}
+  /* the same spots while the pencil is still on its way: they walk along with it */
+  function vtNow(T,zs){const s=VT.k===1?vtPlan().st[VT.i]:null,to=vtTo(T),r=vtSpots(vtTo(s&&s.g==='zone'&&T<1700?0:1e6),zs);
+    for(const c of['u','e']){const o=to[c],q=r[c];if(o.t&&q.o)q.f=[Math.min(Math.max(o.t[0]+q.o[0],28*zs),PW()-10*zs),Math.min(Math.max(o.t[1]+q.o[1],62*zs),pBot()-2)]}return[to,r]}
+  function vtDraw(now,E){if(!VT.k)return;if(st.mode!=='p'){VT.last=0;return}
+    const {pw,pb,pbA,ly,bg,up,dn,rgba,pen,pill2}=E,pl=vtPlan(),calm=vtCalm(),zs=vtZ(),raw=VT.last?now-VT.last:0,dt=Math.min(.04,raw/1000);VT.last=now;
+    const hold=$('vxDlg').open||P.size>0;if(VT.k===1){if(!hold)VT.t+=Math.min(250,raw);const s=pl.st[VT.i];if(!s||(!calm&&VT.t>s.ms)){vtNext();return}}
+    const s=VT.k===1?pl.st[VT.i]:null,T=calm?1e6:VT.t,[to,at]=vtNow(T,zs),pv=pBot()-2,LX=vtLX(),ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+    /* what is being pointed at, lit up on the chart itself */
+    ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
+    if(s&&s.g==='poc'){const y=yOf(pl.V.pocP),q=ez((T-500)/1500),x1=pw*.24*ez(T/500)+(vtLX(1)-4-pw*.24)*q;ctx.strokeStyle=PCC;ctx.globalAlpha=.28;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.lineCap='butt'}
+    if(s&&s.g==='zone'){const y0=yOf(pl.V.vah),y1=yOf(pl.V.val);ctx.globalAlpha=.13*ez(T/700);ctx.fillStyle=PCC;ctx.fillRect(0,y0,pw,(y1-y0)*Math.max(.02,ez((T-900)/2100)));ctx.globalAlpha=.8*ez(T/700);ctx.strokeStyle=PCC;ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(0,y0);ctx.lineTo(LX,y0);if(T>2700||calm){ctx.moveTo(0,y1);ctx.lineTo(LX,y1)}ctx.stroke();ctx.setLineDash([])}
+    if(s&&s.g==='now'&&xOf(st.bars.length-1)<=pw){const r=9+3*Math.sin(T/260);ctx.globalAlpha=.3;ctx.fillStyle=PCC;ctx.beginPath();ctx.arc(xOf(st.bars.length-1),ly,r,0,7);ctx.fill()}
+    const mk=s&&s.g==='lv'||VT.k===2;if(mk)for(const l of pl.lv){const y=yOf(l.p),col=l.s?up:dn;if(y<0||y>pbA)continue;ctx.globalAlpha=.2;ctx.strokeStyle=col;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(LX-2,y);ctx.stroke()}
+    ctx.restore();ctx.globalAlpha=1;ctx.lineWidth=1;
+    /* the pair: springs carry them, so they speed up and slow down softly; the body sways, leans into the walk and breathes */
+    if(!VT.pos)VT.pos={u:{x:-40*zs,y:pv,vx:0,vy:0,f:1,s:1,ph:0,h:9},e:{x:pw+40*zs,y:pv,vx:0,vy:0,f:-1,s:-1,ph:0,h:9}};
+    let mv=false;const dr=[];
+    for(const c of s&&s.w==='e'?['u','e']:['e','u']){const Q=VT.pos[c],o=to[c],F=at[c].f,d=at[c].d||1;
+      if(calm||!raw&&VT.k===2){Q.x=F[0];Q.y=F[1];Q.vx=Q.vy=0}else{const w=5.2;Q.vx+=(w*w*(F[0]-Q.x)-2*w*Q.vx)*dt;Q.vy+=(w*w*(F[1]-Q.y)-2*w*Q.vy)*dt;Q.x+=Q.vx*dt;Q.y+=Q.vy*dt}
+      const sp=Math.hypot(Q.vx,Q.vy),go=Math.min(1,sp/70),ot=VT.pos[c==='u'?'e':'u'];if(sp>6||Math.hypot(F[0]-Q.x,F[1]-Q.y)>1.5)mv=true;Q.ph+=(sp*dt)/(11*zs);
+      const near=Math.hypot(F[0]-Q.x,F[1]-Q.y)<34*zs;Q.f=o.t&&near?d:Math.abs(Q.vx)>24?Math.sign(Q.vx):o.t?d:s?-1:ot.x>=Q.x?1:-1;Q.s+=(Q.f-Q.s)*(calm?1:1-Math.exp(-dt*13));if(Math.abs(Q.f-Q.s)>.03)mv=true;
+      const say=s&&s.w===c,k=c==='u'?0:1.7,hop=say&&!calm?Math.sin(Math.min(1,VT.t/460)*Math.PI)*6*zs:0,
+        lift=calm?0:Math.abs(Math.sin(Q.ph*Math.PI))*3.4*zs*go+hop,rot=calm?0:Math.max(-.15,Math.min(.15,Q.vx/900))+Math.sin(Q.ph*Math.PI)*.06*go+Math.sin(now/760+k)*.022*(1-go)+(say?Math.sin(now/190)*.018*(1-go):0),br=calm?1:1+Math.sin(now/520+k)*.014*(1-go);
+      dr.push([c,Q,o.t&&near?'d':'i',sp>26?Math.floor(Q.ph)&1:2,lift,rot,br])}
+    ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pv+3);ctx.clip();
+    for(const [c,Q,pose,fr,lift,rot,br] of dr){const im=mzImg(c,pose,fr)||mzImg(c,'i',2);if(!im)continue;const sx=Math.abs(Q.s)<.12?(Q.s<0?-.12:.12):Q.s;
+      ctx.save();ctx.translate(Q.x,Q.y-lift);ctx.rotate(rot);ctx.scale(sx*(2-br),br);ctx.drawImage(im,-30*zs,-64*zs,60*zs,70*zs);ctx.restore()}
+    /* a ring on the exact price; when a line sits too near the top for the pencil to reach, a short dash joins the two */
+    if(s)for(const c of['u','e']){const o=to[c],Q=VT.pos[c];if(!o.t||o.t[1]<0||o.t[1]>pbA)continue;const d=at[c].d||1,hx=Q.x+24*zs*d,hy=Q.y-3*zs,dd=Math.hypot(hx-o.t[0],hy-o.t[1]),F=at[c].f;if(dd>Math.max(70*zs,Math.hypot(F[0]+24*zs*d-o.t[0],F[1]-3*zs-o.t[1])+12*zs))continue;
+      if(dd>7){ctx.strokeStyle=PCC;ctx.lineWidth=1.6;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(o.t[0],o.t[1]);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1}pen(o.t[0],o.t[1],PCC)}
+    if(mk)for(const [l,x,y] of vtNm())if(yOf(l.p)>0&&yOf(l.p)<pbA)pill2(l.n,x,y,l.s?up:dn,1,y>pbA-26?-1:1)
+    ctx.restore();ctx.textBaseline='middle';
+    if(VT.k===3&&VT.pos.u.x>pw+30*zs&&VT.pos.e.x>pw+30*zs){VT.k=0;VT.pos=null;return}
+    if(mv||VT.k!==2)VT.rest=now;if(!calm&&(VT.k!==2||now-VT.rest<2600)||calm&&VT.k===3)redraw()}
+  function vtStart(){if(!vpOn())return;const b=$('chDlg').querySelector('.chb');if(b.scrollTop>0)b.scrollTo({top:0,behavior:vtCalm()?'auto':'smooth'});
+    VT.k=1;VT.i=0;VT.t=0;VT.last=0;VT.html='';VT.done.add(st.sym);if(st.mode!=='p'){st.mode='p';ui()}else vpUI();redraw()}
+  function vtNext(){if(VT.k!==1)return;VT.t=0;if(++VT.i>=vtPlan().st.length)VT.k=2;vpUI();redraw()}
+  function vtBye(){VT.k=3;VT.last=0;vpUI();redraw()}
+  function vtOff(){VT.k=0;VT.pos=null;VT.last=0;VT.html='';const e=$('chVt');if(e){e.innerHTML='';vtUI()}}
+  /* the speech bubble, and the summary card at the end. Both sit over the price lines above the chart, never on the chart, so no candle,
+     line or label is ever under them; afterwards the two buttons take the free end of the first of those lines */
+  function vtUI(){const e=$('chVt'),W=$('chIw'),I=$('chInfo');if(!e)return;const vp=vpOn()&&st.mode==='p',on=vp&&(VT.k===1||VT.k===2),px=vp&&!on&&st.bars.length>0;e.hidden=!on;I.style.visibility=on?'hidden':'';$('chVx').hidden=!px;W.classList.toggle('vp',px);
+    if(!on){I.style.minHeight='';fit();return}const pl=vtPlan();if(VT.k===1&&VT.i>=pl.st.length)VT.k=2;
+    const x='<button type="button" class="vtx" data-vt="x" aria-label="ปิด ให้กระทิงกับหมีกลับไป"><svg class="i"><use href="#ic-x"/></svg></button>',s=pl.st[VT.i],pc=v=>`${v>=pl.c?'+':'−'}${nf2.format(Math.abs(v/pl.c-1)*100)}%`;
+    const h=VT.k===1?`<button type="button" class="vtb" data-vt="n"><b class="vtw">${s.w==='u'?'กระทิง':'หมี'}<small>${VT.i+1}/${pl.st.length} แตะเพื่อไปต่อ</small></b>${s.h}</button>${x}<i class="vtt"></i>`
+      :`<div class="vte"><p class="vth">${pl.end.t}</p>${pl.lv.length?`<div class="vtl">${pl.lv.map(l=>`<span class="vtr">${l.n} <b class="${l.s?'up':'dn'}">${fp(l.p)}</b> <small>${pc(l.p)}</small></span>`).join('')}</div>`:''}<div class="vta"><p class="vtn">${pl.end.n}</p><button type="button" class="vxb" data-vt="r"><svg class="i"><use href="#ic-redraw"/></svg>เล่าใหม่</button><button type="button" class="vxb" data-vx><svg class="i"><use href="#ic-vpx"/></svg>อธิบาย</button></div></div>${x}`;
+    if(h!==VT.html){const nu=VT.key!==VT.k+'|'+VT.i;VT.key=VT.k+'|'+VT.i;VT.html=h;e.innerHTML=h;if(nu){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}}
+    /* one height for the whole talk, so the chart does not jump from step to step */
+    e.style.minHeight='0';const need=Math.max(98,e.offsetHeight,parseFloat(I.style.minHeight)||0);e.style.minHeight='';I.style.minHeight=need+'px';fit();
+    /* the tail points down to where the speaker will stand */
+    const t=e.querySelector('.vtt');if(t){const F=vtNow(1e6,vtZ())[1][s.w].f;t.style.left=Math.max(20,Math.min(W.offsetWidth-24,F[0]))+'px'}}
+  /* ----- how to read the Volume Profile, told by the chart's own bull and bear in 4 steps. The prices are made up; the sideways
+     bars, POC and 70% zone in the pictures come from vprof, the same sum the chart uses, only with fewer price bins. ----- */
+  const VX=(()=>{let at=0,made=false;
+    const C=[91,93,96,99.5,102,104,101.5,103,105.5,103.5,102,104.5,106,103,104,102.5,105,107,110.5,114,116.5,115,117.5,116],V=[3,4,5,6,8,10,9,11,12,10,9,13,12,10,11,9,10,8,5,4,4,3,4,3];
+    const B=C.map((c,i)=>{const o=i?C[i-1]:89.5;return{o,c,h:Math.max(o,c)+1+(i*7%3)*.4,l:Math.min(o,c)-1-(i*5%3)*.4,v:V[i]}}),VP=vprof(B,0,B.length-1,16),mb=Math.max(...VP.bin);
+    const X=332,Y0=12,Y1=152,f=v=>v.toFixed(1),y=p=>Y1-(p-VP.mn)/(VP.w*VP.N)*(Y1-Y0),cx=i=>14+i*8.6;
+    const candles=o=>`<g opacity="${o}">`+B.map((k,i)=>{const c=k.c>=k.o?'var(--up)':'var(--dn)',t=y(Math.max(k.o,k.c)),b=y(Math.min(k.o,k.c));return`<path d="M${f(cx(i))} ${f(y(k.h))}V${f(y(k.l))}" stroke="${c}"/><rect x="${f(cx(i)-2.6)}" y="${f(t)}" width="5.2" height="${f(Math.max(1,b-t))}" fill="${c}"/>`}).join('')+'</g>';
+    const days=(o,hot)=>`<g opacity="${o}">`+B.map((k,i)=>`<rect class="${hot?'vxv':''}" x="${f(cx(i)-3)}" y="${f(192-k.v/13*32)}" width="6" height="${f(k.v/13*32)}" fill="${k.c>=k.o?'var(--up)':'var(--dn)'}"/>`).join('')+'</g>';
+    const side=(z,len,o=1)=>`<g opacity="${o}">`+VP.bin.map((v,j)=>{const w=Math.max(1,v/mb*len),in70=j>=VP.lo&&j<=VP.hi;return`<rect class="vxa" x="${f(X-w)}" y="${f(y(VP.mn+(j+1)*VP.w)+.6)}" width="${f(w)}" height="${f((Y1-Y0)/VP.N-1.2)}" fill="${z&&in70?PCC:'var(--soft)'}" opacity="${z?(j===VP.poc?.9:in70?.5:.35):.6}"/>`}).join('')+'</g>';
+    const tag=(x,yy,t,w,c,a)=>`<g class="vxo"><rect x="${a==='e'?x-w:x}" y="${f(yy-10)}" width="${w}" height="20" rx="10" fill="${c}"/><text x="${f(a==='e'?x-w/2:x+w/2)}" y="${f(yy+4.3)}" text-anchor="middle" fill="${c==='var(--ink)'?'var(--bg)':'#fff'}">${t}</text></g>`;
+    const zone=()=>`<rect x="1" y="${f(y(VP.vah))}" width="338" height="${f(y(VP.val)-y(VP.vah))}" fill="${PCC}" opacity=".1"/><path d="M1 ${f(y(VP.vah))}H339M1 ${f(y(VP.val))}H339" stroke="${PCC}" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+    const svg=(h,alt,g)=>`<svg class="vxg" viewBox="0 0 340 ${h}" role="img" aria-label="${alt}" fill="none">${g}</svg>`;
+    const way=(d,c,ax,ay,up)=>`<g class="vxo"><path d="${d}" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M${ax-5} ${ay+(up?6:-6)}L${ax} ${ay}L${ax+5} ${ay+(up?6:-6)}" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    const long=VP.poc,short=VP.bin.reduce((m,v,j)=>j>VP.hi&&j<VP.N-3&&(m<0||v<VP.bin[m])?j:m,-1),mid=j=>y(VP.mn+(j+.5)*VP.w),lx=j=>X-VP.bin[j]/mb*108-6;
+    const T=y(VP.vah),L=y(VP.val);
+    const S=()=>[
+      {t:'วอลุ่มปกติ นับเป็นรายวัน',g:svg(200,'กราฟแท่งเทียน ด้านล่างมีแท่งวอลุ่มของแต่ละวัน',candles(.45)+days(.95,1)+tag(X,176,'1 แท่ง = 1 วัน',100,'var(--ink)','e')+tag(X,82,'ราคาไหน?',76,'var(--soft)','e')),
+        u:'แท่งด้านล่างกราฟบอกว่าแต่ละวันซื้อขายกันมากแค่ไหน แท่งสูงคือวันที่ซื้อขายเยอะ',e:'แต่ยังไม่บอกว่าเขาซื้อขายกันที่ราคาไหน',n:''},
+      {t:'Volume Profile นับตามราคา',g:svg(200,'วอลุ่มชุดเดิมเรียงเป็นแถบแนวนอนตามราคา',candles(.4)+days(.3)+side(0,108)+tag(lx(long),mid(long),'ซื้อขายกันมาก',104,'var(--ink)','e')+tag(lx(short),mid(short),'ซื้อขายกันน้อย',108,'var(--ink)','e')),
+        u:'เอาวอลุ่มชุดเดิมมาแยกตามราคา แล้ววางเป็นแถบแนวนอน แถบยาวคือราคาที่ซื้อขายกันมาก',e:'แถบสั้นคือราคาที่ซื้อขายกันน้อย ราคามักวิ่งผ่านช่วงนั้นเร็ว',
+        n:'แอปมีแค่แท่งรายวัน จึงประมาณโดยเกลี่ยวอลุ่มของแต่ละวันตั้งแต่ราคาต่ำสุดถึงสูงสุดของวันนั้น'},
+      {t:'POC และโซน 70%',g:svg(200,'เส้นม่วงทึบคือ POC แถบสีม่วงระหว่างเส้นประคือโซน 70%',zone()+candles(.4)+days(.3)+side(1,108)+`<path d="M1 ${f(y(VP.pocP))}H339" stroke="${PCC}" stroke-width="2"/>`+tag(8,y(VP.pocP),'POC',44,PCC)+tag(8,T-13,'ขอบบนโซน 70%',114,PCC)+tag(8,L+13,'ขอบล่างโซน 70%',120,PCC)),
+        u:'POC คือช่วงราคาที่ซื้อขายกันมากที่สุด ดูที่เส้นม่วงทึบ ตรงกับแถบที่ยาวที่สุด',e:'โซน 70% คือช่วงราคารอบ POC ที่รวมวอลุ่มไว้ราว 70% ของทั้งหมด',
+        n:'แอปนับเฉพาะแท่งที่เห็นบนจอ เลื่อนหรือซูมกราฟแล้ว POC กับโซน 70% จะเปลี่ยนตาม'},
+      {t:'โซน 70% ช่วยดูแนวรับแนวต้าน',g:svg(200,'ราคาย่อลงมาหาโซนจากด้านบนแล้วเด้งขึ้น และราคาขึ้นไปชนโซนจากด้านล่างแล้วลง',zone()+side(1,60,.7)+way(`M18 22L42 ${f(T-22)}L56 ${f(T-32)}L82 ${f(T-2)}L104 ${f(T-26)}L118 ${f(T-18)}L142 18`,'var(--up)',142,18,1)+way(`M140 182L164 ${f(L+20)}L178 ${f(L+32)}L204 ${f(L+2)}L226 ${f(L+28)}L240 ${f(L+19)}L262 184`,'var(--dn)',262,184,0)+tag(150,26,'มักช่วยรับ',84,'#0e7a3c')+tag(132,176,'มักต้านไว้',84,'#c4232b','e')+tag(8,(T+L)/2,'โซน 70%',74,PCC)),
+        u:'ถ้าราคาอยู่เหนือโซนแล้วย่อลงมาหา โซนนี้มักช่วยรับไว้',e:'ถ้าราคาอยู่ใต้โซนแล้วขึ้นไปชน โซนนี้มักเป็นแนวต้าน',
+        n:'ไม่ได้เป็นแบบนี้ทุกครั้ง และไม่ใช่สัญญาณซื้อ ใช้ดูประกอบกับแผนของเราเอง'}];
+    const face=k=>SPRB+k+'d2.webp';
+    function show(i){const s=$('vxS'),l=s.children;at=Math.max(0,Math.min(l.length-1,i));[...l].forEach((x,j)=>x.inert=j!==at);s.scrollTop=0;
+      $('vxN').textContent=`ขั้นที่ ${at+1} จาก ${l.length} · ราคาในภาพเป็นตัวอย่างสมมุติ`;$('vxB').disabled=!at;
+      $('vxG').innerHTML=at===l.length-1?'<svg class="i"><use href="#ic-ok"/></svg>กลับไปที่กราฟ':'ถัดไป<svg class="i"><use href="#ic-go"/></svg>'}
+    function open(){if(!made){const u=face('u'),e=face('e');$('vxS').innerHTML=S().map(s=>`<section><h4>${s.t}</h4>${s.g}<div class="vxr"><img src="${u}" alt="กระทิง"><p>${s.u}</p></div><div class="vxr e"><img src="${e}" alt="หมี"><p>${s.e}</p></div>${s.n?`<p class="vxn">${s.n}</p>`:''}</section>`).join('');made=true}
+      if(!$('vxDlg').open)$('vxDlg').showModal();show(0);$('vxG').focus({preventScroll:true})}
+    document.addEventListener('click',e=>{if(e.target.closest('[data-vx]')){open();return}if(e.target.closest('#vxB'))show(at-1);else if(e.target.closest('#vxG')){if(at===$('vxS').children.length-1)$('vxDlg').close();else show(at+1)}});
+    return{open}})();
   /* the past results of the plan's kind of entry, under the plan */
   let btC=null;
   const rset=()=>{const r=prefs.scanRisk||{};return{sp:+r.stopPct>0&&+r.stopPct<50?+r.stopPct:7,rr:+r.rr>0&&+r.rr<=20?+r.rr:3}};
@@ -4621,10 +4771,20 @@ const CHART=(()=>{
   const LYK=[['s','โครงสร้าง HH LL BOS','var(--ink)'],['w','Dow Theory','linear-gradient(90deg,var(--up) 50%,var(--dn) 50%)'],['t','เทรนด์ไลน์','var(--ink)'],['d','Supply/Demand','linear-gradient(90deg,var(--dn) 50%,var(--up) 50%)'],['q','BSL/SSL','#1f9bd1'],
     ['g','FVG','#7a6ff0'],['f','Fibonacci','var(--soft)'],['z','แนวรับแนวต้าน','var(--soft)'],['b','จุดซื้อ EMA 20/50','#2f80ed'],['v','RSI Divergence','#8e5bd8'],['p','แผนเทรด','linear-gradient(90deg,var(--up) 50%,var(--dn) 50%)'],['m','กระทิงกับหมี','linear-gradient(90deg,#B5643A 50%,#7A5230 50%)']];
   /* the order the layers draw in; layers in one group draw together, and a group with nothing on is skipped so there is no pause */
-  const AORD=[['s'],['w'],['t'],['d','z'],['q'],['g','f'],['b'],['v'],['p']],MZS=1250,MZD=1170;
-  function animPlan(){const ad={};let k=0;for(const g of AORD){for(const x of g)ad[x]=k*MZS;if(g.some(x=>st.ind.L[x]))k++}return{ad,end:Math.max(0,k*MZS-80)}}
+  const AORD=[['s'],['w'],['t'],['d','z'],['q'],['g','f'],['b'],['v'],['p']];
+  /* about 20 s in all: each layer that has something to draw gets the same share, split into a walk (32%), the drawing (58%) and a short stop;
+     a layer that is on but has nothing to draw on this stock is skipped, so there is no empty wait */
+  function animPlan(){const L=st.ind.L,A=st.ana,n=q=>!!(q&&(q.length==null||q.length)),
+      has=g=>{if(!g.some(x=>L[x]))return false;if(!A)return true;const k=g[0];
+        return k==='s'?n(A.sw):k==='w'?!!A.side||n(A.sw):k==='t'?n(A.tl):k==='d'?(L.d&&(n(A.dem)||n(A.sply)))||(L.z&&(n(A.sup)||n(A.res))):k==='q'?!!(A.ssl||A.bsl):
+          k==='g'?(L.g&&n(A.fvg))||(L.f&&!!A.fib):k==='b'?n(A.buy):k==='v'?n(A.div):true};
+    const H=AORD.filter(has),S=Math.round(Math.min(4000,Math.max(2400,20000/Math.max(1,H.length)))),WK=Math.round(S*.32),DR=Math.round(S*.58),ad={},gs=[];let k=0;
+    for(const g of AORD){for(const x of g)ad[x]=k*S+WK;if(H.includes(g)){gs.push({g,t:k*S});k++}}
+    return{ad,gs,S,WK,DR,end:Math.max(0,k*S-80)}}
+  /* one tap on the chart while the pair is drawing jumps straight to the finished picture: every line drawn, the pair home, the card shown */
+  function skipAnim(){if(!st.anim&&!st.chr)return false;st.anim=0;st.chr=0;MZ.pos=null;MZ.last=0;const s=$('chSum');if(s){s.classList.remove('anim');s.style.animationDelay='0ms';void s.offsetWidth;s.classList.add('anim')}redraw();return true}
   function startAnim(show){const w=$('chWrap');if(show&&w){const r=w.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)w.scrollIntoView({behavior:'smooth',block:'start'})}
-    MZ.pos=null;MZ.last=0;if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.anim=0;st.chr=0;redraw();return}st.animP=animPlan();st.anim=performance.now()+(show?350:0);st.chr=st.anim;
+    MZ.pos=null;MZ.last=0;if(matchMedia('(prefers-reduced-motion: reduce)').matches){st.anim=0;st.chr=0;redraw();return}mzWarm();st.animP=animPlan();st.anim=performance.now()+(show?350:0);st.chr=st.anim;
     const s=$('chSum');if(s){s.classList.remove('anim');s.style.animationDelay=Math.max(0,st.animP.end+(show?350:0)-500)+'ms';void s.offsetWidth;s.classList.add('anim')}redraw()}
   /* the card over the chart: trend, entry, stop and RR, or why there is no entry */
   function sumUI(){const el=$('chSum');if(!el)return;const A=st.ind.a&&st.ana;el.hidden=!A||A.n<30;if(el.hidden){el.innerHTML='';return}
@@ -4707,7 +4867,7 @@ const CHART=(()=>{
     if(!r.bars.length){msg('nosym');ui();return}
     st.bars=r.bars;st.map=new Map(r.bars.map((b,i)=>[b.t,i]));st.last=r.last;st.calc=calc(r.bars);st.ana=analyse(r.bars);msg('');
     $('chSub').textContent=`แท่งรายวัน ${r.bars.length} วัน ตั้งแต่ ${thDate(r.bars[0].t)} ถึง ${thDate(r.bars[r.bars.length-1].t)} · ราคาปิดสิ้นวัน ไม่ใช่ราคาสด`;
-    size();reset();draw();info();ui();if(st.ind.a)startAnim();
+    size();reset();draw();info();ui();if(st.ind.a)startAnim();else if(st.ind.v&&!VT.done.has(st.sym))vtStart();
   }
   async function pwGo(){const i=$('chPw'),pw=i?i.value:'';if(!pw)return;$('chPwGo').disabled=true;
     try{await getKey(pw);try{localStorage.setItem(PK,pw)}catch(e){}load()}
@@ -4747,7 +4907,8 @@ const CHART=(()=>{
     const sm=e.target.closest('[data-chsum]');if(sm){st.ind.c=sm.dataset.chsum==='1'?0:1;saveInd();sumUI();return}
     if(e.target.closest('#chVpB')){st.ind.v=st.ind.v?0:1;if(st.ind.v)st.ind.a=0;else if(st.mode==='v')st.mode='p';saveInd();st.vpa=null;
       if(st.bars.length&&st.ind.v){const k=st.bars.length-1+Math.max(4,PW()/st.bs*.3);if(st.rx<k&&st.rx>st.bars.length-30)st.rx=k}
-      ui();redraw();if(st.ind.v)toast('เปิด Volume Profile แล้ว ตัวเลขและคำอธิบายอยู่ใต้ปุ่มซูม เลื่อนลงเพื่ออ่าน');return}
+      ui();redraw();if(st.ind.v)vtStart();return}
+    const vt=e.target.closest('[data-vt]');if(vt){const k=vt.dataset.vt;if(k==='n')vtNext();else if(k==='x')vtBye();else vtStart();return}
     if(e.target.closest('#chVwPick')){if(!st.bars.length)return;st.mode=st.mode==='v'?'p':'v';st.sel=null;st.meas=null;ui();redraw();
       if(st.mode==='v'){const bd=$('chDlg').querySelector('.chb');if(bd&&bd.scrollTop>0)bd.scrollTo({top:0,behavior:'smooth'})}return}
     if(e.target.closest('#chVwDel')){if(st.lines.some(l=>l.k==='v')){push(snap());st.lines=st.lines.filter(l=>l.k!=='v');if(st.mode==='v')st.mode='p';save();ui();redraw();toast('ลบ VWAP แล้ว กดย้อนกลับเพื่อเอาคืน')}return}
@@ -4768,7 +4929,7 @@ const CHART=(()=>{
     if(!(fin(v)&&v>0)||!(n.sl<n.e&&n.e<n.tp)){toast(!(fin(v)&&v>0)?'ใส่ราคาเป็นตัวเลข':'ตัดขาดทุนต้องต่ำกว่าจุดเข้า และเป้าต้องสูงกว่าจุดเข้า');e.target.value='';e.target.blur();ui();return}
     push(snap());s.a={...s.a,p:n.e};s.tp=n.tp;s.sl=n.sl;save();ui();redraw()});
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^chR[ETS]$/.test(e.target.id)){e.preventDefault();e.target.blur();return}if(e.key!=='Enter')return;if(e.target.id==='chSym'){e.preventDefault();const v=e.target.value.trim().toUpperCase();if(v)open(v)}else if(e.target.id==='chPw'){e.preventDefault();pwGo()}});
-  $('chDlg').addEventListener('close',()=>{P.clear();g=null;st.tok++});
+  $('chDlg').addEventListener('close',()=>{P.clear();g=null;st.tok++;vtOff()});
   const btn=(sym,lab)=>okSym(sym)&&!/\.BK$/.test(sym)?`<button type="button" class="btn" data-chart="${esc(sym)}">${icon('candle')}${lab||'กราฟ ตีเส้น'}</button>`:'';
   return{open,btn,_st:st,_bucket:bucket};
 })();
