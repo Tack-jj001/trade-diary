@@ -165,21 +165,6 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 .fxv canvas{opacity:0}.fxv.live canvas{opacity:1}.fxv.live .fxs{opacity:0}
 .fxv .fxs{object-fit:contain;-webkit-user-drag:none;user-select:none}
 .fxv video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
-.fxp .pu,.fxp .pe{position:absolute;bottom:0;height:100%;width:auto;aspect-ratio:6/7;transform-origin:50% 96%;transition:transform .6s ease;-webkit-user-drag:none;user-select:none}
-.fxp .pu{left:13%}.fxp .pe{right:13%}
-.fxp .spk{position:absolute;left:50%;top:30%;width:15%;margin-left:-7.5%;opacity:0}
-.fxp.s-even .pu{animation:fpU 1.8s ease-in-out infinite}
-.fxp.s-even .pe{animation:fpE 1.8s ease-in-out infinite}
-.fxp.s-even .spk{animation:fpS 1.8s ease-in-out infinite}
-@keyframes fpU{0%,100%{transform:translateX(0) rotate(5deg)}25%{transform:translateX(16%) rotate(11deg)}75%{transform:translateX(-4%) rotate(1deg)}}
-@keyframes fpE{0%,100%{transform:translateX(0) rotate(-5deg)}25%{transform:translateX(4%) rotate(-1deg)}75%{transform:translateX(-16%) rotate(-11deg)}}
-@keyframes fpS{0%,45%,55%,100%{opacity:0;transform:scale(.6)}22%,28%,72%,78%{opacity:1;transform:scale(1)}}
-.fxp.s-bull .pu{left:20%;animation:fpW .8s ease-in-out infinite alternate}
-.fxp.s-bull .pe{transform:translate(10%,4%) rotate(78deg)}
-.fxp.s-bear .pe{right:20%;animation:fpW .8s ease-in-out infinite alternate}
-.fxp.s-bear .pu{transform:translate(-10%,4%) rotate(-78deg)}
-@keyframes fpW{from{transform:translateY(0)}to{transform:translateY(-9%)}}
-@media(prefers-reduced-motion:reduce){.fxp .pu,.fxp .pe,.fxp .spk{animation:none!important}}
 .tag.open{background:var(--card);color:var(--accent);border:1px solid var(--rule)}
 .seg input:focus-visible+label{outline:3px solid var(--accent);outline-offset:-3px}
 .prev{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:15px}
@@ -1985,20 +1970,60 @@ function renderFx(has,fx){
 }
 const PAL=['#0B7A75','#E0A43A','#4F7CC9','#C8553D','#7D5BBE','#5BA55B','#D06C9F','#8C7A4B','#3CA3B5','#B5652E'];
 /* ---------- total risk: what is lost if every held position hits its stop ---------- */
-/* home graph: the plush 3D bull and bear (same pictures as the chart) push each other while the portfolio is near even;
-   whoever is ahead cheers and the other falls over. Pictures only, no video, so it stays light on phones */
 const FXV=(()=>{
-  let el=null,st='even';
-  const SPK='<svg class="spk" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9 L2 -2.6 L8.6 -3 L3.2 1 L5.6 7.6 L0 3.4 L-5.6 7.6 L-3.2 1 L-8.6 -3 L-2 -2.6 Z" fill="#FFD24A" stroke="#E08A1E" stroke-width="1"/><circle r="1.8" fill="#FFF6D0"/></svg>';
+  const BASE='fx/',VER='?v=2',NAMES=['bull','bear'],RM=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let el=null,st='even',cur=null,vids={},gl=null,tex=null,c2=null,oc=null,img2=null,raf=0,seen=true,lastT=-1,failed=false;
   function build(){
-    el=document.createElement('div');el.className='fxv fxp';el.id='arena';el.setAttribute('role','img');
-    el.innerHTML='<img class="pu" alt="" aria-hidden="true" draggable="false" decoding="async"><img class="pe" alt="" aria-hidden="true" draggable="false" decoding="async">'+SPK;
+    el=document.createElement('div');el.className='fxv';el.id='arena';el.setAttribute('role','img');
+    el.innerHTML='<canvas width="560" height="288" aria-hidden="true"></canvas><img class="fxs" alt="" aria-hidden="true" draggable="false" decoding="async">';
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es){seen=e.isIntersecting;run()}}).observe(el);
+    document.addEventListener('visibilitychange',run);
+    if(window.matchMedia){const m=matchMedia('(prefers-reduced-motion: reduce)');m.addEventListener&&m.addEventListener('change',run)}
     return el}
+  function initGL(){
+    if(gl||c2)return true;if(failed)return false;
+    const c=el.querySelector('canvas');let g=null;
+    try{g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:false})}catch(e){}
+    if(!g){try{const o=document.createElement('canvas');o.width=560;o.height=576;oc=o.getContext('2d',{willReadFrequently:true});c2=c.getContext('2d');img2=c2.createImageData(560,288)}catch(e){}if(!c2||!oc){c2=null;failed=true;return false}return true}
+    const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o};
+    const p=g.createProgram();
+    g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+    g.attachShader(p,sh(g.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float y=clamp(u.y,.002,.998)*.5;vec3 c=texture2D(t,vec2(u.x,y)).rgb;float a=texture2D(t,vec2(u.x,y+.5)).r;a=clamp((a-.03)/.94,0.,1.);gl_FragColor=vec4(min(c,vec3(a)),a);}'));
+    g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS)){failed=true;return false}
+    g.useProgram(p);const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
+    const l=g.getAttribLocation(p,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+    tex=g.createTexture();g.bindTexture(g.TEXTURE_2D,tex);
+    for(const [k,v] of [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);
+    g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.clearColor(0,0,0,0);
+    c.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;failed=true;stopAll();el.classList.remove('live')});
+    gl=g;return true}
+  function vid(n){
+    if(vids[n])return vids[n];
+    const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;
+    v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('aria-hidden','true');
+    v.preload='auto';v.disablePictureInPicture=true;v.src=BASE+n+(v.canPlayType&&v.canPlayType('video/mp4; codecs="avc1.4D401E"')?'.mp4':'.webm')+VER;
+    v.addEventListener('ended',()=>{if(st==='even'&&cur===v){const o=vid(n==='bull'?'bear':'bull');o.currentTime=0;cur=o;tryPlay(o)}});
+    el.appendChild(v);return vids[n]=v}
+  function want(){return st==='bear'?'bear':st==='bull'?'bull':(cur&&cur===vids.bear?'bear':'bull')}
+  function tryPlay(v){const q=v.play();if(q&&q.catch)q.catch(e=>{if((e&&e.name==='AbortError')||cur!==v||!v.paused)return;toStill();document.addEventListener('pointerdown',()=>{failed=false;run()},{once:true})})}
+  function stopAll(){cancelAnimationFrame(raf);raf=0;for(const v of Object.values(vids))v.pause()}
+  function toStill(){stopAll();el.classList.remove('live')}
+  function draw(){
+    raf=requestAnimationFrame(draw);const v=cur;if(!v||!(gl||c2)||v.readyState<2)return;
+    if(v.currentTime===lastT&&el.classList.contains('live'))return;lastT=v.currentTime;
+    if(c2){try{oc.drawImage(v,0,0,560,576);const d=oc.getImageData(0,0,560,576).data,o=img2.data,N=560*288*4;for(let i=0;i<N;i+=4){const ar=d[N+i];let a=(ar-7.65)/239.7;if(a<=0){o[i+3]=0;continue}if(a>1)a=1;const k=255/Math.max(ar,1);o[i]=Math.min(255,d[i]*k);o[i+1]=Math.min(255,d[i+1]*k);o[i+2]=Math.min(255,d[i+2]*k);o[i+3]=a*255}c2.putImageData(img2,0,0)}catch(e){failed=true;toStill();return}el.classList.add('live');return}
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){failed=true;toStill();return}
+    gl.viewport(0,0,560,288);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);el.classList.add('live')}
   function run(){
-    if(!el)return;
-    el.querySelector('.pu').src=SPRB+(st==='bull'?'uc2':'ui2')+'.webp';
-    el.querySelector('.pe').src=SPRB+(st==='bear'?'ec2':'ei2')+'.webp'}
-  return{el:()=>el||build(),set(s){st=s;run()},run}
+    if(!el)return;const n=want();el.querySelector('.fxs').src=BASE+n+'_still.webp'+VER;
+    const go=el.isConnected&&seen&&!document.hidden&&!RM()&&'IntersectionObserver' in window&&!failed;
+    if(!go||!initGL()){toStill();return}
+    const v=vid(n);for(const [k,o] of Object.entries(vids)){o.loop=st!=='even';if(o!==v){o.pause();if(st!=='even'){o.removeAttribute('src');try{o.load()}catch(e){}o.remove();delete vids[k]}}}
+    if(st==='even')vid(n==='bull'?'bear':'bull');
+    if(cur!==v){cur=v;lastT=-1}
+    tryPlay(v);if(!raf)raf=requestAnimationFrame(draw)}
+  return{el:()=>el||build(),set(s){const ch=s!==st;st=s;if(ch&&s!=='even'){cur=null}run()},run}
 })();
 let FST=null;
 function FIGHT(g){
