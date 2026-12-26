@@ -3872,6 +3872,14 @@ const CHART=(()=>{
     r.dir=!lb||lb.i1<n-60||alt?'side':lb.d>0?'up':'down';
     const lo60=Math.min(...b.slice(-60).map(x=>x.l)),hi60=Math.max(...b.slice(-60).map(x=>x.h));
     const sH=[...r.sw].reverse().find(s=>s.k==='h'),sL=[...r.sw].reverse().find(s=>s.k==='l');
+    /* Dow Theory: a close under the newest low after an uptrend (CHoCH) is a pullback, not yet a downtrend. It reads ขาลง only once
+       the newest swing high and the newest swing low are both lower than the ones before them. The entry rule and the past results
+       still use the break direction (dirB), so a pullback like this gets no entry until price breaks up again */
+    r.dirB=r.dir;
+    if(r.dir==='down'&&!(sH&&sL&&sH.up===false&&sL.up===false)){let j=r.bos.length-1;while(j>=0&&r.bos[j].d<0)j--;
+      const eL=emaOf(cl0,200,0)[n-1]??emaOf(cl0,100,0)[n-1];
+      /* it stays a pullback only while the close holds above EMA 200 (EMA 100 when there is no 200 yet) and EMA 50 is still above it */
+      if(j>=0&&r.bos[j].i1>=n-250&&(eL==null||(b[n-1].c>eL&&e50[n-1]>eL))){r.dir='up';r.wait=1}}
     /* Dow Theory: no direction means the price is moving sideways between the newest swing high and low, so it is skipped */
     if(r.dir==='side'&&sH&&sL&&sH.p>sL.p)r.side={hi:sH.p,lo:sL.p,i0:Math.min(sH.i,sL.i)};
     /* RSI 14 divergence on the newest two confirmed swing highs (lows): price higher but RSI lower means the buying is getting weaker,
@@ -3881,7 +3889,8 @@ const CHART=(()=>{
       if(s1.i<RS||s2.i<n-120||s2.i-s1.i<5||s2.i-s1.i>80||v1==null||v2==null)return null;
       return(k==='h'?s2.p>s1.p&&v2<v1:s2.p<s1.p&&v2>v1)?{k,i1:s1.i,p1:s1.p,v1,i2:s2.i,p2:s2.p,v2,at:s2.at}:null};
     r.div=[dv('h'),dv('l')].filter(Boolean);
-    r.struct=r.dir==='up'?`ขาขึ้น ราคาปิดทะลุจุดสูงเดิม ${fp(lb.p)} เมื่อ ${thDate(b[lb.i1].t)}`
+    r.struct=r.wait?`ขาขึ้นกำลังย่อตัว ราคาปิดหลุดจุดต่ำ ${fp(lb.p)} เมื่อ ${thDate(b[lb.i1].t)} แต่จุดสูงกับจุดต่ำยังไม่ลดลงทั้งคู่ จึงยังนับเป็นขาขึ้น`
+      :r.dir==='up'?`ขาขึ้น ราคาปิดทะลุจุดสูงเดิม ${fp(lb.p)} เมื่อ ${thDate(b[lb.i1].t)}`
       :r.dir==='down'?`ขาลง ราคาปิดหลุดจุดต่ำเดิม ${fp(lb.p)} เมื่อ ${thDate(b[lb.i1].t)}`
       :`ยังไม่มีทิศทางชัด ราคาแกว่งราว ${fp(lo60)} ถึง ${fp(hi60)} ใน ${Math.min(n,60)} วันล่าสุด`;
     /* Fibonacci on the newest leg in the trend's direction: from the swing that started it to the furthest price since */
@@ -3916,12 +3925,22 @@ const CHART=(()=>{
     const piv=Math.max(...b.slice(-31,-1).map(x=>x.h)),ext=(c/piv-1)*100;
     let ma=null;for(const m of[20,50,100]){const v=s(m);if(v==null)continue;const gp=(c/v-1)*100;if(!ma||Math.abs(gp)<Math.abs(ma.gap))ma={m,v,gap:gp}}
     const cand=[];let brkW=0;
-    if(r.dir!=='down'&&ext>=-5&&ext<=5&&(s50==null||c>s50)){if(r.eu[n-1])cand.push({k:'brk',e:piv});else brkW=1}
-    if(r.dir==='up'&&ma&&Math.abs(ma.gap)<=3&&(s200==null||c>s200))cand.push({k:'pb',e:ma.v,ma});
+    if(r.dirB!=='down'&&ext>=-5&&ext<=5&&(s50==null||c>s50)){if(r.eu[n-1])cand.push({k:'brk',e:piv});else brkW=1}
+    if(r.dirB==='up'&&ma&&Math.abs(ma.gap)<=3&&(s200==null||c>s200))cand.push({k:'pb',e:ma.v,ma});
     cand.sort((x,y)=>Math.abs(x.e/c-1)-Math.abs(y.e/c-1));
     const pk=cand[0];
     if(!pk&&brkW){r.short=`ใกล้ทะลุ ${fp(piv)} แต่ EMA 20/50 ยังไม่ชี้ขึ้น`;
       r.head=`ยังไม่มีจุดเข้า ราคาใกล้จุดสูงสุด 30 วัน ${fp(piv)} แล้ว แต่เส้น EMA 20 (${fp(e20[n-1])}) และ EMA 50 (${fp(e50[n-1])}) ยังไม่ชี้ขึ้นทั้งคู่ รอให้ทั้งสองเส้นสูงกว่าเมื่อ 5 วันก่อน`;return r}
+    if(!pk&&r.wait){const e100=emaOf(cl0,100,0)[n-1],e200=emaOf(cl0,200,0)[n-1],sp=[];
+      for(const [t,v] of[['EMA 20',e20[n-1]],['EMA 50',e50[n-1]],['EMA 100',e100],['EMA 200',e200]])if(v!=null&&v<c)sp.push({t,p:v});
+      if(r.ssl&&![...r.sup,...r.dem].some(z=>r.ssl.p>=z.bot-.25*at&&r.ssl.p<=z.top+.25*at))sp.push({t:'SSL',p:r.ssl.p});
+      for(const z of r.sup)sp.push({t:'แนวรับ',p:z.top,z});
+      for(const z of r.dem)if(!r.sup.some(q=>z.top>=q.bot&&z.bot<=q.top))sp.push({t:'Demand',p:z.top,z});
+      sp.sort((x,y)=>y.p-x.p);r.watch=sp;
+      const nm=q=>q.z?`${q.t} ${fp(q.z.bot)}-${fp(q.z.top)}`:`${q.t} ${fp(q.p)}`;
+      r.short=sp.length?`รอดู ${sp.slice(0,3).map(nm).join(' · ')}`:`รอดู ราคาอยู่ใต้แนวรับทุกเส้นแล้ว รอปิดกลับเหนือ${sH?` ${fp(sH.p)}`:'จุดสูงล่าสุด'}`;
+      r.head=`ยังไม่มีจุดเข้า ขาขึ้นกำลังย่อตัว รอดูว่าราคาจะยืนแนวรับได้ไหม${sp.length?` แนวรับใกล้สุดไล่ลงไป ${sp.map(nm).join(', ')}`:' ตอนนี้ราคาอยู่ใต้แนวรับทุกเส้นแล้ว'} จะมีจุดเข้าอีกครั้งเมื่อราคาปิดทะลุจุดสูงล่าสุดขึ้นไปพร้อม EMA 20 และ 50 ชี้ขึ้น ถ้าราคาทำจุดสูงและจุดต่ำต่ำลงทั้งคู่ จะเปลี่ยนเป็นขาลง`;
+      return r}
     if(!pk){
       r.short=r.dir==='down'?`ขาลง${sH?` รอราคาปิดเหนือ ${fp(sH.p)}`:''}`:r.dir==='side'?`ยังไม่มีทิศทาง รอทะลุ ${fp(piv)}`:s200!=null&&c<s200&&!(ext>=-5&&ext<=5)?`ราคาอยู่ใต้เส้นค่าเฉลี่ย 200 วัน ${fp(s200)}`:ext>5?`ราคาวิ่งไกลแล้ว ${nf2.format(ext)}% เหนือจุดสูงเดิม รอย่อ`:`ราคาอยู่กลางทาง รอทะลุ ${fp(piv)}`;
       r.head=r.dir==='down'?`ยังไม่มีจุดเข้า เพราะโครงสร้างเป็นขาลง${sH?` รอให้ราคาปิดเหนือจุดสูงล่าสุด ${fp(sH.p)} ก่อน`:''}`
@@ -4436,7 +4455,7 @@ const CHART=(()=>{
         ctx.save();ctx.translate(x,y);ctx.scale(Math.abs(face)<.06?.06*Math.sign(face||1):face,1);ctx.drawImage(im,-30*zs,-64*zs,60*zs,70*zs);ctx.restore();
         const cq=tc*1500/MZF;if(pose==='c'&&mode==='end'&&cq<1.5){const cols=[up,'#F2C14E',EC,'#e0457b'];for(let i=0;i<18;i++){const vx2=Math.cos(i*2.4)*70*zs,vy=-(90+(i%4)*18)*zs,px=x+vx2*cq,py=y-44*zs+vy*cq+120*zs*cq*cq;
           ctx.globalAlpha=Math.max(0,1-cq/1.5);ctx.fillStyle=cols[i%4];ctx.save();ctx.translate(px,py);ctx.rotate(i+cq*6);ctx.fillRect(-2.4,-1.4,4.8,2.8);ctx.restore()}ctx.globalAlpha=1}
-        if(pose==='g'){const hx=x+face*MZA.SIGN[0]*zs,hy=y+MZA.SIGN[1]*zs,txt='ยังไม่ซื้อ';ctx.font='600 10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w2=ctx.measureText(txt).width+12,h2=17;
+        if(pose==='g'){const hx=x+face*MZA.SIGN[0]*zs,hy=y+MZA.SIGN[1]*zs,txt=AN&&AN.wait?'รอดู':'ยังไม่ซื้อ';ctx.font='600 10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w2=ctx.measureText(txt).width+12,h2=17;
           const bx=Math.min(Math.max(hx-w2/2,1),pw-w2-1),by=Math.max(1,hy-16*zs-h2);ctx.strokeStyle='#8A6A44';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx,hy+1);ctx.lineTo(hx,by+h2);ctx.stroke();
           ctx.fillStyle=bg;ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,w2,h2,5):ctx.rect(bx,by,w2,h2);ctx.fill();ctx.strokeStyle=dn;ctx.lineWidth=1.5;ctx.stroke();ctx.lineWidth=1;
           ctx.fillStyle=dn;ctx.textAlign='center';ctx.fillText(txt,bx+w2/2,by+h2/2+.5)}}
