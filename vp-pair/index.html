@@ -4664,10 +4664,10 @@ const CHART=(()=>{
     else if(s.g==='zone')o[s.w]={t:[X,yOf(V.vah)+(yOf(V.val)-yOf(V.vah))*ez((T-1700)/1300)]};
     else if(s.g==='now'){const x=xOf(n-1)-st.bs*.6;o[s.w]={t:[x>pw-4?X:Math.max(30*zs,x),yOf(pl.c)],a:1}}
     else{const near=Math.abs(yOf(pl.lv[0].p)-yOf(pl.lv[1].p))<66*zs;for(const l of pl.lv)o[l.w]={t:[X-(near&&l.w!==s.w?50*zs:0),yOf(l.p)]}}
-    return o}
+    if(VT.sh&&VT.sh.i===VT.i&&o[s.w].t)o[s.w].d=VT.sh.d;return o}
   /* the names of the prices to watch sit on their lines, left of whoever points there */
   const vtPX=()=>{const L=vtPlan().lv,z=vtZ();return Math.max(40,vtLX()-39-(L.length>1&&Math.abs(yOf(L[0].p)-yOf(L[1].p))<66*z?102:52)*z)};
-  function vtFt(o,zs){if(o.f)return o.f;const F=[Math.min(Math.max(o.t[0]-24*zs,30*zs),PW()-10*zs),Math.min(Math.max(o.t[1]+3*zs,62*zs),pBot()-2)];
+  function vtFt(o,zs){if(o.f)return o.f;const F=[Math.min(Math.max(o.t[0]-24*zs,30*zs),PW()-10*zs),Math.min(Math.max(o.t[1]+3*zs+(o.d||0),62*zs),pBot()-2)];
     /* the last candle can sit beside or under a label: step left of it, a dash then joins the pencil and the price */
     if(o.a){const V=vtPlan().V,L=vtLX();if(V&&V.tot>0)for(const [p,k] of[[V.vah,0],[V.val,0],[V.pocP,34]]){const y=yOf(p),x=L+k;if(F[0]+22*zs>x&&y+9>F[1]-60*zs&&y-9<F[1]+3*zs)F[0]=Math.max(30*zs,Math.min(F[0],x-3-24*zs))}}
     return F}
@@ -4715,13 +4715,15 @@ const CHART=(()=>{
     if(h!==VT.html){const nu=VT.key!==VT.k+'|'+VT.i;VT.key=VT.k+'|'+VT.i;VT.html=h;e.innerHTML=h;if(nu){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}}
     vtAt()}
   /* the bubble goes to the height on the left where it hides least: not the pair, not the ring they point at, few of the newest candles */
-  function vtAt(){const e=$('chVt');e.classList.remove('sl');e.style.width='';let w=e.offsetWidth+8,h=e.offsetHeight;const zs=vtZ(),bot=pBot()-3,box=[],b=st.bars,n=b.length;let me=null;if(!h)return;
+  function vtAt(){const e=$('chVt');VT.sh=null;e.classList.remove('sl');e.style.width='';let w=e.offsetWidth+8,h=e.offsetHeight;const zs=vtZ(),bot=pBot()-3,box=[],b=st.bars,n=b.length;let me=null;if(!h)return;
     const s=VT.k===1?vtPlan().st[VT.i]:null;for(const T of s&&s.g==='zone'?[0,2350,1e6]:[1e6]){const to=vtTo(T);for(const c of['u','e']){const F=vtFt(to[c],zs),r=[F[0]-26*zs,F[1]-60*zs,F[0]+30*zs,F[1]+4*zs,to[c].t?6:3];box.push(r);if(to[c].t)box.push([to[c].t[0]-8,to[c].t[1]-8,to[c].t[0]+12,to[c].t[1]+8,8]);if(s&&s.w===c)me=r}}
     const pl=vtPlan(),lx=vtLX();if(pl.V&&pl.V.tot>0)for(const p of[pl.V.pocP,pl.V.vah,pl.V.val])box.push([lx-2,yOf(p)-9,PW(),yOf(p)+9,12]);if(VT.k===2||s&&s.g==='lv')for(const l of pl.lv)box.push([vtPX()-32,yOf(l.p)-9,vtPX()+32,yOf(l.p)+9,5]);
     for(let i=Math.max(0,n-24);i<n;i++){const x=xOf(i);if(x>8&&x<PW())box.push([x-st.bs/2,yOf(b[i].h),x+st.bs/2,yOf(b[i].l),1])}
     let best=0,bs=Infinity;const find=()=>{for(let y=6;y<=Math.max(6,bot-h);y+=4){let c=me?Math.abs(y+h/2-(me[1]+me[3])/2)*.6:y*.3;for(const r of box){const ox=Math.min(w,r[2])-Math.max(8,r[0]),oy=Math.min(y+h,r[3])-Math.max(y,r[1]);if(ox>0&&oy>0)c+=ox*oy*r[4]}if(c<bs){bs=c;best=y}}};find();
     /* a slimmer bubble, when that keeps it off the POC and zone labels */
     if(w>lx-4){const c0=bs,w0=w;e.classList.add('sl');e.style.width=Math.max(150,Math.round(lx-12))+'px';w=e.offsetWidth+8;h=e.offsetHeight;const b0=best;bs=Infinity;find();if(bs>c0-150){e.classList.remove('sl');e.style.width='';w=w0;h=e.offsetHeight;best=b0}}
+    /* no height was free of the speaker: then the speaker steps out from behind the bubble, and a dash joins the pencil and the price */
+    if(me&&s.g!=='lv'&&Math.min(w,me[2])>Math.max(8,me[0])){let d=0;if(best<me[1]&&best+h>me[1])d=Math.min(best+h-me[1]+2,pBot()-2-me[3]+4*zs);else if(best>=me[1]&&best<me[3])d=-Math.min(me[3]-best,me[1]-4);if(Math.abs(d)>4){VT.sh={i:VT.i,d};me[1]+=d;me[3]+=d}}
     e.style.top=best+'px';const t=e.querySelector('.vtt');if(t&&me){const mx=(me[0]+me[2])/2-8,out=me[1]>best+h-10?'dn':me[3]<best+10?'up':'';t.hidden=!out;t.className='vtt '+out;t.style.display=out?'':'none';t.style.left=Math.max(20,Math.min(w-28,mx))+'px'}}
   /* ----- how to read the Volume Profile, told by the chart's own bull and bear in 4 steps. The prices are made up; the sideways
      bars, POC and 70% zone in the pictures come from vprof, the same sum the chart uses, only with fewer price bins. ----- */
