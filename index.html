@@ -4633,7 +4633,7 @@ const CHART=(()=>{
   /* ----- the bull and the bear read the open stock's own Volume Profile: they walk out, point at its POC, its 70% zone, the last
      close and the prices to watch on the real chart, and say what each means. Every word comes by rule from vpNow() and the last
      close, so it follows a pan or a zoom; nothing here changes the profile. VT.k: 0 away, 1 talking, 2 done (summary card, the pair
-     rests in the bottom left corner), 3 walking off ----- */
+     rests in the bottom right corner, under the profile, where there are no candles), 3 walking off ----- */
   const VT={k:0,i:0,t:0,last:0,rest:0,pos:null,pl:null,html:'',done:new Set()},VTMIN=20,vtCalm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   function vtPlan(){const V=vpNow(),b=st.bars,n=b.length;if(!V)return{key:'',st:[],lv:[],end:{t:'',n:''}};if(VT.pl&&VT.pl.key===V.key)return VT.pl;
     const c=b[n-1].c,S=esc(st.sym),d=V.z-V.a+1-V.zero,B=v=>`<b>${fp(v)}</b>`,pc=v=>nf2.format(Math.abs(v)*100)+'%',o={key:V.key,V,c,lv:[],st:[],end:null};
@@ -4653,34 +4653,37 @@ const CHART=(()=>{
       o.end={t:`${S} อยู่${k>0?'เหนือ':k<0?'ใต้':'ใน'}โซน 70%`,n:`ประมาณจากแท่งรายวันที่เห็นบนจอ${V.zero?` ไม่นับ ${V.zero} วันที่ไม่มีวอลุ่ม`:''} ไม่ใช่สัญญาณซื้อ`}}
     for(const x of o.st)x.ms=2200+52*x.h.replace(/<[^>]*>/g,'').length;
     VT.pl=o;return o}
+  const vtLX=()=>{const V=vtPlan().V;if(!V||!(V.tot>0))return PW()-90;ctx.save();ctx.font='10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w=Math.max(ctx.measureText('บนโซน 70% '+fp(V.vah)).width,ctx.measureText('ล่างโซน 70% '+fp(V.val)).width);ctx.restore();return PW()-13-w};
   const vtZ=()=>Math.min(.85,Math.max(.5,(pBot()-volH())/330));
   /* where both stand at a moment of the talk: {t:tip} points the pencil there, {f:feet} stands */
-  function vtTo(T){const zs=vtZ(),pl=vtPlan(),pw=PW(),pv=pBot()-2,o={u:{f:[8+13*zs,pv]},e:{f:[8+42*zs,pv]}};if(VT.k===3)return{u:{f:[-70*zs,pv]},e:{f:[-40*zs,pv]}};
-    const s=VT.k===1&&pl.st[VT.i];if(!s||!s.g)return o;const V=pl.V,X=pw-Math.round(pw*.28)-7,ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},n=st.bars.length;
+  function vtTo(T){const zs=vtZ(),pl=vtPlan(),pw=PW(),pv=pBot()-2,o={u:{f:[pw-10-44*zs,pv]},e:{f:[pw-10-14*zs,pv]}};if(VT.k===3)return{u:{f:[pw+42*zs,pv]},e:{f:[pw+72*zs,pv]}};
+    const s=VT.k===1&&pl.st[VT.i];if(!s||!s.g)return o;const V=pl.V,X=vtLX()-9,ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},n=st.bars.length;
     if(s.g==='poc')o[s.w]={t:[pw*.24+(X-pw*.24)*ez((T-500)/1500),yOf(V.pocP)]};
     else if(s.g==='zone')o[s.w]={t:[X,yOf(V.vah)+(yOf(V.val)-yOf(V.vah))*ez((T-1700)/1300)]};
     else if(s.g==='now')o[s.w]={t:[Math.min(pw-6,Math.max(30*zs,xOf(n-1)-st.bs*.6)),yOf(pl.c)]};
-    else{const near=Math.abs(yOf(pl.lv[0].p)-yOf(pl.lv[1].p))<66*zs;for(const l of pl.lv)o[l.w]={t:[X-(near&&l.w!==s.w?52*zs:0),yOf(l.p)]}}
+    else{const near=Math.abs(yOf(pl.lv[0].p)-yOf(pl.lv[1].p))<66*zs;for(const l of pl.lv)o[l.w]={t:[X-(near&&l.w!==s.w?50*zs:0),yOf(l.p)]}}
     return o}
+  /* the names of the prices to watch sit on their lines, left of whoever points there */
+  const vtPX=()=>{const L=vtPlan().lv,z=vtZ();return Math.max(40,vtLX()-39-(L.length>1&&Math.abs(yOf(L[0].p)-yOf(L[1].p))<66*z?102:52)*z)};
   const vtFt=(o,zs)=>o.f?o.f:[Math.min(Math.max(o.t[0]-24*zs,30*zs),PW()-10*zs),Math.min(Math.max(o.t[1]+3*zs,62*zs),pBot()-2)];
   function vtDraw(now,E){if(!VT.k)return;if(st.mode!=='p'){VT.last=0;return}
     const {pw,pb,pbA,ly,bg,up,dn,rgba,pen,pill2}=E,pl=vtPlan(),calm=vtCalm(),zs=vtZ(),raw=VT.last?now-VT.last:0,dt=Math.min(.04,raw/1000);VT.last=now;
     const hold=$('vxDlg').open||P.size>0;if(VT.k===1){if(!hold)VT.t+=Math.min(250,raw);const s=pl.st[VT.i];if(!s||(!calm&&VT.t>s.ms)){vtNext();return}}
-    const s=VT.k===1?pl.st[VT.i]:null,T=calm?1e6:VT.t,to=vtTo(T),pv=pBot()-2,ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+    const s=VT.k===1?pl.st[VT.i]:null,T=calm?1e6:VT.t,to=vtTo(T),pv=pBot()-2,LX=vtLX(),ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
     /* what is being pointed at, lit up on the chart itself */
     ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
-    if(s&&s.g==='poc'){const y=yOf(pl.V.pocP),q=ez((T-500)/1500),x1=pw*.24*ez(T/500)+(pw-pw*.24)*q;ctx.strokeStyle=PCC;ctx.globalAlpha=.28;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.lineCap='butt'}
-    if(s&&s.g==='zone'){const y0=yOf(pl.V.vah),y1=yOf(pl.V.val);ctx.globalAlpha=.13*ez(T/700);ctx.fillStyle=PCC;ctx.fillRect(0,y0,pw,(y1-y0)*Math.max(.02,ez((T-900)/2100)));ctx.globalAlpha=.8*ez(T/700);ctx.strokeStyle=PCC;ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(0,y0);ctx.lineTo(pw,y0);if(T>2700||calm){ctx.moveTo(0,y1);ctx.lineTo(pw,y1)}ctx.stroke();ctx.setLineDash([])}
+    if(s&&s.g==='poc'){const y=yOf(pl.V.pocP),q=ez((T-500)/1500),x1=pw*.24*ez(T/500)+(LX-4-pw*.24)*q;ctx.strokeStyle=PCC;ctx.globalAlpha=.28;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.lineCap='butt'}
+    if(s&&s.g==='zone'){const y0=yOf(pl.V.vah),y1=yOf(pl.V.val);ctx.globalAlpha=.13*ez(T/700);ctx.fillStyle=PCC;ctx.fillRect(0,y0,pw,(y1-y0)*Math.max(.02,ez((T-900)/2100)));ctx.globalAlpha=.8*ez(T/700);ctx.strokeStyle=PCC;ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(0,y0);ctx.lineTo(LX,y0);if(T>2700||calm){ctx.moveTo(0,y1);ctx.lineTo(LX,y1)}ctx.stroke();ctx.setLineDash([])}
     if(s&&s.g==='now'&&xOf(st.bars.length-1)<=pw){const r=9+3*Math.sin(T/260);ctx.globalAlpha=.3;ctx.fillStyle=PCC;ctx.beginPath();ctx.arc(xOf(st.bars.length-1),ly,r,0,7);ctx.fill()}
-    const mk=s&&s.g==='lv'||VT.k===2;if(mk)for(const l of pl.lv){const y=yOf(l.p),col=l.s?up:dn;if(y<0||y>pbA)continue;ctx.globalAlpha=.2;ctx.strokeStyle=col;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(pw,y);ctx.stroke()}
+    const mk=s&&s.g==='lv'||VT.k===2;if(mk)for(const l of pl.lv){const y=yOf(l.p),col=l.s?up:dn;if(y<0||y>pbA)continue;ctx.globalAlpha=.2;ctx.strokeStyle=col;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(LX-2,y);ctx.stroke()}
     ctx.restore();ctx.globalAlpha=1;ctx.lineWidth=1;
     /* the pair: springs carry them, so they speed up and slow down softly; the body sways, leans into the walk and breathes */
-    if(!VT.pos)VT.pos={u:{x:-40*zs,y:pv,vx:0,vy:0,f:1,s:1,ph:0,h:9},e:{x:-74*zs,y:pv,vx:0,vy:0,f:1,s:1,ph:0,h:9}};
+    if(!VT.pos)VT.pos={u:{x:-40*zs,y:pv,vx:0,vy:0,f:1,s:1,ph:0,h:9},e:{x:pw+40*zs,y:pv,vx:0,vy:0,f:-1,s:-1,ph:0,h:9}};
     let mv=false;const dr=[];
     for(const c of s&&s.w==='e'?['u','e']:['e','u']){const Q=VT.pos[c],o=to[c],F=vtFt(o,zs);
       if(calm||!raw&&VT.k===2){Q.x=F[0];Q.y=F[1];Q.vx=Q.vy=0}else{const w=5.2;Q.vx+=(w*w*(F[0]-Q.x)-2*w*Q.vx)*dt;Q.vy+=(w*w*(F[1]-Q.y)-2*w*Q.vy)*dt;Q.x+=Q.vx*dt;Q.y+=Q.vy*dt}
       const sp=Math.hypot(Q.vx,Q.vy),go=Math.min(1,sp/70),ot=VT.pos[c==='u'?'e':'u'];if(sp>6||Math.hypot(F[0]-Q.x,F[1]-Q.y)>1.5)mv=true;Q.ph+=(sp*dt)/(11*zs);
-      const near=Math.hypot(F[0]-Q.x,F[1]-Q.y)<34*zs;Q.f=o.t&&near?1:Math.abs(Q.vx)>24?Math.sign(Q.vx):o.t?1:s?1:ot.x>=Q.x?1:-1;Q.s+=(Q.f-Q.s)*(calm?1:1-Math.exp(-dt*13));if(Math.abs(Q.f-Q.s)>.03)mv=true;
+      const near=Math.hypot(F[0]-Q.x,F[1]-Q.y)<34*zs;Q.f=o.t&&near?1:Math.abs(Q.vx)>24?Math.sign(Q.vx):o.t?1:s?-1:ot.x>=Q.x?1:-1;Q.s+=(Q.f-Q.s)*(calm?1:1-Math.exp(-dt*13));if(Math.abs(Q.f-Q.s)>.03)mv=true;
       const say=s&&s.w===c,k=c==='u'?0:1.7,hop=say&&!calm?Math.sin(Math.min(1,VT.t/460)*Math.PI)*6*zs:0,
         lift=calm?0:Math.abs(Math.sin(Q.ph*Math.PI))*3.4*zs*go+hop,rot=calm?0:Math.max(-.15,Math.min(.15,Q.vx/900))+Math.sin(Q.ph*Math.PI)*.06*go+Math.sin(now/760+k)*.022*(1-go)+(say?Math.sin(now/190)*.018*(1-go):0),br=calm?1:1+Math.sin(now/520+k)*.014*(1-go);
       dr.push([c,Q,o.t&&near?'d':'i',sp>26?Math.floor(Q.ph)&1:2,lift,rot,br])}
@@ -4690,9 +4693,9 @@ const CHART=(()=>{
     /* a ring on the exact price; when a line sits too near the top for the pencil to reach, a short dash joins the two */
     if(s)for(const c of['u','e']){const o=to[c],Q=VT.pos[c];if(!o.t||o.t[1]<0||o.t[1]>pbA)continue;const hx=Q.x+24*zs,hy=Q.y-3*zs,dd=Math.hypot(hx-o.t[0],hy-o.t[1]);if(dd>70*zs)continue;
       if(dd>7){ctx.strokeStyle=PCC;ctx.lineWidth=1.6;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(o.t[0],o.t[1]);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1}pen(o.t[0]+4,o.t[1],PCC)}
-    if(mk)for(const l of pl.lv){const y=yOf(l.p);if(y>0&&y<pbA)pill2(l.n,pw-Math.round(pw*.28)-36*zs,y+(y>pbA-26?-12:12),l.s?up:dn,1,y>pbA-26?-1:1)}
+    if(mk)for(const l of pl.lv){const y=yOf(l.p);if(y>0&&y<pbA)pill2(l.n,vtPX(),y,l.s?up:dn,1,y>pbA-26?-1:1)}
     ctx.restore();ctx.textBaseline='middle';
-    if(VT.k===3&&VT.pos.u.x<-34*zs&&VT.pos.e.x<-34*zs){VT.k=0;VT.pos=null;return}
+    if(VT.k===3&&VT.pos.u.x>pw+30*zs&&VT.pos.e.x>pw+30*zs){VT.k=0;VT.pos=null;return}
     if(mv||VT.k!==2)VT.rest=now;if(!calm&&(VT.k!==2||now-VT.rest<2600)||calm&&VT.k===3)redraw()}
   function vtStart(){if(!vpOn())return;const w=$('chWrap');if(w){const r=w.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)w.scrollIntoView({behavior:'smooth',block:'start'})}
     VT.k=1;VT.i=0;VT.t=0;VT.last=0;VT.html='';VT.done.add(st.sym);if(st.mode!=='p'){st.mode='p';ui()}else vpUI();redraw()}
@@ -4708,7 +4711,8 @@ const CHART=(()=>{
     vtAt()}
   /* the bubble goes to the height on the left where it hides least: not the pair, not the ring they point at, few of the newest candles */
   function vtAt(){const e=$('chVt'),w=e.offsetWidth+8,h=e.offsetHeight,zs=vtZ(),bot=pBot()-3,box=[],b=st.bars,n=b.length;let me=null;if(!h)return;
-    const s=VT.k===1?vtPlan().st[VT.i]:null;for(const T of s&&s.g==='zone'?[0,1e6]:[1e6]){const to=vtTo(T);for(const c of['u','e']){const F=vtFt(to[c],zs),r=[F[0]-26*zs,F[1]-60*zs,F[0]+30*zs,F[1]+4*zs,to[c].t?6:3];box.push(r);if(to[c].t)box.push([to[c].t[0]-8,to[c].t[1]-8,to[c].t[0]+12,to[c].t[1]+8,8]);if(s&&s.w===c)me=r}}
+    const s=VT.k===1?vtPlan().st[VT.i]:null;for(const T of s&&s.g==='zone'?[0,2350,1e6]:[1e6]){const to=vtTo(T);for(const c of['u','e']){const F=vtFt(to[c],zs),r=[F[0]-26*zs,F[1]-60*zs,F[0]+30*zs,F[1]+4*zs,to[c].t?6:3];box.push(r);if(to[c].t)box.push([to[c].t[0]-8,to[c].t[1]-8,to[c].t[0]+12,to[c].t[1]+8,8]);if(s&&s.w===c)me=r}}
+    const pl=vtPlan(),lx=vtLX();if(pl.V&&pl.V.tot>0)for(const p of[pl.V.pocP,pl.V.vah,pl.V.val])box.push([lx-2,yOf(p)-9,PW(),yOf(p)+9,4]);if(VT.k===2||s&&s.g==='lv')for(const l of pl.lv)box.push([vtPX()-32,yOf(l.p)-9,vtPX()+32,yOf(l.p)+9,5]);
     for(let i=Math.max(0,n-24);i<n;i++){const x=xOf(i);if(x>8&&x<w)box.push([x-st.bs/2,yOf(b[i].h),x+st.bs/2,yOf(b[i].l),1])}
     let best=0,bs=Infinity;for(let y=6;y<=Math.max(6,bot-h);y+=4){let c=me?Math.abs(y+h/2-(me[1]+me[3])/2)*.6:y*.3;for(const r of box){const ox=Math.min(w,r[2])-Math.max(8,r[0]),oy=Math.min(y+h,r[3])-Math.max(y,r[1]);if(ox>0&&oy>0)c+=ox*oy*r[4]}if(c<bs){bs=c;best=y}}
     e.style.top=best+'px';const t=e.querySelector('.vtt');if(t&&me){const mx=(me[0]+me[2])/2-8,out=me[1]>best+h-10?'dn':me[3]<best+10?'up':'';t.hidden=!out;t.className='vtt '+out;t.style.display=out?'':'none';t.style.left=Math.max(20,Math.min(w-28,mx))+'px'}}
