@@ -529,7 +529,7 @@ a.btn.pri{color:#fff}
 #vxDlg{width:min(460px,100%)}#vxDlg[open]{display:flex;flex-direction:column}#vxDlg .dh{padding:10px 12px 10px 16px;flex:none}
 .vxs{display:grid;flex:0 1 auto;overflow:auto;overscroll-behavior:contain;padding:12px 16px 14px}.vxs>section{grid-area:1/1;display:flex;flex-direction:column;gap:10px}.vxs>section[inert]{visibility:hidden}
 .vxs h4{margin:0;font-size:17px;line-height:1.35}.vxs svg.vxg{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:14px;background:var(--bg)}.vxg text{font:600 12.5px Inter,"Noto Sans Thai",system-ui,sans-serif}
-.vxr{display:flex;align-items:center;gap:8px}.vxr img{width:66px;height:77px;flex:none;object-fit:contain}.vxr.e{flex-direction:row-reverse}.vxr.e img{transform:scaleX(-1)}.vxr p{position:relative;flex:1;margin:0;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--rule);font-size:15px;line-height:1.5}
+.vxr{display:flex;align-items:center;gap:8px}.vxr img{width:88px;height:103px;margin:-12px -6px -8px;flex:none;object-fit:contain}.vxr.e{flex-direction:row-reverse}.vxr.e img{transform:scaleX(-1)}.vxr p{position:relative;flex:1;margin:0;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--rule);font-size:15px;line-height:1.5}
 .vxr p::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--card);border:solid var(--rule);border-width:0 0 1px 1px;transform:rotate(45deg)}.vxr.e p::before{left:auto;right:-6px;border-width:1px 1px 0 0}
 .vxs .vxn{margin:0;font-size:13px;line-height:1.5;color:var(--soft)}.vxf{flex:none;display:flex;gap:10px;padding:10px 16px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--bg)}.vxf .btn{flex:1;justify-content:center;min-height:50px}.vxf .btn:disabled{opacity:.4}
 @media (prefers-reduced-motion:no-preference){.vxs>section:not([inert]) .vxa{animation:vxH .7s ease-out backwards;transform-box:fill-box;transform-origin:100% 50%}.vxs>section:not([inert]) .vxv{animation:vxV .7s ease-out backwards;transform-box:fill-box;transform-origin:50% 100%}.vxs>section:not([inert]) .vxo{animation:vxO .5s ease-out .5s backwards}}@keyframes vxH{from{transform:scaleX(0)}}@keyframes vxV{from{transform:scaleY(0)}}@keyframes vxO{from{opacity:0}}
@@ -4599,7 +4599,9 @@ const CHART=(()=>{
     return t}
   /* the written part of the analysis, under the zoom row */
   /* the Volume Profile and VWAP panel: what is counted, the prices, the VWAP buttons and what the lines mean */
-  function vpUI(){const el=$('chVp');if(!el)return;const on=vpOn();el.hidden=!on;$('chVx').hidden=!on||st.mode!=='p';if(!on){el.innerHTML='';return}
+  /* the explain button sits top-left, or lower down when the candles there would be under it */
+  function vxAt(){const e=$('chVx'),m=TOPP+priceH()-46,hit=(t,u)=>{for(let i=Math.max(0,Math.floor(iOf(0))),z=Math.min(st.bars.length-1,iOf(108));i<=z;i++){const b=st.bars[i];if(yOf(b.h)<u&&yOf(b.l)>t)return true}return false};e.style.top=(hi>lo&&hit(2,50)&&!hit(m-6,m+42)?m:8)+'px'}
+  function vpUI(){const el=$('chVp');if(!el)return;const on=vpOn();el.hidden=!on;$('chVx').hidden=!on||st.mode!=='p';if(on)vxAt();if(!on){el.innerHTML='';return}
     const b=st.bars,n=b.length,c0=b[n-1].c,V=vpNow(),Wv=vwNow(),pc=v=>`${v>=c0?'+':'−'}${nf2.format(Math.abs(v/c0-1)*100)}% จากราคาปิด`;
     let h=`<p class="chah"><svg class="i chvi"><use href="#ic-vp"/></svg><b>Volume Profile และ VWAP ${esc(st.sym)}</b></p><div class="chva"><button type="button" class="btn" data-vx><svg class="i chvi"><use href="#ic-vpx"/></svg>ให้กระทิงกับหมีอธิบาย</button></div>`;
     if(V){h+=`<p class="chvs">นับวอลุ่มของแท่งที่เห็นบนจอ ${esc(thDate(b[V.a].t))} ถึง ${esc(thDate(b[V.z].t))} (${V.z-V.a+1} วันทำการ) เลื่อนหรือซูมกราฟแล้วจะนับใหม่${V.zero?` มี ${V.zero} วันที่ไม่มีข้อมูลวอลุ่ม จึงไม่ถูกนับ`:''}</p>`;
