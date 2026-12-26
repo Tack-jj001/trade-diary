@@ -4728,7 +4728,7 @@ const CHART=(()=>{
       :`<div class="vte"><p class="vth">${pl.end.t}</p>${pl.lv.length?`<div class="vtl">${pl.lv.map(l=>`<span class="vtr">${l.n} <b class="${l.s?'up':'dn'}">${fp(l.p)}</b> <small>${pc(l.p)}</small></span>`).join('')}</div>`:''}<div class="vta"><p class="vtn">${pl.end.n}</p><button type="button" class="vxb" data-vt="r"><svg class="i"><use href="#ic-redraw"/></svg>เล่าใหม่</button><button type="button" class="vxb" data-vx><svg class="i"><use href="#ic-vpx"/></svg>อธิบาย</button></div></div>${x}`;
     if(h!==VT.html){const nu=VT.key!==VT.k+'|'+VT.i;VT.key=VT.k+'|'+VT.i;VT.html=h;e.innerHTML=h;if(nu){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}}
     /* one height for the whole talk, so the chart does not jump from step to step */
-    const c=e.firstElementChild,need=Math.ceil(Math.max(98,c.offsetHeight+3,parseFloat(I.style.minHeight)||0));I.style.minHeight=need+'px';fit();
+    e.style.minHeight='0';const need=Math.max(98,e.offsetHeight,parseFloat(I.style.minHeight)||0);e.style.minHeight='';I.style.minHeight=need+'px';fit();
     /* the tail points down to where the speaker will stand */
     const t=e.querySelector('.vtt');if(t){const F=vtNow(1e6,vtZ())[1][s.w].f;t.style.left=Math.max(20,Math.min(W.offsetWidth-24,F[0]))+'px'}}
   /* ----- how to read the Volume Profile, told by the chart's own bull and bear in 4 steps. The prices are made up; the sideways
