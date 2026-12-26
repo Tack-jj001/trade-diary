@@ -1,0 +1,155 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>demo</title>
+<style>body{margin:0;font:12px sans-serif;background:#0f1420;color:#ccd}canvas{display:block}.row{display:flex;gap:8px;flex-wrap:wrap;padding:6px}</style>
+<div class="row"><canvas id="big" width="900" height="520" style="width:450px;height:260px;background:#1d3d7a"></canvas><canvas id="ph" width="1170" height="780" style="width:390px;height:260px;background:#10141c"></canvas></div>
+<div class="row" id="st"></div>
+<script>/* the chart's bull and bear, drawn after the picture the user sent: big round heads with soft short fur, brown eyes with highlights,
+   eyebrows, pink cheeks, a smile, neat suits with white shirts and ties; the bull has horns, hooves and a tail. Only the chart uses these;
+   the office keeps its own (PLUSH). Frames 0-7 are one walking step cycle (legs lift in turn, the body bobs, the fur shivers a little),
+   8 is standing still. Suit and tie colours are in PAL: as in the user's picture, the bull wears charcoal with a green tie, the bear navy with a red tie */
+const MZA=(()=>{
+  const hx=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]},mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+  const lt=(c,t)=>mix(c,'#ffffff',t),dk=(c,t)=>mix(c,'#000000',t),F=v=>(+v).toFixed(2);
+  const PAL={u:{fur:'#8C4A2C',suit:'#3A3D42',tie:'#1FA24E',pc:'#2FA866',mz:'#E8A096',ear:'#E59A8E',horn:'#E6D5B0',hoof:'#4A2E22'},
+    e:{fur:'#B8743A',suit:'#243766',tie:'#D0262F',pc:'#E0524F',mz:'#E2B07A',ear:'#8E5326'}};
+  const rnd=s=>()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;
+  /* soft fur: short fine hairs standing out round the edge of an oval, and a light texture of hairs on it; sw makes them shiver */
+  function fuzz(c,cx,cy,rx,ry,o){const R=rnd(o.seed||5),n=o.n||60,L=o.len||1.5,sw=o.sw||0,lo=o.floor==null?1e9:o.floor;let d0='',d1='',d2='';
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(R()-.5)*.08,ca=Math.cos(a),sa=Math.sin(a),bx=cx+rx*.94*ca,by=cy+ry*.94*sa;if(by>lo)continue;
+      let vx=ca*ry,vy=sa*rx;const m=Math.hypot(vx,vy);vx=vx/m+(R()-.5)*.5;vy=vy/m+(R()-.5)*.5+.15;const mm=Math.hypot(vx,vy),l=L*(.7+R()*.6);vx/=mm;vy/=mm;
+      const ex=bx+vx*l+sw*.35,ey=Math.min(lo,by+vy*l),q=`M${F(bx)} ${F(by)}L${F(ex)} ${F(ey)}`,lit=-ca-sa;
+      if(lit>.5)d2+=q;else if(lit<-.6)d0+=q;else d1+=q}
+    const w=o.w||.6;
+    return`<path d="${d0}" stroke="${dk(c.fur,.22)}" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="${d1}" stroke="${c.fur}" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="${d2}" stroke="${lt(c.fur,.25)}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`}
+  function tex(c,cx,cy,rx,ry,k,seed,sw,skip){const R=rnd(seed);let a='',b='';
+    for(let i=0;i<k;i++){const x=cx+(R()*2-1)*rx,y=cy+(R()*2-1)*ry;if(((x-cx)/rx)**2+((y-cy)/ry)**2>.8)continue;if(skip&&skip(x,y))continue;
+      const an=Math.PI/2+(x-cx)/rx*.6+(R()-.5)*.6,l=1+R()*.9,q=`M${F(x)} ${F(y)}l${F(Math.cos(an)*l+sw*.2)} ${F(Math.sin(an)*l)}`;if(R()<.5)a+=q;else b+=q}
+    return`<path d="${a}" stroke="${lt(c.fur,.3)}" stroke-width=".45" stroke-linecap="round" fill="none" opacity=".55"/><path d="${b}" stroke="${dk(c.fur,.25)}" stroke-width=".45" stroke-linecap="round" fill="none" opacity=".45"/>`}
+  const blob=(id,c,cx,cy,rx,ry,o)=>`<ellipse cx="${F(cx)}" cy="${F(cy)}" rx="${F(rx)}" ry="${F(ry)}" fill="url(#${id}f)"/>`+fuzz(c,cx,cy,rx,ry,o);
+  function defs(id,c){const rg=(k,a,b,d,fx=.36,fy=.3)=>`<radialGradient id="${id}${k}" cx="${fx+.12}" cy="${fy+.14}" r=".75" fx="${fx}" fy="${fy}"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient>`;
+    return`<defs>${rg('f',lt(c.fur,.22),c.fur,dk(c.fur,.3))}${rg('m',lt(c.mz,.35),c.mz,dk(c.mz,.18),.4,.25)}${rg('e',lt(c.ear,.2),c.ear,dk(c.ear,.25))}`+
+      `<linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${lt(c.suit,.22)}"/><stop offset=".5" stop-color="${c.suit}"/><stop offset="1" stop-color="${dk(c.suit,.35)}"/></linearGradient>`+
+      `<linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dk(c.suit,.08)}"/><stop offset="1" stop-color="${dk(c.suit,.4)}"/></linearGradient>`+
+      (c.horn?`<linearGradient id="${id}h" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${dk(c.horn,.2)}"/><stop offset=".6" stop-color="${c.horn}"/><stop offset="1" stop-color="#FFF8E8"/></linearGradient>`:'')+
+      `<radialGradient id="${id}b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF7F90" stop-opacity=".75"/><stop offset="1" stop-color="#FF7F90" stop-opacity="0"/></radialGradient>`+
+      `<radialGradient id="${id}o" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>`}
+  const SH=[[-10.4,-21.6],[10.4,-21.6]],AL=9;
+  const hand=(j,ang)=>{const [px,py]=SH[j],r=ang*Math.PI/180;return[px-Math.sin(r)*AL,py+Math.cos(r)*AL]};
+  /* the pencil: from the hand to its point, which is where the line being drawn ends */
+  function pencil(c,hx,hy,tx,ty){const L=Math.hypot(tx-hx,ty-hy),ux=(tx-hx)/L,uy=(ty-hy)/L,bx=tx-ux*3.6,by=ty-uy*3.6,sx=hx-ux*2.6,sy=hy-uy*2.6,nx=-uy*1.7,ny=ux*1.7;
+    return`<line x1="${F(sx)}" y1="${F(sy)}" x2="${F(bx)}" y2="${F(by)}" stroke="${c.pc}" stroke-width="3.4" stroke-linecap="round"/><line x1="${F(sx+nx*.35)}" y1="${F(sy+ny*.35)}" x2="${F(bx+nx*.35)}" y2="${F(by+ny*.35)}" stroke="#fff" stroke-opacity=".4" stroke-width=".9"/>`+
+      `<line x1="${F(sx)}" y1="${F(sy)}" x2="${F(sx+ux*1.4)}" y2="${F(sy+uy*1.4)}" stroke="#F4A6B8" stroke-width="3.4" stroke-linecap="round"/>`+
+      `<path d="M${F(bx+nx)} ${F(by+ny)}L${F(bx-nx)} ${F(by-ny)}L${tx} ${ty}Z" fill="#F2D2A0"/><path d="M${F(tx-ux*1.3+nx*.42)} ${F(ty-uy*1.3+ny*.42)}L${F(tx-ux*1.3-nx*.42)} ${F(ty-uy*1.3-ny*.42)}L${tx} ${ty}Z" fill="#2A2A2A"/>`}
+  /* an arm: suit sleeve, white cuff, then a furry paw (the bull's has a dark hoof tip) */
+  function arm(id,c,sw,seed){const px=0,py=0,y2=AL;
+    return`<g><rect x="${F(px-2.9)}" y="${F(py-1.8)}" width="5.8" height="${F(AL-.6)}" rx="2.8" fill="url(#${id}c)"/>`+
+      `<path d="M${F(px+1.6)} ${F(py+.5)}V${F(y2-3.4)}" stroke="${dk(c.suit,.3)}" stroke-width=".5" opacity=".6"/><rect x="${F(px-2.6)}" y="${F(y2-2.9)}" width="5.2" height="1.6" rx=".7" fill="#F7F7F2"/>`+
+      blob(id,c,px,y2+.6,2.9,2.7,{n:26,len:1.1,sw,seed,w:.5})+(c.hoof?`<path d="M${F(px-2.2)} ${F(y2+2)}Q${F(px)} ${F(y2+4.4)} ${F(px+2.2)} ${F(y2+2)}Q${F(px)} ${F(y2+3)} ${F(px-2.2)} ${F(y2+2)}Z" fill="${c.hoof}"/>`:'')+`</g>`}
+  /* parts: each is drawn on its own in the same 60 x 70 frame, so the chart can move them freely (arms swing and reach from the
+     shoulder, the head tilts on the neck, legs step, the bull's tail swishes) and blend smoothly between movements */
+  const NECK=-25,GRIP=25.6,PL=14.6;
+  function part(kind,name){const c=PAL[kind],bu=kind==='u',id='mz'+kind+name.replace(/[^a-z0-9]/gi,'');let g=defs(id,c);
+    if(name==='sh')g+=`<ellipse cx="0" cy="0" rx="12.5" ry="3.3" fill="url(#${id}o)"/>`;
+    else if(name==='tail')g+=`<path d="M8 -11Q15 -9 16.4 -14.6" stroke="${c.fur}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`+blob(id,c,16.6,-15.6,1.7,2.1,{n:16,len:1.3,seed:9,w:.55});
+    else if(name==='leg'){const x=0;g+=`<rect x="${F(x-3.3)}" y="-9.6" width="6.6" height="8.4" rx="1.6" fill="url(#${id}l)"/><path d="M${F(x)} -9V-2.4" stroke="${dk(c.suit,.45)}" stroke-width=".4" opacity=".5"/>`;
+      g+=bu?`<path d="M${F(x-3.4)} -1.4Q${F(x-3.4)} -3 ${F(x-2)} -3H${F(x+2)}Q${F(x+3.4)} -3 ${F(x+3.4)} -1.4V-.2H${F(x-3.4)}Z" fill="${c.hoof}"/><path d="M${F(x)} -2.8V-.2" stroke="${dk(c.hoof,.4)}" stroke-width=".5"/><path d="M${F(x-2.6)} -2.4H${F(x-.6)}" stroke="#fff" stroke-opacity=".25" stroke-width=".5"/>`
+        :blob(id,c,x,-1.5,3.9,1.9,{n:28,len:1,seed:3,floor:.2,w:.5})}
+    else if(name==='body'){const sd=dk(c.suit,.42);
+      g+=`<path d="M-11.2 -21.6Q-11.6 -25 -7 -25.6H7Q11.6 -25 11.2 -21.6L11.8 -9.8Q11.8 -8 10 -8H-10Q-11.8 -8 -11.8 -9.8Z" fill="url(#${id}c)"/>`+
+      `<path d="M-4.6 -25.4L0 -16.6L4.6 -25.4Z" fill="#FAFAF6"/><path d="M-1.6 -23.8L1.6 -23.8L1.2 -15.6L0 -13.8L-1.2 -15.6Z" fill="${c.tie}"/><path d="M-1.7 -24.8H1.7L1.2 -23.2H-1.2Z" fill="${dk(c.tie,.15)}"/>`+
+      `<path d="M-4.8 -25.2L-1.4 -15.6L-2 -13L-6.6 -20.8L-4.9 -21.8L-6.4 -23.4Z" fill="${dk(c.suit,.12)}"/><path d="M4.8 -25.2L1.4 -15.6L2 -13L6.6 -20.8L4.9 -21.8L6.4 -23.4Z" fill="${dk(c.suit,.2)}"/>`+
+      `<path d="M-4.8 -25.2L-1.4 -15.6L-2 -13M4.8 -25.2L1.4 -15.6L2 -13" stroke="${sd}" stroke-width=".45" fill="none"/><path d="M0 -13.4V-8" stroke="${sd}" stroke-width=".45"/>`+
+      `<circle cx="1.1" cy="-12.2" r=".6" fill="${sd}"/><circle cx="1.1" cy="-9.9" r=".6" fill="${sd}"/><path d="M-9.4 -12.6H-5.6M5.6 -12.6H9.4" stroke="${sd}" stroke-width=".55" stroke-linecap="round"/>`+
+      (bu?'':`<path d="M5.4 -19.4L6.6 -20.6L7.6 -19.6L8.6 -20.4L8.8 -19.2Z" fill="#F4F1EA"/><path d="M5.2 -19.2H9" stroke="${sd}" stroke-width=".5"/>`)+
+      `<path d="M-9.6 -22.2Q-8.2 -24.4 -6 -24.6" stroke="#fff" stroke-opacity=".25" stroke-width="1" fill="none" stroke-linecap="round"/>`}
+    else if(name==='arm')g+=arm(id,c,0,21);
+    else if(name==='pen'){/* gripped at the origin, pointing down +y to its point at PL */
+      const tx=0,ty=PL;g+=`<line x1="0" y1="-2.6" x2="0" y2="${F(PL-3.6)}" stroke="${c.pc}" stroke-width="3.4" stroke-linecap="round"/><line x1=".6" y1="-2.4" x2=".6" y2="${F(PL-3.8)}" stroke="#fff" stroke-opacity=".4" stroke-width=".9"/>`+
+        `<line x1="0" y1="-2.6" x2="0" y2="-1.2" stroke="#F4A6B8" stroke-width="3.4" stroke-linecap="round"/><path d="M-1.7 ${F(PL-3.6)}L1.7 ${F(PL-3.6)}L0 ${F(PL)}Z" fill="#F2D2A0"/><path d="M-.72 ${F(PL-1.3)}L.72 ${F(PL-1.3)}L0 ${F(PL)}Z" fill="#2A2A2A"/>`}
+    else{/* head0/headA/headB (fur shiver either way), headC (eyes shut, for blinking) */
+      const sw=name==='headA'?-.9:name==='headB'?.9:0,shut=name==='headC',HY=-37.2,HR=13.4,HV=12.4;
+      if(bu){for(const s of[-1,1])g+=`<path d="M${s*6.6} -46.2Q${s*14.4} -46.6 ${s*15.6} -55.4Q${s*17.8} -49 ${s*13.4} -44.6Q${s*11.4} -42.6 ${s*8.4} -42.4Z" fill="url(#${id}h)" stroke="${dk(c.horn,.35)}" stroke-width=".4"/>`+
+          `<path d="M${s*9.8} -43.6Q${s*11.6} -44.4 ${s*12.6} -45.8" stroke="${dk(c.horn,.25)}" stroke-width=".4" fill="none"/>`+
+          `<g transform="rotate(${s*-14} ${s*14.6} -39.6)"><ellipse cx="${s*16.2}" cy="-39.6" rx="5.4" ry="2.9" fill="url(#${id}f)"/>${fuzz(c,s*16.2,-39.6,5.4,2.9,{n:30,len:.9,sw,seed:s>0?31:32,w:.45})}<ellipse cx="${F(s*16.8)}" cy="-39.4" rx="3.6" ry="1.6" fill="url(#${id}e)"/></g>`}
+      else for(const s of[-1,1])g+=blob(id,c,s*10.2,-47.4,4.8,4.6,{n:36,len:1.1,sw,seed:s>0?33:34,w:.5})+`<circle cx="${F(s*10)}" cy="-47" r="2.6" fill="url(#${id}e)"/>`;
+      g+=`<ellipse cx="0" cy="${HY}" rx="${HR}" ry="${HV}" fill="url(#${id}f)"/>`+tex(c,0,HY,HR,HV,150,bu?51:52,sw,(x,y)=>((x)/8.5)**2+((y+31)/6.5)**2<1||(Math.abs(Math.abs(x)-5.2)<3.6&&Math.abs(y+38.6)<3.8))+fuzz(c,0,HY,HR,HV,{n:150,len:1.7,sw,seed:bu?41:42,w:.6});
+      g+=`<path d="M-8.4 -44.6Q-4 -48.6 2.4 -47.8" stroke="#fff" stroke-opacity=".22" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      if(bu)g+=`<path d="M-4.6 -47.4Q-4.4 -51.2 -1.4 -50.8Q-2.6 -52.8 .6 -52.6Q.2 -51 2.2 -51.6Q4.2 -51.8 4.4 -49.6Q5.6 -48.6 4.6 -47.2Q0 -48.6 -4.6 -47.4Z" fill="${lt(c.fur,.08)}"/><path d="M-2.6 -49.2Q-1.6 -50.2 -.4 -49.8M1 -50.2Q2.4 -50.8 3.4 -49.6" stroke="${dk(c.fur,.3)}" stroke-width=".45" fill="none" stroke-linecap="round"/>`;
+      for(const s of[-1,1]){const x=s*5.2;g+=`<path d="M${F(x-s*2.4)} -43.2Q${F(x)} -44.8 ${F(x+s*2.6)} -43.4" stroke="${dk(c.fur,.55)}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+        g+=shut?`<path d="M${F(x-2.9)} -38.4Q${x} -36.2 ${F(x+2.9)} -38.4" stroke="#2A170C" stroke-width=".9" fill="none" stroke-linecap="round"/>`:
+        `<ellipse cx="${x}" cy="-38.6" rx="3.1" ry="3.4" fill="#fff"/><ellipse cx="${x}" cy="-38.6" rx="3.1" ry="3.4" fill="none" stroke="${dk(c.fur,.5)}" stroke-width=".35"/>`+
+        `<circle cx="${F(x+s*.2)}" cy="-38.3" r="2.35" fill="#6B3A1C"/><circle cx="${F(x+s*.2)}" cy="-38.1" r="1.35" fill="#1C100A"/><circle cx="${F(x+s*.2-.2)}" cy="-37.1" r="1.6" fill="#A4652F" opacity=".35"/>`+
+        `<circle cx="${F(x+s*.2+.8)}" cy="-39.3" r=".85" fill="#fff"/><circle cx="${F(x+s*.2-.8)}" cy="-37.4" r=".38" fill="#fff" opacity=".9"/>`}
+      g+=`<ellipse cx="-9.4" cy="-33" rx="2.9" ry="1.8" fill="url(#${id}b)"/><ellipse cx="9.4" cy="-33" rx="2.9" ry="1.8" fill="url(#${id}b)"/>`;
+      if(bu)g+=`<ellipse cx="0" cy="-30.6" rx="7.4" ry="5.1" fill="url(#${id}m)"/><ellipse cx="-2.7" cy="-31.4" rx="1.3" ry="1.7" fill="${dk(c.mz,.5)}"/><ellipse cx="2.7" cy="-31.4" rx="1.3" ry="1.7" fill="${dk(c.mz,.5)}"/>`+
+        `<ellipse cx="-2" cy="-34.4" rx="2.6" ry=".8" fill="#fff" opacity=".45"/><path d="M-3.4 -27.8Q0 -26 3.4 -27.8" stroke="${dk(c.mz,.45)}" stroke-width=".6" fill="none" stroke-linecap="round"/>`;
+      else g+=`<ellipse cx="0" cy="-31.6" rx="6.6" ry="5" fill="url(#${id}m)"/><path d="M-2.6 -34.6Q0 -36 2.6 -34.6Q2.4 -32.4 0 -32Q-2.4 -32.4 -2.6 -34.6Z" fill="#2A1712"/><ellipse cx="-.8" cy="-34.7" rx=".9" ry=".4" fill="#fff" opacity=".6"/>`+
+        `<path d="M0 -32V-31M-3.4 -31Q0 -30.6 3.4 -31Q2.8 -27.6 0 -27.6Q-2.8 -27.6 -3.4 -31Z" fill="#7A2A26" stroke="#2A1712" stroke-width=".4"/><path d="M-1.9 -28.4Q0 -29.8 1.9 -28.4Q1 -27.7 0 -27.7Q-1 -27.7 -1.9 -28.4Z" fill="#E77F86"/><path d="M-2.6 -30.9H2.6" stroke="#fff" stroke-width=".55" opacity=".85"/>`}
+    return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -64 60 70" width="240" height="280">${g}</svg>`}
+  const PARTS=['sh','tail','leg','body','arm','pen','head0','headA','headB','headC'];
+  const rd=d=>d*Math.PI/180,rv=(a,L)=>[-Math.sin(rd(a))*L,Math.cos(rd(a))*L];
+  /* where the shoulders are for a given bob and breath, and where the pencil's point ends up for the right arm's angle */
+  const shY=(bob,br)=>bob+(-8+(SH[1][1]+8)*br);
+  function tip(aR,bob=0,br=1){const sy=shY(bob,br),h=rv(aR,AL),p=rv(aR+GRIP,PL);return[SH[1][0]+h[0]+p[0],sy+h[1]+p[1]]}
+  function handAt(aR,bob=0,br=1){const h=rv(aR,AL);return[SH[1][0]+h[0],shY(bob,br)+h[1]]}
+  /* draw one character from its parts. ctx is already at its feet, scaled to frame units (and mirrored when it faces left).
+     S: aL/aR arm angles, hd head tilt, hy head lag, ph step phase, amp step size 0-1, br breath, tl tail swing, pen, blink, fz fur 0-1 */
+  function rig(ctx,I,S){const d=n=>{const im=I(n);if(im)ctx.drawImage(im,-30,-64,60,70);return!!im};
+    if(!I('body')||!I('head0')||!I('arm')||!I('leg'))return false;
+    const sn=Math.sin(S.ph),la=-1.8*Math.max(0,sn)*S.amp,lb=-1.8*Math.max(0,-sn)*S.amp,bob=-.75*Math.abs(sn)*S.amp+(S.by||0),br=S.br||1;
+    ctx.save();ctx.scale(1-.04*Math.abs(sn)*S.amp,1);d('sh');ctx.restore();
+    if(I('tail')){ctx.save();ctx.translate(8,-11+bob);ctx.rotate(rd(S.tl||0));ctx.translate(-8,11);d('tail');ctx.restore()}
+    for(const [x,dy] of[[-4.8,la],[4.8,lb]]){ctx.save();ctx.translate(x,dy);d('leg');ctx.restore()}
+    ctx.save();ctx.translate(0,bob-8);ctx.scale(1+(1-br)*.8,br);ctx.translate(0,8);d('body');ctx.restore();
+    const sy=shY(bob,br),arm=(j,a,pen)=>{ctx.save();ctx.translate(SH[j][0],sy);ctx.rotate(rd(a));
+      if(pen){ctx.save();ctx.translate(0,AL);ctx.rotate(rd(GRIP));d('pen');ctx.restore()}d('arm');ctx.restore()},hi=a=>Math.abs(a)>95;
+    if(!hi(S.aL))arm(0,S.aL,false);if(!hi(S.aR))arm(1,S.aR,S.pen);
+    ctx.save();ctx.translate(0,NECK+bob+(S.hy||0));ctx.rotate(rd(S.hd||0));ctx.translate(0,-NECK);
+    if(S.blink&&I('headC'))d('headC');else{const f=S.fz==null?.5:S.fz;if(I('headA')&&I('headB')){d('headA');ctx.save();ctx.globalAlpha*=f;d('headB');ctx.restore()}else d('head0')}
+    ctx.restore();
+    if(hi(S.aL))arm(0,S.aL,false);if(hi(S.aR))arm(1,S.aR,S.pen);
+    return true}
+  return{part,PARTS,rig,tip,handAt,PAL,A:{d:-52,r:-150,g:-160},TIP:{d:tip(-52),r:tip(-150)},SIGN:handAt(-160)}
+})();
+if(typeof module!=='undefined')module.exports=MZA;
+
+const IM={};let left=0;
+for(const k of['u','e'])for(const n of MZA.PARTS){const i=new Image();left++;i.onload=()=>{const c=document.createElement('canvas');c.width=180;c.height=210;c.getContext('2d').drawImage(i,0,0,180,210);IM[k+n]=c;left--};i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MZA.part(k,n))}
+const SPR=(p,v,t,w,dt)=>{const e=Math.exp(-w*dt),x0=p-t,k=v+w*x0;return[t+(x0+k*dt)*e,(v-w*k*dt)*e]};
+const mk=()=>({aL:8,aR:-8,hd:0,hy:0,ph:0,amp:0,br:1,tl:0,v:{}});
+const ST={u:mk(),e:mk()};
+function upd(S,tg,dt,t,seed){for(const k of['aL','aR','hd','amp']){const w=k==='amp'?7:k==='hd'?6:9;[S[k],S.v[k]]=SPR(S[k],S.v[k]||0,tg[k],w,dt)}
+  S.br=1+.014*Math.sin(t*2.1+seed);S.tl=10*Math.sin(t*2.2+seed)+12*Math.sin(S.ph)*S.amp;S.fz=.5+.5*Math.sin(t*3.1+seed+S.ph);
+  S.blink=((t*1000+seed*997)%3600)<130;
+  const tby=-.75*Math.abs(Math.sin(S.ph))*S.amp;[S.hy,S.v.hy]=SPR(S.hy,S.v.hy||0,0,14,dt);S.hy+=(S.pby!=null?(S.pby-tby)*.6:0);S.pby=tby}
+function tgt(pose,S,t,seed){const sw=18*Math.sin(S.ph)*S.amp,id=3*Math.sin(t*1.6+seed);
+  if(pose==='c')return{aL:150+14*Math.sin(t*8),aR:-150-14*Math.sin(t*8+1),hd:6*Math.sin(t*7),amp:0};
+  if(pose==='d')return{aL:10+sw+id,aR:-52,hd:7,amp:S.walk};
+  if(pose==='r')return{aL:10+sw+id,aR:-150,hd:-8,amp:S.walk};
+  if(pose==='g')return{aL:8+sw+id,aR:-160,hd:4*Math.sin(t*1.3),amp:S.walk};
+  return{aL:8+sw+id,aR:-8-sw-id,hd:4*Math.sin(t*1.3+seed)+3*Math.sin(S.ph)*S.amp,amp:S.walk}}
+function draw(ctx,k,S,x,y,sc,face){ctx.save();ctx.translate(x,y);ctx.scale(sc*face,sc);MZA.rig(ctx,n=>IM[k+n],S);ctx.restore()}
+let last=0,t0=0;const big=document.getElementById('big').getContext('2d'),ph=document.getElementById('ph').getContext('2d');
+const P=document.getElementById('ph');
+function loop(now){requestAnimationFrame(loop);if(left)return;if(!t0)t0=now;const t=(now-t0)/1000,dt=Math.min(.05,last?(now-last)/1000:0);last=now;
+  /* big: both stand and go through poses every 3 s */
+  const poses=['i','d','r','c','g'],pi=poses[Math.floor(t/3)%5];
+  for(const [k,seed] of[['e',0],['u',1.7]]){const S=ST[k];S.walk=0;upd(S,tgt(pi,S,t,seed),dt,t,seed);S.pen=pi==='d'||pi==='r'}
+  big.setTransform(1,0,0,1,0,0);big.clearRect(0,0,900,520);draw(big,'e',ST.e,280,480,6,1);draw(big,'u',ST.u,640,480,6,-1);
+  big.fillStyle='#fff';big.font='26px sans-serif';big.fillText('pose '+pi,20,40);
+  /* phone: the bull walks along, draws a rising line with eased speed, walks back */
+  const c=ph;c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,390,260);const zs=.9,cy=(T)=>0;
+  const L=8,tt=t%L;let S=PS,x,y,pose='i',drawn=0;const A=[60,200],B=[330,90],ease=v=>v<.5?4*v*v*v:1-Math.pow(2-2*v,3)/2;
+  if(tt<2){pose='d';S.walk=1}else if(tt<6){pose='d';S.walk=0;drawn=ease((tt-2)/4)}else{pose='i';S.walk=1;drawn=1}
+  upd(S,tgt(pose,S,t,0),dt,t,0);S.pen=pose==='d';
+  const tp=[A[0]+(B[0]-A[0])*drawn,A[1]+(B[1]-A[1])*drawn],tl=MZA.tip(S.aR,-.75*Math.abs(Math.sin(S.ph))*S.amp,S.br);
+  let fx,fy;if(tt>=2&&tt<6){fx=tp[0]-tl[0]*zs;fy=tp[1]-tl[1]*zs}else{const go=tt<2?[A[0]-tl[0]*zs,A[1]-tl[1]*zs]:[40,240];[S.x,S.vx]=SPR(S.x??40,S.vx||0,go[0],8.5,dt);[S.y,S.vy]=SPR(S.y??240,S.vy||0,go[1],8.5,dt);fx=S.x;fy=S.y}
+  if(tt>=2&&tt<6){S.vx=(fx-(S.x??fx))/Math.max(dt,1e-3);S.vy=(fy-(S.y??fy))/Math.max(dt,1e-3);S.x=fx;S.y=fy}
+  const d=Math.hypot(fx-(S.px??fx),fy-(S.py??fy));S.px=fx;S.py=fy;if(d>0.05)S.ph=(S.ph+d/(34*zs)*Math.PI*2)%(Math.PI*2);else{const q=Math.round(S.ph/Math.PI)*Math.PI;S.ph+=(q-S.ph)*Math.min(1,dt*6)}
+  S.walk=Math.min(1,d/dt/60||0);
+  c.strokeStyle='#38c172';c.lineWidth=2;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(tp[0],tp[1]);c.stroke();
+  draw(c,'u',S,fx,fy,zs,1);
+  c.fillStyle='#f55';c.beginPath();c.arc(tp[0],tp[1],1.2,0,7);c.fill();
+  document.getElementById('st').textContent='t '+tt.toFixed(2)+' tip err '+(Math.hypot(fx+tl[0]*zs-tp[0],fy+tl[1]*zs-tp[1])).toFixed(3)}
+const PS=mk();
+requestAnimationFrame(loop);
+</script>
