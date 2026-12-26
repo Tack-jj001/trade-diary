@@ -532,7 +532,7 @@ a.btn.pri{color:#fff}
 .vtt{position:absolute;left:0;width:12px;height:12px;margin-left:-6px;background:var(--bg);border:solid #7048e8;transform:rotate(45deg)}.vtt.dn{bottom:-7.5px;border-width:0 1.5px 1.5px 0}.vtt.up{top:-7.5px;border-width:1.5px 0 0 1.5px}
 .vte{padding:7px 11px 8px}.vte p{margin:0}.vte .vth{font-weight:700;padding-right:22px}.vtr{display:grid;grid-template-columns:1fr auto auto;column-gap:7px;align-items:baseline;margin-top:2px}.vtr small{font-size:11.5px;color:var(--soft)}.vte .vtn{margin-top:4px;font-size:11.5px;line-height:1.4;color:var(--soft)}
 .vta{display:flex;gap:6px;margin-top:7px}.vta .vxb{box-shadow:none;min-height:32px;font-size:12.5px;padding:0 10px 0 7px}.vta .vxb .i{width:16px;height:16px}
-.vtr>*{white-space:nowrap}.sl .vte{padding-left:8px;padding-right:8px}.sl .vtr{display:flex;flex-wrap:wrap;column-gap:5px;font-size:12px}.sl .vtr span{flex:1 0 auto}.sl .vtr small{font-size:11px}.sl .vta{gap:4px}.sl .vta .vxb{flex:1 1 auto;justify-content:center;padding:0 6px 0 4px;font-size:12px;gap:3px;white-space:nowrap}
+.vtr>*{white-space:nowrap}.sl .vte{padding-left:8px;padding-right:8px}.sl .vtr{display:flex;flex-wrap:wrap;column-gap:5px;font-size:12px}.sl .vtr span{flex:1 0 auto}.sl .vtr small{font-size:11px;margin-left:auto}.sl .vta{gap:4px}.sl .vta .vxb{flex:1 1 auto;justify-content:center;padding:0 6px 0 4px;font-size:12px;gap:3px;white-space:nowrap}
 @media (max-height:740px){.vtc{font-size:12.5px;line-height:1.38}.vtb{padding-top:5px;padding-bottom:4px}.vte{padding:5px 10px 6px}.vta{margin-top:5px}.vta .vxb{min-height:30px}}
 @media (prefers-reduced-motion:no-preference){.vtc{transition:top .4s cubic-bezier(.3,.7,.3,1)}.vtc.in{animation:vxO .3s ease-out}}
 #vxDlg{width:min(460px,100%)}#vxDlg[open]{display:flex;flex-direction:column}#vxDlg .dh{padding:10px 12px 10px 16px;flex:none}
@@ -4661,12 +4661,15 @@ const CHART=(()=>{
     const s=VT.k===1&&pl.st[VT.i];if(!s||!s.g)return o;const V=pl.V,X=vtLX()-9,ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},n=st.bars.length;
     if(s.g==='poc')o[s.w]={t:[pw*.24+(X-pw*.24)*ez((T-500)/1500),yOf(V.pocP)]};
     else if(s.g==='zone')o[s.w]={t:[X,yOf(V.vah)+(yOf(V.val)-yOf(V.vah))*ez((T-1700)/1300)]};
-    else if(s.g==='now')o[s.w]={t:[Math.min(pw-6,Math.max(30*zs,xOf(n-1)-st.bs*.6)),yOf(pl.c)]};
+    else if(s.g==='now'){const x=xOf(n-1)-st.bs*.6;o[s.w]={t:[x>pw-4?X:Math.max(30*zs,x),yOf(pl.c)],a:1}}
     else{const near=Math.abs(yOf(pl.lv[0].p)-yOf(pl.lv[1].p))<66*zs;for(const l of pl.lv)o[l.w]={t:[X-(near&&l.w!==s.w?50*zs:0),yOf(l.p)]}}
     return o}
   /* the names of the prices to watch sit on their lines, left of whoever points there */
   const vtPX=()=>{const L=vtPlan().lv,z=vtZ();return Math.max(40,vtLX()-39-(L.length>1&&Math.abs(yOf(L[0].p)-yOf(L[1].p))<66*z?102:52)*z)};
-  const vtFt=(o,zs)=>o.f?o.f:[Math.min(Math.max(o.t[0]-24*zs,30*zs),PW()-10*zs),Math.min(Math.max(o.t[1]+3*zs,62*zs),pBot()-2)];
+  function vtFt(o,zs){if(o.f)return o.f;const F=[Math.min(Math.max(o.t[0]-24*zs,30*zs),PW()-10*zs),Math.min(Math.max(o.t[1]+3*zs,62*zs),pBot()-2)];
+    /* the last candle can sit beside or under a label: step left of it, a dash then joins the pencil and the price */
+    if(o.a){const V=vtPlan().V,L=vtLX();if(V&&V.tot>0)for(const [p,k] of[[V.vah,0],[V.val,0],[V.pocP,34]]){const y=yOf(p),x=L+k;if(F[0]+22*zs>x&&y+9>F[1]-60*zs&&y-9<F[1]+3*zs)F[0]=Math.max(30*zs,Math.min(F[0],x-3-24*zs))}}
+    return F}
   function vtDraw(now,E){if(!VT.k)return;if(st.mode!=='p'){VT.last=0;return}
     const {pw,pb,pbA,ly,bg,up,dn,rgba,pen,pill2}=E,pl=vtPlan(),calm=vtCalm(),zs=vtZ(),raw=VT.last?now-VT.last:0,dt=Math.min(.04,raw/1000);VT.last=now;
     const hold=$('vxDlg').open||P.size>0;if(VT.k===1){if(!hold)VT.t+=Math.min(250,raw);const s=pl.st[VT.i];if(!s||(!calm&&VT.t>s.ms)){vtNext();return}}
@@ -4692,7 +4695,7 @@ const CHART=(()=>{
     for(const [c,Q,pose,fr,lift,rot,br] of dr){const im=mzImg(c,pose,fr)||mzImg(c,'i',2);if(!im)continue;const sx=Math.abs(Q.s)<.12?(Q.s<0?-.12:.12):Q.s;
       ctx.save();ctx.translate(Q.x,Q.y-lift);ctx.rotate(rot);ctx.scale(sx*(2-br),br);ctx.drawImage(im,-30*zs,-64*zs,60*zs,70*zs);ctx.restore()}
     /* a ring on the exact price; when a line sits too near the top for the pencil to reach, a short dash joins the two */
-    if(s)for(const c of['u','e']){const o=to[c],Q=VT.pos[c];if(!o.t||o.t[1]<0||o.t[1]>pbA)continue;const hx=Q.x+24*zs,hy=Q.y-3*zs,dd=Math.hypot(hx-o.t[0],hy-o.t[1]);if(dd>70*zs)continue;
+    if(s)for(const c of['u','e']){const o=to[c],Q=VT.pos[c];if(!o.t||o.t[1]<0||o.t[1]>pbA)continue;const hx=Q.x+24*zs,hy=Q.y-3*zs,dd=Math.hypot(hx-o.t[0],hy-o.t[1]),F=vtFt(o,zs);if(dd>Math.max(70*zs,Math.hypot(F[0]+24*zs-o.t[0],F[1]-3*zs-o.t[1])+12*zs))continue;
       if(dd>7){ctx.strokeStyle=PCC;ctx.lineWidth=1.6;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(o.t[0],o.t[1]);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1}pen(o.t[0]+4,o.t[1],PCC)}
     if(mk)for(const l of pl.lv){const y=yOf(l.p);if(y>0&&y<pbA)pill2(l.n,vtPX(),y,l.s?up:dn,1,y>pbA-26?-1:1)}
     ctx.restore();ctx.textBaseline='middle';
