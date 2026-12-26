@@ -4653,13 +4653,14 @@ const CHART=(()=>{
       o.end={t:`${S} อยู่${k>0?'เหนือ':k<0?'ใต้':'ใน'}โซน 70%`,n:`ประมาณจากแท่งรายวันที่เห็นบนจอ${V.zero?` ไม่นับ ${V.zero} วันที่ไม่มีวอลุ่ม`:''} ไม่ใช่สัญญาณซื้อ`}}
     for(const x of o.st)x.ms=2200+52*x.h.replace(/<[^>]*>/g,'').length;
     VT.pl=o;return o}
-  const vtLX=()=>{const V=vtPlan().V;if(!V||!(V.tot>0))return PW()-90;ctx.save();ctx.font='10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const z=vzP(V),w=Math.max(ctx.measureText(z[0]+fp(V.vah)).width,ctx.measureText(z[1]+fp(V.val)).width);ctx.restore();return PW()-13-w};
-  /* the zone edge names drop the "70%" when the long ones would sit on the last candle */
-  function vzP(V){ctx.save();ctx.font='10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const a=['บนโซน 70% ','ล่างโซน 70% '],w=Math.max(ctx.measureText(a[0]+fp(V.vah)).width,ctx.measureText(a[1]+fp(V.val)).width);ctx.restore();return PW()-13-w<xOf(st.bars.length-1)+st.bs/2+2?['บนโซน ','ล่างโซน ']:a}
+  /* left edge of the zone edge names, with the long names (a) or the short ones (b). The short ones, without "70%", are drawn when the
+     long ones would sit on the last candle; the pencils keep pointing left of where the long ones would be, clear of that candle */
+  const VZL=['บนโซน 70% ','ล่างโซน 70% '],VZS=['บนโซน ','ล่างโซน '],vzX=(V,z)=>{ctx.save();ctx.font='10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w=Math.max(ctx.measureText(z[0]+fp(V.vah)).width,ctx.measureText(z[1]+fp(V.val)).width);ctx.restore();return PW()-13-w},
+    vzP=V=>vzX(V,VZL)<xOf(st.bars.length-1)+st.bs/2+2?VZS:VZL,vtLX=long=>{const V=vtPlan().V;return!V||!(V.tot>0)?PW()-90:vzX(V,long?VZL:vzP(V))};
   const vtZ=()=>Math.min(.85,Math.max(.5,(pBot()-volH())/330));
   /* where both stand at a moment of the talk: {t:tip} points the pencil there, {f:feet} stands */
   function vtTo(T){const zs=vtZ(),pl=vtPlan(),pw=PW(),pv=pBot()-2,o={u:{f:[pw-10-44*zs,pv]},e:{f:[pw-10-14*zs,pv]}};if(VT.k===3)return{u:{f:[pw+42*zs,pv]},e:{f:[pw+72*zs,pv]}};
-    const s=VT.k===1&&pl.st[VT.i];if(!s||!s.g)return o;const V=pl.V,X=vtLX()-9,ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},n=st.bars.length;
+    const s=VT.k===1&&pl.st[VT.i];if(!s||!s.g)return o;const V=pl.V,X=vtLX(1)-9,ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},n=st.bars.length;
     if(s.g==='poc')o[s.w]={t:[pw*.24+(X-pw*.24)*ez((T-500)/1500),yOf(V.pocP)]};
     else if(s.g==='zone')o[s.w]={t:[X,yOf(V.vah)+(yOf(V.val)-yOf(V.vah))*ez((T-1700)/1300)]};
     else if(s.g==='now'){const x=xOf(n-1);o[s.w]={t:[x>pw-4?X:Math.max(30*zs,x),yOf(pl.c)]}}
@@ -4671,12 +4672,12 @@ const CHART=(()=>{
   /* the price labels at the right edge of the chart, which nobody may stand on */
   function vtTags(){const V=vtPlan().V,L=vtLX(),w=PW();return V&&V.tot>0?[[V.vah,0],[V.val,0],[V.pocP,34]].map(([p,k])=>[L+k-3,yOf(p)-9,w,yOf(p)+9]):[]}
   /* where the names of the prices to watch go: on or right beside their own line, at the spot that hides the fewest candles */
-  function vtNm(){const pl=vtPlan(),L=vtLX(),used=vtTags(),o=[];ctx.save();ctx.font='600 9.5px Inter,"Noto Sans Thai",system-ui,sans-serif';
+  function vtNm(){const pl=vtPlan(),L=vtLX(1),used=vtTags(),o=[];ctx.save();ctx.font='600 9.5px Inter,"Noto Sans Thai",system-ui,sans-serif';
     for(const l of pl.lv){const w=ctx.measureText(l.n).width+12,y=yOf(l.p);let B=null;for(const d of[0,-11,11])for(let x=L-20-w/2;x>=w/2+2;x-=6){const b=[x-w/2,y+d-8,x+w/2,y+d+8];let c=vtHid(...b)*2+Math.abs(d)*1.5+(L-x)*.12;for(const u of used)c+=vtLap(b,u)*6;for(const m of pl.lv)if(m!==l&&Math.abs(yOf(m.p)-y-d)<8)c+=60;if(!B||c<B[0])B=[c,x,y+d,b]}
       if(!B)B=[0,w/2+2,y,[0,y-8,w,y+8]];used.push(B[3]);o.push([l,B[1],B[2],B[3]])}ctx.restore();return o}
   /* where each of them stands to point: left or right of the price, level with it or a step above or below (a dash then joins the pencil
      and the price), wherever the fewest candles and no price label end up behind them. Returns {f:feet, d:way they face} for both */
-  function vtSpots(to,zs){const s=vtPlan().st[VT.i],r={},pw=PW(),pv=pBot()-2,X=vtLX(),lv=s&&s.g==='lv',used=[...vtTags(),...(lv?vtNm().map(q=>q[3]):[])];
+  function vtSpots(to,zs){const s=vtPlan().st[VT.i],r={},pw=PW(),pv=pBot()-2,X=vtLX(1),lv=s&&s.g==='lv',used=[...vtTags(),...(lv?vtNm().map(q=>q[3]):[])];
     for(const c of s&&s.w==='e'?['e','u']:['u','e']){const o=to[c];if(!o.t){r[c]={f:o.f,d:0};continue}let B=null;const now=s&&s.g==='now';
       for(const [d,k] of now?[[1,0],[-1,0],[1,40]]:[[1,0],[1,44],[1,88]])for(const m of[0,18,-18,36,-36,54,-54,72,-72,90,-90]){const x=o.t[0]-d*((now?st.bs*.6+2:0)+(24+k)*zs),y=o.t[1]+3*zs+m*zs;
         if(x<28*zs||x>pw-24*zs||y<62*zs||y>pv)continue;const b=[x-21*zs,y-61*zs,x+21*zs,y+3];let q=vtHid(...b)+Math.abs(m)*1.6*zs+k*1.6*zs+(d<0?70:0)+Math.max(0,b[2]-X)*(d<0?.8:6);for(const u of used)q+=vtLap(b,u)*6;if(!B||q<B[0])B=[q,x,y,d,b]}
@@ -4692,7 +4693,7 @@ const CHART=(()=>{
     const s=VT.k===1?pl.st[VT.i]:null,T=calm?1e6:VT.t,[to,at]=vtNow(T,zs),pv=pBot()-2,LX=vtLX(),ez=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
     /* what is being pointed at, lit up on the chart itself */
     ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
-    if(s&&s.g==='poc'){const y=yOf(pl.V.pocP),q=ez((T-500)/1500),x1=pw*.24*ez(T/500)+(LX-4-pw*.24)*q;ctx.strokeStyle=PCC;ctx.globalAlpha=.28;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.lineCap='butt'}
+    if(s&&s.g==='poc'){const y=yOf(pl.V.pocP),q=ez((T-500)/1500),x1=pw*.24*ez(T/500)+(vtLX(1)-4-pw*.24)*q;ctx.strokeStyle=PCC;ctx.globalAlpha=.28;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.lineCap='butt'}
     if(s&&s.g==='zone'){const y0=yOf(pl.V.vah),y1=yOf(pl.V.val);ctx.globalAlpha=.13*ez(T/700);ctx.fillStyle=PCC;ctx.fillRect(0,y0,pw,(y1-y0)*Math.max(.02,ez((T-900)/2100)));ctx.globalAlpha=.8*ez(T/700);ctx.strokeStyle=PCC;ctx.lineWidth=1.4;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(0,y0);ctx.lineTo(LX,y0);if(T>2700||calm){ctx.moveTo(0,y1);ctx.lineTo(LX,y1)}ctx.stroke();ctx.setLineDash([])}
     if(s&&s.g==='now'&&xOf(st.bars.length-1)<=pw){const r=9+3*Math.sin(T/260);ctx.globalAlpha=.3;ctx.fillStyle=PCC;ctx.beginPath();ctx.arc(xOf(st.bars.length-1),ly,r,0,7);ctx.fill()}
     const mk=s&&s.g==='lv'||VT.k===2;if(mk)for(const l of pl.lv){const y=yOf(l.p),col=l.s?up:dn;if(y<0||y>pbA)continue;ctx.globalAlpha=.2;ctx.strokeStyle=col;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(LX-2,y);ctx.stroke()}
