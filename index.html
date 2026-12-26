@@ -3228,6 +3228,21 @@ const SCAN=(()=>{
   const put=(list,set)=>store.putPref({id:'scan',items:list.slice(0,MAX),set:set||setOf(),at:Date.now()});
   // added from the volume group without passing the scan: never shown as passed, whatever is ticked by hand
   const outOf=x=>Array.isArray(x.out)?x.out.filter(t=>typeof t==='string'):null;
+  /* the buy reason the form starts with: only what the scan measured. Items the scan added keep tt, how many of the 8 rules
+     passed (0: a Golden Cross stock that is not in the Trend Template). Items saved before tt existed claim no more than
+     what they still show, and a name typed in by hand says so. */
+  function whyOf(x){
+    const U5='ผ่าน Trend Template 7 จาก 8 ข้อ ไม่ผ่านข้อราคาเหนือเส้น 50 วัน',GX='Golden Cross แต่ไม่ผ่าน Trend Template',TT='ผ่าน Trend Template';
+    if(outOf(x))return 'วอลลุ่มเข้า แต่ไม่ผ่านสแกน';
+    if(x.u50)return U5;
+    if(x.tt===8)return TT;
+    if(x.tt===0)return GX;
+    if(x.scanDay!=null||x.pivot!=null||/^สแกนพบ/.test(x.note||'')){
+      if(/Golden Cross/.test(x.note||''))return x.c150||x.c200?'เจอจากผลสแกน Golden Cross':GX;
+      return x.c150&&x.c200?TT:'เจอจากผลสแกน'}
+    const n=CHK.filter(([k])=>x[k]).length;
+    return n===CHK.length?'เลือกเอง เช็ก Trend Template บนกราฟครบแล้ว':n?`เลือกเอง เช็กบนกราฟผ่าน ${n} จาก ${CHK.length} ข้อ`:'เลือกเอง ยังไม่ได้เช็ก Trend Template';
+  }
   const nums=x=>({e:+x.entry>0?+x.entry:0,st:+x.stop>0?+x.stop:0,tg:+x.target>0?+x.target:0});
   function topHTML(set){
     return `<div class="card">
@@ -3309,7 +3324,7 @@ const SCAN=(()=>{
     if(b){if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
       const x=items().find(i=>i.sym===b.dataset.scbuy);if(!x)return;const {e:en,st,tg}=nums(x);
       openForm(null,x.sym);setCur('USD');$(x.ma>0?'suP':'suB').checked=true;fillCash();if(en)$('fPx').value=en;{const z=RISK.size(en,st);if(z&&z.n>0)$('fQty').value=z.n}
-      $('fWhy').value=[outOf(x)?'วอลลุ่มเข้า แต่ไม่ผ่านสแกน':'ผ่าน Trend Template',st?'ตัดขาดทุน '+st:'',tg?'เป้าขาย '+tg:'',x.note||''].filter(Boolean).join(' · ');preview();return}
+      $('fWhy').value=[whyOf(x),st?'ตัดขาดทุน '+st:'',tg?'เป้าขาย '+tg:'',x.note||''].filter(Boolean).join(' · ');preview();return}
     const m=e.target.closest('[data-scmove]');
     if(m&&store){const x=items().find(i=>i.sym===m.dataset.scmove);if(!x)return;const sym=x.sym;
       if(plans[sym]){toast(`${sym} มีแผนเทรดอยู่แล้ว แก้ได้ที่แท็บหุ้นที่ถือ`);return}
@@ -3675,9 +3690,9 @@ const AUTO=(()=>{
     const p=prefs.scan,items=p&&Array.isArray(p.items)?p.items.filter(i=>i&&typeof i.sym==='string'):[];
     if(items.some(i=>i.sym===sym)){toast(`${sym} อยู่ในรายการแล้ว`);return}
     if(items.length>=80){toast('รายการเก็บได้ไม่เกิน 80 ตัว ลบตัวที่ไม่ดูแล้วออกก่อน');return}
-    const b=mode()==='pb'?nearMA(x,mas()):null,tt=!x.gx,gn=x.gc!=null&&x.gc<=GCD?` Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}`:'';
-    const it=ux?uxItem(x):b?{sym,added:today(),at:Date.now(),c150:tt,c200:tt,c52:x.fromHi!=null&&x.fromHi<=25,...RISK.plan(b.v),pivot:0,ma:b.n,maVal:Math.round(b.v*100)/100,maGap:Math.round(b.gap*10)/10,...(x.u50?{u50:true}:{}),scanDay:d.day,note:`สแกนพบ ${d.day?thDate(d.day):''} RS ${x.rs} ซื้อตอนย่อเส้น ${b.n} วัน${x.u50?' ราคาอยู่ใต้เส้น 50 วัน':''}${gn}`.replace(/\s+/g,' ').trim()}
-      :{sym,added:today(),at:Date.now(),c150:tt,c200:tt,c52:x.fromHi!=null&&x.fromHi<=25,...(x.pivot?RISK.plan(x.pivot):{}),pivot:x.pivot||0,ext:x.ext,scanDay:d.day,note:`สแกนพบ ${d.day?thDate(d.day):''} RS ${x.rs}${gn}`.replace(/\s+/g,' ').trim()};
+    const b=mode()==='pb'?nearMA(x,mas()):null,tt=!x.gx,rk={tt:x.gx?0:x.u50?7:8,...(x.u50?{u50:true}:{})},gn=x.gc!=null&&x.gc<=GCD?` Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}`:'';
+    const it=ux?uxItem(x):b?{sym,added:today(),at:Date.now(),c150:tt,c200:tt,c52:x.fromHi!=null&&x.fromHi<=25,...RISK.plan(b.v),pivot:0,ma:b.n,maVal:Math.round(b.v*100)/100,maGap:Math.round(b.gap*10)/10,...rk,scanDay:d.day,note:`สแกนพบ ${d.day?thDate(d.day):''} RS ${x.rs} ซื้อตอนย่อเส้น ${b.n} วัน${x.u50?' ราคาอยู่ใต้เส้น 50 วัน':''}${gn}`.replace(/\s+/g,' ').trim()}
+      :{sym,added:today(),at:Date.now(),c150:tt,c200:tt,c52:x.fromHi!=null&&x.fromHi<=25,...(x.pivot?RISK.plan(x.pivot):{}),pivot:x.pivot||0,ext:x.ext,...rk,scanDay:d.day,note:`สแกนพบ ${d.day?thDate(d.day):''} RS ${x.rs}${gn}`.replace(/\s+/g,' ').trim()};
     try{await store.putPref({id:'scan',items:[it].concat(items).slice(0,80),set:p&&p.set==='high'?'high':'low',at:Date.now()});toast(`เพิ่ม ${sym} เข้ารายการแล้ว ${ux?'ใส่จุดซื้อเอง':'ใส่แผนเทรด'}ได้ด้านล่าง`)}
     catch(e){toast('บันทึกไม่สำเร็จ ลองอีกครั้ง')}
   }
