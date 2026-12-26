@@ -1170,6 +1170,67 @@ async function boot(){
 
 const PIC_MEM=false;
 /* ---------- mini office ---------- */
+/* the plush look shared by the office staff and the chart's bull and bear: soft round fur with shading, scalloped fluffy edges,
+   glossy eyes; plain shapes and gradients only (no filters), so it stays light on phones. Feet at 0,0, head centre 0,-33. */
+const PLUSH=(()=>{
+  const hx=h=>{h=h.replace('#','');if(h.length===3)h=h.replace(/./g,c=>c+c);const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+  const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+  const lt=(c,t)=>mix(c,'#ffffff',t),dk=(c,t)=>mix(c,'#000000',t),F=v=>(+v).toFixed(2);
+  const hash=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+  /* a fluffy outline: an ellipse whose edge is made of soft round tufts */
+  function cloud(cx,cy,rx,ry,n,amp,r0=0){let d='';const P=a=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)];
+    for(let i=0;i<=n;i++){const a=r0+i*2*Math.PI/n,[x,y]=P(a);if(!i){d+=`M${F(x)} ${F(y)}`;continue}
+      const m=a-Math.PI/n,k=1+amp/Math.min(rx,ry);d+=`Q${F(cx+rx*k*Math.cos(m))} ${F(cy+ry*k*Math.sin(m))} ${F(x)} ${F(y)}`}
+    return d+'Z'}
+  function pal(kind,o){const bu=kind==='bull'||kind==='u';
+    const fur=o.fur||(bu?'#B5643A':'#7A5230'),suit=o.suit||(bu?'#3A5A8C':'#56607A'),sn=o.sn||(bu?'#EFC3A0':'#D8B28A');
+    const c={bu,fur,suit,sn,horn:o.horn||'#F4E7C9',tuft:o.tuft||(bu?'#6E3A1F':dk(fur,.25)),ear:o.ear||(bu?'#F2B8B0':lt(sn,.15))};
+    c.p='pz'+hash([kind,fur,suit,sn,c.horn,c.tuft,c.ear].join());return c}
+  function defs(c){const p=c.p;
+    const rg=(id,a,b,d,fx=.36,fy=.3)=>`<radialGradient id="${p}${id}" cx="${fx+.1}" cy="${fy+.12}" r=".72" fx="${fx}" fy="${fy}"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${d}"/></radialGradient>`;
+    return`<defs>${rg('f',lt(c.fur,.34),c.fur,dk(c.fur,.3))}${rg('t',lt(c.tuft,.3),c.tuft,dk(c.tuft,.3))}${rg('s',lt(c.sn,.5),c.sn,dk(c.sn,.16),.4,.25)}${rg('e',lt(c.ear,.3),c.ear,dk(c.ear,.2))}`+
+      `<linearGradient id="${p}c" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="${lt(c.suit,.28)}"/><stop offset=".5" stop-color="${c.suit}"/><stop offset="1" stop-color="${dk(c.suit,.32)}"/></linearGradient>`+
+      `<linearGradient id="${p}h" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${dk(c.horn,.12)}"/><stop offset=".6" stop-color="${c.horn}"/><stop offset="1" stop-color="${lt(c.horn,.6)}"/></linearGradient>`+
+      `<linearGradient id="${p}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A3F4B"/><stop offset=".6" stop-color="#22252D"/><stop offset="1" stop-color="#15171C"/></linearGradient>`+
+      `<radialGradient id="${p}g" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4A3528"/><stop offset=".55" stop-color="#1A1216"/><stop offset="1" stop-color="#050406"/></radialGradient>`+
+      `<radialGradient id="${p}b" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF8DA0" stop-opacity=".85"/><stop offset="1" stop-color="#FF8DA0" stop-opacity="0"/></radialGradient>`+
+      `<radialGradient id="${p}o" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>`}
+  const shadow=c=>`<ellipse cx="0" cy="0" rx="10" ry="3.2" fill="url(#${c.p}o)"/>`;
+  /* one leg: trouser with a soft round foot (hoof for the bull, fluffy paw for the bear) */
+  function leg(c,x,dy,cls){const fx=x+2.25,foot=c.bu?`<ellipse cx="${F(fx)}" cy="-1.1" rx="2.9" ry="1.7" fill="#3B2A22"/><ellipse cx="${F(fx-.8)}" cy="-1.7" rx="1.1" ry=".5" fill="#fff" opacity=".22"/>`:
+      `<path d="${cloud(fx,-1.3,3,1.9,7,.55)}" fill="url(#${c.p}f)"/>`;
+    return`<g${cls?` class="${cls}"`:''}${dy?` transform="translate(0 ${F(dy)})"`:''}><rect x="${F(x)}" y="-9" width="4.5" height="8.4" rx="2" fill="url(#${c.p}l)"/>${foot}</g>`}
+  /* the jacket, shaded like soft cloth, with the shirt opening; the tie is drawn by the caller */
+  const torso=c=>`<path d="M-9 -8 Q-9.4 -24.4 0 -24.4 Q9.4 -24.4 9 -8 Z" fill="url(#${c.p}c)"/><path d="M-7.4 -19.5 Q-6 -23 -2 -23.6" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.1" stroke-linecap="round"/>`+
+    `<path d="M-3.2 -24.2 L0 -17.6 L3.2 -24.2 Z" fill="#F7F7F4"/><path d="M-3.2 -24.2 L-1.3 -13.5 M3.2 -24.2 L1.3 -13.5" stroke="${dk(c.suit,.4)}" stroke-width=".55" fill="none" opacity=".7"/>`+
+    `<ellipse cx="0" cy="-23.4" rx="6.5" ry="1.8" fill="#000" opacity=".16"/>`;
+  /* an arm hanging from the shoulder at sx: sleeve plus a fluffy paw */
+  const arm=(c,sx)=>`<rect x="${F(sx-2.1)}" y="-21.2" width="4.2" height="11.2" rx="2.1" fill="url(#${c.p}c)"/><path d="${cloud(sx,-9.5,2.75,2.75,8,.5)}" fill="url(#${c.p}f)"/>`;
+  function eyes(c,o){let g='';for(const x of[-3.7,3.7])g+=`<ellipse cx="${x}" cy="-34.6" rx="1.62" ry="1.86" fill="url(#${c.p}g)"/><circle cx="${F(x+.55)}" cy="-35.4" r=".62" fill="#fff"/><circle cx="${F(x-.45)}" cy="-33.9" r=".28" fill="#fff" opacity=".85"/>`;
+    g+=`<ellipse cx="-6.5" cy="-30.4" rx="2.4" ry="1.5" fill="url(#${c.p}b)"/><ellipse cx="6.5" cy="-30.4" rx="2.4" ry="1.5" fill="url(#${c.p}b)"/>`;
+    if(o.glasses)g+=`<circle cx="-3.7" cy="-34.7" r="2.85" fill="#fff" fill-opacity=".1" stroke="#1D1D22" stroke-width=".7"/><circle cx="3.7" cy="-34.7" r="2.85" fill="#fff" fill-opacity=".1" stroke="#1D1D22" stroke-width=".7"/><path d="M-.85 -34.9 H.85" stroke="#1D1D22" stroke-width=".7"/><path d="M-5.3 -36.4 Q-4.6 -37.1 -3.6 -37.2 M2.1 -36.4 Q2.8 -37.1 3.8 -37.2" stroke="#fff" stroke-opacity=".6" stroke-width=".45" fill="none" stroke-linecap="round"/>`;
+    return g}
+  /* soft fur strands so the head reads as fluffy, light on the lit side and darker underneath */
+  function strands(c){const L=lt(c.fur,.5),D=dk(c.fur,.35);let g='';
+    for(const [x,y,a] of[[-6.6,-38.6,-40],[-3.2,-41.2,-15],[-8.4,-34.6,-70],[1.2,-41.6,10],[-5.4,-40.4,-28]])g+=`<path d="M${x} ${y} q${F(Math.cos(a*Math.PI/180)*1.6)} ${F(Math.sin(a*Math.PI/180)*1.6-.9)} ${F(Math.cos(a*Math.PI/180)*2.6)} ${F(Math.sin(a*Math.PI/180)*2.6)}" stroke="${L}" stroke-width=".55" fill="none" stroke-linecap="round" opacity=".75"/>`;
+    for(const [x,y] of[[7.4,-27.4],[5.4,-24.8],[8.8,-31]])g+=`<path d="M${x} ${y} q.9 .6 .5 1.9" stroke="${D}" stroke-width=".55" fill="none" stroke-linecap="round" opacity=".55"/>`;
+    return g}
+  function head(c,o){const p=c.p;let g='';
+    if(c.bu){
+      g+=`<path d="M-7.8 -37.4 Q-15.6 -40 -14.4 -49 Q-13.4 -47.2 -12.4 -46.6 Q-10.8 -42.3 -5.4 -41.4 Z" fill="url(#${p}h)"/><path d="M7.8 -37.4 Q15.6 -40 14.4 -49 Q13.4 -47.2 12.4 -46.6 Q10.8 -42.3 5.4 -41.4 Z" fill="url(#${p}h)"/>`+
+        `<path d="M-12.3 -44.6 Q-11.1 -44.3 -10.6 -43.2 M12.3 -44.6 Q11.1 -44.3 10.6 -43.2" stroke="${dk(c.horn,.25)}" stroke-width=".45" fill="none"/>`;
+      for(const s of[-1,1])g+=`<g transform="rotate(${s*22} ${s*11.6} -33.6)"><path d="${cloud(s*11.6,-33.6,4.4,2.5,8,.45)}" fill="url(#${p}f)"/><ellipse cx="${F(s*12.1)}" cy="-33.5" rx="2.4" ry="1.1" fill="url(#${p}e)"/></g>`;
+    }else for(const s of[-1,1])g+=`<path d="${cloud(s*8.3,-41.6,4.3,4.2,9,.55)}" fill="url(#${p}f)"/><circle cx="${F(s*8.1)}" cy="-41.2" r="2.2" fill="url(#${p}e)"/>`;
+    g+=`<path d="${cloud(0,-33,10.8,10.3,18,1.05,.2)}" fill="url(#${p}f)"/>`;
+    g+=`<path d="M-7.6 -39.2 Q-3.6 -43.4 2.4 -42.6" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" fill="none" stroke-linecap="round"/>`+strands(c);
+    if(c.bu)g+=`<path d="${cloud(0,-42.2,4.6,2.6,9,.75,Math.PI)}" fill="url(#${p}t)"/><circle cx="-1.6" cy="-43.4" r=".7" fill="#fff" opacity=".25"/>`+
+      `<ellipse cx="0" cy="-27.4" rx="7.3" ry="4.9" fill="url(#${p}s)"/><ellipse cx="-2.7" cy="-27.6" rx="1.15" ry="1.55" fill="#5B2E18"/><ellipse cx="2.7" cy="-27.6" rx="1.15" ry="1.55" fill="#5B2E18"/><ellipse cx="-1.9" cy="-30.4" rx="2.2" ry=".8" fill="#fff" opacity=".5"/>`+
+      `<path d="M-2.5 -23.6 A2.5 2.5 0 0 0 2.5 -23.6" fill="none" stroke="#E2B14A" stroke-width="1.1"/><path d="M-1.7 -22.1 A1.6 1.6 0 0 0 .4 -21.3" fill="none" stroke="#FFF1B8" stroke-width=".4"/>`;
+    else g+=`<ellipse cx="0" cy="-28.4" rx="5.8" ry="4.3" fill="url(#${p}s)"/><path d="M-2.4 -30.6 Q0 -31.9 2.4 -30.6 Q2.2 -28.6 0 -28.3 Q-2.2 -28.6 -2.4 -30.6 Z" fill="#2A1A10"/><ellipse cx="-.8" cy="-30.6" rx=".8" ry=".38" fill="#fff" opacity=".6"/>`+
+      `<path d="M0 -28.4 V-27 M-1.7 -26.5 Q0 -25.2 1.7 -26.5" fill="none" stroke="#2A1A10" stroke-width=".7" stroke-linecap="round"/><ellipse cx="-2.2" cy="-31.2" rx="1.6" ry=".6" fill="#fff" opacity=".35"/>`;
+    return g+eyes(c,o)}
+  return{pal,defs,shadow,leg,torso,arm,head,cloud,lt,dk}
+})();
 const OF=(()=>{
   const S0=21,OX=172,OY=80,K=.62,SPD=0.9;
   const P=(x,y)=>[OX+(x-y)*0.866*S0,OY+(x+y)*0.5*S0];
@@ -1225,23 +1286,16 @@ const OF=(()=>{
     return'';
   }
   function staffSVG(kind,o,th){
-    const bull=kind==='bull';
-    const fur=o.fur||(bull?'#B5643A':'#7A5230'),suit=o.suit,tie=o.tie||(bull?'#2FA866':'#E0524F'),sn=o.sn||(bull?'#EFC3A0':'#D8B28A');
-    let g=`<ellipse cx="0" cy="0" rx="9" ry="3" fill="#000" opacity=".22"/><rect x="-6" y="-9" width="4.5" height="9" rx="2" fill="#20232A" class="lgA"/><rect x="1.5" y="-9" width="4.5" height="9" rx="2" fill="#20232A" class="lgB"/><g class="bod"><path d="M-9 -8 Q-9 -24 0 -24 Q9 -24 9 -8 Z" fill="${suit}"/>`;
+    const c=PLUSH.pal(kind,o),tie=o.tie||(c.bu?'#2FA866':'#E0524F');
+    let g=PLUSH.defs(c)+PLUSH.shadow(c)+PLUSH.leg(c,-6,0,'lgA')+PLUSH.leg(c,1.5,0,'lgB')+'<g class="bod">'+PLUSH.torso(c);
     if(th==='song')g+=`<g fill="#FFE27A"><circle cx="-5" cy="-14" r="1.5"/><circle cx="4.6" cy="-11.5" r="1.5"/><circle cx="5.5" cy="-19" r="1.2"/></g><g fill="#FF8FB1"><circle cx="-6.2" cy="-19.5" r="1.2"/><circle cx="-1" cy="-10.6" r="1.3"/><circle cx="1.8" cy="-16.5" r="1.1"/></g>`;
-    g+=`<path d="M-3 -24 L0 -18 L3 -24 Z" fill="#fff"/>`;
     if(o.bow)g+=`<path d="M0 -20.6 L-4 -22.6 L-4 -18.4 Z M0 -20.6 L4 -22.6 L4 -18.4 Z" fill="${tie}"/><circle cx="0" cy="-20.6" r="1.1" fill="${tie}"/>`;
-    else g+=`<path d="M-1.4 -21 L1.4 -21 L1 -12 L0 -10.5 L-1 -12 Z" fill="${tie}"/>`;
+    else g+=`<path d="M-1.4 -21 L1.4 -21 L1 -12 L0 -10.5 L-1 -12 Z" fill="${tie}"/><path d="M-.6 -20.4 L-.3 -13" stroke="#fff" stroke-opacity=".3" stroke-width=".5"/>`;
     if(o.vest)g+=`<path d="M-7.2 -9 L-7.2 -20 L-3 -20 L-1.2 -12 L-1.2 -9 Z M7.2 -9 L7.2 -20 L3 -20 L1.2 -12 L1.2 -9 Z" fill="${o.vest}"/><circle cx="-2.4" cy="-13" r=".6" fill="#F2C14E"/><circle cx="2.4" cy="-13" r=".6" fill="#F2C14E"/>`;
     if(o.prop==='shield'&&th!=='loy')g+=`<path d="M-5.6 -19 l2.6 1 v2.2 c0 1.6 -1.1 2.8 -2.6 3.4 c-1.5 -.6 -2.6 -1.8 -2.6 -3.4 v-2.2z" fill="#F2C14E" stroke="#9C7420" stroke-width=".4"/>`;
-    g+=`<rect x="-11.5" y="-21" width="4" height="11" rx="2" fill="${suit}"/><rect x="7.5" y="-21" width="4" height="11" rx="2" fill="${suit}"/><circle cx="-9.5" cy="-9.5" r="2.4" fill="${fur}"/><circle cx="9.5" cy="-9.5" r="2.4" fill="${fur}"/>`;
+    g+=PLUSH.arm(c,-9.5)+PLUSH.arm(c,9.5);
     if(o.scarf)g+=`<path d="M-6.6 -24.6 Q0 -21 6.6 -24.6 L6.2 -22 Q0 -18.6 -6.2 -22 Z" fill="${o.scarf}"/><path d="M3.4 -21.4 L5.6 -14.5 L3 -14 L1.6 -20.8 Z" fill="${o.scarf}"/>`;
-    const horn=o.horn||'#F4E7C9',tuft=o.tuft||'#6E3A1F';
-    if(bull)g+=`<path d="M-8 -37 Q-15 -40 -14 -48 Q-11 -42 -5 -41 Z" fill="${horn}" stroke="#CDBA8E" stroke-width=".6"/><path d="M8 -37 Q15 -40 14 -48 Q11 -42 5 -41 Z" fill="${horn}" stroke="#CDBA8E" stroke-width=".6"/><ellipse cx="-11" cy="-34" rx="4" ry="2.2" fill="${fur}" transform="rotate(-20 -11 -34)"/><ellipse cx="11" cy="-34" rx="4" ry="2.2" fill="${fur}" transform="rotate(20 11 -34)"/><circle cx="0" cy="-33" r="10" fill="${fur}"/><path d="M-4 -42 Q0 -45 4 -42 Q2 -39 0 -40 Q-2 -39 -4 -42Z" fill="${tuft}"/><ellipse cx="0" cy="-27.5" rx="7" ry="4.6" fill="${sn}"/><ellipse cx="-2.6" cy="-27.5" rx="1.1" ry="1.5" fill="#5B2E18"/><ellipse cx="2.6" cy="-27.5" rx="1.1" ry="1.5" fill="#5B2E18"/><path d="M-2.4 -23.4 A2.4 2.4 0 0 0 2.4 -23.4" fill="none" stroke="#D9A53A" stroke-width="1"/>`;
-    else g+=`<circle cx="-8" cy="-41" r="4" fill="${fur}"/><circle cx="8" cy="-41" r="4" fill="${fur}"/><circle cx="-8" cy="-41" r="2" fill="${o.ear||sn}"/><circle cx="8" cy="-41" r="2" fill="${o.ear||sn}"/><circle cx="0" cy="-33" r="10" fill="${fur}"/><ellipse cx="0" cy="-28.5" rx="5.4" ry="4" fill="${sn}"/><ellipse cx="0" cy="-30" rx="2.2" ry="1.5" fill="#2A1A10"/><path d="M0 -28.5 V-27 M-1.6 -26.6 Q0 -25.4 1.6 -26.6" fill="none" stroke="#2A1A10" stroke-width=".7" stroke-linecap="round"/>`;
-    g+=`<circle cx="-3.6" cy="-35" r="1.3" fill="#1D1D22"/><circle cx="3.6" cy="-35" r="1.3" fill="#1D1D22"/><circle cx="-3.2" cy="-35.5" r=".4" fill="#fff"/><circle cx="4" cy="-35.5" r=".4" fill="#fff"/>`;
-    if(o.blush)g+=`<ellipse cx="-6" cy="-30.5" rx="1.8" ry="1" fill="#FF9AA8" opacity=".7"/><ellipse cx="6" cy="-30.5" rx="1.8" ry="1" fill="#FF9AA8" opacity=".7"/>`;
-    if(o.glasses)g+=`<circle cx="-3.6" cy="-35" r="2.6" fill="none" stroke="#1D1D22" stroke-width=".7"/><circle cx="3.6" cy="-35" r="2.6" fill="none" stroke="#1D1D22" stroke-width=".7"/><path d="M-1 -35 H1" stroke="#1D1D22" stroke-width=".7"/>`;
+    g+=PLUSH.head(c,o);
     if(th==='loy')g+=`<path d="M-6.5 -23 Q0 -13 6.5 -23" fill="none" stroke="#F7F3E8" stroke-width="2.2" stroke-dasharray="1.6 .9"/><path d="M-6.5 -23 Q0 -13 6.5 -23" fill="none" stroke="#FFD24A" stroke-width="1" stroke-dasharray=".6 2"/><path d="M0 -18 L-1.3 -13.5 L1.3 -13.5 Z" fill="#E8436B"/>`;
     g+=hat(kind,th);
     if(th==='song')g+=`<g class="gun"><rect x="7" y="-14.6" width="10" height="3.6" rx="1.4" fill="#1FB6FF"/><rect x="15.5" y="-13.8" width="3.4" height="2" rx=".8" fill="#FFB703"/><rect x="8" y="-17.8" width="4.6" height="3.6" rx="1.2" fill="#4FD1FF" stroke="#1C8FC4" stroke-width=".4"/><rect x="8.2" y="-11.4" width="2.2" height="4" rx=".8" fill="#1C8FC4"/></g>`;
@@ -4117,20 +4171,16 @@ const CHART=(()=>{
      the bear from the analysis room), drawn once as pictures in a few poses: i standing, d drawing with a pencil, c cheering,
      g holding up a sign; frame 0 and 1 step, 2 stands */
   const MZ={img:{},pos:null,last:0},MZF=1500;
-  function mzSVG(kind,pose,f){const bu=kind==='u',fur=bu?'#B5643A':'#7A5230',suit=bu?'#3A5A8C':'#56607A',tie=bu?'#2FA866':'#E0524F',sn=bu?'#EFC3A0':'#D8B28A',pc=bu?'#2FA866':'#E0524F';
+  function mzSVG(kind,pose,f){const bu=kind==='u',c=PLUSH.pal(kind,bu?{suit:'#3A5A8C'}:{suit:'#56607A'}),tie=bu?'#2FA866':'#E0524F',pc=bu?'#2FA866':'#E0524F';
     const la=f===0?-1.8:0,lb=f===1?-1.8:0,bob=f<2?-.7:0,A={i:[6,-6],d:[14,-55],c:[155,-155],g:[10,-170]}[pose]||[6,-6];
-    const arm=(sx,a)=>`<g transform="rotate(${a} ${sx} -19)"><rect x="${sx-2}" y="-21" width="4" height="11" rx="2" fill="${suit}"/><circle cx="${sx}" cy="-9.5" r="2.4" fill="${fur}"/></g>`;
-    let g=`<ellipse cx="0" cy="0" rx="9" ry="3" fill="#000" opacity=".22"/><rect x="-6" y="${-9+la}" width="4.5" height="9" rx="2" fill="#20232A"/><rect x="1.5" y="${-9+lb}" width="4.5" height="9" rx="2" fill="#20232A"/><g transform="translate(0 ${bob})">`;
-    g+=`<path d="M-9 -8 Q-9 -24 0 -24 Q9 -24 9 -8 Z" fill="${suit}"/><path d="M-3 -24 L0 -18 L3 -24 Z" fill="#fff"/><path d="M-1.4 -21 L1.4 -21 L1 -12 L0 -10.5 L-1 -12 Z" fill="${tie}"/>`;
+    const arm=(sx,a)=>`<g transform="rotate(${a} ${sx} -19)">${PLUSH.arm(c,sx)}</g>`;
+    let g=PLUSH.defs(c)+PLUSH.shadow(c)+PLUSH.leg(c,-6,la)+PLUSH.leg(c,1.5,lb)+`<g transform="translate(0 ${bob})">`+PLUSH.torso(c)+
+      `<path d="M-1.4 -21 L1.4 -21 L1 -12 L0 -10.5 L-1 -12 Z" fill="${tie}"/><path d="M-.6 -20.4 L-.3 -13" stroke="#fff" stroke-opacity=".3" stroke-width=".5"/>`;
     g+=arm(-9.5,A[0]);
     if(pose==='d'){const hx=17.3,hy=-13.6,tx=24,ty=-3,L=Math.hypot(tx-hx,ty-hy),ux=(tx-hx)/L,uy=(ty-hy)/L,bx=tx-ux*3.4,by=ty-uy*3.4,sx=hx-ux*3,sy=hy-uy*3,nx=-uy*1.5,ny=ux*1.5,f2=v=>v.toFixed(2);
-      g+=`<line x1="${f2(sx)}" y1="${f2(sy)}" x2="${f2(bx)}" y2="${f2(by)}" stroke="${pc}" stroke-width="3"/><line x1="${f2(sx)}" y1="${f2(sy)}" x2="${f2(sx+ux*1.3)}" y2="${f2(sy+uy*1.3)}" stroke="#F4A6B8" stroke-width="3"/>`+
+      g+=`<line x1="${f2(sx)}" y1="${f2(sy)}" x2="${f2(bx)}" y2="${f2(by)}" stroke="${pc}" stroke-width="3"/><line x1="${f2(sx+nx*.35)}" y1="${f2(sy+ny*.35)}" x2="${f2(bx+nx*.35)}" y2="${f2(by+ny*.35)}" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/><line x1="${f2(sx)}" y1="${f2(sy)}" x2="${f2(sx+ux*1.3)}" y2="${f2(sy+uy*1.3)}" stroke="#F4A6B8" stroke-width="3"/>`+
         `<path d="M${f2(bx+nx)} ${f2(by+ny)} L${f2(bx-nx)} ${f2(by-ny)} L${tx} ${ty} Z" fill="#F2D2A0"/><path d="M${f2(tx-ux*1.2+nx*.4)} ${f2(ty-uy*1.2+ny*.4)} L${f2(tx-ux*1.2-nx*.4)} ${f2(ty-uy*1.2-ny*.4)} L${tx} ${ty} Z" fill="#2A2A2A"/>`}
-    g+=arm(9.5,A[1]);
-    if(bu)g+=`<path d="M-8 -37 Q-15 -40 -14 -48 Q-11 -42 -5 -41 Z" fill="#F4E7C9" stroke="#CDBA8E" stroke-width=".6"/><path d="M8 -37 Q15 -40 14 -48 Q11 -42 5 -41 Z" fill="#F4E7C9" stroke="#CDBA8E" stroke-width=".6"/><ellipse cx="-11" cy="-34" rx="4" ry="2.2" fill="${fur}" transform="rotate(-20 -11 -34)"/><ellipse cx="11" cy="-34" rx="4" ry="2.2" fill="${fur}" transform="rotate(20 11 -34)"/><circle cx="0" cy="-33" r="10" fill="${fur}"/><path d="M-4 -42 Q0 -45 4 -42 Q2 -39 0 -40 Q-2 -39 -4 -42Z" fill="#6E3A1F"/><ellipse cx="0" cy="-27.5" rx="7" ry="4.6" fill="${sn}"/><ellipse cx="-2.6" cy="-27.5" rx="1.1" ry="1.5" fill="#5B2E18"/><ellipse cx="2.6" cy="-27.5" rx="1.1" ry="1.5" fill="#5B2E18"/><path d="M-2.4 -23.4 A2.4 2.4 0 0 0 2.4 -23.4" fill="none" stroke="#D9A53A" stroke-width="1"/>`;
-    else g+=`<circle cx="-8" cy="-41" r="4" fill="${fur}"/><circle cx="8" cy="-41" r="4" fill="${fur}"/><circle cx="-8" cy="-41" r="2" fill="${sn}"/><circle cx="8" cy="-41" r="2" fill="${sn}"/><circle cx="0" cy="-33" r="10" fill="${fur}"/><ellipse cx="0" cy="-28.5" rx="5.4" ry="4" fill="${sn}"/><ellipse cx="0" cy="-30" rx="2.2" ry="1.5" fill="#2A1A10"/><path d="M0 -28.5 V-27 M-1.6 -26.6 Q0 -25.4 1.6 -26.6" fill="none" stroke="#2A1A10" stroke-width=".7" stroke-linecap="round"/>`;
-    g+=`<circle cx="-3.6" cy="-35" r="1.3" fill="#1D1D22"/><circle cx="3.6" cy="-35" r="1.3" fill="#1D1D22"/><circle cx="-3.2" cy="-35.5" r=".4" fill="#fff"/><circle cx="4" cy="-35.5" r=".4" fill="#fff"/><ellipse cx="-6.2" cy="-30.5" rx="1.8" ry="1" fill="#FF9AA8" opacity=".7"/><ellipse cx="6.2" cy="-30.5" rx="1.8" ry="1" fill="#FF9AA8" opacity=".7"/>`;
-    if(!bu)g+=`<circle cx="-3.6" cy="-35" r="2.6" fill="none" stroke="#1D1D22" stroke-width=".7"/><circle cx="3.6" cy="-35" r="2.6" fill="none" stroke="#1D1D22" stroke-width=".7"/><path d="M-1 -35 H1" stroke="#1D1D22" stroke-width=".7"/>`;
+    g+=arm(9.5,A[1])+PLUSH.head(c,{glasses:!bu});
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -64 60 70" width="240" height="280">${g}</g></svg>`}
   function mzImg(kind,pose,f){const k=kind+pose+f;let im=MZ.img[k];if(!im){im=new Image();im.onload=()=>redraw();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(mzSVG(kind,pose,f));MZ.img[k]=im}return im.complete&&im.naturalWidth?im:null}
   function draw(){raf=0;if(!ctx||!W||!H)return;
