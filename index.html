@@ -4402,7 +4402,7 @@ const CHART=(()=>{
     /* Volume Profile and VWAP labels at the right, and their prices on the scale unless they would hide the last close or each other */
     if(VP){ctx.textBaseline='middle';const tg=[];
       if(VP.tot>0){const y=yOf(VP.pocP);lab('POC '+fp(VP.pocP),y,PCC,1,1,y<8?1:y>pbA-8?-1:0);
-        for(const [p,t] of[[VP.vah,'บนโซน 70% '],[VP.val,'ล่างโซน 70% ']]){const y2=yOf(p);if(y2>4&&y2<pbA-4)lab(t+fp(p),y2,PCC,0,1)}tg.push([VP.pocP,PCC])}
+        const vz=vzP(VP);for(const [p,t] of[[VP.vah,vz[0]],[VP.val,vz[1]]]){const y2=yOf(p);if(y2>4&&y2<pbA-4)lab(t+fp(p),y2,PCC,0,1)}tg.push([VP.pocP,PCC])}
       if(VW&&VW.v!=null){const y=yOf(VW.v);lab('VWAP '+fp(VW.v),y,VC,1,1,y<8?1:y>pbA-8?-1:0);tg.push([VW.v,VC])}
       ctx.font=font;ctx.textBaseline='middle';const used=[ly];for(const l of st.lines)if(l.k==='r')used.push(yOf(l.tp),yOf(l.a.p),yOf(l.sl));
       for(const [p,col] of tg){const y=yOf(p);if(y>9&&y<pb-9&&used.every(u=>Math.abs(y-u)>=18)){tag(y,fp(p),col,'#fff');used.push(y)}}}
@@ -4652,7 +4652,9 @@ const CHART=(()=>{
       o.end={t:`${S} อยู่${k>0?'เหนือ':k<0?'ใต้':'ใน'}โซน 70%`,n:`ประมาณจากแท่งรายวันที่เห็นบนจอ${V.zero?` ไม่นับ ${V.zero} วันที่ไม่มีวอลุ่ม`:''} ไม่ใช่สัญญาณซื้อ`}}
     for(const x of o.st)x.ms=2200+52*x.h.replace(/<[^>]*>/g,'').length;
     VT.pl=o;return o}
-  const vtLX=()=>{const V=vtPlan().V;if(!V||!(V.tot>0))return PW()-90;ctx.save();ctx.font='10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const w=Math.max(ctx.measureText('บนโซน 70% '+fp(V.vah)).width,ctx.measureText('ล่างโซน 70% '+fp(V.val)).width);ctx.restore();return PW()-13-w};
+  const vtLX=()=>{const V=vtPlan().V;if(!V||!(V.tot>0))return PW()-90;ctx.save();ctx.font='10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const z=vzP(V),w=Math.max(ctx.measureText(z[0]+fp(V.vah)).width,ctx.measureText(z[1]+fp(V.val)).width);ctx.restore();return PW()-13-w};
+  /* the zone edge names drop the "70%" when the long ones would sit on the last candle */
+  function vzP(V){ctx.save();ctx.font='10.5px Inter,"Noto Sans Thai",system-ui,sans-serif';const a=['บนโซน 70% ','ล่างโซน 70% '],w=Math.max(ctx.measureText(a[0]+fp(V.vah)).width,ctx.measureText(a[1]+fp(V.val)).width);ctx.restore();return PW()-13-w<xOf(st.bars.length-1)+st.bs/2+2?['บนโซน ','ล่างโซน ']:a}
   const vtZ=()=>Math.min(.85,Math.max(.5,(pBot()-volH())/330));
   /* where both stand at a moment of the talk: {t:tip} points the pencil there, {f:feet} stands */
   function vtTo(T){const zs=vtZ(),pl=vtPlan(),pw=PW(),pv=pBot()-2,o={u:{f:[pw-10-44*zs,pv]},e:{f:[pw-10-14*zs,pv]}};if(VT.k===3)return{u:{f:[pw+42*zs,pv]},e:{f:[pw+72*zs,pv]}};
