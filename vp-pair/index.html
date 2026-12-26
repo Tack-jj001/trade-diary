@@ -4698,7 +4698,8 @@ const CHART=(()=>{
     /* a ring on the exact price; when a line sits too near the top for the pencil to reach, a short dash joins the two */
     if(s)for(const c of['u','e']){const o=to[c],Q=VT.pos[c];if(!o.t||o.t[1]<0||o.t[1]>pbA)continue;const hx=Q.x+24*zs,hy=Q.y-3*zs,dd=Math.hypot(hx-o.t[0],hy-o.t[1]),F=vtFt(o,zs);if(dd>Math.max(70*zs,Math.hypot(F[0]+24*zs-o.t[0],F[1]-3*zs-o.t[1])+12*zs))continue;
       if(dd>7){ctx.strokeStyle=PCC;ctx.lineWidth=1.6;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(o.t[0],o.t[1]);ctx.stroke();ctx.setLineDash([]);ctx.lineWidth=1}pen(o.t[0]+4,o.t[1],PCC)}
-    if(mk)for(const l of pl.lv){const y=yOf(l.p);if(y>0&&y<pbA)pill2(l.n,vtPX(),y,l.s?up:dn,1,y>pbA-26?-1:1)}
+    /* a tag the bubble would cut in half is left out: the bubble itself names that price */
+    const cut=y=>VT.bx&&vtPX()-34<VT.bx[2]&&y+10>VT.bx[0]&&y-10<VT.bx[1];if(mk)for(const l of pl.lv){const y=yOf(l.p);if(y>0&&y<pbA&&!cut(y))pill2(l.n,vtPX(),y,l.s?up:dn,1,y>pbA-26?-1:1)}
     ctx.restore();ctx.textBaseline='middle';
     if(VT.k===3&&VT.pos.u.x>pw+30*zs&&VT.pos.e.x>pw+30*zs){VT.k=0;VT.pos=null;return}
     if(mv||VT.k!==2)VT.rest=now;if(!calm&&(VT.k!==2||now-VT.rest<2600)||calm&&VT.k===3)redraw()}
@@ -4724,7 +4725,7 @@ const CHART=(()=>{
     if(w>lx-4){const c0=bs,w0=w;e.classList.add('sl');e.style.width=Math.max(150,Math.round(lx-12))+'px';w=e.offsetWidth+8;h=e.offsetHeight;const b0=best;bs=Infinity;find();if(bs>c0-150){e.classList.remove('sl');e.style.width='';w=w0;h=e.offsetHeight;best=b0}}
     /* no height was free of the speaker: then the speaker steps out from behind the bubble, and a dash joins the pencil and the price */
     if(me&&s.g!=='lv'&&Math.min(w,me[2])>Math.max(8,me[0])){let d=0;if(best<me[1]&&best+h>me[1])d=Math.min(best+h-me[1]+2,pBot()-2-me[3]+4*zs);else if(best>=me[1]&&best<me[3])d=-Math.min(me[3]-best,me[1]-4);if(Math.abs(d)>4){VT.sh={i:VT.i,d};me[1]+=d;me[3]+=d}}
-    e.style.top=best+'px';const t=e.querySelector('.vtt');if(t&&me){const mx=(me[0]+me[2])/2-8,out=me[1]>best+h-10?'dn':me[3]<best+10?'up':'';t.hidden=!out;t.className='vtt '+out;t.style.display=out?'':'none';t.style.left=Math.max(20,Math.min(w-28,mx))+'px'}}
+    VT.bx=[best,best+h,w];e.style.top=best+'px';const t=e.querySelector('.vtt');if(t&&me){const mx=(me[0]+me[2])/2-8,out=me[1]>best+h-10?'dn':me[3]<best+10?'up':'';t.hidden=!out;t.className='vtt '+out;t.style.display=out?'':'none';t.style.left=Math.max(20,Math.min(w-28,mx))+'px'}}
   /* ----- how to read the Volume Profile, told by the chart's own bull and bear in 4 steps. The prices are made up; the sideways
      bars, POC and 70% zone in the pictures come from vprof, the same sum the chart uses, only with fewer price bins. ----- */
   const VX=(()=>{let at=0,made=false;
