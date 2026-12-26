@@ -4710,11 +4710,13 @@ const CHART=(()=>{
     if(h!==VT.html){const nu=VT.key!==VT.k+'|'+VT.i;VT.key=VT.k+'|'+VT.i;VT.html=h;e.innerHTML=h;if(nu){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}}
     vtAt()}
   /* the bubble goes to the height on the left where it hides least: not the pair, not the ring they point at, few of the newest candles */
-  function vtAt(){const e=$('chVt'),w=e.offsetWidth+8,h=e.offsetHeight,zs=vtZ(),bot=pBot()-3,box=[],b=st.bars,n=b.length;let me=null;if(!h)return;
+  function vtAt(){const e=$('chVt');e.style.width='';let w=e.offsetWidth+8,h=e.offsetHeight;const zs=vtZ(),bot=pBot()-3,box=[],b=st.bars,n=b.length;let me=null;if(!h)return;
     const s=VT.k===1?vtPlan().st[VT.i]:null;for(const T of s&&s.g==='zone'?[0,2350,1e6]:[1e6]){const to=vtTo(T);for(const c of['u','e']){const F=vtFt(to[c],zs),r=[F[0]-26*zs,F[1]-60*zs,F[0]+30*zs,F[1]+4*zs,to[c].t?6:3];box.push(r);if(to[c].t)box.push([to[c].t[0]-8,to[c].t[1]-8,to[c].t[0]+12,to[c].t[1]+8,8]);if(s&&s.w===c)me=r}}
-    const pl=vtPlan(),lx=vtLX();if(pl.V&&pl.V.tot>0)for(const p of[pl.V.pocP,pl.V.vah,pl.V.val])box.push([lx-2,yOf(p)-9,PW(),yOf(p)+9,4]);if(VT.k===2||s&&s.g==='lv')for(const l of pl.lv)box.push([vtPX()-32,yOf(l.p)-9,vtPX()+32,yOf(l.p)+9,5]);
-    for(let i=Math.max(0,n-24);i<n;i++){const x=xOf(i);if(x>8&&x<w)box.push([x-st.bs/2,yOf(b[i].h),x+st.bs/2,yOf(b[i].l),1])}
-    let best=0,bs=Infinity;for(let y=6;y<=Math.max(6,bot-h);y+=4){let c=me?Math.abs(y+h/2-(me[1]+me[3])/2)*.6:y*.3;for(const r of box){const ox=Math.min(w,r[2])-Math.max(8,r[0]),oy=Math.min(y+h,r[3])-Math.max(y,r[1]);if(ox>0&&oy>0)c+=ox*oy*r[4]}if(c<bs){bs=c;best=y}}
+    const pl=vtPlan(),lx=vtLX();if(pl.V&&pl.V.tot>0)for(const p of[pl.V.pocP,pl.V.vah,pl.V.val])box.push([lx-2,yOf(p)-9,PW(),yOf(p)+9,12]);if(VT.k===2||s&&s.g==='lv')for(const l of pl.lv)box.push([vtPX()-32,yOf(l.p)-9,vtPX()+32,yOf(l.p)+9,5]);
+    for(let i=Math.max(0,n-24);i<n;i++){const x=xOf(i);if(x>8&&x<PW())box.push([x-st.bs/2,yOf(b[i].h),x+st.bs/2,yOf(b[i].l),1])}
+    let best=0,bs=Infinity;const find=()=>{for(let y=6;y<=Math.max(6,bot-h);y+=4){let c=me?Math.abs(y+h/2-(me[1]+me[3])/2)*.6:y*.3;for(const r of box){const ox=Math.min(w,r[2])-Math.max(8,r[0]),oy=Math.min(y+h,r[3])-Math.max(y,r[1]);if(ox>0&&oy>0)c+=ox*oy*r[4]}if(c<bs){bs=c;best=y}}};find();
+    /* a slimmer bubble, when that keeps it off the POC and zone labels */
+    if(s&&w>lx-4){const c0=bs,w0=w;e.style.width=Math.max(150,Math.round(lx-12))+'px';w=e.offsetWidth+8;h=e.offsetHeight;const b0=best;bs=Infinity;find();if(bs>c0-150){e.style.width='';w=w0;h=e.offsetHeight;best=b0}}
     e.style.top=best+'px';const t=e.querySelector('.vtt');if(t&&me){const mx=(me[0]+me[2])/2-8,out=me[1]>best+h-10?'dn':me[3]<best+10?'up':'';t.hidden=!out;t.className='vtt '+out;t.style.display=out?'':'none';t.style.left=Math.max(20,Math.min(w-28,mx))+'px'}}
   /* ----- how to read the Volume Profile, told by the chart's own bull and bear in 4 steps. The prices are made up; the sideways
      bars, POC and 70% zone in the pictures come from vprof, the same sum the chart uses, only with fewer price bins. ----- */
