@@ -3502,7 +3502,7 @@ const RISK=(()=>{
     const li=x=>{const u=x.k==='capN'?' ตัว':'%',m=x.after==null?0:Math.max(x.cap,x.after),w=v=>Math.min(100,v/m*100).toFixed(1),same=x.k==='capMon';
       const nt=x.after==null?(x.no||'ยังไม่มีมูลค่าพอร์ต USD จึงคิดเป็น % ไม่ได้'):x.k==='capTot'&&RISKP.none?`ยังไม่นับ ${RISKP.none} ตัวที่ไม่มีจุดตัดขาดทุน ความเสี่ยงจริงจึงสูงกว่านี้`:x.k==='capMon'&&x.over?'ถึงเพดานเดือนนี้แล้ว':'';
       return `<li class="${x.over?'ov':''}"><div><span>${LIM[x.k]}</span><b>${x.after==null?'–':same?f(x.after)+u:`${f(x.now)} เป็น ${f(x.after)}${u}`}</b></div>${x.after==null?'':`<span class="rkb" aria-hidden="true"><i style="width:${w(same?0:x.now)}%"></i><i style="left:${w(same?0:x.now)}%;width:${w(Math.max(0,x.after-(same?0:x.now)))}%"></i></span>`}<small>เพดานที่ตั้งไว้ ${f(x.cap)}${u}${nt?' · '+nt:''}</small></li>`};
-    return `<div class="rkc"><p class="${ov.length?'ov':''}">${icon(ov.length?'bell':'shield')}${ov.length?`ซื้อ ${nfq.format(n)} หุ้นจะเกินเพดาน ${ov.length} ข้อ`:un.length?`เช็กได้ ${c.length-un.length} จาก ${c.length} ข้อ`:`ซื้อ ${nfq.format(n)} หุ้นยังอยู่ในเพดานทุกข้อ`}</p><ul>${c.map(li).join('')}</ul></div>`;
+    return `<div class="rkc"><p class="${ov.length?'ov':''}">${icon(ov.length?'bell':'shield')}${ov.length?`เกินเพดานที่ตั้งไว้ ${ov.length} ข้อ ถ้าซื้อ ${nfq.format(n)} หุ้น`:un.length?`เช็กได้ ${c.length-un.length} จาก ${c.length} ข้อ`:`อยู่ในเพดานทุกข้อ ถ้าซื้อ ${nfq.format(n)} หุ้น`}</p><ul>${c.map(li).join('')}</ul></div>`;
   }
   /* in the form for a new buy made today: warn only, the trade can always be saved */
   function formBits(t){
@@ -3538,7 +3538,7 @@ const RISK=(()=>{
       <p class="meta">ตั้งครั้งเดียว ใช้คำนวณจำนวนหุ้น และตั้งจุดตัดขาดทุนกับเป้าขายให้ก่อน แก้ได้ทีละตัว</p>
       <div class="rk2">${f('budget','งบต่อไม้ (USD)',g.budget,'เช่น 2000')}${f('maxLoss','ขาดทุนได้สูงสุดต่อไม้ (USD)',g.maxLoss,'เช่น 100')}
       ${f('stopPct','ตัดขาดทุนกี่ % จากจุดซื้อ',g.stopPct,'7')}${f('rr','เป้าขายกี่เท่าของความเสี่ยง',g.rr,'3')}</div>
-      <p class="rkh">เพดานของทั้งพอร์ต</p><p class="meta">ตั้งเองข้อไหนก็ได้ ข้อที่เว้นว่างจะไม่เช็ก เมื่อไม้ใหม่ทำให้เกินจะเตือนอย่างเดียว ยังจดไม้ได้ตามปกติ % คิดจากพอร์ตหุ้นอเมริการวมเงินสด</p>
+      <p class="rkh">เพดานของทั้งพอร์ต</p><p class="meta">ข้อที่เว้นว่างจะไม่เช็ก % คิดจากพอร์ต USD รวมเงินสด</p>
       <div class="rk2">${f('capTot','เสียรวมถ้าโดนตัดทุกไม้ (% ของพอร์ต)',L[0],'ยังไม่ตั้ง')}${f('capOne','หุ้นตัวเดียวไม่เกิน (% ของพอร์ต)',L[1],'ยังไม่ตั้ง')}
       ${f('capN','ถือแบบเทรดพร้อมกันไม่เกิน (ตัว)',L[2],'ยังไม่ตั้ง')}${f('capMon','ขาดทุนที่ขายแล้วต่อเดือน (% ของพอร์ต)',L[3],'ยังไม่ตั้ง')}</div>${RISKNOW&&RISKNOW.n?`<p class="scm" style="margin-top:10px">หุ้นอเมริกาที่ถืออยู่ ถ้าโดนตัดขาดทุนทุกไม้จะเสียรวม <b class="dn">${usd(RISKNOW.tot)}</b>${RISKNOW.pct!=null?` (${nf2.format(RISKNOW.pct)}% ของพอร์ต USD)`:''} ดูรายตัวได้ในแท็บหุ้นที่ถือ</p>`:''}${RISKNOW&&RISKNOW.none?`<p class="scm">มี ${RISKNOW.none} ตัวที่ถืออยู่แต่ยังไม่ได้ตั้งจุดตัดขาดทุน</p>`:''}</div>`;
   }
@@ -5071,9 +5071,9 @@ const CHART=(()=>{
 })();
 /* ---------- Time Machine: does this plan tend to reach the target first, the stop first, or neither ----------
    Not a forecast: 10,000 made-up futures, put together from real past days. Two answers side by side:
-   'm' starts every path with the 21 real days that followed a past day which looked like today on five things (earlier volume, the
-       order of the EMA 20/50/100/200, RSI 14, MACD and buying/selling pressure), and goes on with this stock's own days;
-   'a' uses this stock's own days only and looks at none of the five.
+   'm' starts every path with the 21 real days that followed a past day which looked like today on six things (earlier volume, the
+       order of the EMA 20/50/100/200, RSI 14, MACD, buying/selling pressure and the shape of the day's candle), and goes on with this stock's own days;
+   'a' uses this stock's own days only and looks at none of the six.
    The look-alike days come from this stock and from the other stocks in the same data file, which is on the phone already. A day is
    compared on what was known at its own close. Its moves are scaled to how much this stock usually swings.
    Own days are drawn in runs of 5 so calm and wild spells stay together. A day is its open, high, low and close against the close before
@@ -5081,29 +5081,38 @@ const CHART=(()=>{
    Bought at the entry price; from the next day on: an open past a line exits at the open, a day that touches both lines counts as the
    stop, and a trade that reaches neither in time stays open and is valued at that day's close. Fees are left out. */
 const TMSIM=(()=>{
-  const HZ=[21,63,126],RUN=5,SEG=21,MIN=120,FULL=250,EPS=1e-11,TOL={v:.3,r:7,h:.25,p:.12},NEED={ep:20,mo:6},REP=24;
+  const HZ=[21,63,126],RUN=5,SEG=21,MIN=120,FULL=250,EPS=1e-11,NEED={ep:20,mo:6},REP=24,
+    /* how far apart two days may be on a thing and still count as close on it: about half its usual spread */
+    TOL={v:.3,e:1,r:7,h:.25,m:.8,p:.12,b:.5,w:.35},FAR=1,TOP=300;
   const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const hash=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
   /* one stock's days as logs of the ratio to the close before, with the average daily change taken out. Index i is the move INTO bar i+1 */
   function days(b){const n=Math.max(0,b.length-1),D={n,o:new Float64Array(n),h:new Float64Array(n),l:new Float64Array(n),c:new Float64Array(n),k:1};let g=0;
     for(let i=0;i<n;i++)g+=b[i+1].c/b[i].c/n;g=Math.log(g||1);
     for(let i=0;i<n;i++){const p=b[i].c,x=b[i+1];D.o[i]=Math.log(x.o/p)-g;D.h[i]=Math.log(x.h/p)-g;D.l[i]=Math.log(x.l/p)-g;D.c[i]=Math.log(x.c/p)-g}return D}
-  /* the five things at the close of each day, from bar 199 on (the first with an EMA 200). calc and atrOf are the chart's own */
+  /* the six things at the close of each day, from bar 199 on (the first with an EMA 200). calc and atrOf are the chart's own.
+     Pressure is where each close sat in its day's range, times volume, over the 20 days BEFORE this one: this day's own close within its
+     range is in the candle, so it does not count twice. The candle is body, upper and lower wick against the ATR */
   function feats(b,calc,atrOf){const n=b.length,F=new Array(n).fill(null);if(n<200)return F;const C=calc(b),A=atrOf(b,14),V=[0],M=[0];
     for(let i=0;i<n;i++){const x=b[i],r=x.h-x.l;V.push(V[i]+x.v);M.push(M[i]+(r>0?((x.c-x.l)-(x.h-x.c))/r*x.v:0))}
-    for(let i=199;i<n;i++){const v50=(V[i+1]-V[i-49])/50,v5=(V[i+1]-V[i-4])/5,v20=V[i+1]-V[i-19];if(!(v50>0&&v5>0&&v20>0&&A[i]>0))continue;
-      F[i]={v:Math.log(v5/v50),e:[20,50,100,200].map(k=>C.ema[k][i]),r:C.rsi.v[i],m:C.macd.m[i]/A[i],h:C.macd.h[i]/A[i],p:(M[i+1]-M[i-19])/v20,a:A[i]/b[i].c}}
+    for(let i=199;i<n;i++){const x=b[i],a=A[i],v50=(V[i+1]-V[i-49])/50,v5=(V[i+1]-V[i-4])/5,v20=V[i]-V[i-20];if(!(v50>0&&v5>0&&v20>0&&a>0))continue;
+      F[i]={v:Math.log(v5/v50),e:[20,50,100,200].map(k=>C.ema[k][i]),r:C.rsi.v[i],m:C.macd.m[i]/a,h:C.macd.h[i]/a,p:(M[i]-M[i-20])/v20,b:(x.c-x.o)/a,u:(x.h-Math.max(x.o,x.c))/a,l:(Math.min(x.o,x.c)-x.l)/a,a:a/x.c}}
     return F}
-  /* alike on all five: w=1 is the strict match, w=1.5 the loose one (each gap half as wide again, and one pair of EMA lines may differ) */
-  function alike(a,b,w){let d=0;for(let i=0;i<3;i++)for(let j=i+1;j<4;j++)if((a.e[i]>a.e[j])!==(b.e[i]>b.e[j]))d++;
-    return d<=(w>1?1:0)&&(a.m>0)===(b.m>0)&&Math.abs(a.v-b.v)<=TOL.v*w&&Math.abs(a.r-b.r)<=TOL.r*w&&Math.abs(a.h-b.h)<=TOL.h*w&&Math.abs(a.p-b.p)<=TOL.p*w}
+  /* how far two days are apart on each of the six, 1 = just close. For the EMAs: how many pairs of lines are the other way round */
+  function gaps(a,b){let d=0;for(let i=0;i<3;i++)for(let j=i+1;j<4;j++)if((a.e[i]>a.e[j])!==(b.e[i]>b.e[j]))d++;const q=(x,y)=>Math.sqrt((x*x+y*y)/2),W=TOL.w;
+    return[Math.abs(a.v-b.v)/TOL.v,d/TOL.e,Math.abs(a.r-b.r)/TOL.r,q((a.h-b.h)/TOL.h,(a.m-b.m)/TOL.m),Math.abs(a.p-b.p)/TOL.p,Math.sqrt((((a.b-b.b)/TOL.b)**2+((a.u-b.u)/W)**2+((a.l-b.l)/W)**2)/3)]}
+  /* one score from the six, each with the same weight and none allowed to count for more than 3. 0 = the same day */
+  const score=g=>{let s=0;for(const x of g){const y=x>3?3:x;s+=y*y}return Math.sqrt(s/6)};
   const swing=F=>{let s=0,n=0;for(const f of F)if(f){s+=f.a;n++}return n?s/n:0};
-  /* the look-alike days in all stocks given, {sym:bars}. Days of one stock within 10 bars of each other are one spell. A day needs the
-     21 bars after it. now = today's five, own = this stock's usual swing */
-  function find(all,now,own,w,calc,atrOf,cache){const sp=[];let dn=0;
-    for(const sym in all){const b=all[sym];if(b.length<200+SEG)continue;let X=cache[sym];if(!X){const F=feats(b,calc,atrOf);X=cache[sym]={F,D:days(b),s:swing(F)}}
-      if(!X.s)continue;let e=null,last=-99;for(let i=199;i+SEG<b.length;i++){const f=X.F[i];if(!f||!alike(f,now,w))continue;if(!e||i-last>10){e={sym,mo:b[i].t.slice(0,7),D:X.D,k:Math.max(.2,Math.min(5,own/X.s)),at:[]};sp.push(e)}e.at.push(i);last=i;dn++}}
-    return{w,sp,days:dn,syms:new Set(sp.map(e=>e.sym)).size,mo:new Set(sp.map(e=>e.mo)).size}}
+  /* the closest days in all stocks given, {sym:bars}: at most TOP, and never one that scores over FAR, since the closest days always exist
+     even when none is really close. Days of one stock within 10 bars of each other are one spell. A day needs the 21 bars after it.
+     now = today's six, own = this stock's usual swing. near = on how many of the six the days were close, on average */
+  function find(all,now,own,calc,atrOf,o={}){let L=[],seen=0;
+    for(const sym in all){const b=all[sym];if(b.length<200+SEG)continue;const F=feats(b,calc,atrOf),sw=swing(F);if(!sw)continue;let X=null;
+      for(let i=199;i+SEG<b.length;i++){if(!F[i])continue;seen++;const g=gaps(F[i],now);if(o.skip!=null)g[o.skip]=0;const z=score(g);if(z>FAR)continue;if(!X)X={sym,b,D:days(b),k:Math.max(.2,Math.min(5,own/sw))};L.push({X,i,z,c:g.filter(x=>x<=1).length})}}
+    L.sort((x,y)=>x.z-y.z);const inn=L.length;L=L.slice(0,TOP);const by=new Map(),sp=[];for(const d of L){if(!by.has(d.X))by.set(d.X,[]);by.get(d.X).push(d.i)}
+    for(const[X,at]of by){at.sort((x,y)=>x-y);let e=null,last=-99;for(const i of at){if(!e||i-last>10){e={sym:X.sym,mo:X.b[i].t.slice(0,7),D:X.D,k:X.k,at:[]};sp.push(e)}e.at.push(i);last=i}}
+    return{sp,seen,inn,days:L.length,near:L.length?L.reduce((a,x)=>a+x.c,0)/L.length:0,syms:by.size,mo:new Set(sp.map(e=>e.mo)).size}}
   const enough=m=>!!m&&m.sp.length>=NEED.ep&&m.mo>=NEED.mo;
   /* one set of paths. sp = the spells a path may start from, or none. For every path: the day it ended (0 = never), its end value against
      the entry and its value at each horizon. The first `keep` paths also keep every close, on past the exit, for the picture; that
@@ -5131,7 +5140,7 @@ const TMSIM=(()=>{
     const cut=a=>{a.sort((x,y)=>x-y);return[a[1],a[REP-2]]};return out.map(o=>({t:cut(o.t),s:cut(o.s)}))}
   /* whole numbers out of 100 that still add up to 100 */
   function of100(a){const v=a.map(x=>x*100),f=v.map(Math.floor);let r=100-f.reduce((x,y)=>x+y,0);[...v.keys()].sort((i,j)=>(v[j]-f[j])-(v[i]-f[i])).forEach(i=>{if(r>0){f[i]++;r--}});return f}
-  return{HZ,MIN,FULL,SEG,NEED,days,feats,alike,swing,find,enough,run,sum,spread,of100,hash};
+  return{HZ,MIN,FULL,SEG,NEED,days,feats,gaps,score,swing,find,enough,run,sum,spread,of100,hash};
 })();
 const TM=(()=>{
   const f=v=>nf2.format(v),n0=v=>nfq.format(v),HN=['1 เดือน','3 เดือน','6 เดือน'];let q=null,tok=0,hz=1,cs='m';
@@ -5149,10 +5158,10 @@ const TM=(()=>{
     say('กำลังจำลอง 10,000 รอบ');await new Promise(r=>setTimeout(r,40));if(my!==tok)return;
     const D=TMSIM.days(b),S=s/e,T=t/e,sd=TMSIM.hash([sym,b[b.length-1].t,e,s,t].join('|')),F=TMSIM.feats(b,CHART.calc,CHART.atr);
     q.b=b;q.n=b.length;q.now=F[b.length-1];q.a=TMSIM.run(D,S,T,{seed:sd,keep:PN});q.m=null;q.f=null;
-    if(q.now){const all=d.all(),ca={},own=TMSIM.swing(F);all[sym]=b;
+    if(q.now){const all=d.all(),own=TMSIM.swing(F);all[sym]=b;
       /* the same floor as the scan: other stocks count from $5 and 200,000 shares a day */
       for(const x in all)if(x!==sym){const z=all[x],l=z.slice(-20);if(!l.length||l[l.length-1].c<5||l.reduce((a,v)=>a+v.v,0)/l.length<2e5)delete all[x]}
-      q.f=TMSIM.find(all,q.now,own,1,CHART.calc,CHART.atr,ca);if(!TMSIM.enough(q.f))q.f=TMSIM.find(all,q.now,own,1.5,CHART.calc,CHART.atr,ca);
+      q.f=TMSIM.find(all,q.now,own,CHART.calc,CHART.atr);
       const me=q.f.sp.filter(x=>x.sym===sym);q.f.own=me.length;
       if(TMSIM.enough(q.f)){q.m=TMSIM.run(D,S,T,{seed:sd,keep:PN,sp:q.f.sp});q.sp=TMSIM.spread(D,S,T,q.f.sp,sd)}}
     cs=q.m?'m':'a';q.bt=k?CHART.past(b,k,(1-S)*100,(t-e)/(e-s)):null;ui()}
@@ -5175,10 +5184,11 @@ const TM=(()=>{
       <svg ${V}>${ln(q.t,C3[2])}${ln(q.e,'#fff')}${ln(q.s,C3[1])}<circle cx="${x0}" cy="${n1(Y(q.e))}" r="4.6" fill="#ff7a1f" stroke="#fff" stroke-width="1.8"/></svg></div>
       <p class="tmg"><span><i style="background:${C3[2]}"></i>ถึงเป้าก่อน</span><span><i style="background:${C3[0]}"></i>ยังไม่จบ</span><span><i style="background:${C3[1]}"></i>โดนตัดก่อน</span></p>
       <p class="tmn">${esc(q.sym)} · ราคาจริงย้อนหลัง ${q.n} วันทำการ<br>ภาพวาดให้ดู ${PN} เส้นทาง ส่วนตัวเลข % นับจากครบ 10,000 รอบ</p></div>`}
-  /* the five things today, in the same order as they are matched */
-  function five(){const w=q.now,E=[20,50,100,200].map((n,i)=>[n,w.e[i]]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),up=E.join()==='20,50,100,200',dn=E.join()==='200,100,50,20',x=Math.exp(w.v),sd=w.p>.05?'ฝั่งซื้อมากกว่า':w.p<-.05?'ฝั่งขายมากกว่า':'ก้ำกึ่ง';
+  /* the six things today, in the same order as they are matched */
+  function six(){const w=q.now,E=[20,50,100,200].map((n,i)=>[n,w.e[i]]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),up=E.join()==='20,50,100,200',dn=E.join()==='200,100,50,20',x=Math.exp(w.v),sd=w.p>.05?'ฝั่งซื้อมากกว่า':w.p<-.05?'ฝั่งขายมากกว่า':'ก้ำกึ่ง';
+    const ab=Math.abs(w.b),cn=(ab<.1?'ตัวแทบไม่มี':`${w.b>0?'เขียว':'แดง'}${ab>=.6?' ตัวยาว':ab<.3?' ตัวสั้น':''}`)+(w.u>=.45?' ไส้บนยาว':'')+(w.l>=.45?' ไส้ล่างยาว':'');
     const li=(a,b)=>`<li><span>${a}</span><b>${b}</b></li>`;
-    return `<ul class="tm5">${li('วอลุ่ม 5 วันล่าสุด',`${f(x)} เท่าของเฉลี่ย 50 วัน`)}${li('เส้น EMA จากบนลงล่าง',`${E.join(' · ')}${up?' เรียงขาขึ้น':dn?' เรียงขาลง':''}`)}${li('RSI 14',w.r.toFixed(0))}${li('MACD',`${w.m>0?'เหนือ 0':'ใต้ 0'} ${w.h>0?'สูงกว่า':'ต่ำกว่า'}เส้นสัญญาณ`)}${li('แรงซื้อขาย (ประมาณ)',sd)}</ul>`}
+    return `<ul class="tm5">${li('วอลุ่ม 5 วันล่าสุด',`${f(x)} เท่าของเฉลี่ย 50 วัน`)}${li('เส้น EMA จากบนลงล่าง',`${E.join(' · ')}${up?' เรียงขาขึ้น':dn?' เรียงขาลง':''}`)}${li('RSI 14',w.r.toFixed(0))}${li('MACD',`${w.m>0?'เหนือ 0':'ใต้ 0'} ${w.h>0?'สูงกว่า':'ต่ำกว่า'}เส้นสัญญาณ`)}${li('แรงซื้อขาย 20 วันก่อนหน้า (ประมาณ)',sd)}${li('แท่งเทียนล่าสุด',cn)}</ul>`}
   function ui(){
     const M=q.m?TMSIM.sum(q.m,hz,q.s/q.e):null,A=TMSIM.sum(q.a,hz,q.s/q.e),h1=S=>TMSIM.of100([S.t,S.o,S.s]),sp=(1-q.s/q.e)*100,F=q.f,sg=v=>`<b class="${v>=.05?'up':v<=-.05?'dn':''}">${v>=.05?'+':v<=-.05?'−':''}${Math.abs(v).toFixed(1)}%</b>`;
     const bar=(S,h)=>`<span class="tmb" aria-hidden="true"><i class="t" style="width:${h[0]}%"></i><i class="o" style="width:${h[1]}%"></i><i class="s" style="width:${h[2]}%"></i></span>
@@ -5189,19 +5199,19 @@ const TM=(()=>{
     $('tmBody').innerHTML=`${pic(cs==='m'?q.m:q.a,hz)}
       <div class="seg su3 tms" role="radiogroup" aria-label="ถือไม่เกิน">${HN.map((n,i)=>`<input type="radio" name="tmh" id="tmh${i}" value="${i}"${i===hz?' checked':''}><label for="tmh${i}">${n}</label>`).join('')}</div>
       ${M?`<p class="tmh">ภายใน ${HN[hz]} <span class="up">ถึงเป้าก่อนราว ${rg(q.sp[hz].t,M.t)}</span> <span class="dn">โดนตัดก่อนราว ${rg(q.sp[hz].s,M.s)}</span></p>`
-        :`<p class="tmh">วันที่คล้ายวันนี้มีน้อยเกินไป ยังสรุปเป็น % ไม่ได้</p><p class="tmw">${F?`เจอแค่ ${cnt}`:`ต้องมีราคาอย่างน้อย 200 วันจึงจะมี EMA 200 ให้เทียบ ${esc(q.sym)} มี ${q.n} วัน`} ด้านล่างเป็นแบบที่ไม่ดูสภาพหุ้นวันนี้</p>`}
-      <p class="tmw">เป็นการจำลองความน่าจะเป็นจากอดีต ไม่ใช่การทำนาย และไม่ใช่สัญญาณซื้อ</p>
+        :`<p class="tmh">วันที่คล้ายวันนี้มีน้อยเกินไป ยังสรุปเป็น % ไม่ได้</p><p class="tmw">${F?`ดูแล้ว ${n0(F.seen)} วัน คล้ายพอแค่ ${cnt}`:`ต้องมีราคาอย่างน้อย 200 วันจึงจะมี EMA 200 ให้เทียบ ${esc(q.sym)} มี ${q.n} วัน`} ด้านล่างเป็นแบบที่ไม่ดูสภาพหุ้นวันนี้</p>`}
+      <p class="tmw">จำลองความน่าจะเป็นจากอดีต ไม่ใช่การทำนาย</p>
       ${q.n<=TMSIM.FULL?`<p class="alert lo">${icon('bell')}<span>มีราคาย้อนหลังแค่ ${q.n} วัน ตัวเลขชุดนี้เชื่อถือได้น้อยกว่าปกติ</span></p>`:''}
-      ${M?row('m','เริ่มจากวันที่คล้ายวันนี้',`${F.w>1?'ผ่อนเกณฑ์แล้ว ':''}เจอ ${cnt} เป็นของ ${esc(q.sym)} เอง ${F.own} ช่วง`,M):''}
+      ${M?row('m','เริ่มจากวันที่คล้ายวันนี้',`${cnt} เป็นของ ${esc(q.sym)} เอง ${F.own} ช่วง<br>ใกล้เคียงวันนี้เฉลี่ย ${F.near.toFixed(1)} จาก 6 อย่าง`,M):''}
       ${row('a','ไม่ดูสภาพวันนี้',`สุ่มจากทุกวันของ ${esc(q.sym)}`,A)}
       ${M?'<p class="meta">แตะแต่ละแบบเพื่อดูเส้นทางของแบบนั้นในภาพ</p>':''}
-      ${q.now?`<div class="tmx"><h4>สภาพวันนี้ที่ใช้เทียบ</h4>${five()}</div>`:''}
-      <div class="tmx"><h4>สิ่งที่ควรรู้ก่อนซื้อ</h4><ul>
+      ${q.now?`<div class="tmx"><h4>สภาพวันนี้ที่ใช้เทียบ</h4>${six()}</div>`:''}
+      <div class="tmx"><h4>รายละเอียดจากการจำลอง</h4><ul>
         ${C.med!=null?`<li>รอบที่จบ ครึ่งหนึ่งจบภายใน <b>${C.med} วันทำการ</b></li>`:''}
         ${C.loss!=null&&C.loss-sp>=.05?`<li>ถ้าโดนตัด เสียเฉลี่ย <b class="dn">${C.loss.toFixed(1)}%</b> มากกว่าแผน ${f(sp)}% เพราะบางวันราคาเปิดกระโดดผ่านจุดตัด</li>`:''}
         ${Math.abs(df)>=1?`<li>เริ่มนับจากวันที่ซื้อได้ที่ ${nfp.format(q.e)} ตอนนี้ราคาปิดล่าสุด ${nfp.format(d.c)} ${df>0?'สูงกว่า':'ต่ำกว่า'}จุดซื้อ ${f(Math.abs(df))}% ไม่ได้คิดโอกาสที่ราคาจะมาไม่ถึงจุดซื้อ</li>`:''}</ul></div>
       ${q.k?`<div class="tmx"><h4>ที่เคยเกิดจริงกับจุดเข้าแบบ${q.k==='brk'?'ซื้อตอนทะลุ':'ซื้อตอนย่อ'}</h4>${bt&&bt.tr.length?`<p>ถึงเป้า <b class="up">${bt.win}</b> · โดนตัด <b class="dn">${bt.loss}</b> · ยังไม่จบ <b>${bt.open}</b> ครั้ง</p><p class="meta">${dn<bt.min?`จบแล้วแค่ ${dn} ครั้ง น้อยเกินกว่าจะสรุปได้ `:''}นับจากราคาจริงของ ${esc(q.sym)} ด้วยกติกาเดียวกับผลย้อนหลังในหน้าวิเคราะห์กราฟ</p>`:'<p>ในช่วงนี้ไม่เคยเข้าเงื่อนไขแบบนี้แล้วราคาถึงจุดเข้า</p>'}</div>`:''}
-      <details class="scr"><summary>คิดยังไง</summary><ul><li>วันที่คล้าย คือวันที่ทั้ง 5 อย่างใกล้เคียงวันนี้พร้อมกัน ใช้เฉพาะข้อมูลที่รู้แล้ว ณ วันนั้น หาจากหุ้นตัวนี้และหุ้นอื่นในไฟล์ราคาชุดเดียวกัน แล้วปรับความแรงให้เท่าหุ้นตัวนี้</li><li>แต่ละรอบเดินตามราคาจริง ${TMSIM.SEG} วันหลังวันที่คล้าย จากนั้นสุ่มวันจริงของหุ้นตัวนี้มาต่อทีละ 5 วันติด</li><li>ช่วงตัวเลขในหัวข้อ บอกว่าผลขยับได้แค่ไหนถ้าเจอวันที่คล้ายชุดอื่น ยิ่งกว้างยิ่งเชื่อได้น้อย</li><li>แรงซื้อขายประมาณจากตำแหน่งราคาปิดในแต่ละวันคูณวอลุ่ม 20 วัน ไม่ใช่คำสั่งซื้อขายจริง</li><li>หักแนวโน้มเฉลี่ยในอดีตออกแล้ว หุ้นที่เคยขึ้นแรงจึงไม่ได้ตัวเลขสวยเกินจริง</li><li>วันที่แตะทั้งเป้าและจุดตัด นับเป็นโดนตัด ถ้าราคาเปิดเลยจุดตัดหรือเป้า ใช้ราคาเปิดวันนั้น</li><li>ไม่รวมค่าธรรมเนียม และไม่รู้ข่าวหรืองบที่กำลังจะออก</li><li>ทดสอบย้อนหลังกับหุ้นใหญ่ 4 ตัว ปี 2004 ถึง 2012 การดู 5 อย่างนี้ยังวัดไม่ได้ว่าแม่นกว่าการไม่ดู จึงให้เห็นทั้งสองแบบ</li></ul></details>`}
+      <details class="scr"><summary>คิดยังไง</summary><ul><li>วันที่คล้าย ให้คะแนนรวมจาก 6 อย่างน้ำหนักเท่ากัน แล้วเอาวันที่ใกล้ที่สุดไม่เกิน 300 วัน วันที่ห่างเกินเกณฑ์ไม่นับ แม้จะเหลือน้อย</li><li>เทียบด้วยข้อมูลที่รู้แล้ว ณ วันนั้นเท่านั้น หาจากหุ้นตัวนี้และหุ้นอื่นในไฟล์ราคาชุดเดียวกัน แล้วปรับความแรงให้เท่าหุ้นตัวนี้</li><li>แต่ละรอบเดินตามราคาจริง ${TMSIM.SEG} วันหลังวันที่คล้าย จากนั้นสุ่มวันจริงของหุ้นตัวนี้มาต่อทีละ 5 วันติด</li><li>ช่วง % ด้านบน คือผลขยับได้แค่ไหนถ้าเจอวันที่คล้ายชุดอื่น</li><li>แรงซื้อขายเป็นค่าประมาณ ดูว่าราคาปิดค่อนไปทางสูงหรือต่ำของแต่ละวัน แล้วถ่วงด้วยวอลุ่ม ไม่ใช่คำสั่งซื้อขายจริง</li><li>หักแนวโน้มเฉลี่ยในอดีตออกแล้ว</li><li>วันที่แตะทั้งเป้าและจุดตัด นับเป็นโดนตัด ถ้าราคาเปิดเลยจุดตัดหรือเป้า ใช้ราคาเปิดวันนั้น</li><li>ไม่รวมค่าธรรมเนียม และไม่รู้ข่าวหรืองบที่กำลังจะออก</li><li>ทดสอบย้อนหลังกับหุ้นใหญ่ 4 ตัว ปี 2004 ถึง 2012 การดู 6 อย่างนี้ยังวัดไม่ได้ว่าแม่นกว่าการไม่ดู จึงให้เห็นทั้งสองแบบ</li></ul></details>`}
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-tm]');if(b){const [x,s,t]=b.dataset.tmv.split(',').map(Number);open(b.dataset.tm,x,s,t,b.dataset.tmk);return}
     const c=e.target.closest('[data-tmc]');if(c&&q&&q.a){if(cs!==c.dataset.tmc){cs=c.dataset.tmc;ui()}return}
