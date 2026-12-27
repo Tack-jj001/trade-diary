@@ -416,7 +416,12 @@ a.btn.pri{color:#fff}
 .tmk{display:flex;flex-wrap:wrap;gap:2px 14px}.tmk span{white-space:nowrap}.tmk b{font-size:16px}
 .tmx{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--rule)}.tmx h4{margin:0 0 4px;font-size:16px}.tmx p{margin:6px 0 0;font-size:14px}.tmx p.meta{font-size:13px}
 .tmx ul{margin:6px 0 0;padding-left:20px;font-size:14px;display:grid;gap:4px}
-.tm5{list-style:none!important;padding:0!important}.tm5 li{display:flex;justify-content:space-between;gap:12px}.tm5 span{color:var(--soft)}.tm5 b{text-align:end}
+.tm5{list-style:none!important;padding:0!important}.tm5 li{display:flex;justify-content:space-between;gap:12px}.tm5 span{color:var(--soft)}.tm5 b{text-align:end}.tm5 em{font-style:normal;font-weight:600;font-size:12.5px;color:var(--soft)}.tm5 em.up{color:var(--up)}.tm5 em.dn{color:var(--dn)}
+.tmo{--k:light-dark(#8a6100,#f0b84a);margin:12px 0 0;border:1px solid var(--rule);border-top:4px solid var(--k);border-radius:16px;background:var(--bg);padding:12px 14px}.tmo.go{--k:var(--up)}.tmo.no{--k:var(--dn)}.tmo.thin{--k:var(--soft)}
+.tmo p{margin:4px 0 0;font-size:14.5px;line-height:1.5}.tmo p.tmoh,.tmo p.meta{font-size:12.5px;color:var(--soft);margin-top:0}.tmo p.meta{margin-top:6px}.tmo>strong{display:block;font-size:27px;line-height:1.35;color:var(--k)}.tmo p.tmoa{margin:0;font-size:18px;font-weight:700}
+.tmo p.tmov{color:var(--soft)}.tmov span{font-weight:700}.tmoe{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 0;font-size:12.5px;color:var(--soft)}.tmoe b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}.tmoe b.up{color:var(--up)}.tmoe b.dn{color:var(--dn)}
+.tmot{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--rule)}.tmot h4{margin:0;font-size:15px}.tmo p.tmos{font-weight:700;font-size:16px}.tmo p.tmoc{margin-top:10px;font-size:13.5px}.tmot table{width:100%;border-collapse:collapse;margin:6px 0 0;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tmot th,.tmot td{padding:5px 0 5px 6px;text-align:end;font-weight:500;white-space:nowrap}.tmot thead th{font-size:12px;color:var(--soft)}.tmot tbody th{text-align:start;padding-left:0;white-space:normal}.tmot tbody tr{border-top:1px solid var(--rule)}.tmot tr.on th,.tmot tr.on td{font-weight:700}
 .tmm{padding:26px 6px;text-align:center;color:var(--soft)}.tmm .btn{color:var(--ink);margin-top:10px}
 .mkt{margin:12px 0 4px;padding:10px 12px;border-radius:14px;border:1px solid transparent}
 .mkt p{margin:0}.mkt .mk1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:15px}
@@ -3527,7 +3532,7 @@ const RISK=(()=>{
     else if(z&&z.n<1)out.push('<p class="scm">งบหรือยอดขาดทุนที่ตั้งไว้ ไม่พอซื้อแม้ 1 หุ้น</p>');
     else if(z)out.push(`<p class="scm">ซื้อได้ <b>${z.n.toLocaleString('th-TH')} หุ้น</b> · ใช้เงิน <b>${usd(z.cost)}</b><br><span class="scnw">ถ้าโดนตัดขาดทุนเสีย <b class="dn">${usd(z.loss)}</b></span>${tg>e?` · <span class="scnw">ถ้าถึงเป้าได้ <b class="up">${usd(z.n*(tg-e))}</b></span>`:''}${WH[z.by]?` · จำกัดด้วย${WH[z.by]}${z.n<z.n0?` (ตามงบซื้อได้ ${z.n0.toLocaleString('th-TH')} หุ้น)`:''}`:''}</p>`);
     if(z&&!z.none&&(z.n||z.n0)>=1)out.push(checkHTML(x.sym,z.n||z.n0,e,st));
-    if(e&&st&&tg&&st<e&&tg>e)out.push(`<div class="acts">${TM.btn(x.sym,e,st,tg,+x.ma>0?'pb':+x.pivot>0?'brk':'')}</div>`);
+    {const ok=e&&st&&tg&&st<e&&tg>e;out.push(`<div class="acts">${TM.btn(x.sym,ok?e:0,st,tg,+x.ma>0?'pb':+x.pivot>0?'brk':'')}</div>`)}
     return out.join('');
   }
   let k='';
@@ -4940,7 +4945,7 @@ const CHART=(()=>{
       ${A.n>=30?`<div class="chind chly" role="group" aria-label="สิ่งที่แสดงบนกราฟ แตะเพื่อซ่อนหรือแสดง">${LYK.map(([k,t,c])=>`<button type="button" data-chl="${k}" aria-pressed="${!!st.ind.L[k]}"><i style="background:${c}"></i>${t}</button>`).join('')}<button type="button" class="chrp" data-chrp="1"><svg class="i"><use href="#ic-redraw"/></svg>วาดใหม่</button></div>`:''}
       ${A.struct?`<p><span class="chak">โครงสร้างราคา</span>${esc(A.struct)}</p>`:''}<p class="chap${P?'':' none'}">${esc(A.head)}</p>
       ${P?`<div class="chag"><div><span>จุดเข้า</span><b style="color:#2f80ed">${fp(P.entry)}</b></div><div><span>ตัดขาดทุน</span><b class="dn">${fp(P.stop)}</b><small>−${nf2.format((1-P.stop/P.entry)*100)}%</small></div><div><span>เป้า</span><b class="up">${fp(P.target)}</b><small>+${nf2.format((P.target/P.entry-1)*100)}%</small></div></div>
-      <ul class="chaw">${A.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${btUI(A,P)}<div class="acts">${TM.btn(st.sym,P.entry,P.stop,P.target,'')}</div>`:''}
+      <ul class="chaw">${A.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${btUI(A,P)}`:''}${A.n>=30?`<div class="acts">${P?TM.btn(st.sym,P.entry,P.stop,P.target,P.k):TM.btn(st.sym,0,0,0,'')}</div>`:''}
       ${ky.length?`<p><span class="chak">จุดสำคัญบนกราฟ</span></p><ul class="chaw">${ky.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
       ${A.n>=30?`<ul class="chaw chlg2">
         <li><b>HH HL</b> จุดสูงและจุดต่ำที่ยกตัวขึ้นจากครั้งก่อน (สีเขียว) <b>LH LL</b> ที่ต่ำลงจากครั้งก่อน (สีแดง) ป้ายติดเฉพาะ 6 จุดล่าสุด จุดเก่ากว่าเป็นสามเหลี่ยมเล็ก</li>
@@ -5067,7 +5072,7 @@ const CHART=(()=>{
     if(typeof DecompressionStream!=='function'||!window.crypto||!crypto.subtle)throw new Error('old');
     const pw=getPw();if(!pw)throw new Error('pw');await getKey(pw);return loadBars(sym)}
   function past(b,k,sp,rr){if(b.length<61)return null;const A=analyse(b);return A.dirs?{...backtest(b,A.dirs,A.eu,k,sp,rr),min:BTMIN}:null}
-  return{open,btn,data,past,calc,atr:atrOf,_st:st,_bucket:bucket};
+  return{open,btn,data,past,ana:analyse,calc,atr:atrOf,_st:st,_bucket:bucket};
 })();
 /* ---------- Time Machine: does this plan tend to reach the target first, the stop first, or neither ----------
    Not a forecast: 10,000 made-up futures, put together from real past days. Two answers side by side:
@@ -5140,15 +5145,68 @@ const TMSIM=(()=>{
     const cut=a=>{a.sort((x,y)=>x-y);return[a[1],a[REP-2]]};return out.map(o=>({t:cut(o.t),s:cut(o.s)}))}
   /* whole numbers out of 100 that still add up to 100 */
   function of100(a){const v=a.map(x=>x*100),f=v.map(Math.floor);let r=100-f.reduce((x,y)=>x+y,0);[...v.keys()].sort((i,j)=>(v[j]-f[j])-(v[i]-f[i])).forEach(i=>{if(r>0){f[i]++;r--}});return f}
-  return{HZ,MIN,FULL,SEG,NEED,days,feats,gaps,score,swing,find,enough,run,sum,spread,of100,hash};
+  return{HZ,MIN,FULL,SEG,NEED,rng,days,feats,gaps,score,swing,find,enough,run,sum,spread,of100,hash};
+})();
+/* ---------- ความเห็น: น่าเข้า / รอก่อน / ยังไม่น่าเข้า ----------
+   Starts from the same rules as วิเคราะห์กราฟ, so it can never say น่าเข้า where the chart has no entry. The rules below were written
+   down before the test on past prices and were not changed after it.
+   1. The chart has a plan and the last close is inside the entry range (breakout: the 30-day high to 5% over it; pullback: the average
+      line to 3% over it) and, of the six things, at least 2 more speak for the entry than against it: go.
+   2. The structure is down, or the close is under the 200-day average with no breakout near: no.
+   3. Anything else: wait, with the level to wait for. */
+const TMOP=(()=>{
+  const LEAD=2;
+  const sma=(b,n)=>{if(b.length<n)return null;let s=0;for(let i=b.length-n;i<b.length;i++)s+=b[i].c;return s/n};
+  /* each of the six as +1, 0 or -1 for this kind of entry */
+  function votes(w,k,c){const e=w.e,x=Math.exp(w.v),pb=k==='pb',body=Math.abs(w.b);
+    return[
+      pb?(x<=1?1:x>=1.5?-1:0):(x>=1.2?1:x<.8?-1:0),
+      e[0]>e[1]&&e[1]>e[2]&&e[2]>e[3]?1:e[0]<e[1]||c<e[3]?-1:0,
+      pb?(w.r>=40&&w.r<=60?1:w.r<35||w.r>70?-1:0):(w.r>=50&&w.r<=70?1:w.r>75||w.r<45?-1:0),
+      w.m>0&&w.h>0?1:w.m<0&&w.h<0?-1:0,
+      w.p>.05?1:w.p<-.05?-1:0,
+      w.u>=.45&&w.u>body||w.b<=-.6?-1:w.b>=.3||(w.l>=.45&&w.l>body)?1:0]}
+  /* R = the chart's own analysis of these bars, w = the six things at the last close */
+  function view(b,R,w){const n=b.length,c=b[n-1].c;if(!w||n<200)return null;
+    let piv=-Infinity;for(let j=n-31;j<n-1;j++)piv=Math.max(piv,b[j].h);const ext=(c/piv-1)*100,s200=sma(b,200);
+    let ma=null;for(const m of[20,50,100]){const v=sma(b,m),g=(c/v-1)*100;if(!ma||Math.abs(g)<Math.abs(ma.g))ma={m,v,g}}
+    const sH=[...R.sw].reverse().find(s=>s.k==='h'&&s.p>c),B={k:'brk',lo:piv,hi:piv*1.05},P={k:'pb',lo:ma.v,hi:ma.v*1.03,m:ma.m};
+    const out=(v,why,z,o)=>{const V=votes(w,z?z.k:'brk',c);return{v,why,z:z||null,V,lead:V.reduce((a,x)=>a+x,0),c,ext,now:!!z&&c>=z.lo&&c<=z.hi,...o}};
+    if(R.plan){const z=R.plan.k==='brk'?B:P,r=out('wait','',z);
+      if(!r.now){r.why=z.k==='brk'?'below':'under';return r}
+      if(r.lead>=LEAD){r.v='go';r.why='in'}else r.why='weak';return r}
+    if(R.dir==='down')return out('no','down',null,{back:sH?sH.p:piv});
+    if(s200!=null&&c<s200&&!(ext>=-5&&ext<=5))return out('no','u200',null,{back:s200});
+    if(R.wait)return out('wait','pull',B,{sup:R.watch||[]});
+    if(ext>5)return out('wait','far',ma.v<c?P:B);
+    if(ext>=-5&&!R.eu[n-1])return out('wait','ema',B);
+    if(R.dir==='side'||ma.v>=c)return out('wait',R.dir==='side'?'side':'mid',B);
+    return out('wait','mid',B,{alt:P})}
+  /* what buying at the next day's open did, with the user's own stop and target, for at most 63 days: [result, 's' | 't' | 'o'].
+     On the day of the buy only the stop counts; an open past a line exits at the open; both lines touched = the stop */
+  function trade(b,j,e,sp,rr){const s=e*(1-sp),t=e*(1+sp*rr),z=j+62;for(let i=j;i<=z;i++){const x=b[i];if(i>j){if(x.o<=s)return[x.o/e-1,'s'];if(x.o>=t)return[x.o/e-1,'t']}if(x.l<=s)return[-sp,'s'];if(i>j&&x.h>=t)return[sp*rr,'t']}return[b[z].c/e-1,'o']}
+  /* the advice as it would have read on every 5th past day of one stock, from only the bars up to that day */
+  function past(sym,b,ana,calc,atrOf,sp,rr){const o=[];if(b.length<330)return o;const F=TMSIM.feats(b,calc,atrOf);
+    for(let i=259;i+74<b.length;i+=5){if(!F[i])continue;const w=b.slice(0,i+1),v=view(w,ana(w),F[i]);if(!v)continue;const r={sym,i,m:b[i].t.slice(0,7),v:v.v,n:trade(b,i+1,b[i+1].o,sp,rr),w:null};
+      if(v.v==='wait'&&v.z&&!v.now){const e=v.z.lo,up=e>=v.c;for(let j=i+1;j<=i+10;j++){const x=b[j];if(up?x.h>=e:x.l<=e){r.w=trade(b,j,up?Math.max(x.o,e):Math.min(x.o,e),sp,rr);break}}}
+      o.push(r)}
+    return o}
+  /* the four lines of the result, and which way "ควรซื้อ" leans against any day: whole months are drawn again, and it leans only when 95%
+     agree. The file holds under a year of tested days and the trades overlap, so even then the screen says it settles nothing */
+  function tally(rows){const L=(R,f)=>{const n=R.length,q=k=>R.filter(r=>f(r)[1]===k).length/n;let ep=0;const last={};for(const r of R){if(!(r.sym in last)||r.i-last[r.sym]>10)ep++;last[r.sym]=r.i}return n?{n,ep,t:q('t'),s:q('s'),avg:R.reduce((a,r)=>a+f(r)[0],0)/n*100}:{n:0,ep:0}},n=r=>r.n,go=rows.filter(r=>r.v==='go'),G={};
+    for(const r of rows){const g=G[r.m]=G[r.m]||[0,0,0,0];g[0]+=r.n[0];g[1]++;if(r.v==='go'){g[2]+=r.n[0];g[3]++}}
+    const g=Object.values(G),rn=TMSIM.rng(4711),d=[];for(let q=0;q<1000;q++){const a=[0,0,0,0];for(let j=0;j<g.length;j++){const z=g[Math.floor(rn()*g.length)];for(let k=0;k<4;k++)a[k]+=z[k]}if(a[3])d.push(a[2]/a[3]-a[0]/a[1])}
+    d.sort((x,y)=>x-y);const T={go:L(go,n),wait:L(rows.filter(r=>r.w),r=>r.w),no:L(rows.filter(r=>r.v==='no'),n),any:L(rows,n),mo:g.length,syms:new Set(rows.map(r=>r.sym)).size};
+    T.say=T.go.ep<30||g.length<4||!d.length?'few':d[Math.floor(d.length*.025)]>0?'better':d[Math.floor(d.length*.975)]<0?'worse':'same';return T}
+  return{view,votes,trade,past,tally,LEAD};
 })();
 const TM=(()=>{
   const f=v=>nf2.format(v),n0=v=>nfq.format(v),HN=['1 เดือน','3 เดือน','6 เดือน'];let q=null,tok=0,hz=1,cs='m';
-  const btn=(sym,e,s,t,k)=>`<button type="button" class="btn" data-tm="${esc(sym)}" data-tmv="${[e,s,t].join(',')}" data-tmk="${k||''}">${icon('tm')}Time Machine ลองแผนนี้</button>`;
+  const btn=(sym,e,s,t,k)=>`<button type="button" class="btn" data-tm="${esc(sym)}" data-tmv="${e>0?[e,s,t].join(','):''}" data-tmk="${k||''}">${icon('tm')}ความเห็นและ Time Machine</button>`;
   const say=(t,b)=>{$('tmBody').innerHTML=`<div class="tmm"><p>${t}</p>${b||''}</div>`};
   async function open(sym,e,s,t,k){
-    if(!(s>0&&e>s&&t>e))return;const my=++tok;q={sym,e,s,t,k};hz=1;
-    $('tmT').textContent=`ลองแผน ${sym} ก่อนซื้อ`;$('tmSub').textContent=`ตัดขาดทุน ${f((1-s/e)*100)}% · เป้า +${f((t/e-1)*100)}% (${f((t-e)/(e-s))} เท่าของความเสี่ยง)`;
+    const my=++tok,mine=s>0&&e>s&&t>e?{e,s,t,k}:null;q={sym,mine,A:[e,s,t,k]};hz=1;
+    $('tmT').textContent=sym;$('tmSub').textContent='ความเห็นและ Time Machine';
     say('กำลังโหลดราคาย้อนหลัง');if(!$('tmDlg').open)$('tmDlg').showModal();
     let d;try{d=await CHART.data(sym)}catch(x){if(my!==tok)return;const m=x&&x.message;
       say(m==='pw'?'ยังไม่ได้ใส่รหัสผลสแกนในเครื่องนี้ หรือรหัสไม่ถูกต้อง เปิดผลสแกนในแท็บคัดหุ้นก่อน แล้วกดใหม่':m==='nodata'?'ข้อมูลราคายังไม่พร้อม รอรอบสแกนเช้าแล้วลองใหม่':m==='old'?'เครื่องนี้เปิดข้อมูลราคาไม่ได้ ลองอัปเดต iOS':'โหลดราคาไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่',m==='net'||!m?`<button type="button" class="btn" data-tmre>ลองใหม่</button>`:'');return}
@@ -5156,15 +5214,25 @@ const TM=(()=>{
     if(!b.length){say(`ไม่มีราคาย้อนหลังของ ${esc(sym)} มีเฉพาะหุ้นสามัญในตลาดสหรัฐ ไม่รวม ETF`);return}
     if(b.length<=TMSIM.MIN){say(`${esc(sym)} มีราคาย้อนหลังแค่ ${b.length} วัน น้อยเกินกว่าจะจำลองให้เชื่อถือได้ ต้องมีมากกว่า ${TMSIM.MIN} วัน`);return}
     say('กำลังจำลอง 10,000 รอบ');await new Promise(r=>setTimeout(r,40));if(my!==tok)return;
-    const D=TMSIM.days(b),S=s/e,T=t/e,sd=TMSIM.hash([sym,b[b.length-1].t,e,s,t].join('|')),F=TMSIM.feats(b,CHART.calc,CHART.atr);
-    q.b=b;q.n=b.length;q.now=F[b.length-1];q.a=TMSIM.run(D,S,T,{seed:sd,keep:PN});q.m=null;q.f=null;
+    const F=TMSIM.feats(b,CHART.calc,CHART.atr);q.b=b;q.n=b.length;q.now=F[b.length-1];q.D=TMSIM.days(b);q.f=null;q.op=null;q.R=null;
     if(q.now){const all=d.all(),own=TMSIM.swing(F);all[sym]=b;
       /* the same floor as the scan: other stocks count from $5 and 200,000 shares a day */
       for(const x in all)if(x!==sym){const z=all[x],l=z.slice(-20);if(!l.length||l[l.length-1].c<5||l.reduce((a,v)=>a+v.v,0)/l.length<2e5)delete all[x]}
-      q.f=TMSIM.find(all,q.now,own,CHART.calc,CHART.atr);
-      const me=q.f.sp.filter(x=>x.sym===sym);q.f.own=me.length;
-      if(TMSIM.enough(q.f)){q.m=TMSIM.run(D,S,T,{seed:sd,keep:PN,sp:q.f.sp});q.sp=TMSIM.spread(D,S,T,q.f.sp,sd)}}
-    cs=q.m?'m':'a';q.bt=k?CHART.past(b,k,(1-S)*100,(t-e)/(e-s)):null;ui()}
+      q.f=TMSIM.find(all,q.now,own,CHART.calc,CHART.atr);q.f.own=q.f.sp.filter(x=>x.sym===sym).length;q.all=all;
+      if(TMSIM.enough(q.f)){const A=CHART.ana(b);q.op=TMOP.view(b,A,q.now);q.pe=A.plan?A.plan.entry:0}}
+    /* the entry the picture starts from: the last close when it is inside the range, else the level to wait for. The plan on the card stays one tap away */
+    const o=q.op,c=b[b.length-1].c,P=RISK.plan(o&&o.z&&!o.now?o.z.lo:c);q.sug={e:P.entry,s:P.stop,t:P.target,k:o&&o.z?o.z.k:''};q.two=!!(o&&mine&&(Math.abs(mine.e/P.entry-1)>.005||Math.abs(mine.s/mine.e-P.stop/P.entry)>.003||Math.abs(mine.t/mine.e-P.target/P.entry)>.005));
+    use(o||!mine?'o':'m');track(my)}
+  /* run the simulation for the suggested entry ('o') or the plan on the card ('m') */
+  function use(w){q.w=w;const P=w==='m'?q.mine:q.sug;Object.assign(q,P);const S=q.s/q.e,T=q.t/q.e,sd=TMSIM.hash([q.sym,q.b[q.n-1].t,q.e,q.s,q.t].join('|')),ok=TMSIM.enough(q.f);
+    q.a=TMSIM.run(q.D,S,T,{seed:sd,keep:PN});q.m=ok?TMSIM.run(q.D,S,T,{seed:sd,keep:PN,sp:q.f.sp}):null;if(ok)q.sp=TMSIM.spread(q.D,S,T,q.f.sp,sd);
+    cs=q.m?'m':'a';q.bt=q.k?CHART.past(q.b,q.k,(1-S)*100,(q.t-q.e)/(q.e-q.s)):null;ui()}
+  /* the advice run on past days of the stocks in the same price file, one stock at a time so the screen stays alive */
+  const seenR=new Map();
+  async function track(my){if(!q.op)return;const g=RISK.get(),sp=g.stopPct/100,rr=g.rr,all=q.all,L=Object.keys(all).sort(),id=[L.length,L[0],L[L.length-1],q.b[q.n-1].t,sp,rr].join('|');
+    if(!seenR.has(id)){const rows=[];let z=0;for(let i=0;i<L.length;i++){if(performance.now()-z>40){await new Promise(r=>setTimeout(r,0));if(my!==tok)return;const p=$('tmTrk');if(p)p.textContent=`กำลังทดสอบย้อนหลัง ${Math.round(i/L.length*100)}%`;z=performance.now()}rows.push(...TMOP.past(L[i],all[L[i]],CHART.ana,CHART.calc,CHART.atr,sp,rr))}
+      seenR.set(id,rows.length?TMOP.tally(rows):{none:1})}
+    if(my!==tok)return;q.R=seenR.get(id);const p=$('tmTrk');if(p)p.outerHTML=trk()}
   /* the first 60 of the 10,000 paths of the case picked below, after the last 10 real days. A line's colour is how that trade ended;
      past the exit it goes on faintly, since the price does not stop there */
   const PN=60,PB=10,C3={2:'#3ddc97',0:'#6f93ff',1:'#ff6b6f'};
@@ -5184,10 +5252,35 @@ const TM=(()=>{
       <svg ${V}>${ln(q.t,C3[2])}${ln(q.e,'#fff')}${ln(q.s,C3[1])}<circle cx="${x0}" cy="${n1(Y(q.e))}" r="4.6" fill="#ff7a1f" stroke="#fff" stroke-width="1.8"/></svg></div>
       <p class="tmg"><span><i style="background:${C3[2]}"></i>ถึงเป้าก่อน</span><span><i style="background:${C3[0]}"></i>ยังไม่จบ</span><span><i style="background:${C3[1]}"></i>โดนตัดก่อน</span></p>
       <p class="tmn">${esc(q.sym)} · ราคาจริงย้อนหลัง ${q.n} วันทำการ<br>ภาพวาดให้ดู ${PN} เส้นทาง ส่วนตัวเลข % นับจากครบ 10,000 รอบ</p></div>`}
+  const NM=['วอลุ่ม','EMA','RSI','MACD','แรงซื้อขาย','แท่งเทียน'];
+  function opin(){const o=q.op,p=nfp.format,P=q.sug,z=o&&o.z;
+    if(!o)return `<section class="tmo thin"><p class="tmoh">ความเห็น</p><strong>ข้อมูลไม่พอ</strong><p>${q.now?'วันที่คล้ายวันนี้มีน้อยเกินไป จึงยังไม่ให้ความเห็น':`มีราคา ${q.n} วัน ต้องมีอย่างน้อย 200 วันจึงจะดู EMA 200 ได้ จึงยังไม่ให้ความเห็น`}</p></section>`;
+    const rg=z?`${p(z.lo)} ถึง ${p(z.hi)}`:'',T={go:'ควรซื้อ',wait:'รอก่อน',no:'ไม่ควรซื้อ'}[o.v],ln=z&&z.k==='pb'?`เส้นค่าเฉลี่ย ${z.m} วัน`:'',bad=NM.filter((_,i)=>o.V[i]<0),good=NM.filter((_,i)=>o.V[i]>0);
+    const at=o.v==='go'?`ที่ราคา ${rg}`:o.v==='no'?`ที่ราคา ${p(o.c)}`:o.why==='far'&&z.k==='pb'?`รอย่อมาที่ ${rg}`:o.now?(o.why==='ema'?'ราคาถึงแล้ว รอ EMA 20 กับ 50 ชี้ขึ้น':'ราคาถึงแล้ว รอสัญญาณ'):o.why==='far'?`รอย่อมาไม่เกิน ${p(z.hi)}`:`รอราคาขึ้นมาที่ ${rg}`;
+    const wy={in:z&&z.k==='brk'?`ราคาทะลุจุดสูงสุด 30 วัน ${p(z.lo)} แล้ว และยังไม่เกิน 5%`:`ราคาย่อมาอยู่ใกล้${ln} และโครงสร้างยังเป็นขาขึ้น`,
+      weak:`ราคาอยู่ในช่วงเข้าแล้ว แต่ฝั่งหนุนยังนำไม่ถึง ${TMOP.LEAD} อย่าง หน้าวิเคราะห์กราฟมีจุดเข้าเพราะไม่ได้นับ 6 อย่างนี้`,
+      below:`ราคายังไม่ทะลุจุดสูงสุด 30 วัน ${z?p(z.lo):''}`,under:`ราคายังอยู่ใต้${ln}`,
+      pull:`ขาขึ้นกำลังย่อตัว${o.sup&&o.sup.length?` แนวรับที่ดูอยู่ ${o.sup.slice(0,2).map(x=>`${x.t} ${p(x.p)}`).join(', ')}`:''}`,
+      far:`ราคาวิ่งเลยจุดสูงสุด 30 วันก่อนหน้ามาแล้ว ${f(o.ext)}%`,ema:'ใกล้จุดเข้าแล้ว แต่ EMA 20 กับ 50 ยังไม่ชี้ขึ้นทั้งคู่',side:'ราคายังแกว่งไม่มีทิศทาง',mid:`ราคาอยู่กลางทาง${o.alt?` อีกจุดที่รอได้คือย่อมาที่เส้นค่าเฉลี่ย ${o.alt.m} วัน ${p(o.alt.lo)} ถึง ${p(o.alt.hi)}`:''}`,
+      down:`โครงสร้างเป็นขาลง ดูใหม่เมื่อราคาปิดเหนือ ${o.back?p(o.back):''}`,u200:`ราคาอยู่ใต้เส้นค่าเฉลี่ย 200 วัน ดูใหม่เมื่อปิดเหนือ ${o.back?p(o.back):''}`}[o.why];
+    return `<section class="tmo ${o.v}"><p class="tmoh">ความเห็น · ราคาปิด ${p(o.c)}</p><strong>${T}</strong><p class="tmoa">${at}</p><p>${wy}</p>
+      <p class="tmov">${good.length?`<span class="up">หนุน ${good.length}</span> ${good.join(' ')}`:''}${good.length&&bad.length?'<br>':''}${bad.length?`<span class="dn">ค้าน ${bad.length}</span> ${bad.join(' ')}`:''}</p>
+      ${q.pe&&Math.abs(q.pe/P.e-1)>.005?`<p class="meta">หน้าวิเคราะห์กราฟเขียนจุดเข้า ${p(q.pe)} ซึ่งเป็นราคาที่จุดทะลุหรือที่เส้น ตรงนี้คิดจากราคาปิดล่าสุดที่ผ่านจุดนั้นมาแล้ว</p>`:''}
+      ${o.v!=='no'?`<div class="tmoe"><span>ถ้าเข้าที่<b>${p(P.e)}</b></span><span>ตัดขาดทุน<b class="dn">${p(P.s)}</b></span><span>เป้า<b class="up">${p(P.t)}</b></span></div>`:''}
+      <div class="tmot"><h4>คำแนะนำ “ควรซื้อ” เคยได้ผลแค่ไหน</h4><p class="tmos">ยังไม่ดีกว่าซื้อวันไหนก็ได้</p>
+      <p class="tmoc"><b>หุ้นใหญ่ 4 บริษัท ปี 2002 ถึง 2018</b> (จุดตัด 7% เป้า 3 เท่า)</p>
+      <table><thead><tr><th></th><th>ถึงเป้า</th><th>โดนตัด</th><th>เฉลี่ย</th><th>ช่วง</th></tr></thead><tbody><tr><th scope="row">ควรซื้อ</th><td>16%</td><td>47%</td><td><b class="up">+2.1%</b></td><td>171</td></tr><tr><th scope="row">ไม่ควรซื้อ แต่ซื้อ</th><td>16%</td><td>50%</td><td><b class="up">+2.4%</b></td><td>110</td></tr><tr><th scope="row">ซื้อวันไหนก็ได้</th><td>16%</td><td>46%</td><td><b class="up">+2.6%</b></td><td></td></tr></tbody></table>
+      ${trk()}</div></section>`}
+  function trk(){const R=q.R;if(!R)return '<p class="meta" id="tmTrk">กำลังทดสอบย้อนหลัง</p>';if(R.none)return '<p class="meta" id="tmTrk">ราคาในไฟล์สั้นเกินกว่าจะทดสอบย้อนหลังได้</p>';
+    const pc=v=>Math.round(v*100)+'%',sg=v=>`<b class="${v>=.05?'up':v<=-.05?'dn':''}">${v>=.05?'+':v<=-.05?'−':''}${Math.abs(v).toFixed(1)}%</b>`,
+      r=(k,n)=>{const x=R[k];return `<tr${q.op.v===k?' class="on"':''}><th scope="row">${n}</th>${x.n?`<td>${pc(x.t)}</td><td>${pc(x.s)}</td><td>${sg(x.avg)}</td><td>${k==='any'?'':n0(x.ep)}</td>`:'<td colspan="4">ไม่มีเคส</td>'}</tr>`};
+    return `<div id="tmTrk"><p class="tmoc"><b>หุ้น ${n0(R.syms)} ตัวในไฟล์ราคา ${R.mo} เดือนล่าสุดที่รู้ผลแล้ว</b> ${{few:'เคสยังน้อยเกินกว่าจะสรุปได้',same:'ต่างจากซื้อวันไหนก็ได้ไม่ชัดเจน',worse:'แย่กว่าซื้อวันไหนก็ได้ แต่สั้นเกินกว่าจะสรุป',better:'ดีกว่าซื้อวันไหนก็ได้ แต่สั้นเกินกว่าจะสรุป'}[R.say]}</p>
+      <table><thead><tr><th></th><th>ถึงเป้า</th><th>โดนตัด</th><th>เฉลี่ย</th><th>ช่วง</th></tr></thead><tbody>${r('go','ควรซื้อ')}${r('wait','รอจนถึงราคา')}${r('no','ไม่ควรซื้อ แต่ซื้อ')}${r('any','ซื้อวันไหนก็ได้')}</tbody></table>
+      <p class="meta">ช่วง คือจำนวนครั้งที่คำแนะนำนี้ขึ้นมา ถือไม่เกิน 3 เดือน ส่วนที่เหลือจาก 100% คือยังไม่ถึงทั้งสองทาง</p></div>`}
   /* the six things today, in the same order as they are matched */
   function six(){const w=q.now,E=[20,50,100,200].map((n,i)=>[n,w.e[i]]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]),up=E.join()==='20,50,100,200',dn=E.join()==='200,100,50,20',x=Math.exp(w.v),sd=w.p>.05?'ฝั่งซื้อมากกว่า':w.p<-.05?'ฝั่งขายมากกว่า':'ก้ำกึ่ง';
     const ab=Math.abs(w.b),cn=(ab<.1?'ตัวแทบไม่มี':`${w.b>0?'เขียว':'แดง'}${ab>=.6?' ตัวยาว':ab<.3?' ตัวสั้น':''}`)+(w.u>=.45?' ไส้บนยาว':'')+(w.l>=.45?' ไส้ล่างยาว':'');
-    const li=(a,b)=>`<li><span>${a}</span><b>${b}</b></li>`;
+    let j=0;const li=(a,b)=>{const v=q.op?q.op.V[j++]:null;return `<li><span>${a}</span><b>${b}${v==null?'':` <em class="${v>0?'up':v<0?'dn':''}">${v>0?'หนุน':v<0?'ค้าน':'กลาง'}</em>`}</b></li>`};
     return `<ul class="tm5">${li('วอลุ่ม 5 วันล่าสุด',`${f(x)} เท่าของเฉลี่ย 50 วัน`)}${li('เส้น EMA จากบนลงล่าง',`${E.join(' · ')}${up?' เรียงขาขึ้น':dn?' เรียงขาลง':''}`)}${li('RSI 14',w.r.toFixed(0))}${li('MACD',`${w.m>0?'เหนือ 0':'ใต้ 0'} ${w.h>0?'สูงกว่า':'ต่ำกว่า'}เส้นสัญญาณ`)}${li('แรงซื้อขาย 20 วันก่อนหน้า (ประมาณ)',sd)}${li('แท่งเทียนล่าสุด',cn)}</ul>`}
   function ui(){
     const M=q.m?TMSIM.sum(q.m,hz,q.s/q.e):null,A=TMSIM.sum(q.a,hz,q.s/q.e),h1=S=>TMSIM.of100([S.t,S.o,S.s]),sp=(1-q.s/q.e)*100,F=q.f,sg=v=>`<b class="${v>=.05?'up':v<=-.05?'dn':''}">${v>=.05?'+':v<=-.05?'−':''}${Math.abs(v).toFixed(1)}%</b>`;
@@ -5196,7 +5289,8 @@ const TM=(()=>{
     const row=(k,nm,sub,S)=>`<button type="button" class="tmr" data-tmc="${k}" aria-pressed="${cs===k}"><strong>${nm}</strong><span class="meta">${sub}</span>${bar(S,h1(S))}</button>`;
     const rg=(p,v)=>{const a=Math.round(Math.min(p[0],v)*100),b=Math.round(Math.max(p[1],v)*100);return a===b?a+'%':`${a} ถึง ${b}%`};
     const cnt=F?`${n0(F.days)} วัน ใน ${n0(F.sp.length)} ช่วง จากหุ้น ${n0(F.syms)} ตัว`:'',C=cs==='m'?M:A,d=q.b[q.n-1],df=(d.c/q.e-1)*100,bt=q.bt,dn=bt?bt.win+bt.loss:0;
-    $('tmBody').innerHTML=`${pic(cs==='m'?q.m:q.a,hz)}
+    const seg2=q.two?`<div class="seg tms" role="radiogroup" aria-label="ราคาเข้าที่ใช้จำลอง">${[['o',q.op.v==='no'?'ราคาปิดล่าสุด':'ตามความเห็น',q.sug],['m','แผนในการ์ด',q.mine]].map(([v,n,P])=>`<input type="radio" name="tmw" id="tmw${v}" value="${v}"${v===q.w?' checked':''}><label for="tmw${v}">${n} ${nfp.format(P.e)}</label>`).join('')}</div>`:'';
+    $('tmBody').innerHTML=`${opin()}${seg2}<div style="height:14px"></div>${pic(cs==='m'?q.m:q.a,hz)}
       <div class="seg su3 tms" role="radiogroup" aria-label="ถือไม่เกิน">${HN.map((n,i)=>`<input type="radio" name="tmh" id="tmh${i}" value="${i}"${i===hz?' checked':''}><label for="tmh${i}">${n}</label>`).join('')}</div>
       ${M?`<p class="tmh">ภายใน ${HN[hz]} <span class="up">ถึงเป้าก่อนราว ${rg(q.sp[hz].t,M.t)}</span> <span class="dn">โดนตัดก่อนราว ${rg(q.sp[hz].s,M.s)}</span></p>`
         :`<p class="tmh">วันที่คล้ายวันนี้มีน้อยเกินไป ยังสรุปเป็น % ไม่ได้</p><p class="tmw">${F?`ดูแล้ว ${n0(F.seen)} วัน คล้ายพอแค่ ${cnt}`:`ต้องมีราคาอย่างน้อย 200 วันจึงจะมี EMA 200 ให้เทียบ ${esc(q.sym)} มี ${q.n} วัน`} ด้านล่างเป็นแบบที่ไม่ดูสภาพหุ้นวันนี้</p>`}
@@ -5205,18 +5299,18 @@ const TM=(()=>{
       ${M?row('m','เริ่มจากวันที่คล้ายวันนี้',`${cnt} เป็นของ ${esc(q.sym)} เอง ${F.own} ช่วง<br>ใกล้เคียงวันนี้เฉลี่ย ${F.near.toFixed(1)} จาก 6 อย่าง`,M):''}
       ${row('a','ไม่ดูสภาพวันนี้',`สุ่มจากทุกวันของ ${esc(q.sym)}`,A)}
       ${M?'<p class="meta">แตะแต่ละแบบเพื่อดูเส้นทางของแบบนั้นในภาพ</p>':''}
-      ${q.now?`<div class="tmx"><h4>สภาพวันนี้ที่ใช้เทียบ</h4>${six()}</div>`:''}
+      ${q.now?`<div class="tmx"><h4>6 อย่างของวันนี้</h4>${six()}</div>`:''}
       <div class="tmx"><h4>รายละเอียดจากการจำลอง</h4><ul>
         ${C.med!=null?`<li>รอบที่จบ ครึ่งหนึ่งจบภายใน <b>${C.med} วันทำการ</b></li>`:''}
         ${C.loss!=null&&C.loss-sp>=.05?`<li>ถ้าโดนตัด เสียเฉลี่ย <b class="dn">${C.loss.toFixed(1)}%</b> มากกว่าแผน ${f(sp)}% เพราะบางวันราคาเปิดกระโดดผ่านจุดตัด</li>`:''}
         ${Math.abs(df)>=1?`<li>เริ่มนับจากวันที่ซื้อได้ที่ ${nfp.format(q.e)} ตอนนี้ราคาปิดล่าสุด ${nfp.format(d.c)} ${df>0?'สูงกว่า':'ต่ำกว่า'}จุดซื้อ ${f(Math.abs(df))}% ไม่ได้คิดโอกาสที่ราคาจะมาไม่ถึงจุดซื้อ</li>`:''}</ul></div>
       ${q.k?`<div class="tmx"><h4>ที่เคยเกิดจริงกับจุดเข้าแบบ${q.k==='brk'?'ซื้อตอนทะลุ':'ซื้อตอนย่อ'}</h4>${bt&&bt.tr.length?`<p>ถึงเป้า <b class="up">${bt.win}</b> · โดนตัด <b class="dn">${bt.loss}</b> · ยังไม่จบ <b>${bt.open}</b> ครั้ง</p><p class="meta">${dn<bt.min?`จบแล้วแค่ ${dn} ครั้ง น้อยเกินกว่าจะสรุปได้ `:''}นับจากราคาจริงของ ${esc(q.sym)} ด้วยกติกาเดียวกับผลย้อนหลังในหน้าวิเคราะห์กราฟ</p>`:'<p>ในช่วงนี้ไม่เคยเข้าเงื่อนไขแบบนี้แล้วราคาถึงจุดเข้า</p>'}</div>`:''}
-      <details class="scr"><summary>คิดยังไง</summary><ul><li>วันที่คล้าย ให้คะแนนรวมจาก 6 อย่างน้ำหนักเท่ากัน แล้วเอาวันที่ใกล้ที่สุดไม่เกิน 300 วัน วันที่ห่างเกินเกณฑ์ไม่นับ แม้จะเหลือน้อย</li><li>เทียบด้วยข้อมูลที่รู้แล้ว ณ วันนั้นเท่านั้น หาจากหุ้นตัวนี้และหุ้นอื่นในไฟล์ราคาชุดเดียวกัน แล้วปรับความแรงให้เท่าหุ้นตัวนี้</li><li>แต่ละรอบเดินตามราคาจริง ${TMSIM.SEG} วันหลังวันที่คล้าย จากนั้นสุ่มวันจริงของหุ้นตัวนี้มาต่อทีละ 5 วันติด</li><li>ช่วง % ด้านบน คือผลขยับได้แค่ไหนถ้าเจอวันที่คล้ายชุดอื่น</li><li>แรงซื้อขายเป็นค่าประมาณ ดูว่าราคาปิดค่อนไปทางสูงหรือต่ำของแต่ละวัน แล้วถ่วงด้วยวอลุ่ม ไม่ใช่คำสั่งซื้อขายจริง</li><li>หักแนวโน้มเฉลี่ยในอดีตออกแล้ว</li><li>วันที่แตะทั้งเป้าและจุดตัด นับเป็นโดนตัด ถ้าราคาเปิดเลยจุดตัดหรือเป้า ใช้ราคาเปิดวันนั้น</li><li>ไม่รวมค่าธรรมเนียม และไม่รู้ข่าวหรืองบที่กำลังจะออก</li><li>ทดสอบย้อนหลังกับหุ้นใหญ่ 4 ตัว ปี 2004 ถึง 2012 การดู 6 อย่างนี้ยังวัดไม่ได้ว่าแม่นกว่าการไม่ดู จึงให้เห็นทั้งสองแบบ</li></ul></details>`}
+      <details class="scr"><summary>คิดยังไง</summary><ul><li>ความเห็นเริ่มจากจุดเข้าในหน้าวิเคราะห์กราฟ ควรซื้อ คือราคาอยู่ในช่วงเข้า (ทะลุจุดสูงสุด 30 วันไม่เกิน 5% หรือเหนือเส้นค่าเฉลี่ยไม่เกิน 3%) และใน 6 อย่าง ฝั่งหนุนมากกว่าฝั่งค้านอย่างน้อย 2</li><li>ผลย้อนหลังซื้อที่ราคาเปิดวันถัดไป ใช้จุดตัดกับเป้าที่ตั้งไว้ วันติดกันไม่เกิน 10 วันนับเป็นช่วงเดียว กติกาตั้งไว้ก่อนทดสอบและไม่ได้ปรับตามผล</li><li>หุ้นที่ใช้ทดสอบคือตัวที่ยังซื้อขายอยู่วันนี้ ไม่รวมตัวที่ออกจากตลาดไปแล้ว</li><li>วันที่คล้าย ให้คะแนนรวมจาก 6 อย่างน้ำหนักเท่ากัน แล้วเอาวันที่ใกล้ที่สุดไม่เกิน 300 วัน วันที่ห่างเกินเกณฑ์ไม่นับ แม้จะเหลือน้อย</li><li>เทียบด้วยข้อมูลที่รู้แล้ว ณ วันนั้นเท่านั้น หาจากหุ้นตัวนี้และหุ้นอื่นในไฟล์ราคาชุดเดียวกัน แล้วปรับความแรงให้เท่าหุ้นตัวนี้</li><li>แต่ละรอบเดินตามราคาจริง ${TMSIM.SEG} วันหลังวันที่คล้าย จากนั้นสุ่มวันจริงของหุ้นตัวนี้มาต่อทีละ 5 วันติด</li><li>ช่วง % ด้านบน คือผลขยับได้แค่ไหนถ้าเจอวันที่คล้ายชุดอื่น</li><li>แรงซื้อขายเป็นค่าประมาณ ดูว่าราคาปิดค่อนไปทางสูงหรือต่ำของแต่ละวัน แล้วถ่วงด้วยวอลุ่ม ไม่ใช่คำสั่งซื้อขายจริง</li><li>หักแนวโน้มเฉลี่ยในอดีตออกแล้ว</li><li>วันที่แตะทั้งเป้าและจุดตัด นับเป็นโดนตัด ถ้าราคาเปิดเลยจุดตัดหรือเป้า ใช้ราคาเปิดวันนั้น</li><li>ไม่รวมค่าธรรมเนียม และไม่รู้ข่าวหรืองบที่กำลังจะออก</li><li>ทดสอบย้อนหลังกับหุ้นใหญ่ 4 ตัว ปี 2004 ถึง 2012 การดู 6 อย่างนี้ยังวัดไม่ได้ว่าแม่นกว่าการไม่ดู จึงให้เห็นทั้งสองแบบ</li></ul></details>`}
   document.addEventListener('click',e=>{
-    const b=e.target.closest('[data-tm]');if(b){const [x,s,t]=b.dataset.tmv.split(',').map(Number);open(b.dataset.tm,x,s,t,b.dataset.tmk);return}
+    const b=e.target.closest('[data-tm]');if(b){const [x,s,t]=(b.dataset.tmv||'').split(',').map(Number);open(b.dataset.tm,x,s,t,b.dataset.tmk);return}
     const c=e.target.closest('[data-tmc]');if(c&&q&&q.a){if(cs!==c.dataset.tmc){cs=c.dataset.tmc;ui()}return}
-    if(e.target.closest('[data-tmre]')&&q)open(q.sym,q.e,q.s,q.t,q.k)});
-  document.addEventListener('change',e=>{if(e.target.name==='tmh'&&q&&q.a){hz=+e.target.value;ui();const i=$('tmh'+hz);if(i)i.focus({preventScroll:true})}});
+    if(e.target.closest('[data-tmre]')&&q)open(q.sym,...q.A)});
+  document.addEventListener('change',e=>{if(e.target.name==='tmw'&&q&&q.a){use(e.target.value);const i=$('tmw'+q.w);if(i)i.focus({preventScroll:true});return}if(e.target.name==='tmh'&&q&&q.a){hz=+e.target.value;ui();const i=$('tmh'+hz);if(i)i.focus({preventScroll:true})}});
   $('tmDlg').addEventListener('close',()=>{tok++;q=null;$('tmBody').innerHTML=''});
   return{btn};
 })();
