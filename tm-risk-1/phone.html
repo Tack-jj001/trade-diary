@@ -7,7 +7,7 @@ const STEP={limits:async(d)=>{d.getElementById('prvL').click();await w(900)},for
  let t='';try{for(const k of(st||'').split('+'))if(STEP[k])await STEP[k](D);
  if(sym!=='-'){(D.querySelector('[data-tm="'+sym+'"]')||{click(){t+=' NO BUTTON'}}).click();const t0=Date.now();while(Date.now()-t0<15000&&!(D.querySelector('#tmBody .tmo')&&(!D.getElementById('tmTrk')||D.getElementById('tmTrk').tagName==='DETAILS'||D.querySelector('.tmo.thin')))&&!/ไม่|รหัส/.test(D.querySelector('.tmm')?.textContent||''))await w(200);t+=` ready ${Date.now()-t0}ms`}
  const g=D.querySelector('dialog[open]'),B=g?[g,...g.querySelectorAll('*')]:[...D.querySelectorAll('body *')];
- const sc=g&&[g,...g.querySelectorAll('*')].find(e=>e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(F.getComputedStyle(e).overflowY));if(sc){if(+y)sc.scrollTop=+y};else F.scrollTo(0,+y||0);
+ const sc=g&&[g,...g.querySelectorAll('*')].find(e=>e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(F.getComputedStyle(e).overflowY));if(sc){if(+y)sc.scrollTop=+y}else F.scrollTo(0,+y||0);
  const over=B.filter(e=>!(e instanceof F.SVGElement)&&e.getClientRects().length&&(e.getBoundingClientRect().right>W+1||(e.scrollWidth>e.clientWidth+1&&F.getComputedStyle(e).overflowX==='visible'&&e.clientWidth))).slice(0,4).map(e=>e.tagName+'.'+e.className);
  o.push(sym+t+' | height '+(sc?sc.scrollHeight:'-')+' | wide: '+(over.join(' ')||'none')+' | errors: '+(F.__E.join(' ; ')||'none')+(q.get('t')&&g?'\n'+g.innerText.replace(/\n+/g,' / '):''))}catch(e){o.push(sym+' FAILED '+e)}
  document.getElementById('o').textContent=o.join('\n')}document.title='done'})()</script>
