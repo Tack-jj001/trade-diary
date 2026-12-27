@@ -3532,7 +3532,7 @@ const RISK=(()=>{
     else if(z&&z.n<1)out.push('<p class="scm">งบหรือยอดขาดทุนที่ตั้งไว้ ไม่พอซื้อแม้ 1 หุ้น</p>');
     else if(z)out.push(`<p class="scm">ซื้อได้ <b>${z.n.toLocaleString('th-TH')} หุ้น</b> · ใช้เงิน <b>${usd(z.cost)}</b><br><span class="scnw">ถ้าโดนตัดขาดทุนเสีย <b class="dn">${usd(z.loss)}</b></span>${tg>e?` · <span class="scnw">ถ้าถึงเป้าได้ <b class="up">${usd(z.n*(tg-e))}</b></span>`:''}${WH[z.by]?` · จำกัดด้วย${WH[z.by]}${z.n<z.n0?` (ตามงบซื้อได้ ${z.n0.toLocaleString('th-TH')} หุ้น)`:''}`:''}</p>`);
     if(z&&!z.none&&(z.n||z.n0)>=1)out.push(checkHTML(x.sym,z.n||z.n0,e,st));
-    {const ok=e&&st&&tg&&st<e&&tg>e;out.push(`<div class="acts">${TM.btn(x.sym,ok?e:0,st,tg,+x.ma>0?'pb':+x.pivot>0?'brk':'')}</div>`)}
+    {const ok=e&&st&&tg&&st<e&&tg>e;out.push(`<div class="acts">${TMX.btn(x.sym,ok?e:0,st,tg,+x.ma>0?'pb':+x.pivot>0?'brk':'')}</div>`)}
     return out.join('');
   }
   let k='';
@@ -4945,7 +4945,7 @@ const CHART=(()=>{
       ${A.n>=30?`<div class="chind chly" role="group" aria-label="สิ่งที่แสดงบนกราฟ แตะเพื่อซ่อนหรือแสดง">${LYK.map(([k,t,c])=>`<button type="button" data-chl="${k}" aria-pressed="${!!st.ind.L[k]}"><i style="background:${c}"></i>${t}</button>`).join('')}<button type="button" class="chrp" data-chrp="1"><svg class="i"><use href="#ic-redraw"/></svg>วาดใหม่</button></div>`:''}
       ${A.struct?`<p><span class="chak">โครงสร้างราคา</span>${esc(A.struct)}</p>`:''}<p class="chap${P?'':' none'}">${esc(A.head)}</p>
       ${P?`<div class="chag"><div><span>จุดเข้า</span><b style="color:#2f80ed">${fp(P.entry)}</b></div><div><span>ตัดขาดทุน</span><b class="dn">${fp(P.stop)}</b><small>−${nf2.format((1-P.stop/P.entry)*100)}%</small></div><div><span>เป้า</span><b class="up">${fp(P.target)}</b><small>+${nf2.format((P.target/P.entry-1)*100)}%</small></div></div>
-      <ul class="chaw">${A.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${btUI(A,P)}`:''}${A.n>=30?`<div class="acts">${P?TM.btn(st.sym,P.entry,P.stop,P.target,P.k):TM.btn(st.sym,0,0,0,'')}</div>`:''}
+      <ul class="chaw">${A.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${btUI(A,P)}`:''}${A.n>=30?`<div class="acts">${P?TMX.btn(st.sym,P.entry,P.stop,P.target,P.k):TMX.btn(st.sym,0,0,0,'')}</div>`:''}
       ${ky.length?`<p><span class="chak">จุดสำคัญบนกราฟ</span></p><ul class="chaw">${ky.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
       ${A.n>=30?`<ul class="chaw chlg2">
         <li><b>HH HL</b> จุดสูงและจุดต่ำที่ยกตัวขึ้นจากครั้งก่อน (สีเขียว) <b>LH LL</b> ที่ต่ำลงจากครั้งก่อน (สีแดง) ป้ายติดเฉพาะ 6 จุดล่าสุด จุดเก่ากว่าเป็นสามเหลี่ยมเล็ก</li>
@@ -5200,7 +5200,7 @@ const TMOP=(()=>{
     T.say=T.go.ep<30||g.length<4||!d.length?'few':d[Math.floor(d.length*.025)]>0?'better':d[Math.floor(d.length*.975)]<0?'worse':'same';return T}
   return{view,votes,trade,past,tally,LEAD};
 })();
-const TM=(()=>{
+const TMX=(()=>{
   const f=v=>nf2.format(v),n0=v=>nfq.format(v),HN=['1 เดือน','3 เดือน','6 เดือน'];let q=null,tok=0,hz=1,cs='m';
   const btn=(sym,e,s,t,k)=>`<button type="button" class="btn" data-tm="${esc(sym)}" data-tmv="${e>0?[e,s,t].join(','):''}" data-tmk="${k||''}">${icon('tm')}ความเห็นและ Time Machine</button>`;
   const say=(t,b)=>{$('tmBody').innerHTML=`<div class="tmm"><p>${t}</p>${b||''}</div>`};
