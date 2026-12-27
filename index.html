@@ -3562,7 +3562,7 @@ const RISK=(()=>{
     if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
     try{await setItem(b.dataset.scdef,x=>{const p=plan(+x.entry);x.stop=p.stop;x.target=p.target;return x})}catch(y){toast('บันทึกไม่สำเร็จ ลองอีกครั้ง')}
   });
-  return{plan,size,fit,check,cap,cardBits,formBits,render};
+  return{get,plan,size,fit,check,cap,cardBits,formBits,render};
 })();
 const AUTO=(()=>{
   const SRC='data/scan.json',ENC='data/scan.enc.json',PK='tradeDiary.scanPass',PAGE=20,UXP=5,okSym=s=>/^[A-Z][A-Z0-9.\-]{0,9}$/.test(s);
@@ -5253,7 +5253,7 @@ const TM=(()=>{
       <p class="tmg"><span><i style="background:${C3[2]}"></i>ถึงเป้าก่อน</span><span><i style="background:${C3[0]}"></i>ยังไม่จบ</span><span><i style="background:${C3[1]}"></i>โดนตัดก่อน</span></p>
       <p class="tmn">${esc(q.sym)} · ราคาจริงย้อนหลัง ${q.n} วันทำการ<br>ภาพวาดให้ดู ${PN} เส้นทาง ส่วนตัวเลข % นับจากครบ 10,000 รอบ</p></div>`}
   const NM=['วอลุ่ม','EMA','RSI','MACD','แรงซื้อขาย','แท่งเทียน'];
-  function opin(){const o=q.op,p=nfp.format,P=q.sug,z=o&&o.z;
+  function opin(){const o=q.op,p=v=>nfp.format(Math.abs(v)>=1?Math.round(v*100)/100:v),P=q.sug,z=o&&o.z;
     if(!o)return `<section class="tmo thin"><p class="tmoh">ความเห็น</p><strong>ข้อมูลไม่พอ</strong><p>${q.now?'วันที่คล้ายวันนี้มีน้อยเกินไป จึงยังไม่ให้ความเห็น':`มีราคา ${q.n} วัน ต้องมีอย่างน้อย 200 วันจึงจะดู EMA 200 ได้ จึงยังไม่ให้ความเห็น`}</p></section>`;
     const rg=z?`${p(z.lo)} ถึง ${p(z.hi)}`:'',T={go:'ควรซื้อ',wait:'รอก่อน',no:'ไม่ควรซื้อ'}[o.v],ln=z&&z.k==='pb'?`เส้นค่าเฉลี่ย ${z.m} วัน`:'',bad=NM.filter((_,i)=>o.V[i]<0),good=NM.filter((_,i)=>o.V[i]>0);
     const at=o.v==='go'?`ที่ราคา ${rg}`:o.v==='no'?`ที่ราคา ${p(o.c)}`:o.why==='far'&&z.k==='pb'?`รอย่อมาที่ ${rg}`:o.now?(o.why==='ema'?'ราคาถึงแล้ว รอ EMA 20 กับ 50 ชี้ขึ้น':'ราคาถึงแล้ว รอสัญญาณ'):o.why==='far'?`รอย่อมาไม่เกิน ${p(z.hi)}`:`รอราคาขึ้นมาที่ ${rg}`;
