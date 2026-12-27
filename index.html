@@ -343,6 +343,7 @@ a.btn.pri{color:#fff}
 .scn{margin-top:10px}
 .scn input{width:100%;text-align:start}
 .scc .acts .btn{flex:1 1 140px}
+.scc .acts.two{gap:6px}.scc .acts.two .btn{flex:1 1 auto;justify-content:center;padding:0 8px;white-space:nowrap}@media(max-width:400px){.scc .acts.two .btn{font-size:14px;gap:5px;padding:0 6px}}
 
 /* daily scan results */
 .sah{display:flex;align-items:center;gap:8px;margin:0 0 4px}
@@ -3404,7 +3405,8 @@ const SCAN=(()=>{
     return `<div class="card scc${all&&!x.u50?' ok':''}" id="scc-${esc(sym)}">
       <div class="sct"><strong>${esc(sym)}</strong><span class="scb${all&&!x.u50?' g':''}">${no?'ไม่ผ่านสแกน'+(no.length?` ${no.length} จาก 8 ข้อ`:''):all&&x.u50?'ราคาอยู่ใต้เส้น 50 วัน':all?icon('ok')+'ผ่านครบ 8 ข้อ':'ดูเองอีก '+(CHK.length-done)+' ข้อ'}</span><button class="scx" data-scdel="${esc(sym)}" aria-label="ลบ ${esc(sym)} ออกจากรายการ"><svg class="i"><use href="#ic-bin"/></svg></button></div>
       ${(()=>{try{return AUTO.mark(x)}catch(e){return ''}})()}<p class="meta">เพิ่มเมื่อ ${esc(thDate(/^\d{4}-\d\d-\d\d$/.test(x.added)?x.added:today()))}${held?' · ถืออยู่แล้ว':''}</p>${no?`<p class="scm">เพิ่มจากกลุ่มวอลลุ่มเข้า ระบบไม่ได้คัดให้และไม่มีจุดซื้อแนะนำ${no.length?`<br>ข้อที่ไม่ผ่าน${/^\d{4}-\d\d-\d\d$/.test(x.scanDay)?' (ข้อมูล '+esc(thDate(x.scanDay))+')':''}: ${no.map(esc).join(' · ')}`:''}</p>`:''}
-      <div class="acts"><a class="btn" href="https://finviz.com/quote.ashx?t=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}ตัวเลขใน Finviz</a><a class="btn" href="https://www.tradingview.com/chart/?symbol=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}กราฟใน TradingView</a>${CHART.btn(sym,'กราฟในแอป ตีเส้นได้')}</div>
+      <div class="acts"><a class="btn" href="https://finviz.com/quote.ashx?t=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}ตัวเลขใน Finviz</a><a class="btn" href="https://www.tradingview.com/chart/?symbol=${enc(sym)}" target="_blank" rel="noopener">${icon('ext')}กราฟใน TradingView</a></div>
+      <div class="acts two">${CHART.btn(sym,'กราฟในแอป ตีเส้นได้')}${TMX.btn(sym,e&&st&&tg&&st<e&&tg>e?e:0,st,tg,+x.ma>0?'pb':+x.pivot>0?'brk':'','Time Machine')}</div>
       <div class="scl"><p class="scs">${icon('eye')}ดูเองบนกราฟ</p>${CHK.map(([k,t])=>`<label class="chk"><input type="checkbox" data-scchk="${k}" data-sym="${esc(sym)}"${x[k]?' checked':''}><span>${t}</span></label>`).join('')}</div>
       <p class="scs">แผนเทรด (USD)</p>
       <div class="three">
@@ -3802,7 +3804,7 @@ const AUTO=(()=>{
     const inf=[x.ind?`<span>${icon('office')}${esc(x.ind)}</span>`:'',x.mc?`<span>${icon('mcap')}Market Cap <b>${money(x.mc)}</b></span>`:''].filter(Boolean).join(' ');
     return `<div class="sar${inf?' sa3':''}${x.fl?' uvr':''}"><div class="sa1"><strong>${esc(x.sym)}</strong><span class="scb g">RS ${x.rs}</span>${x.u50?'<span class="scb">ใต้เส้น 50 วัน</span>':''}${x.ham===1?'<span class="scb">Hammer</span>':''}${x.gc!=null&&x.gc<=GCD?`<span class="scb g">Golden Cross ${x.gc===1?'วันนี้':x.gc+' วัน'}</span>`:''}${uvb(x)}${rz(x,m,b)}${x.gx?'<span class="scb">ไม่ผ่าน Trend Template</span>':''}<span>$${nf2.format(x.px)}${chg}</span></div>
       <p class="meta">${bits}</p>${inf?`<p class="meta sainf">${inf}</p>`:''}
-      <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a>${CHART.btn(x.sym,'กราฟในแอป')}</div></div>`;
+      <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scauto="${esc(x.sym)}">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a>${CHART.btn(x.sym,'กราฟในแอป')}${(()=>{const e=m==='pb'?b&&b.v:x.pivot,p=e>0?RISK.plan(e):{};return TMX.btn(x.sym,p.entry||0,p.stop,p.target,m,'Time Machine')})()}</div></div>`;
   }
   // a stock with unusual volume that did not pass the scan: what it failed, no buy point and no plan; it can still be added to the watched list
   function uxRow(x,inList,open){
@@ -3813,7 +3815,7 @@ const AUTO=(()=>{
     return `<div class="sar sax"><div class="sa1"><strong>${esc(x.sym)}</strong>${uvb(x)}<span>$${nf2.format(x.px)}${chg}</span></div>
       <div class="meta saxf"><b>ไม่ผ่าน ${f.length} จาก 8 ข้อ</b> ${why}${f.length>3?`<details data-uxd="${esc(x.sym)}"${open?' open':''}><summary>อีก ${f.length-3} ข้อ</summary>${f.slice(3).join(' · ')}</details>`:''}</div>
       <p class="meta">${bits}</p>${inf?`<p class="meta sainf">${inf}</p>`:''}
-      <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scux="${esc(x.sym)}" aria-label="เพิ่ม ${esc(x.sym)} ในหุ้นที่กำลังดู">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a>${CHART.btn(x.sym,'กราฟในแอป')}</div></div>`;
+      <div class="sab">${inList?`<button class="btn" disabled>${icon('ok')}อยู่ในรายการ</button>`:`<button class="btn" data-scux="${esc(x.sym)}" aria-label="เพิ่ม ${esc(x.sym)} ในหุ้นที่กำลังดู">${icon('plus')}เพิ่ม</button>`}<a class="btn" data-satv href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(x.sym)}" target="_blank" rel="noopener" aria-label="เปิดกราฟ ${esc(x.sym)} ใน TradingView">${icon('ext')}กราฟ</a>${CHART.btn(x.sym,'กราฟในแอป')}${TMX.btn(x.sym,0,0,0,'','Time Machine')}</div></div>`;
   }
   // listed after the scan's own results; a stock already shown above (under the 50-day line, Golden Cross) is not repeated
   let k4='';
@@ -5202,7 +5204,7 @@ const TMOP=(()=>{
 })();
 const TMX=(()=>{
   const f=v=>nf2.format(v),n0=v=>nfq.format(v),HN=['1 เดือน','3 เดือน','6 เดือน'];let q=null,tok=0,hz=1,cs='m';
-  const btn=(sym,e,s,t,k)=>`<button type="button" class="btn" data-tm="${esc(sym)}" data-tmv="${e>0?[e,s,t].join(','):''}" data-tmk="${k||''}">${icon('tm')}ความเห็นและ Time Machine</button>`;
+  const btn=(sym,e,s,t,k,lab)=>`<button type="button" class="btn" data-tm="${esc(sym)}" data-tmv="${e>0?[e,s,t].join(','):''}" data-tmk="${k||''}">${icon('tm')}${lab||'ความเห็นและ Time Machine'}</button>`;
   const say=(t,b)=>{$('tmBody').innerHTML=`<div class="tmm"><p>${t}</p>${b||''}</div>`};
   async function open(sym,e,s,t,k){
     const my=++tok,mine=s>0&&e>s&&t>e?{e,s,t,k}:null;q={sym,mine,A:[e,s,t,k]};hz=1;
