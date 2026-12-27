@@ -588,7 +588,7 @@ a.btn.pri{color:#fff}
 @media(max-width:400px){.chz{gap:4px}.chz .btn{min-width:40px;padding:0 6px}.chzl{font-size:12px}}
 </style>
 </head>
-<body><p style="background:#1f2a44;color:#fff;font:500 12.5px/1.4 system-ui,sans-serif;padding:5px 12px;margin:0;text-align:center">หน้าตัวอย่าง หุ้นและราคาเป็นข้อมูลสมมุติ</p>
+<body><div style="background:#1f2a44;color:#fff;font:600 13px/1.45 system-ui,sans-serif;padding:8px 12px;text-align:center">หน้าตัวอย่าง หุ้น ราคา และเงินเป็นข้อมูลสมมุติ ไม่กระทบแอปจริง<br><button type="button" id="prvTM" style="margin:6px 3px 0;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:#fff;color:#14161a;font-weight:700">เปิด Time Machine</button><button type="button" id="prvL" style="margin:6px 3px 0;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:#fff;color:#14161a;font-weight:700">ลองใส่เพดานตัวอย่าง</button><button type="button" id="prvC" style="margin:6px 3px 0;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:#fff;color:#14161a;font-weight:700">ล้างเพดาน</button></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="ic-scan" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6L21 21"/><path d="M6.6 12.6l2.4-2.5 1.9 1.7 3-3.4"/></symbol><symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></symbol><symbol id="ic-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.4-5.6"/></symbol><symbol id="ic-hold" viewBox="0 0 24 24"><path d="M4 20V10M10 20V5M16 20v-8M22 20H2"/><circle cx="16" cy="8" r="1.4"/></symbol>
@@ -5351,5 +5351,8 @@ const UPD=(()=>{
 })();
 }
 </script>
-<script>/* preview only: open on the คัดหุ้น tab */setTimeout(()=>document.querySelector('[data-v="scan"]')?.click(),500)</script></body>
+<script>/* preview only */(()=>{const $=i=>document.getElementById(i),go=()=>document.querySelector('[data-v="scan"],#tScan')?.click();
+$('prvTM').onclick=()=>{go();setTimeout(()=>document.querySelector('[data-tm="MK35"]')?.click(),60)};
+const set=o=>{go();const {prefs,store,toast}=window.__APP(),p={...(prefs.scanRisk||{id:'scanRisk'})};for(const k of['capTot','capOne','capN','capMon'])delete p[k];store.putPref({...p,...o,id:'scanRisk',at:Date.now()});setTimeout(()=>$('scanRisk').scrollIntoView({behavior:'smooth'}),80);toast(o.capTot?'ใส่เพดานตัวอย่างแล้ว ตัวเลขสมมุติ ไม่ใช่คำแนะนำ':'ล้างเพดานแล้ว')};
+$('prvL').onclick=()=>set({capTot:3,capOne:15,capN:4,capMon:2});$('prvC').onclick=()=>set({});setTimeout(go,500)})()</script></body>
 </html>
