@@ -121,7 +121,7 @@ def company(j, today):
     rows, base, sh0 = [], r0['fy'] * 4 + q0 - 1, None
     for i in range(ROWS):
         want = last - datetime.timedelta(days=round(i * 91.31))
-        e = near(ni, want, 20)
+        e = near(ni, want, 30)  # quarters of 12 to 17 weeks shift by up to 23 days
         if e is None or rows and rows[-1][0] == e.isoformat():
             continue
         val = lambda d: d[k][0] if (k := near(d, e, 4)) is not None else None
