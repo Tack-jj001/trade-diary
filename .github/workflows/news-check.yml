@@ -1,5 +1,5 @@
-name: News translation check (sealed sample)
-# Temporary: runs on the news branch only. Tries free open models that turn English news into Thai.
+name: Results check (sealed sample)
+# Temporary: runs on the news branch only. Tries the results step on the real SEC file before it goes live.
 on:
   push:
     branches: [claude/news-tab-2bhuhy]
@@ -18,8 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -q --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m pip install -q --disable-pip-version-check 'cryptography>=42,<51' 'transformers>=5.2'
-      - env:
-          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
-        run: python scanner/check/th_probe.py
+      - run: python -m pip install -q --disable-pip-version-check 'cryptography>=42,<51'
+      - name: Read the SEC file and seal a sample
+        continue-on-error: true
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: python scanner/check/sec_probe.py
