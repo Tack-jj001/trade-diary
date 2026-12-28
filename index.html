@@ -5435,7 +5435,7 @@ const NEWS=(()=>{
   function results(sym){const r=fins.get(sym);if(!r)return null;const a=r[0],prev=x=>r.find(y=>y.y===x.y-1&&y.q===x.q),p=prev(a),b=r[1],pb=b&&prev(b),v=k=>p?yoy(a[k],p[k]):null;
     const gm=x=>x&&x.gp!=null&&x.rev>0?x.gp/x.rev*100:null,g=gm(a),g0=gm(p),R=v('rev'),E=v('eps'),R1=b&&pb?yoy(b.rev,pb.rev):null,t=[];
     const mv=(o,n)=>o.g!=null?`${n}${o.g>=0?'โต':'ลดลง'} ${n1.format(Math.abs(o.g))}%`:`${n}${o.t}`;
-    if(R){let s=mv(R,'รายได้');if(R.g!=null&&R1&&R1.g!=null){const d=R.g-R1.g,w=R1.g>=0?`โต ${n1.format(R1.g)}%`:`ลดลง ${n1.format(-R1.g)}%`;s+=Math.abs(d)<1?` อัตราเท่าๆ กับไตรมาสก่อน`:d>0?` ดีขึ้นจากไตรมาสก่อนที่${w}`:` แผ่วลงจากไตรมาสก่อนที่${w}`}t.push(s)}
+    if(R){let s=mv(R,'รายได้');if(R.g!=null&&R1&&R1.g!=null){s+=` (ไตรมาสก่อน${R1.g>=0?'โต':'ลดลง'} ${n1.format(Math.abs(R1.g))}%)`}t.push(s)}
     if(E)t.push(E.g!=null?mv(E,'กำไรต่อหุ้น'):'ผลต่อหุ้น'+E.t);
     if(g!=null&&g0!=null)t.push(Math.abs(g-g0)<.3?'อัตรากำไรขั้นต้นทรงตัว':`อัตรากำไรขั้นต้น${g>g0?'เพิ่มขึ้น':'ลดลง'} ${n1.format(Math.abs(g-g0))} จุด`);
     return{a,p,r,R,E,N:v('ni'),g,g0,t:t.length?t.join(' · '):'ยังไม่มีไตรมาสเดียวกันของปีก่อนให้เทียบ'}}
@@ -5460,7 +5460,7 @@ const NEWS=(()=>{
     const gy=o.g!=null&&o.g0!=null?{t:(o.g>=o.g0?'+':'')+n1.format(o.g-o.g0)+' จุด',k:Math.abs(o.g-o.g0)<.3?'flat':o.g>o.g0?'up':'dn'}:null;
     return `<section class="nwq" aria-label="งบล่าสุดของ ${esc(sym)}"><p class="nwqh">${icon('nw-fin')}<b>งบไตรมาส ${a.q}/${a.y}</b>${isNew(sym)?'<span class="scb zn">เพิ่งออก</span>':''}<span class="meta">ยื่น ${esc(dm(a.f))}</span></p>
       ${(j=>`<p class="nwv ${QV[j.k][0]}">${icon(QV[j.k][1])}<b>${QV[j.k][2]}</b><span>${esc(j.why)}</span></p>`)(judge(o))}${o.p?`<p class="nwqt">${esc(o.t)}</p>`:''}<div class="nwk">${c('รายได้',a.rev==null?null:usd(a.rev),o.R)}${c('กำไรสุทธิ',a.ni==null?null:usd(a.ni),o.N)}${c('กำไรต่อหุ้น',a.eps==null?null:eps(a.eps),o.E)}${c('อัตรากำไรขั้นต้น',o.g==null?null:n1.format(o.g)+'%',gy)}</div>
-      <div class="nwg">${bars(o.r,'rev','รายได้ย้อนหลัง',usd)}${bars(o.r,'eps','กำไรต่อหุ้นย้อนหลัง',eps)}</div><p class="meta nwn">เทียบไตรมาสเดียวกันของปีก่อน ไม่ได้เทียบกับที่นักวิเคราะห์คาด</p></section>`}
+      <div class="nwg">${bars(o.r,'rev','รายได้ย้อนหลัง',usd)}${bars(o.r,'eps','กำไรต่อหุ้นย้อนหลัง',eps)}</div><p class="meta nwn">เทียบไตรมาสเดียวกันของปีก่อน ไม่ได้เทียบกับที่นักวิเคราะห์คาด กำไรรวมรายการพิเศษครั้งเดียวด้วย</p></section>`}
   const gt=(a,why)=>'https://translate.google.com/?sl=en&tl=th&op=translate&text='+encodeURIComponent([a.h,a.x,why].filter(Boolean).join('\n\n'));
   function art(a,sym){const s=sym||Object.keys(a.s)[0],v=a.s[s],T=TN[v[0]],id=a.u+'|'+(sym||''),h=a.th||{s:{}},w=h.s[s],full=h.h&&(h.x||!a.x)&&(w||!v[1]),tx=(t,e)=>t?`<span>${esc(t)}</span>`:`<span lang="en">${esc(e)}</span>`;
     return `<details class="nwa" data-nwid="${esc(id)}"${open.has(id)?' open':''}><summary><span class="nwt ${T[0]}">${icon(T[2])}<span>${T[1]}</span></span><span class="nwh">${sym?'':`<b class="nws">${Object.keys(a.s).slice(0,3).map(esc).join(' ')}</b> `}${tx(h.h,a.h)}<small>${KT[a.k]} · ${PT[a.p]} · ${esc(ago(a.t))}</small></span></summary>
@@ -5483,7 +5483,7 @@ const NEWS=(()=>{
       ${side.length?`<details class="nwo" data-nwid="${esc(sid)}"${open.has(sid)?' open':''}><summary>${[op?`บทความวิเคราะห์ ${op} ชิ้น`:'',lw?`สำนักกฎหมายหาผู้ร่วมฟ้อง ${lw} ประกาศ`:''].filter(Boolean).join(' · ')}</summary>${side.slice(0,12).map(a=>art(a,sym)).join('')}</details>`:''}</article>`}
   // what in the user's own stocks deserves a look first: bad company news, then results just filed
   function first(l){const r=[];for(const s of l){const b=(by.get(s)||[]).filter(a=>!SIDE(a.k)&&a.s[s][0]<0);if(b.length)r.push([0,s,'dn','nw-dn',`ข่าวไม่ดี ${b.length} ข่าว เรื่อง${join([...new Set(b.map(a=>KT[a.k]))].slice(0,2))}`])
-      if(isNew(s)){const o=results(s);r.push([1,s,'','nw-fin',QV[judge(o).k][2]+' เพิ่งออก '+o.t.split(' · ').slice(0,2).map(x=>x.replace(/ (ดีขึ้น|แผ่วลง|อัตรา).*/,'')).join(' ')])}}
+      if(isNew(s)){const o=results(s);r.push([1,s,'','nw-fin',QV[judge(o).k][2]+' เพิ่งออก '+o.t.split(' · ').slice(0,2).map(x=>x.replace(/ \(ไตรมาสก่อน.*/,'')).join(' ')])}}
     r.sort((a,b)=>a[0]-b[0]);return r.length?`<div class="nw1"><p class="nw1h">ดูก่อน</p>${r.slice(0,6).map(x=>`<button type="button" data-nwgo="${esc(x[1])}"><span class="${x[2]}">${icon(x[3])}</span><b>${esc(x[1])}</b><span>${esc(x[4])}</span></button>`).join('')}</div>`:''}
   const radio=(n,o,v,c)=>`<div class="seg ${c}" role="radiogroup">${Object.keys(o).map(k=>`<input type="radio" name="${n}" id="${n}-${k}" value="${k}"${v===k?' checked':''}><label for="${n}-${k}">${o[k]}</label>`).join('')}</div>`;
   const last=s=>{const l=pick(s,false);return l.length?l[0].t:0};
