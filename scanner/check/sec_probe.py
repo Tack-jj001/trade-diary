@@ -1,6 +1,6 @@
 """Runs the real results step into a temporary folder. The log gets counts in the clear; figures of a few
 well-known large companies are sealed for the person testing, to compare with their filings.
-Temporary, news branch only. Without the SEC_CONTACT secret it does nothing."""
+Second try, now that the secret is in place. Temporary, news branch only. Without the SEC_CONTACT secret it does nothing."""
 import base64, gzip, json, os, sys, tempfile, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 if not os.environ.get('SEC_CONTACT', '').strip():
