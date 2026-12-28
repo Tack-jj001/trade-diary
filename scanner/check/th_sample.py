@@ -37,11 +37,11 @@ for d in days:
             ln[3] += bool(v[0])
             fixed += [[a['h'], v[0], g]] if plain(a['h']) != a['h'] else []
         if v and len(v) > 2:
-            for k, t in parts(a, 'text'):
+            for k, e in parts(a, 'text'):
                 th = v[1] if k == 'x' else v[2].get(k, '')
                 ln[0] += 1
                 ln[1] += bool(th)
-                fixed += [[t, th, k]] if plain(t) != t else []
+                fixed += [[e, th, k]] if plain(e) != e else []
             full.append([d, a, v])
         elif v:
             heads.append([a['h'], v[0], g])
