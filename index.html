@@ -608,6 +608,7 @@ a.btn.pri{color:#fff}
 .nwm{width:100%;justify-content:center;margin-top:8px}.nwo{border-top:1px solid var(--rule);margin-top:4px}.nwo>summary{padding:12px 0 6px;cursor:pointer;color:var(--soft);font-size:14px;font-weight:600}.nwno,.nwfoot{margin:12px 2px}.nwfoot{font-size:13px}
 .nwa>summary:focus-visible,.nwo>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}[id^="nw-"]{scroll-margin-top:calc(84px + var(--alh,0px))}
 @media(max-width:560px){.tabs{gap:4px}.tabs button{font-size:11.5px;padding:4px 0;letter-spacing:-.01em}}
+.nwb .nwen{color:var(--soft);font-size:13.5px}
 </style>
 </head>
 <body>
@@ -5382,6 +5383,11 @@ const NEWS=(()=>{
       const r=o[k].filter(v=>Array.isArray(v)&&dt(v[0])&&Number.isInteger(v[1])&&v[2]>=1&&v[2]<=4&&dt(v[3])).slice(0,9).map(v=>({e:v[0],y:v[1],q:v[2],f:v[3],rev:fin(v[4])?v[4]:null,ni:fin(v[5])?v[5]:null,eps:fin(v[6])?v[6]:null,gp:fin(v[7])?v[7]:null}));
       r.sort((a,b)=>a.e<b.e?1:-1);if(r.length)m.set(k,r)}
     return m}
+  // Thai text made on the scan's own runner, kept apart from the news: {article: [headline, summary, {symbol: reason}]}
+  async function thai(all,ds,file){const r=(await file('th.bin?_='+Date.now(),{cache:'no-store'})).rev||{},T={},str=v=>typeof v==='string'?v.slice(0,1600):'';
+    await Promise.all(ds.filter(d=>r[d]).map(async d=>{try{Object.assign(T,await file(`th-${d}.bin?r=${String(r[d]).replace(/\D/g,'')}`))}catch(e){}}));
+    await Promise.all(all.filter(a=>!SIDE(a.k)).map(async a=>{const h=new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(a.u))),v=T[Array.from(h.slice(0,6),x=>x.toString(16).padStart(2,'0')).join('')];
+      if(Array.isArray(v)&&v[2]&&typeof v[2]==='object'){a.th={h:str(v[0]),x:str(v[1]),s:{}};for(const k in a.s)if(v[2][k])a.th.s[k]=str(v[2][k])}}))}
   async function load(){
     if(busy)return;busy=true;if(st!=='ok')st='loading';render();
     try{
@@ -5400,6 +5406,7 @@ const NEWS=(()=>{
       const ds=(Array.isArray(ix.days)?ix.days:[]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).slice(-9);
       const all=(await Promise.all(ds.map(d=>file(`n-${d}.bin${rv(d)}`)))).flat().map(clean).filter(Boolean).sort((a,b)=>b.t-a.t);
       let fn=new Map();if(ix.rev&&ix.rev.fin)try{const [a,b]=await Promise.all([file('fin.bin'+rv('fin')),ix.rev.fin2?file('fin2.bin'+rv('fin2')):{s:{}}]);fn=cleanFin({...a.s,...b.s})}catch(e){}
+      try{await thai(all,ds,file)}catch(e){}  // no Thai text yet: the English shows
       news=all;fins=fn;by=new Map();for(const a of news)for(const s in a.s){const l=by.get(s);l?l.push(a):by.set(s,[a])}
       at=fin(ix.at)?ix.at*1000:0;st='ok';
     }catch(e){if(st!=='ok')st='err'}
@@ -5455,10 +5462,10 @@ const NEWS=(()=>{
       ${(j=>`<p class="nwv ${QV[j.k][0]}">${icon(QV[j.k][1])}<b>${QV[j.k][2]}</b><span>${esc(j.why)}</span></p>`)(judge(o))}${o.p?`<p class="nwqt">${esc(o.t)}</p>`:''}<div class="nwk">${c('รายได้',a.rev==null?null:usd(a.rev),o.R)}${c('กำไรสุทธิ',a.ni==null?null:usd(a.ni),o.N)}${c('กำไรต่อหุ้น',a.eps==null?null:eps(a.eps),o.E)}${c('อัตรากำไรขั้นต้น',o.g==null?null:n1.format(o.g)+'%',gy)}</div>
       <div class="nwg">${bars(o.r,'rev','รายได้ย้อนหลัง',usd)}${bars(o.r,'eps','กำไรต่อหุ้นย้อนหลัง',eps)}</div><p class="meta nwn">เทียบไตรมาสเดียวกันของปีก่อน ไม่ได้เทียบกับที่นักวิเคราะห์คาด</p></section>`}
   const gt=(a,why)=>'https://translate.google.com/?sl=en&tl=th&op=translate&text='+encodeURIComponent([a.h,a.x,why].filter(Boolean).join('\n\n'));
-  function art(a,sym){const s=sym||Object.keys(a.s)[0],v=a.s[s],T=TN[v[0]],id=a.u+'|'+(sym||'');
-    return `<details class="nwa" data-nwid="${esc(id)}"${open.has(id)?' open':''}><summary><span class="nwt ${T[0]}">${icon(T[2])}<span>${T[1]}</span></span><span class="nwh">${sym?'':`<b class="nws">${Object.keys(a.s).slice(0,3).map(esc).join(' ')}</b> `}<span lang="en">${esc(a.h)}</span><small>${KT[a.k]} · ${PT[a.p]} · ${esc(ago(a.t))}</small></span></summary>
-      <div class="nwb">${a.x?`<p lang="en">${esc(a.x)}</p>`:''}${v[1]?`<p class="nww ${T[0]}"><b>${v[0]?`ทำไมเป็น${T[1]}ของ ${esc(s)}`:`ผลต่อ ${esc(s)}`}</b><span lang="en">${esc(v[1])}</span></p>`:''}
-      <div class="acts"><a class="btn" href="${esc(gt(a,v[1]))}" target="_blank" rel="noopener noreferrer">${icon('nw-th')}แปลเป็นไทย</a><a class="btn" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer">${icon('ext')}อ่านข่าวเต็ม</a></div></div></details>`}
+  function art(a,sym){const s=sym||Object.keys(a.s)[0],v=a.s[s],T=TN[v[0]],id=a.u+'|'+(sym||''),h=a.th||{s:{}},w=h.s[s],full=h.h&&(h.x||!a.x)&&(w||!v[1]),tx=(t,e)=>t?`<span>${esc(t)}</span>`:`<span lang="en">${esc(e)}</span>`;
+    return `<details class="nwa" data-nwid="${esc(id)}"${open.has(id)?' open':''}><summary><span class="nwt ${T[0]}">${icon(T[2])}<span>${T[1]}</span></span><span class="nwh">${sym?'':`<b class="nws">${Object.keys(a.s).slice(0,3).map(esc).join(' ')}</b> `}${tx(h.h,a.h)}<small>${KT[a.k]} · ${PT[a.p]} · ${esc(ago(a.t))}</small></span></summary>
+      <div class="nwb">${a.x?`<p>${tx(h.x,a.x)}</p>`:''}${v[1]?`<p class="nww ${T[0]}"><b>${v[0]?`ทำไมเป็น${T[1]}ของ ${esc(s)}`:`ผลต่อ ${esc(s)}`}</b>${tx(w,v[1])}</p>`:''}${h.h?`<p class="nwen"><b>หัวข้อเดิม</b> <span lang="en">${esc(a.h)}</span></p>`:''}
+      <div class="acts">${full?'':`<a class="btn" href="${esc(gt(a,v[1]))}" target="_blank" rel="noopener noreferrer">${icon('nw-th')}แปลเป็นไทย</a>`}<a class="btn" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer">${icon('ext')}อ่านข่าวเต็ม</a></div></div></details>`}
   function tones(l,sym){const n=k=>l.filter(a=>a.s[sym][0]===k).length;return[[1,n(1)],[-1,n(-1)],[0,n(0)]].filter(x=>x[1])}
   /* the week's company news as one verdict: good or bad when that side has at least twice the other's
      articles, otherwise mixed; commentary and law-firm notices never count */
@@ -5499,7 +5506,7 @@ const NEWS=(()=>{
       h=`<div class="card">${head}<p class="meta">${m}</p>${st==='lock'?`<div class="acts"><button type="button" class="btn pri" data-nwscan>${icon('scan')}ไปแท็บคัดหุ้น</button></div>`:st==='err'?`<div class="acts"><button type="button" class="btn" data-nwre>${icon('redraw')}ลองอีกครั้ง</button></div>`:''}</div>`;
       if(h!==html){html=h;el.innerHTML=h}return}
     const old=at&&Date.now()-at>36*36e5;
-    if(!$('nwList')){el.innerHTML=`<div class="card">${head}<p class="meta" id="nwAt"></p><div id="nwSeg"></div><label class="saf">ค้นหาหุ้น<input class="px" id="nwQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(q)}"></label></div><div id="nwList"></div><p class="meta nwfoot">ข่าวจาก Massive แบบฟรี: GlobeNewswire, Zacks, Motley Fool ป้ายข่าวดี ไม่ดี กลางๆ ของแต่ละข่าวมาจาก Massive อาจคลาดได้ หุ้นขึ้นว่าดีหรือไม่ดีเมื่อฝั่งนั้นมีข่าวอย่างน้อย 2 เท่าของอีกฝั่ง ไม่นับบทความวิเคราะห์${fins.size?'<br>งบมาจากเอกสารที่บริษัทยื่น SEC งบดีคือรายได้และกำไรต่อหุ้นโตอย่างน้อย 5% ทั้งคู่ งบไม่ดีคือพลิกเป็นขาดทุน หรือกำไรลดลงโดยที่รายได้ไม่โตถึง 5% นอกนั้นก้ำกึ่ง':''}</p>`;
+    if(!$('nwList')){el.innerHTML=`<div class="card">${head}<p class="meta" id="nwAt"></p><div id="nwSeg"></div><label class="saf">ค้นหาหุ้น<input class="px" id="nwQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(q)}"></label></div><div id="nwList"></div><p class="meta nwfoot">ข่าวจาก Massive แบบฟรี: GlobeNewswire, Zacks, Motley Fool ป้ายข่าวดี ไม่ดี กลางๆ ของแต่ละข่าวมาจาก Massive อาจคลาดได้ หุ้นขึ้นว่าดีหรือไม่ดีเมื่อฝั่งนั้นมีข่าวอย่างน้อย 2 เท่าของอีกฝั่ง ไม่นับบทความวิเคราะห์${news.some(a=>a.th)?'<br>ข้อความไทยแปลด้วยเครื่อง อาจเพี้ยนได้ ตัวเลขถูกตรวจให้ตรงกับต้นฉบับ':''}${fins.size?'<br>งบมาจากเอกสารที่บริษัทยื่น SEC งบดีคือรายได้และกำไรต่อหุ้นโตอย่างน้อย 5% ทั้งคู่ งบไม่ดีคือพลิกเป็นขาดทุน หรือกำไรลดลงโดยที่รายได้ไม่โตถึง 5% นอกนั้นก้ำกึ่ง':''}</p>`;
       $('nwSeg').innerHTML=radio('nwsg',SG,seg,'seg3 scg')+radio('nwfl',fins.size?FT:(({er,...o})=>o)(FT),flt,fins.size?'nw4 scg':'seg3 scg nw3');html=''}
     $('nwAt').innerHTML=(at?`อัปเดต ${esc(new Date(at).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} น.`:'')+(old?' <b class="dn">เก่ากว่าปกติ ระบบดึงข่าวอาจหยุดทำงาน</b>':'');
     h=list();if(h!==html){html=h;$('nwList').innerHTML=h}}

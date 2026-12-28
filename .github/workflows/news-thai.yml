@@ -1,0 +1,52 @@
+name: Thai text for the news
+# After each scan, puts the week's company news into Thai with a free open model that runs on this
+# runner (no translation service, no key). Works in slices, newest first, and saves after each one.
+# Every step may fail without failing the run: the diary then shows the English text, and no mail is sent.
+on:
+  workflow_run:
+    workflows: ['Daily stock scan (Massive)']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: news-thai
+  cancel-in-progress: false
+jobs:
+  thai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Keep the model between runs
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chindamt-2b-v1
+      - name: Install the tools
+        continue-on-error: true
+        run: |
+          python -m pip install -q --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q --disable-pip-version-check 'cryptography>=42,<51' 'transformers>=5.2'
+      - name: Translate and save, slice by slice
+        continue-on-error: true
+        env:
+          SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7; do
+            python scanner/thai.py data/news 22 | tee "$RUNNER_TEMP/out.txt"
+            git add -A data/news
+            if ! git diff --cached --quiet; then
+              git commit -qm "News in Thai $(date -u +%Y-%m-%dT%H:%MZ)"
+              git pull -q --rebase origin main && git push -q || { git rebase --abort; break; }
+            fi
+            grep -q '^MORE' "$RUNNER_TEMP/out.txt" || break
+          done
