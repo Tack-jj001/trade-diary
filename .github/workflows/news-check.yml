@@ -24,4 +24,4 @@ jobs:
         continue-on-error: true
         env:
           SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
-        run: python scanner/check/th_sample.py live/data/news 2 30
+        run: python scanner/check/th_sample.py live/data/news 3 12
