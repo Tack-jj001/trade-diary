@@ -30,19 +30,53 @@ NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
 nums = lambda s: collections.Counter(n.replace(',', '').rstrip('.') for n in NUM.findall(s))
 
 
+# The model's known slips, found by reading its output beside the English. Bump RULES when these change:
+# saved text is then checked again and only what no longer passes is translated anew.
+RULES = 2
+M = r'\$?\d[\d,.]*\d%?|\$?\d%?'
+SPAN = re.compile(rf'\b(to|of|at|in|for|is|was|are|or|about|around|approximately|roughly|guidance|outlook|range) ({M})( [mb]illion)? to ({M})( [mb]illion)?')
+DOWN = re.compile(r'fall|fell|declin|down|lower|cut|reduc|drop|decreas|slip|slid|tumbl|plung|sink|sank|shrink|narrow|weak|sell|contract|los[est]|shed|slump|compress|erod|soft|less|below|slow|cool|eas(e|ed|ing)|dip|under|pressur|crash|correction|declin|minim|shorten|sav(e|ing)|headwind|trim|bear|worst|low|dilut|discount|off|taper|fad|dwindl|diminish|retreat|pull|wane|wind|abat|mitigat|limit|deplet|offset|smaller|few', re.I)
+UP = re.compile(r'ris|rose|up|grow|grew|increas|gain|higher|more|expan|rais|boost|surg|jump|climb|add|soar|strong|improv|accelerat|doubl|tripl|record|beat|top|exceed|advanc|rall|build|built|lift|enhanc|extend|escalat|driv|fuel|develop|evol|high|further|rebound|recover|multipl|scal|strength|momentum|bull|another|great|over|larg|better|widen|ramp|bolster|extra|bigger|compound|new|return|outperform', re.I)
+NAMES = (('Micron', 'ไมโครโฟน|ไมโครน(?!์)'), ('Anthropic', 'แอนทริค|แอนโทรปิก|แอนโธรปิก'), ('Broadcom', 'บรอดคอมมอนด์|บรอดคอมม์'))
+
+
+def plain(s):
+    """The English, reworded where the model is known to go wrong."""
+    def span(m):
+        a, b = (float(re.sub(r'[^\d.]', '', x).rstrip('.')) for x in (m[2], m[4]))
+        if a >= b or m[2][0] == '$' != m[4][0] or m[2].endswith('%') and not m[4].endswith('%'):
+            return m[0]
+        return f'{m[1]} between {m[2]}{m[3] or m[5] or ""} and {m[4]}{m[5] or ""}'
+    s = SPAN.sub(span, s)
+    s = re.sub(r'\b([Aa]) backlog', r'\1n order backlog', s)
+    s = re.sub(r'(?<![Oo]rder )\b([Bb])acklog', r'order \1acklog', s).replace('order Backlog', 'Order Backlog')
+    s = re.sub(r'\btreasury shares?\b', 'own shares', s, flags=re.I)
+    return re.sub(r'\bUpgraded to\b', 'Rating Raised to', s)
+
+
 def good(en, th):
-    """Thai text that kept every number of the English and is neither cut short nor rambling."""
+    """Thai text that kept every number and the direction of the English, neither cut short nor rambling."""
     if not re.search('[\u0e01-\u0e2e]', th) or not .35 < len(th) / max(len(en), 1) < 2.6:
         return False
     a, b = nums(en), nums(th)
-    miss = [n for n in a if n not in b and not (re.fullmatch(r'20\d\d', n) and str(int(n) + 543) in b)]
-    return not miss
+    if [n for n in a if n not in b and not (re.fullmatch(r'20\d\d', n) and str(int(n) + 543) in b)]:
+        return False
+    for t, e in (('ล่าช้า', r'delay|late|slow|lag|behind|postpon|overdue|setback|bottleneck'), ('ขาดทุน', r'los(e|s|t|ing)|negative|deficit|unprofit|red\b|burn|short of'),
+                 ('ไฮโดรเจน', r'hydrogen|electroly'), ('ลดลง|ร่วง|ดิ่ง', DOWN), ('เพิ่มขึ้น|พุ่ง|เติบโต', UP)):
+        if re.search(t, th) and not re.search(e, en, 0 if hasattr(e, 'search') else re.I):
+            return False
+    return True
 
 
-def tidy(s):
+def tidy(s, en=''):
     s = re.sub(r'^(EN|TH): *', '', re.sub(r'\s+', ' ', s).strip()).strip('"“”')
     for a, b in (('พุ่งลง', 'ร่วงลง'), ('ํา', 'ำ'), (' ๆ', 'ๆ')):
         s = s.replace(a, b)
+    if re.search('backlog', en, re.I):
+        s = s.replace('ค้างชำระ', 'ค้างส่ง')
+    for n, bad in NAMES:
+        if n in en:
+            s = re.sub(bad, n, s)
     return s
 
 
@@ -106,7 +140,25 @@ def main(dst, minutes, n=0, of=1, run=None):
     days = sorted((d for d in days if datetime.date.fromisoformat(d).toordinal() % of == n), reverse=True)
     news = {d: [a for a in unpack(key, p(f'n-{d}.bin')) or [] if a['k'] != 'lw'] for d in days}
     done = {d: {i: v for i, v in (unpack(key, p(f'th-{d}.bin')) or {}).items() if i in {aid(a) for a in news[d]}} for d in days}
+    ver = {d: (unpack(key, p(f'th-{d}.bin')) or {}).get('_v') for d in days}
     had, side = json.dumps(done), lambda a: a['k'] == 'op'
+    def again(t, th):  # saved text by today's rules: tidied, or None when it has to be made anew
+        new = tidy(th, t)
+        return new if not th or plain(t) == t and good(t, new) else None
+    for d in days:
+        for a in news[d] if ver[d] != RULES else []:
+            i = aid(a)
+            v = done[d].get(i)
+            if not v:
+                continue
+            h = again(a['h'], v[0])
+            tx = {k: again(t, (v[1] if k == 'x' else v[2].get(k)) or '') for k, t in parts(a, 'text')} if len(v) > 2 else {}
+            if h is None:
+                del done[d][i]
+            elif len(v) < 3 or None in tx.values():
+                done[d][i] = [h]
+            else:
+                done[d][i] = [h, tx.pop('x', ''), {k: t for k, t in tx.items() if t}]
     left = {'company headlines': [(d, a) for d in days for a in news[d] if not side(a) and aid(a) not in done[d]],
             'text': [(d, a) for d in days for a in news[d] if not side(a) and len(done[d].get(aid(a), '')) < 3],
             'commentary headlines': [(d, a) for d in days for a in news[d] if side(a) and aid(a) not in done[d]]}
@@ -124,8 +176,8 @@ def main(dst, minutes, n=0, of=1, run=None):
             res = {}
             for i in range(0, len(jobs), BATCH):
                 b = jobs[i:i + BATCH]
-                for (a, k, t), th in zip(b, run([j[2] for j in b])):
-                    th, tried = tidy(th), tried + 1
+                for (a, k, t), th in zip(b, run([plain(j[2]) for j in b])):
+                    th, tried = tidy(th, t), tried + 1
                     if good(t, th):
                         res[a, k] = th
                         kept += 1
@@ -138,8 +190,8 @@ def main(dst, minutes, n=0, of=1, run=None):
         print(f'{count} {what} in {time.monotonic() - t0:.0f} s; {kept} of {tried} lines kept.')
     had, changed = json.loads(had), []
     for d in days:
-        if done[d] and done[d] != had[d]:
-            put(p(f'th-{d}.bin'), seal(key, pack(done[d])))
+        if done[d] and (done[d] != had[d] or ver[d] != RULES):
+            put(p(f'th-{d}.bin'), seal(key, pack({'_v': RULES, **done[d]})))
             changed.append(f'th-{d}.bin')
     if os.environ.get('CHANGED'):
         open(os.environ['CHANGED'], 'w').write('\n'.join(changed) + '\n' if changed else '')
