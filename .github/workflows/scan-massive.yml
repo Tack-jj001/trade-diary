@@ -9,6 +9,8 @@ name: Daily stock scan (Massive)
 # The same run writes the diary's chart candles to data/chart, encrypted with SCAN_PASSWORD.
 # After the results are pushed, it reads each result's market cap and industry (Ticker Overview,
 # 5 a minute on the free plan) and pushes them as a second commit; later runs fill the rest.
+# Each run, the backup ones included, also reads the last week's stock news (data/news, encrypted).
+# With an email in the SEC_CONTACT secret it also reads companies' quarterly results from the SEC.
 on:
   schedule:
     - cron: '30 1 * * 2-6'
@@ -55,6 +57,28 @@ jobs:
           if [ -d data/chart ]; then git add -A data/chart; fi
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Daily scan $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push
+      - name: Read the week's news for the diary (after the results are saved)
+        continue-on-error: true
+        env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
+        run: python scanner/news.py data/news
+      - name: Read quarterly results from the SEC (skipped without the SEC_CONTACT secret)
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
+        run: python scanner/results.py data/news
+      - name: Save news
+        continue-on-error: true
+        run: |
+          if [ ! -d data/news ]; then exit 0; fi
+          git add -A data/news
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "News $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase origin main
           git push
       - name: Add company market cap and industry (after the results are saved)
