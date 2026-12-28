@@ -414,7 +414,7 @@ a.btn.pri{color:#fff}
 .tmr{display:block;width:100%;text-align:start;border:1px solid var(--rule);border-radius:18px;background:linear-gradient(180deg,var(--card),var(--bg));padding:12px;margin-top:10px;cursor:pointer;font-size:14px;line-height:1.4}
 .tmr[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .odh,.odr{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px;align-items:center}.odh{padding-bottom:11px;border-bottom:1px solid var(--rule)}.odh strong{display:block;font-size:17px;line-height:1.35}.odh .meta{display:block;margin:1px 0 0;font-size:13px}
-.odh .odi{--k:var(--accent)}.odi{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--k);background:color-mix(in srgb,var(--k) 13%,var(--card));border:1px solid color-mix(in srgb,var(--k) 30%,transparent)}.odi svg.i{width:21px;height:21px}
+.odh .odi{--k:var(--accent)}.odi{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--k);background:color-mix(in srgb,var(--k) 13%,var(--card));border:1px solid color-mix(in srgb,var(--k) 30%,transparent)}.odi svg.i{width:23px;height:23px}
 .odr{--k:var(--up);--n:var(--up);grid-template-columns:40px minmax(0,1fr) auto;margin-top:11px}.odr.s{--k:var(--dn);--n:var(--dn)}.odr.o{--k:light-dark(#5b7fe0,#6f93ff);--n:light-dark(#3a5fc4,#8fabff)}
 .odn{display:block;font-size:15px;font-weight:600;line-height:1.35}.odt{display:block;height:12px;margin-top:4px;border-radius:99px;overflow:hidden;background:light-dark(#dde4e6,#050a0c);box-shadow:inset 0 1px 2px light-dark(#00000026,#000),inset 0 0 0 1px light-dark(#0000000a,#ffffff12)}.odt i{display:block;height:100%;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--k) 82%,#fff),var(--k) 60%)}
 .odr>b{min-width:62px;align-self:end;margin-bottom:-6px;text-align:end;font-size:25px;line-height:1.2;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--n)}
@@ -5309,7 +5309,7 @@ const TMX=(()=>{
         :`<p class="tmh">วันที่คล้ายวันนี้มีน้อยเกินไป ยังสรุปเป็น % ไม่ได้</p><p class="tmw">${F?`ดูแล้ว ${n0(F.seen)} วัน คล้ายพอแค่ ${cnt}`:`ต้องมีราคาอย่างน้อย 200 วันจึงจะมี EMA 200 ให้เทียบ ${esc(q.sym)} มี ${q.n} วัน`} ด้านล่างเป็นแบบที่ไม่ดูสภาพหุ้นวันนี้</p>`}
       <p class="tmw">จำลองความน่าจะเป็นจากอดีต ไม่ใช่การทำนาย</p>
       ${q.n<=TMSIM.FULL?`<p class="alert lo">${icon('bell')}<span>มีราคาย้อนหลังแค่ ${q.n} วัน ตัวเลขชุดนี้เชื่อถือได้น้อยกว่าปกติ</span></p>`:''}
-      ${M?row('m','เริ่มจากวันที่คล้ายวันนี้',`${cnt} เป็นของ ${esc(q.sym)} เอง ${F.own} ช่วง<br>ใกล้เคียงวันนี้เฉลี่ย ${F.near.toFixed(1)} จาก 6 อย่าง`,M):''}
+      ${M?row('m','เริ่มจากวันที่คล้ายวันนี้',`${cnt} เป็นของ ${esc(q.sym)} เอง ${F.own} ช่วง · ใกล้เคียงวันนี้เฉลี่ย ${F.near.toFixed(1)} จาก 6 อย่าง`,M):''}
       ${row('a','ไม่ดูสภาพวันนี้',`สุ่มจากทุกวันของ ${esc(q.sym)}`,A)}
       ${M?'<p class="meta">แตะแต่ละแบบเพื่อดูเส้นทางของแบบนั้นในภาพ</p>':''}
       ${q.now?`<div class="tmx"><h4>6 อย่างของวันนี้</h4>${six()}</div>`:''}
