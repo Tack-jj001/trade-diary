@@ -5383,11 +5383,12 @@ const NEWS=(()=>{
       const r=o[k].filter(v=>Array.isArray(v)&&dt(v[0])&&Number.isInteger(v[1])&&v[2]>=1&&v[2]<=4&&dt(v[3])).slice(0,9).map(v=>({e:v[0],y:v[1],q:v[2],f:v[3],rev:fin(v[4])?v[4]:null,ni:fin(v[5])?v[5]:null,eps:fin(v[6])?v[6]:null,gp:fin(v[7])?v[7]:null}));
       r.sort((a,b)=>a.e<b.e?1:-1);if(r.length)m.set(k,r)}
     return m}
-  // Thai text made on the scan's own runner, kept apart from the news: {article: [headline, summary, {symbol: reason}]}
+  // Thai text made on the scan's own runner, kept apart from the news: {article: [headline, summary, {symbol: reason}]},
+  // or just [headline] until the rest is done
   async function thai(all,ds,file){const r=(await file('th.bin?_='+Date.now(),{cache:'no-store'})).rev||{},T={},str=v=>typeof v==='string'?v.slice(0,1600):'';
     await Promise.all(ds.filter(d=>r[d]).map(async d=>{try{Object.assign(T,await file(`th-${d}.bin?r=${String(r[d]).replace(/\D/g,'')}`))}catch(e){}}));
-    await Promise.all(all.filter(a=>!SIDE(a.k)).map(async a=>{const h=new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(a.u))),v=T[Array.from(h.slice(0,6),x=>x.toString(16).padStart(2,'0')).join('')];
-      if(Array.isArray(v)&&v[2]&&typeof v[2]==='object'){a.th={h:str(v[0]),x:str(v[1]),s:{}};for(const k in a.s)if(v[2][k])a.th.s[k]=str(v[2][k])}}))}
+    await Promise.all(all.filter(a=>a.k!=='lw').map(async a=>{const h=new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(a.u))),v=T[Array.from(h.slice(0,6),x=>x.toString(16).padStart(2,'0')).join('')];
+      if(!SIDE(a.k))a.wt=!Array.isArray(v)?2:v.length<3?1:0;if(Array.isArray(v)){const o=v[2]&&typeof v[2]==='object'?v[2]:{};a.th={h:str(v[0]),x:str(v[1]),s:{}};for(const k in a.s)if(o[k])a.th.s[k]=str(o[k])}}))}
   async function load(){
     if(busy)return;busy=true;if(st!=='ok')st='loading';render();
     try{
@@ -5463,8 +5464,8 @@ const NEWS=(()=>{
       <div class="nwg">${bars(o.r,'rev','รายได้ย้อนหลัง',usd)}${bars(o.r,'eps','กำไรต่อหุ้นย้อนหลัง',eps)}</div><p class="meta nwn">เทียบไตรมาสเดียวกันของปีก่อน ไม่ได้เทียบกับที่นักวิเคราะห์คาด กำไรรวมรายการพิเศษครั้งเดียวด้วย</p></section>`}
   const gt=(a,why)=>'https://translate.google.com/?sl=en&tl=th&op=translate&text='+encodeURIComponent([a.h,a.x,why].filter(Boolean).join('\n\n'));
   function art(a,sym){const s=sym||Object.keys(a.s)[0],v=a.s[s],T=TN[v[0]],id=a.u+'|'+(sym||''),h=a.th||{s:{}},w=h.s[s],full=h.h&&(h.x||!a.x)&&(w||!v[1]),tx=(t,e)=>t?`<span>${esc(t)}</span>`:`<span lang="en">${esc(e)}</span>`;
-    return `<details class="nwa" data-nwid="${esc(id)}"${open.has(id)?' open':''}><summary><span class="nwt ${T[0]}">${icon(T[2])}<span>${T[1]}</span></span><span class="nwh">${sym?'':`<b class="nws">${Object.keys(a.s).slice(0,3).map(esc).join(' ')}</b> `}${tx(h.h,a.h)}<small>${KT[a.k]} · ${PT[a.p]} · ${esc(ago(a.t))}</small></span></summary>
-      <div class="nwb">${a.x?`<p>${tx(h.x,a.x)}</p>`:''}${v[1]?`<p class="nww ${T[0]}"><b>${v[0]?`ทำไมเป็น${T[1]}ของ ${esc(s)}`:`ผลต่อ ${esc(s)}`}</b>${tx(w,v[1])}</p>`:''}${h.h?`<p class="nwen"><b>หัวข้อเดิม</b> <span lang="en">${esc(a.h)}</span></p>`:''}
+    return `<details class="nwa" data-nwid="${esc(id)}"${open.has(id)?' open':''}><summary><span class="nwt ${T[0]}">${icon(T[2])}<span>${T[1]}</span></span><span class="nwh">${sym?'':`<b class="nws">${Object.keys(a.s).slice(0,3).map(esc).join(' ')}</b> `}${tx(h.h,a.h)}<small>${KT[a.k]} · ${PT[a.p]} · ${esc(ago(a.t))}${a.wt===2?' · กำลังแปลพาดหัวเป็นไทย':''}</small></span></summary>
+      <div class="nwb">${a.wt?'<p class="nwen">เนื้อข่าวยังเป็นภาษาอังกฤษ กำลังทยอยแปลเป็นไทย</p>':''}${a.x?`<p>${tx(h.x,a.x)}</p>`:''}${v[1]?`<p class="nww ${T[0]}"><b>${v[0]?`ทำไมเป็น${T[1]}ของ ${esc(s)}`:`ผลต่อ ${esc(s)}`}</b>${tx(w,v[1])}</p>`:''}${h.h?`<p class="nwen"><b>หัวข้อเดิม</b> <span lang="en">${esc(a.h)}</span></p>`:''}
       <div class="acts">${full?'':`<a class="btn" href="${esc(gt(a,v[1]))}" target="_blank" rel="noopener noreferrer">${icon('nw-th')}แปลเป็นไทย</a>`}<a class="btn" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer">${icon('ext')}อ่านข่าวเต็ม</a></div></div></details>`}
   function tones(l,sym){const n=k=>l.filter(a=>a.s[sym][0]===k).length;return[[1,n(1)],[-1,n(-1)],[0,n(0)]].filter(x=>x[1])}
   /* the week's company news as one verdict: good or bad when that side has at least twice the other's
@@ -5508,7 +5509,7 @@ const NEWS=(()=>{
     const old=at&&Date.now()-at>36*36e5;
     if(!$('nwList')){el.innerHTML=`<div class="card">${head}<p class="meta" id="nwAt"></p><div id="nwSeg"></div><label class="saf">ค้นหาหุ้น<input class="px" id="nwQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(q)}"></label></div><div id="nwList"></div><p class="meta nwfoot">ข่าวจาก Massive แบบฟรี: GlobeNewswire, Zacks, Motley Fool ป้ายข่าวดี ไม่ดี กลางๆ ของแต่ละข่าวมาจาก Massive อาจคลาดได้ หุ้นขึ้นว่าดีหรือไม่ดีเมื่อฝั่งนั้นมีข่าวอย่างน้อย 2 เท่าของอีกฝั่ง ไม่นับบทความวิเคราะห์${news.some(a=>a.th)?'<br>ข้อความไทยแปลด้วยเครื่อง อาจเพี้ยนได้ ตัวเลขถูกตรวจให้ตรงกับต้นฉบับ':''}${fins.size?'<br>งบมาจากเอกสารที่บริษัทยื่น SEC งบดีคือรายได้และกำไรต่อหุ้นโตอย่างน้อย 5% ทั้งคู่ งบไม่ดีคือพลิกเป็นขาดทุน หรือกำไรลดลงโดยที่รายได้ไม่โตถึง 5% นอกนั้นก้ำกึ่ง':''}</p>`;
       $('nwSeg').innerHTML=radio('nwsg',SG,seg,'seg3 scg')+radio('nwfl',fins.size?FT:(({er,...o})=>o)(FT),flt,fins.size?'nw4 scg':'seg3 scg nw3');html=''}
-    $('nwAt').innerHTML=(at?`อัปเดต ${esc(new Date(at).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} น.`:'')+(old?' <b class="dn">เก่ากว่าปกติ ระบบดึงข่าวอาจหยุดทำงาน</b>':'');
+    $('nwAt').innerHTML=(at?`อัปเดต ${esc(new Date(at).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} น.`:'')+(old?' <b class="dn">เก่ากว่าปกติ ระบบดึงข่าวอาจหยุดทำงาน</b>':'')+(news.some(a=>a.wt)?` · กำลังแปลเป็นไทย เหลือ ${news.filter(a=>a.wt).length.toLocaleString('th-TH')} ข่าว`:'');
     h=list();if(h!==html){html=h;$('nwList').innerHTML=h}}
 
   document.addEventListener('click',e=>{const t=s=>e.target.closest(s);let b;
