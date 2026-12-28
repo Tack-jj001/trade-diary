@@ -25,12 +25,14 @@ def go(name, mo):
     n = g.shape[1] - x['input_ids'].shape[1]
     print(name, f'{n} steps in {time.time()-t:.1f} s', flush=True)
     for s in tk.batch_decode(g[:, x['input_ids'].shape[1]:], skip_special_tokens=True): print('   ', s, flush=True)
+from torch.ao.nn.quantized.dynamic import Linear as QL
 mo = AutoModelForCausalLM.from_pretrained(M, dtype=torch.float32, use_safetensors=True).eval()
-print(type(mo).__name__, flush=True)
-go('float32', mo)
-try:
-    q = torch.ao.quantization.quantize_dynamic(mo, {torch.nn.Linear}, dtype=torch.qint8); del mo; gc.collect()
-    go('int8', q); del q
-except Exception as e: print('int8 failed', repr(e)[:300])
+n = 0
+for m in list(mo.modules()):
+    for k, c in list(m.named_children()):
+        if type(c) is torch.nn.Linear and k != 'lm_head':
+            c.qconfig = torch.ao.quantization.default_dynamic_qconfig if '--channel' not in sys.argv else torch.ao.quantization.per_channel_dynamic_qconfig
+            setattr(m, k, QL.from_float(c)); del c; n += 1
 gc.collect()
-go('bfloat16', AutoModelForCausalLM.from_pretrained(M, dtype=torch.bfloat16, use_safetensors=True).eval())
+print('quantized', n, flush=True)
+go('int8', mo)
