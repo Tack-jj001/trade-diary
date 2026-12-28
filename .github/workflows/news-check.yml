@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -q --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m pip install -q --disable-pip-version-check 'cryptography>=42,<51' 'transformers>=5.2' ctranslate2 sentencepiece huggingface_hub
+      - run: python -m pip install -q --disable-pip-version-check 'cryptography>=42,<51' 'transformers>=5.2'
       - env:
           MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
         run: python scanner/check/th_probe.py
