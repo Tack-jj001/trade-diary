@@ -32,11 +32,12 @@ nums = lambda s: collections.Counter(n.replace(',', '').rstrip('.') for n in NUM
 
 # The model's known slips, found by reading its output beside the English. Bump RULES when these change:
 # saved text is then checked again and only what no longer passes is translated anew.
-RULES = 2
+RULES = 3
 M = r'\$?\d[\d,.]*\d%?|\$?\d%?'
 SPAN = re.compile(rf'\b(to|of|at|in|for|is|was|are|or|about|around|approximately|roughly|guidance|outlook|range) ({M})( [mb]illion)? to ({M})( [mb]illion)?')
 DOWN = re.compile(r'fall|fell|declin|down|lower|cut|reduc|drop|decreas|slip|slid|tumbl|plung|sink|sank|shrink|narrow|weak|sell|contract|los[est]|shed|slump|compress|erod|soft|less|below|slow|cool|eas(e|ed|ing)|dip|under|pressur|crash|correction|declin|minim|shorten|sav(e|ing)|headwind|trim|bear|worst|low|dilut|discount|off|taper|fad|dwindl|diminish|retreat|pull|wane|wind|abat|mitigat|limit|deplet|offset|smaller|few', re.I)
 UP = re.compile(r'ris|rose|up|grow|grew|increas|gain|higher|more|expan|rais|boost|surg|jump|climb|add|soar|strong|improv|accelerat|doubl|tripl|record|beat|top|exceed|advanc|rall|build|built|lift|enhanc|extend|escalat|driv|fuel|develop|evol|high|further|rebound|recover|multipl|scal|strength|momentum|bull|another|great|over|larg|better|widen|ramp|bolster|extra|bigger|compound|new|return|outperform', re.I)
+TICK = re.compile(r'\(([A-Z]{2,5})\)|\b([A-Z]{2,5}) (?:vs\.?|or) ([A-Z]{2,5})\b')
 NAMES = (('Micron', 'ไมโครโฟน|ไมโครน(?!์)'), ('Anthropic', 'แอนทริค|แอนโทรปิก|แอนโธรปิก'), ('Broadcom', 'บรอดคอมมอนด์|บรอดคอมม์'))
 
 
@@ -51,6 +52,7 @@ def plain(s):
     s = re.sub(r'\b([Aa]) backlog', r'\1n order backlog', s)
     s = re.sub(r'(?<![Oo]rder )\b([Bb])acklog', r'order \1acklog', s).replace('order Backlog', 'Order Backlog')
     s = re.sub(r'\btreasury shares?\b', 'own shares', s, flags=re.I)
+    s = re.sub(r'\b(expect(?:s|ed|ing)?|project(?:s|ed|ing)?|forecast(?:s|ing)?|calls? for) (\$[\d.]*\d per share)', r'\1 earnings of \2', s)
     return re.sub(r'\bUpgraded to\b', 'Rating Raised to', s)
 
 
@@ -60,6 +62,8 @@ def good(en, th):
         return False
     a, b = nums(en), nums(th)
     if [n for n in a if n not in b and not (re.fullmatch(r'20\d\d', n) and str(int(n) + 543) in b)]:
+        return False
+    if len(en) < 200 and any(x and x not in th for m in TICK.findall(en) for x in m):  # a headline must keep its tickers
         return False
     for t, e in (('ล่าช้า', r'delay|late|slow|lag|behind|postpon|overdue|setback|bottleneck'), ('ขาดทุน', r'los(e|s|t|ing)|negative|deficit|unprofit|red\b|burn|short of'),
                  ('ไฮโดรเจน', r'hydrogen|electroly'), ('ลดลง|ร่วง|ดิ่ง', DOWN), ('เพิ่มขึ้น|พุ่ง|เติบโต', UP)):
@@ -76,7 +80,8 @@ def tidy(s, en=''):
         s = s.replace('ค้างชำระ', 'ค้างส่ง')
     for n, bad in NAMES:
         if n in en:
-            s = re.sub(bad, n, s)
+            s = re.sub(rf'(?<=[\u0e00-\u0e7f]){n}|{n}(?=[\u0e01-\u0e4f])', lambda m: m[0] if m.start() == 0 or m.string[m.start() - 1] == ' ' else ' ' + m[0], re.sub(bad, n, s))
+            s = re.sub(rf'{n}(?=[\u0e01-\u0e4f])', n + ' ', s).replace(f'{n} ({n})', n)
     return s
 
 
