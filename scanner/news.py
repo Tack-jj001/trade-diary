@@ -167,9 +167,9 @@ def main(dst):
         if m and m[1] < first:
             os.remove(os.path.join(dst, f))
     have = sorted(m[1] for m in (re.fullmatch(r'n-(\d{4}-\d\d-\d\d)\.bin', f) for f in os.listdir(dst)) if m)
-    rev = {d: rev.get(d, stamp) for d in have}
+    rev = {**{k: rev[k] for k in ('fin', 'fin2') if k in rev}, **{d: rev.get(d, stamp) for d in have}}  # fin: results.py
     if wrote or have != old.get('days'):
-        put(os.path.join(dst, 'index.bin'), seal(key, pack({'v': 1, 'at': int(now.timestamp()), 'days': have, 'rev': rev})))
+        put(os.path.join(dst, 'index.bin'), seal(key, pack({**old, 'v': 1, 'at': int(now.timestamp()), 'days': have, 'rev': rev})))
     al = [a for r in days.values() for a in r]
     print(f'News: {raw} articles read in {api.calls} requests, {len(al)} kept over {len(days)} days'
           f'{"" if whole else " (older ones left out)"}, {wrote} day files written, '
