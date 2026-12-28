@@ -590,6 +590,21 @@ a.btn.pri{color:#fff}
 #chIndN{margin:6px 0 0}
 @media(max-width:600px){#chDlg{height:97dvh;max-height:97dvh}#chDlg .dh{padding:10px 12px 10px 16px}.chsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chb{padding:8px 10px 14px}#chDlg .chi{font-size:12.5px;line-height:1.38}}
 @media(max-width:400px){.chz{gap:4px}.chz .btn{min-width:40px;padding:0 6px}.chzl{font-size:12px}}
+.nw4{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:8px}.nw4 label{font-size:14.5px;min-height:44px}
+.nwch{display:flex;align-items:center;gap:8px}.nwch>.btn,.nwch>button:last-child:not(.sym){margin-left:auto}.nwsu{margin:2px 0 0;font-size:15px}.nwsu b{white-space:nowrap}
+.nw1{border:1px solid var(--rule);border-radius:16px;margin:12px 0;overflow:hidden}.nw1h{margin:0;padding:10px 14px 4px;font-weight:700;font-size:14px;color:var(--soft)}
+.nw1 button{display:grid;grid-template-columns:22px auto minmax(0,1fr);gap:8px;align-items:start;width:100%;min-height:44px;padding:9px 14px;border:0;border-top:1px solid var(--rule);background:none;text-align:start;font-size:14.5px;line-height:1.45;cursor:pointer}.nw1h+button{border-top:0}.nw1 button svg.i{width:20px;height:20px;display:block;margin-top:1px}
+.nwq{border:1px solid var(--rule);background:var(--bg);border-radius:14px;padding:12px;margin:12px 0 4px}.nwqh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0}.nwqh svg.i{width:20px;height:20px;color:var(--accent)}.nwqh .meta{margin:0 0 0 auto;font-size:13px}
+.nwqt{margin:6px 0 10px;font-size:15px;line-height:1.55}
+.nwk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.nwk span{display:block;font-size:13px;color:var(--soft)}.nwk b{font-size:18px;line-height:1.25;font-variant-numeric:tabular-nums;margin-right:6px}.nwk em{font-style:normal;font-weight:700;font-size:13.5px;white-space:nowrap}
+.nwg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}.nwf{margin:0}.nwf figcaption{font-size:13px;color:var(--soft);margin-bottom:6px}.nwf svg{display:block;width:100%;height:44px}.nwf rect{fill:var(--accent);opacity:.42}.nwf rect.neg{fill:var(--dn)}.nwf rect.now{opacity:1}.nwx{display:flex;margin-top:4px}.nwx span{flex:1;text-align:center;font-size:11.5px;color:var(--soft)}.nwx span:last-child{color:var(--ink);font-weight:700}
+.nwn{font-size:12.5px;margin-top:8px}
+.nwa{border-top:1px solid var(--rule)}.nwsu+.nwa{margin-top:10px}.nwq+.nwa{border-top:0}.nwc>.nwa:first-child{border-top:0}.nwa>summary{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px 0;cursor:pointer;list-style:none}.nwa>summary::-webkit-details-marker{display:none}
+.nwt{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;line-height:1.2}.nwt svg.i{width:24px;height:24px}.nwh{font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}.nwh small{display:block;margin-top:3px;font-size:13px;color:var(--soft)}.nws{color:var(--accent)}
+.nwa[open]>summary .nwh>span{font-weight:700}.nwb{padding:0 0 14px}.nwb p{margin:0 0 10px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}.nww{border-left:3px solid currentColor;padding:2px 0 2px 10px}.nww b{display:block;font-size:14px}.nww span{color:var(--ink)}.nwb .acts{margin-top:4px}.nwb .btn{flex:1;justify-content:center;text-decoration:none;color:inherit}
+.nwm{width:100%;justify-content:center;margin-top:8px}.nwo{border-top:1px solid var(--rule);margin-top:4px}.nwo>summary{padding:12px 0 6px;cursor:pointer;color:var(--soft);font-size:14px;font-weight:600}.nwno,.nwfoot{margin:12px 2px}.nwfoot{font-size:13px}
+.nwa>summary:focus-visible,.nwo>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}[id^="nw-"]{scroll-margin-top:calc(84px + var(--alh,0px))}
+@media(max-width:560px){.tabs{gap:4px}.tabs button{font-size:11.5px;padding:4px 0;letter-spacing:-.01em}}
 </style>
 </head>
 <body>
@@ -637,6 +652,12 @@ a.btn.pri{color:#fff}
 <symbol id="ic-out" viewBox="0 0 24 24"><path d="M12 14V3M7 8l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="ic-div" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/></symbol>
 <symbol id="ic-risk" viewBox="0 0 24 24"><path d="M3 5l5 6 4-3 6 7"/><path d="M15 15h3v-3"/><path d="M3 20h18" stroke-dasharray="2.5 2.5"/></symbol>
+<symbol id="ic-news" viewBox="0 0 24 24"><path d="M16.5 8H20a1 1 0 0 1 1 1v8.5a2.5 2.5 0 0 1-2.5 2.5"/><path d="M4 4h11.5a1 1 0 0 1 1 1v12.5a2.500 2.500 0 0 0 2.500 2.500H6a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1z"/><path d="M6.300 12.300l2.200-2.500 2 1.500 2.900-3.500"/><path d="M6.500 16h6.700"/></symbol>
+<symbol id="ic-nw-up" viewBox="0 0 24 24"><path d="M12 3.200l8.800 15.300a1.200 1.200 0 0 1-1 1.800H4.200a1.200 1.200 0 0 1-1-1.800z"/><path d="M12 10v6.200M9.200 12.700L12 10l2.800 2.700"/></symbol>
+<symbol id="ic-nw-dn" viewBox="0 0 24 24"><path d="M12 20.800L3.200 5.500a1.200 1.200 0 0 1 1-1.800h15.600a1.200 1.200 0 0 1 1 1.800z"/><path d="M12 7.800V14M9.200 11.300L12 14l2.800-2.700"/></symbol>
+<symbol id="ic-nw-eq" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="4"/><path d="M8 12h8"/></symbol>
+<symbol id="ic-nw-fin" viewBox="0 0 24 24"><path d="M5 3h9.500L19 7.500V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M14 3.300V8h4.700"/><path d="M8.700 17.500v-3M12 17.500v-5.500M15.300 17.500v-4"/></symbol>
+<symbol id="ic-nw-th" viewBox="0 0 24 24"><path d="M3 13.500L6.700 4h.8l3.700 9.500M4.400 10.200h5.400"/><path d="M14 20.500v-6.200c-1-.6-1-1.600 0-2 .4-1.700 1.600-2.700 3.300-2.700 2.100 0 3.400 1.300 3.400 3.600v7.300"/><path d="M12.500 4.500h3a2 2 0 0 1 2 2M9.500 20h-2a2 2 0 0 1-2-2"/></symbol>
 <symbol id="ic-vsurge" viewBox="0 0 24 24"><path d="M3 20.5h18"/><path d="M5.5 20.5v-3M9.5 20.5v-2.5M13.5 20.5v-3" stroke-width="2.6"/><path d="M18 20.5V4" stroke-width="4"/><path d="M8 11.5l3-3 3 3" /></symbol>
 <symbol id="ic-bars" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20v-7M11 20V6M16 20v-9M20 20v-5"/></symbol>
 <symbol id="ic-dash" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6.5 16l3.5-4.2 3 2.6 4.5-5.6"/><path d="M15 8.8h2.5v2.5"/></symbol>
@@ -659,6 +680,7 @@ a.btn.pri{color:#fff}
 <nav class="wrap tabs" aria-label="มุมมอง">
   <button id="tb-hold" data-v="hold" aria-selected="true"><svg class="i"><use href="#ic-hold"/></svg>หุ้นที่ถือ</button>
   <button id="tb-scan" data-v="scan" aria-selected="false"><svg class="i"><use href="#ic-scan"/></svg>คัดหุ้น</button>
+  <button id="tb-news" data-v="news" aria-selected="false"><svg class="i"><use href="#ic-news"/></svg>สรุปข่าว</button>
   <button id="tb-hist" data-v="hist" aria-selected="false"><svg class="i"><use href="#ic-book"/></svg>ประวัติไม้</button>
   <button id="tb-dash" data-v="dash" aria-selected="false"><svg class="i"><use href="#ic-dash"/></svg>สรุปผล</button>
   <button id="tb-office" data-v="office" aria-selected="false"><svg class="i"><use href="#ic-office"/></svg>ออฟฟิศ</button>
@@ -678,6 +700,9 @@ a.btn.pri{color:#fff}
     <div id="scanChk"></div>
     <div id="scanTop"></div>
     <div id="scanRisk"></div><div id="scanList"></div>
+  </section>
+  <section id="v-news" hidden>
+    <div id="newsWrap"></div>
   </section>
   <section id="v-hist" hidden>
     <div class="card" id="setupWrap"></div>
@@ -1964,7 +1989,7 @@ function render(){
   if($('stockDlg').open)renderStock($('stockDlg').dataset.sym);
   if($('picDlg').open&&$('pvPlan'))$('pvPlan').innerHTML=picPlan(pv.sym);
   if($('formDlg').open)preview();
-  try{RISK.render()}catch(e){}try{SCAN.render()}catch(e){}try{AUTO.render()}catch(e){}try{DASH.render()}catch(e){}
+  try{RISK.render()}catch(e){}try{SCAN.render()}catch(e){}try{AUTO.render()}catch(e){}try{NEWS.render()}catch(e){}try{DASH.render()}catch(e){}
   AL.check();
 }
 function renderCash(){
@@ -2705,7 +2730,7 @@ const DASH=(()=>{
   let rt=null;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(view==='dash'){const el=$('dashWrap');const W=Math.max(280,Math.min(720,Math.round((el.clientWidth||340)-30)));if(W!==st.w)render()}},150)});
   return{render,show(){render()},_st:st};
 })();
-function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';$('v-scan').hidden=v!=='scan';$('v-dash').hidden=v!=='dash';if(v==='dash')try{DASH.render()}catch(e){}if(v==='scan')try{AUTO.render()}catch(e){}try{AL.dot()}catch(e){}OF.show(v==='office');MU.show(v==='office');AL.office()}
+function setView(v){view=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);$('v-hold').hidden=v!=='hold';$('v-hist').hidden=v!=='hist';$('v-office').hidden=v!=='office';$('v-scan').hidden=v!=='scan';$('v-dash').hidden=v!=='dash';$('v-news').hidden=v!=='news';if(v==='news')try{NEWS.show()}catch(e){}if(v==='dash')try{DASH.render()}catch(e){}if(v==='scan')try{AUTO.render()}catch(e){}try{AL.dot()}catch(e){}OF.show(v==='office');MU.show(v==='office');AL.office()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 $('fab').onclick=()=>{if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}openForm(null,$('stockDlg').open?$('stockDlg').dataset.sym:'')};
 document.addEventListener('click',e=>{
@@ -3641,7 +3666,7 @@ const AUTO=(()=>{
         else{d=clean(await r.json());st=d?'ok':'err'}
       }
     }catch(e){st='err'}
-    loadedAt=Date.now();k1='';render();try{SCAN.render()}catch(e){}try{AL.check()}catch(e){}
+    loadedAt=Date.now();k1='';render();try{SCAN.render()}catch(e){}try{AL.check()}catch(e){}try{NEWS.render()}catch(e){}
   }
   const FL={all:'ทั้งหมด',near:'ใกล้จุดสูงสุด ไม่เกิน 10%',pull:'ย่อจากจุดสูงสุด 15-40%'};
   const TG={rs:'RS 90 ขึ้นไป',ent:'ใกล้จุดเข้า ไม่เกิน 5%',nm:'ใกล้เส้นค่าเฉลี่ย ไม่เกิน 3%',u50:'ยอมให้ราคาอยู่ใต้เส้น 50 วัน'};
@@ -3889,7 +3914,7 @@ const AUTO=(()=>{
     busy=true;render();
     try{const j=clean(await unlockWith(pw,box));if(!j)throw 0;d=j;st='ok';bad=false;try{localStorage.setItem(PK,pw)}catch(e){}toast('เปิดผลสแกนแล้ว เครื่องนี้จะจำรหัสไว้')}
     catch(e){bad=true;st='lock'}
-    busy=false;k1='';render();try{SCAN.render()}catch(e){}try{AL.check()}catch(e){}
+    busy=false;k1='';render();try{SCAN.render()}catch(e){}try{AL.check()}catch(e){}try{NEWS.render()}catch(e){}
   }
   document.addEventListener('change',e=>{
     if(e.target.name==='safilt'&&FL[e.target.value])fo=e.target.value;
@@ -3903,7 +3928,7 @@ const AUTO=(()=>{
     shown=PAGE;list();save()});
   const save=()=>{if(store)store.putPref({id:'scanAuto',f:filt(),...tog(),mode:mode(),mas:mas(),at:Date.now()}).catch(()=>{})};
   document.addEventListener('input',e=>{if(e.target.id==='saQ'){q=e.target.value;shown=PAGE;list()}});
-  return{render,mark,zone};
+  return{render,mark,zone,syms:()=>st==='ok'&&d?d.stocks.filter(x=>!x.u50&&!x.gx).map(x=>x.sym):[]};
 })();
 /* ---------- in-app candlestick chart, with trendlines and horizontal lines drawn by finger ----------
    Daily candles come from data/chart, written by the daily scan from the Massive history it keeps,
@@ -5326,6 +5351,148 @@ const TMX=(()=>{
   document.addEventListener('change',e=>{if(e.target.name==='tmw'&&q&&q.a){use(e.target.value);const i=$('tmw'+q.w);if(i)i.focus({preventScroll:true});return}if(e.target.name==='tmh'&&q&&q.a){hz=+e.target.value;ui();const i=$('tmh'+hz);if(i)i.focus({preventScroll:true})}});
   $('tmDlg').addEventListener('close',()=>{tok++;q=null;$('tmBody').innerHTML=''});
   return{btn};
+})();
+/* ---------- the "สรุปข่าว" tab: a week of US stock news and the latest quarter's results ----------
+   data/news is written by the daily scan from Massive's free news, for the whole market, encrypted with
+   the scan password. The user's own stocks are picked here on the phone and never leave it.
+   Text about tone and topic is Thai; headlines and article text stay as published, in English. */
+const NEWS=(()=>{
+  const DIR='data/news/',PK='tradeDiary.scanPass',CHECK='trade-diary-news-v1',PAGE=20,STK=10,TOP=3,FRESH=6e5;
+  const KT={er:'งบและคาดการณ์',ma:'ดีลและสัญญา',of:'เพิ่มทุนหรือออกหุ้นกู้',fd:'ยาและการทดลอง',lg:'คดีและการสอบสวน',dv:'ปันผล ซื้อคืน แตกพาร์',mg:'ผู้บริหาร',an:'มุมมองนักวิเคราะห์',ot:'ข่าวบริษัท',op:'บทความวิเคราะห์',lw:'สำนักกฎหมายหาผู้ร่วมฟ้อง'};
+  const PT={g:'GlobeNewswire',z:'Zacks',f:'Motley Fool',o:'แหล่งอื่น'},SIDE=k=>k==='op'||k==='lw';
+  const SG={mine:'หุ้นของฉัน',scan:'ผ่านสแกน',all:'ทั้งตลาด'},FT={all:'ทั้งหมด',er:'งบ',neg:'ข่าวลบ',pos:'ข่าวบวก'};
+  const TN={1:['up','บวก','nw-up'],0:['flat','กลาง','nw-eq'],[-1]:['dn','ลบ','nw-dn']};
+  const fin=x=>typeof x==='number'&&isFinite(x),okSym=s=>/^[A-Z]{1,5}(\.[A-Z])?$/.test(s),n1=new Intl.NumberFormat('th-TH',{maximumFractionDigits:1});
+  let st='idle',at=0,news=[],by=new Map(),fins=new Map(),loaded=0,seg='mine',flt='all',q='',shown=PAGE,html='',busy=false;
+  const open=new Set(),more=new Set();
+  const getPw=()=>{try{return localStorage.getItem(PK)||''}catch(e){return ''}},b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+
+  /* ----- data ----- */
+  function clean(a){
+    if(!a||!fin(a.t)||!KT[a.k]||typeof a.h!=='string'||!a.h||typeof a.u!=='string'||!/^https:\/\/[^\s"<>]+$/.test(a.u)||!a.s||typeof a.s!=='object')return null;
+    const s={};for(const k in a.s){const v=a.s[k];if(okSym(k)&&Array.isArray(v))s[k]=[v[0]===1?1:v[0]===-1?-1:0,typeof v[1]==='string'?v[1].slice(0,330):'']}
+    return Object.keys(s).length?{t:a.t,k:a.k,p:PT[a.p]?a.p:'o',h:a.h.slice(0,230),u:a.u,x:typeof a.x==='string'?a.x.slice(0,710):'',s}:null}
+  // one quarter: [period end, fiscal year, quarter, day filed, revenue, net income, diluted EPS, gross profit]
+  function cleanFin(o){const m=new Map(),dt=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v);if(!o||typeof o!=='object')return m;
+    for(const k in o){if(!okSym(k)||!Array.isArray(o[k]))continue;
+      const r=o[k].filter(v=>Array.isArray(v)&&dt(v[0])&&Number.isInteger(v[1])&&v[2]>=1&&v[2]<=4&&dt(v[3])).slice(0,9).map(v=>({e:v[0],y:v[1],q:v[2],f:v[3],rev:fin(v[4])?v[4]:null,ni:fin(v[5])?v[5]:null,eps:fin(v[6])?v[6]:null,gp:fin(v[7])?v[7]:null}));
+      r.sort((a,b)=>a.e<b.e?1:-1);if(r.length)m.set(k,r)}
+    return m}
+  async function load(){
+    if(busy)return;busy=true;if(st!=='ok')st='loading';render();
+    try{
+      const pw=getPw(),r=await fetch(DIR+'key.json?_='+Date.now(),{cache:'no-store'});
+      if(r.status===404){st='none';return}if(!r.ok)throw 0;
+      if(!pw){st='lock';return}
+      const j=await r.json(),it=Number(j.iter);if(!(it>=1e5&&it<=5e6))throw 0;
+      const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+      const dec=u=>crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12));
+      let ok=false;try{ok=new TextDecoder().decode(await dec(b64(j.check)))===CHECK}catch(e){}
+      if(!ok){st='lock';return}
+      const file=async(n,o)=>{const f=await fetch(DIR+n,o);if(!f.ok)throw 0;const p=await dec(new Uint8Array(await f.arrayBuffer()));
+        return JSON.parse(await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text())};
+      const ix=await file('index.bin?_='+Date.now(),{cache:'no-store'}),rv=n=>'?r='+String(ix.rev&&ix.rev[n]||'').replace(/\D/g,'');
+      const ds=(Array.isArray(ix.days)?ix.days:[]).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).slice(-9);
+      const all=(await Promise.all(ds.map(d=>file(`n-${d}.bin${rv(d)}`)))).flat().map(clean).filter(Boolean).sort((a,b)=>b.t-a.t);
+      let fn=new Map();if(ix.rev&&ix.rev.fin)try{fn=cleanFin((await file('fin.bin'+rv('fin'))).s)}catch(e){}
+      news=all;fins=fn;by=new Map();for(const a of news)for(const s in a.s){const l=by.get(s);l?l.push(a):by.set(s,[a])}
+      at=fin(ix.at)?ix.at*1000:0;st='ok';
+    }catch(e){if(st!=='ok')st='err'}
+    finally{loaded=Date.now();busy=false;html='';render()}
+  }
+
+  /* ----- whose news ----- */
+  const held=()=>Object.values(S||{}).filter(s=>s.qty>0&&s.cur==='USD').map(s=>s.sym);
+  const watch=()=>{const p=prefs.scan;return p&&Array.isArray(p.items)?p.items.map(x=>x&&x.sym).filter(s=>typeof s==='string'):[]};
+  const mine=()=>[...new Set(held().concat(watch()))];
+  const pass=a=>flt==='all'||flt==='er'&&a.k==='er';
+  const pick=(sym,side)=>(by.get(sym)||[]).filter(a=>SIDE(a.k)===side&&(pass(a)||flt==='neg'&&a.s[sym][0]<0||flt==='pos'&&a.s[sym][0]>0));
+
+  /* ----- words ----- */
+  const usd=v=>{const a=Math.abs(v),s=v<0?'-$':'$';return a>=1e12?s+(a/1e12).toFixed(2)+'T':a>=1e9?s+(a/1e9).toFixed(a>=1e11?0:a>=1e10?1:2)+'B':a>=1e6?s+(a/1e6).toFixed(a>=1e8?0:1)+'M':s+Math.round(a/1e3)+'K'};
+  const eps=v=>(v<0?'-$':'$')+nf2.format(Math.abs(v)),sg=v=>(v>0?'+':'')+n1.format(v)+'%';
+  function ago(t){const m=Math.max(0,Math.round((Date.now()/1000-t)/60));if(m<60)return Math.max(1,m)+' นาทีก่อน';if(m<1440)return Math.floor(m/60)+' ชม.ก่อน';
+    return m<2880?'เมื่อวาน':new Date(t*1000).toLocaleDateString('th-TH',{day:'numeric',month:'short'})}
+  const dm=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',{day:'numeric',month:'short'})};
+  const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' และ'+a[a.length-1];
+  // this quarter against the same one a year before: growth in %, or in words when a percentage would mislead
+  function yoy(c,p){if(c==null||p==null)return null;
+    if(p>0&&c>=0)return{g:(c/p-1)*100,t:sg((c/p-1)*100),k:c>=p?'up':'dn'};
+    if(p>0)return{t:'พลิกเป็นขาดทุน',k:'dn'};if(c>0)return{t:'พลิกเป็นกำไร',k:'up'};
+    return c===p?{t:'ขาดทุนเท่าเดิม',k:'flat'}:c>p?{t:'ขาดทุนลดลง',k:'up'}:{t:'ขาดทุนเพิ่มขึ้น',k:'dn'}}
+  function results(sym){const r=fins.get(sym);if(!r)return null;const a=r[0],prev=x=>r.find(y=>y.y===x.y-1&&y.q===x.q),p=prev(a),b=r[1],pb=b&&prev(b),v=k=>p?yoy(a[k],p[k]):null;
+    const gm=x=>x&&x.gp!=null&&x.rev>0?x.gp/x.rev*100:null,g=gm(a),g0=gm(p),R=v('rev'),E=v('eps'),R1=b&&pb?yoy(b.rev,pb.rev):null,t=[];
+    const mv=(o,n)=>o.g!=null?`${n}${o.g>=0?'โต':'ลดลง'} ${n1.format(Math.abs(o.g))}%`:`${n}${o.t}`;
+    if(R){let s=mv(R,'รายได้');if(R.g!=null&&R1&&R1.g!=null){const d=R.g-R1.g,w=R1.g>=0?`โต ${n1.format(R1.g)}%`:`ลดลง ${n1.format(-R1.g)}%`;s+=Math.abs(d)<1?' ใกล้เคียงไตรมาสก่อน':d>0?` ดีขึ้นจากไตรมาสก่อนที่${w}`:` แผ่วลงจากไตรมาสก่อนที่${w}`}t.push(s)}
+    if(E)t.push(E.g!=null?mv(E,'กำไรต่อหุ้น'):'ผลต่อหุ้น'+E.t);
+    if(g!=null&&g0!=null)t.push(Math.abs(g-g0)<.3?'อัตรากำไรขั้นต้นทรงตัว':`อัตรากำไรขั้นต้น${g>g0?'เพิ่มขึ้น':'ลดลง'} ${n1.format(Math.abs(g-g0))} จุด`);
+    return{a,p,r,R,E,N:v('ni'),g,g0,t:t.length?t.join(' · '):'ยังไม่มีไตรมาสเดียวกันของปีก่อนให้เทียบ'}}
+  const isNew=sym=>{const r=fins.get(sym);return!!r&&Date.now()-new Date(r[0].f+'T00:00:00Z')<8*864e5};
+
+  /* ----- pieces ----- */
+  function bars(r,k,name,f){const v=r.slice(0,5).reverse().filter(x=>x[k]!=null);if(v.length<2)return'';
+    const hi=Math.max(0,...v.map(x=>x[k])),lo=Math.min(0,...v.map(x=>x[k])),W=100,H=44,sp=hi-lo||1,z=hi/sp*H,w=W/v.length;
+    return `<figure class="nwf"><figcaption>${name}</figcaption><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(name+' '+v.map(x=>`ไตรมาส ${x.q}/${x.y} ${f(x[k])}`).join(', '))}">${v.map((x,i)=>{const h=Math.max(1.5,Math.abs(x[k])/sp*H),y=x[k]>=0?z-h:z;return `<rect x="${(i*w+w*.16).toFixed(1)}" y="${Math.max(0,Math.min(H-1.5,y)).toFixed(1)}" width="${(w*.68).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" class="${x[k]<0?'neg':''}${i===v.length-1?' now':''}"/>`}).join('')}</svg><div class="nwx">${v.map(x=>`<span>Q${x.q}</span>`).join('')}</div></figure>`}
+  function finHTML(sym){const o=results(sym);if(!o)return'';const a=o.a,c=(n,v,y)=>v==null?'':`<div><span>${n}</span><b>${v}</b>${y?`<em class="${y.k}">${y.t}</em>`:''}</div>`;
+    const gy=o.g!=null&&o.g0!=null?{t:(o.g>=o.g0?'+':'')+n1.format(o.g-o.g0)+' จุด',k:Math.abs(o.g-o.g0)<.3?'flat':o.g>o.g0?'up':'dn'}:null;
+    return `<section class="nwq" aria-label="งบล่าสุดของ ${esc(sym)}"><p class="nwqh">${icon('nw-fin')}<b>งบไตรมาส ${a.q}/${a.y}</b>${isNew(sym)?'<span class="scb zn">เพิ่งออก</span>':''}<span class="meta">ยื่น ${esc(dm(a.f))}</span></p>
+      <p class="nwqt">${esc(o.t)}</p><div class="nwk">${c('รายได้',a.rev==null?null:usd(a.rev),o.R)}${c('กำไรสุทธิ',a.ni==null?null:usd(a.ni),o.N)}${c('กำไรต่อหุ้น',a.eps==null?null:eps(a.eps),o.E)}${c('อัตรากำไรขั้นต้น',o.g==null?null:n1.format(o.g)+'%',gy)}</div>
+      <div class="nwg">${bars(o.r,'rev','รายได้ย้อนหลัง',usd)}${bars(o.r,'eps','กำไรต่อหุ้นย้อนหลัง',eps)}</div><p class="meta nwn">% เทียบไตรมาสเดียวกันของปีก่อน</p></section>`}
+  const gt=(a,why)=>'https://translate.google.com/?sl=en&tl=th&op=translate&text='+encodeURIComponent([a.h,a.x,why].filter(Boolean).join('\n\n'));
+  function art(a,sym){const s=sym||Object.keys(a.s)[0],v=a.s[s],T=TN[v[0]],id=a.u+'|'+(sym||'');
+    return `<details class="nwa" data-nwid="${esc(id)}"${open.has(id)?' open':''}><summary><span class="nwt ${T[0]}">${icon(T[2])}<span>${T[1]}</span></span><span class="nwh">${sym?'':`<b class="nws">${Object.keys(a.s).slice(0,3).map(esc).join(' ')}</b> `}<span lang="en">${esc(a.h)}</span><small>${KT[a.k]} · ${PT[a.p]} · ${esc(ago(a.t))}</small></span></summary>
+      <div class="nwb">${a.x?`<p lang="en">${esc(a.x)}</p>`:''}${v[1]?`<p class="nww ${T[0]}"><b>ทำไมถึงเป็นข่าว${T[1]}ต่อ ${esc(s)}</b><span lang="en">${esc(v[1])}</span></p>`:''}
+      <div class="acts"><a class="btn" href="${esc(gt(a,v[1]))}" target="_blank" rel="noopener noreferrer">${icon('nw-th')}แปลเป็นไทย</a><a class="btn" href="${esc(a.u)}" target="_blank" rel="noopener noreferrer">${icon('ext')}อ่านข่าวเต็ม</a></div></div></details>`}
+  function tones(l,sym){const n=k=>l.filter(a=>a.s[sym][0]===k).length;return[[1,n(1)],[-1,n(-1)],[0,n(0)]].filter(x=>x[1])}
+  function sumTxt(sym){const l=(by.get(sym)||[]).filter(a=>!SIDE(a.k)),o=(by.get(sym)||[]).filter(a=>a.k==='op').length;
+    if(!l.length)return o?`ไม่มีข่าวบริษัทใน 7 วัน มีแต่บทความวิเคราะห์ ${o} ชิ้น`:'ไม่มีข่าวใน 7 วัน';
+    const c={};for(const a of l)c[a.k]=(c[a.k]||0)+1;const ks=Object.keys(c).filter(k=>k!=='ot').sort((a,b)=>c[b]-c[a]).slice(0,2).map(k=>KT[k]);
+    return `7 วันมี ${l.length} ข่าว ${tones(l,sym).map(([k,n])=>`<b class="${TN[k][0]}">${TN[k][1]} ${n}</b>`).join(' ')}${ks.length?` เรื่อง${join(ks)}`:''}`}
+  function card(sym){const main=pick(sym,false),side=pick(sym,true),h=held().includes(sym),w=watch().includes(sym),all=more.has(sym)?main:main.slice(0,TOP),sid=sym+'|side',lw=side.filter(a=>a.k==='lw').length,op=side.length-lw;
+    return `<article class="card nwc" id="nw-${esc(sym)}"><div class="nwch">${h?`<button type="button" class="sym" data-open="${esc(sym)}">${esc(sym)}</button>`:`<b class="sym">${esc(sym)}</b>`}${h?`<span class="scb g">ถืออยู่</span>`:w?`<span class="scb">กำลังดู</span>`:''}${CHART.btn(sym,'กราฟ')}</div>
+      <p class="nwsu">${sumTxt(sym)}</p>${finHTML(sym)}${all.map(a=>art(a,sym)).join('')}${main.length>all.length?`<button type="button" class="btn nwm" data-nwmore="${esc(sym)}">ดูอีก ${main.length-all.length} ข่าว</button>`:''}
+      ${side.length?`<details class="nwo" data-nwid="${esc(sid)}"${open.has(sid)?' open':''}><summary>${[op?`บทความวิเคราะห์ ${op} ชิ้น`:'',lw?`สำนักกฎหมายหาผู้ร่วมฟ้อง ${lw} ประกาศ`:''].filter(Boolean).join(' · ')}</summary>${side.slice(0,12).map(a=>art(a,sym)).join('')}</details>`:''}</article>`}
+  // what in the user's own stocks deserves a look first: bad company news, then results just filed
+  function first(l){const r=[];for(const s of l){const b=(by.get(s)||[]).filter(a=>!SIDE(a.k)&&a.s[s][0]<0);if(b.length)r.push([0,s,'dn','nw-dn',`ข่าวลบ ${b.length} ข่าว เรื่อง${join([...new Set(b.map(a=>KT[a.k]))].slice(0,2))}`])
+      if(isNew(s)){const o=results(s);r.push([1,s,'','nw-fin','งบเพิ่งออก '+o.t.split(' · ').slice(0,2).map(x=>x.replace(/ (ดีขึ้น|แผ่วลง|ใกล้เคียง).*/,'')).join(' ')])}}
+    r.sort((a,b)=>a[0]-b[0]);return r.length?`<div class="nw1"><p class="nw1h">ดูก่อน</p>${r.slice(0,6).map(x=>`<button type="button" data-nwgo="${esc(x[1])}"><span class="${x[2]}">${icon(x[3])}</span><b>${esc(x[1])}</b><span>${esc(x[4])}</span></button>`).join('')}</div>`:''}
+  const radio=(n,o,v,c)=>`<div class="seg ${c}" role="radiogroup">${Object.keys(o).map(k=>`<input type="radio" name="${n}" id="${n}-${k}" value="${k}"${v===k?' checked':''}><label for="${n}-${k}">${o[k]}</label>`).join('')}</div>`;
+  const last=s=>{const l=pick(s,false);return l.length?l[0].t:0};
+
+  function list(){
+    const Q=q.trim().toUpperCase();
+    if(Q){const l=[...new Set([...by.keys(),...fins.keys()])].filter(s=>s.startsWith(Q)).sort((a,b)=>a.length-b.length||(a<b?-1:1)).slice(0,5);
+      return l.length?l.map(card).join(''):`<div class="empty">ไม่มีข่าวของ ${esc(Q)} ใน 7 วัน</div>`}
+    if(seg==='all'){const l=news.filter(a=>!SIDE(a.k)&&(pass(a)||(flt==='neg'||flt==='pos')&&Object.values(a.s)[0][0]===(flt==='neg'?-1:1)));
+      return l.length?`<div class="card nwc">${l.slice(0,shown).map(a=>art(a)).join('')}${l.length>shown?`<button type="button" class="btn nwm" data-nwpage>ดูอีก ${Math.min(PAGE,l.length-shown)} ข่าว จากที่เหลือ ${(l.length-shown).toLocaleString('th-TH')}</button>`:''}</div>`:'<div class="empty">ไม่มีข่าวแบบที่เลือกใน 7 วัน</div>'}
+    const src=seg==='mine'?mine():AUTO.syms(),has=s=>pick(s,false).length||flt==='all'&&(fins.has(s)||seg==='mine'&&pick(s,true).length)||flt==='er'&&fins.has(s);
+    if(!src.length)return `<div class="empty">${seg==='mine'?'ยังไม่มีหุ้นอเมริกาที่ถือหรือกำลังดู เพิ่มได้จากแท็บคัดหุ้น หรือค้นหาชื่อหุ้นด้านบน':'ยังไม่มีผลสแกน เปิดแท็บคัดหุ้นก่อน แล้วกลับมาดูอีกครั้ง'}</div>`;
+    const H=new Set(held()),l=src.filter(has).sort((a,b)=>seg==='mine'?H.has(b)-H.has(a)||last(b)-last(a):last(b)-last(a)),no=src.filter(s=>!has(s)),n=Math.max(STK,shown/PAGE*STK);
+    return (seg==='mine'&&flt==='all'?first(l):'')+l.slice(0,n).map(card).join('')+(l.length>n?`<button type="button" class="btn nwm" data-nwpage>ดูอีก ${Math.min(STK,l.length-n)} ตัว จากที่เหลือ ${(l.length-n).toLocaleString('th-TH')}</button>`:'')
+      +(seg==='mine'&&no.length?`<p class="meta nwno">${flt==='all'?'ไม่มีข่าวใน 7 วัน':'ไม่มีแบบที่เลือก'}: ${no.map(esc).join(', ')}</p>`:!l.length?'<div class="empty">ไม่มีข่าวแบบที่เลือกใน 7 วัน</div>':'')}
+  function render(){const el=$('newsWrap');if(!el||view!=='news')return;
+    if(st==='idle'||(st==='ok'||st==='err')&&!busy&&Date.now()-loaded>FRESH){load();return}
+    const head=`<h2 class="sah">${icon('news')}สรุปข่าว</h2>`;let h;
+    if(st!=='ok'){const m={loading:'กำลังโหลดข่าว…',none:'ยังไม่มีข้อมูลข่าว จะมาพร้อมผลสแกนรอบหน้า',lock:'ข่าวล็อกด้วยรหัสเดียวกับผลสแกน ใส่รหัสในแท็บคัดหุ้นก่อน',err:'โหลดข่าวไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองอีกครั้ง'}[st];
+      h=`<div class="card">${head}<p class="meta">${m}</p>${st==='lock'?`<div class="acts"><button type="button" class="btn pri" data-nwscan>${icon('scan')}ไปแท็บคัดหุ้น</button></div>`:st==='err'?`<div class="acts"><button type="button" class="btn" data-nwre>${icon('redraw')}ลองอีกครั้ง</button></div>`:''}</div>`;
+      if(h!==html){html=h;el.innerHTML=h}return}
+    const old=at&&Date.now()-at>36*36e5;
+    if(!$('nwList')){el.innerHTML=`<div class="card">${head}<p class="meta" id="nwAt"></p><div id="nwSeg"></div><label class="saf">ค้นหาหุ้น<input class="px" id="nwQ" placeholder="ชื่อย่อหุ้น เช่น NVDA" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(q)}"></label></div><div id="nwList"></div><p class="meta nwfoot">ข่าวจาก Massive แบบฟรี: GlobeNewswire, Zacks, Motley Fool ป้ายบวก ลบ กลาง มาจาก Massive ส่วนหัวข้อข่าวแอปจัดจากพาดหัว อาจคลาดได้</p>`;
+      $('nwSeg').innerHTML=radio('nwsg',SG,seg,'seg3 scg')+radio('nwfl',FT,flt,'nw4 scg');html=''}
+    $('nwAt').innerHTML=(at?`อัปเดต ${esc(new Date(at).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} น.`:'')+(old?' <b class="dn">เก่ากว่าปกติ ระบบดึงข่าวอาจหยุดทำงาน</b>':'');
+    h=list();if(h!==html){html=h;$('nwList').innerHTML=h}}
+
+  document.addEventListener('click',e=>{const t=s=>e.target.closest(s);let b;
+    if(b=t('[data-nwmore]')){more.add(b.dataset.nwmore);render();return}
+    if(t('[data-nwpage]')){shown+=PAGE;render();return}
+    if(t('[data-nwre]')){st='idle';render();return}
+    if(t('[data-nwscan]')){setView('scan');return}
+    if(b=t('[data-nwgo]')){const c=$('nw-'+b.dataset.nwgo);if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}});
+  document.addEventListener('toggle',e=>{const id=e.target.dataset&&e.target.dataset.nwid;if(id)e.target.open?open.add(id):open.delete(id)},true);
+  document.addEventListener('change',e=>{const n=e.target.name,v=e.target.value;if(n==='nwsg'&&SG[v])seg=v;else if(n==='nwfl'&&FT[v])flt=v;else return;shown=PAGE;render()});
+  document.addEventListener('input',e=>{if(e.target.id==='nwQ'){q=e.target.value;shown=PAGE;render()}});
+  return{render,show(){if(st==='lock'||st==='none'||st==='err')st='idle';try{AUTO.render()}catch(e){}render()}};
 })();
 OF.init();window.__OF=OF;MU.init();
 render();

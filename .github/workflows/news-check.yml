@@ -3,7 +3,7 @@ name: News source check (counts only)
 on:
   push:
     branches: [claude/news-tab-2bhuhy]
-    paths: ['.github/workflows/news-check.yml', 'scanner/check/**']
+    paths: ['.github/workflows/news-check.yml', 'scanner/check/**', 'scanner/news.py']
 permissions:
   contents: read
 concurrency:

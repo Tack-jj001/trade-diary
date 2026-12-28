@@ -68,13 +68,14 @@ def article(r):
     if not syms:
         return None
     ins = {i.get('ticker'): i for i in r.get('insights') or [] if isinstance(i, dict)}
-    s = {}
+    s, k = {}, topic(title, pub)
+    side = k in ('op', 'lw')  # commentary and law notices: the headline and a short text are enough
     for x in syms[:12]:
         i = ins.get(x) or {}
         tone = {'positive': 1, 'negative': -1}.get(i.get('sentiment'), 0)
-        s[x] = [tone, cut(i.get('sentiment_reasoning'), 320)] if len(syms) <= 8 else [tone]
-    return {'t': int(t.timestamp()), 'p': pub, 'k': topic(title, pub), 'h': title, 'u': url,
-            'x': cut(r.get('description'), 700), 's': s, 'n': len(syms)}
+        s[x] = [tone, cut(i.get('sentiment_reasoning'), 320)] if len(syms) <= 8 and not side else [tone]
+    return {'t': int(t.timestamp()), 'p': pub, 'k': k, 'h': title, 'u': url,
+            'x': cut(r.get('description'), 260 if side else 700), 's': s, 'n': len(syms)}
 
 
 def fetch(api, now):
