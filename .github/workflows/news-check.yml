@@ -1,0 +1,24 @@
+name: News source check (counts only)
+# Temporary: runs on the news branch only, reads Massive with the scan's own key and prints counts.
+on:
+  push:
+    branches: [claude/news-tab-2bhuhy]
+    paths: ['.github/workflows/news-check.yml', 'scanner/check/**']
+permissions:
+  contents: read
+concurrency:
+  group: daily-scan-massive
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check 'cryptography>=42,<51'
+      - env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+        run: python scanner/check/news_probe.py
