@@ -66,6 +66,7 @@ jobs:
           SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
         run: python scanner/news.py data/news
       - name: Read quarterly results from the SEC (skipped without the SEC_CONTACT secret)
+        if: ${{ false }}  # switched on once the figures have been compared with companies' own filings
         continue-on-error: true
         timeout-minutes: 30
         env:
