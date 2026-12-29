@@ -3661,7 +3661,7 @@ const AUTO=(()=>{
   // what the W says to do: buy, wait or don't. A W under the 200-day line did worse in the back-test
   function wv(x){const w=x.db,g=(x.px/w.n-1)*100,p='$'+nf2.format(w.n),ug=x.s200>0&&x.px<x.s200,ago=w.d?`ทะลุมา ${w.d} วัน`:'เพิ่งทะลุวันล่าสุด',f=v=>nf2.format(Math.abs(v))+'%';
     if(ug)return{v:'no',r:2,t:'ยังไม่ควรซื้อ ราคาอยู่ใต้เส้น 200 วัน',s:w.s==='b'?`${ago} จุดซื้อคือ ${p}`:`ยังไม่ทะลุ ${p} อีก ${f(g)}`};
-    if(w.s==='f')return{v:'wait',r:0,t:`รอก่อน ซื้อเมื่อราคาปิดเหนือ ${p}`,s:`ตอนนี้ ห่างอีก ${f((w.n/x.px-1)*100)}`};
+    if(w.s==='f')return{v:'wait',r:0,t:`รอก่อน ซื้อเมื่อราคาปิดเหนือ ${p}`,s:`ตอนนี้ห่างอีก ${f((w.n/x.px-1)*100)}`};
     return g>5?{v:'no',r:1,t:'ไม่ควรไล่ซื้อ ราคาเลยจุดซื้อไปแล้ว',s:`${ago} จุดซื้อ ${p} เลยมา ${f(g)}`}:{v:'buy',r:0,t:`ซื้อได้ จุดซื้อ ${p}`,s:`${ago} เลยมา ${f(g)}`}}
   const WIC={buy:'ic-ok',wait:'ic-nw-eq',no:'ic-x'};
   const wvHTML=q=>`<p class="sqv ${q.v}"><svg class="i" aria-hidden="true"><use href="#${WIC[q.v]}"/></svg><span>${q.t}<br><small style="font-weight:500">${q.s}</small></span></p>`;
@@ -3714,7 +3714,7 @@ const AUTO=(()=>{
   const TG={rs:'RS 90 ขึ้นไป',ent:'ใกล้จุดเข้า ไม่เกิน 5%',nm:'ใกล้เส้นค่าเฉลี่ย ไม่เกิน 3%',u50:'ยอมให้ราคาอยู่ใต้เส้น 50 วัน'};
   const MD={brk:'ซื้อตอนทะลุจุดสูงสุด',pb:'ซื้อตอนย่อใกล้เส้นค่าเฉลี่ย'},MAS=[20,50,100];
   // chart patterns from the daily scan; each one ticked must pass (AND)
-  const GCD=10,PT={uv:'วอลลุ่มเข้าผิดปกติใน 10 วันล่าสุด',bo:'ใกล้จุดสูงสุด 3% + วอลลุ่ม 1.5 เท่า',tr:'เส้น 20 > 50 > 200 วัน',hm:'แท่ง Hammer',os:'RSI ต่ำกว่า 30 เหนือเส้น 200 วัน',gc:'Golden Cross เส้น 10, 20, 50 ตัดขึ้นเหนือเส้น 200 ใน 10 วัน',db:'Double Bottom (รูปตัว W)'};
+  const GCD=10,PT={uv:'วอลลุ่มเข้าผิดปกติใน 10 วันล่าสุด',bo:'ใกล้จุดสูงสุด 3% + วอลลุ่ม 1.5 เท่า',tr:'เส้น 20 > 50 > 200 วัน',hm:'แท่ง Hammer',os:'RSI ต่ำกว่า 30 เหนือเส้น 200 วัน',gc:'Golden Cross เส้น 10, 20, 50 ตัดขึ้นเหนือเส้น 200 ใน 10 วัน',db:'Double Bottom รูปตัว W'};
   const ptOk=(x,k)=>k==='uv'?x.fl!=null:k==='bo'?x.fromHi!=null&&x.fromHi<=3&&x.rv!=null&&x.rv>=1.5:k==='tr'?x.s20>0&&x.s50>0&&x.s200>0&&x.s20>x.s50&&x.s50>x.s200:k==='hm'?x.ham===1:k==='os'?x.rsi!=null&&x.rsi<30&&x.s200>0&&x.px>x.s200:k==='gc'?x.gc!=null&&x.gc>=1&&x.gc<=GCD:k==='db'?x.db!=null:true;
   // the eight scan rules, worded as failed; FO is the order they are told in
   const FO=[1,5,3,8,7,6,4,2],FT={1:'ราคาต่ำกว่าเส้น 150 หรือ 200 วัน',5:'ราคาต่ำกว่าเส้น 50 วัน',3:'เส้น 200 วันยังไม่ชี้ขึ้น',7:'ต่ำกว่าจุดสูงสุดเกิน 40%',6:'สูงจากจุดต่ำสุดไม่ถึง 30%',4:'เส้น 50 วันยังไม่อยู่เหนือเส้น 150 และ 200 วัน',2:'เส้น 150 วันยังไม่อยู่เหนือเส้น 200 วัน'};
