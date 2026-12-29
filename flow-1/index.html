@@ -320,8 +320,9 @@ function hud(){
 }
 function tick(now){
   raf=0;if(from!=null){t0=now-from;from=null} /* count from the frame clock alone; a button's clock can be seconds apart from it */
-  t=Math.min(S.end,now-t0);paint();
+  const was=t;t=Math.min(S.end,now-t0);paint();
   if(S.phone&&follow){const k=ez((t-T.run-T.fan-60)/1500);box.scrollLeft=far()*k}
+  if(t>=settled()&&was<settled())buttons();
   if(t<S.end)raf=requestAnimationFrame(tick);else buttons();
 }
 function paint(){frame(cv.getContext('2d'),S,D,t,hi,dpr,mk);hud()}
