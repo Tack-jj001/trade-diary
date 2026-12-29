@@ -6,7 +6,8 @@ name: Daily stock scan (Massive)
 # Sunday and Monday. A backup run that finds the day already scanned ends without a commit.
 # "Run workflow" on the Actions page runs it now.
 # Needs two repository secrets: MASSIVE_API_KEY and SCAN_PASSWORD.
-# The same run writes the diary's chart candles to data/chart, encrypted with SCAN_PASSWORD.
+# The same run writes the diary's chart candles to data/chart, encrypted with SCAN_PASSWORD,
+# and one combined file (data/chart/flow.bin) for the market flow picture.
 # After the results are pushed, it reads each result's market cap and industry (Ticker Overview,
 # 5 a minute on the free plan) and pushes them as a second commit; later runs fill the rest.
 # Each run, the backup ones included, also reads the last week's stock news (data/news, encrypted).
@@ -91,6 +92,7 @@ jobs:
         continue-on-error: true
         run: |
           git add data/scan.enc.json
+          if [ -f data/chart/flow.bin ]; then git add data/chart/flow.bin; fi
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Company info $(date -u +%Y-%m-%d)"
           git pull --rebase origin main

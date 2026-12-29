@@ -1,1 +1,0 @@
-try{localStorage.setItem('mfTest.scanPass','other-pass')}catch(e){}

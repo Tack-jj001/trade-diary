@@ -1,1 +1,0 @@
-try{localStorage.removeItem('mfTest.scanPass')}catch(e){}

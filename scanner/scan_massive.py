@@ -24,6 +24,7 @@ import base64, datetime, gzip, json, os, sys, time, urllib.error, urllib.parse, 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scan  # universe(), measure(), build(), write_json()
 import chart_data  # daily candles for the diary's chart
+import flow_data  # one combined file for the diary's market flow picture
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -470,10 +471,15 @@ def chart_step(api, hist, uni, password, today, t0):
         print(chart_data.write(hist, uni, password, kdf, today))
     except Exception as e:
         print(f'Chart files were not updated this run: {type(e).__name__}', file=sys.stderr)
+    try:
+        print(flow_data.write(hist, uni, password, kdf, today))
+    except Exception as e:
+        print(f'The market flow file was not updated this run: {type(e).__name__}', file=sys.stderr)
 
 
 INFO_DAYS = int(os.environ.get('SCAN_INFO_DAYS', '45'))     # refresh a company's shares and industry after this many days
 INFO_RETRY = int(os.environ.get('SCAN_INFO_RETRY', '14'))   # ask again this often for a ticker Massive had nothing for
+INFO_FLOW = int(os.environ.get('SCAN_INFO_FLOW', '100'))    # at most this many stocks of the flow picture asked per run, after the results' own
 INFO_BUDGET = float(os.environ.get('SCAN_INFO_MIN', '45')) * 60
 
 
@@ -536,6 +542,12 @@ def info_main(dst):
         return age >= (INFO_DAYS if (r[0] or r[1] or r[2]) else INFO_RETRY)
 
     todo = [s for s in order if due(s)]
+    # last, a share of the most traded stocks in the market flow picture, for their industry
+    try:
+        more = [s for s in flow_data.symbols(password, kdf) if s not in set(order) and due(s)]
+        todo += more[:INFO_FLOW]
+    except Exception as e:
+        print(f'Flow: its stocks could not be read ({type(e).__name__}).', file=sys.stderr)
     got = 0
     for i, s in enumerate(todo):
         if time.time() + api.gap > deadline:
@@ -562,6 +574,10 @@ def info_main(dst):
         for s in sorted(cache, key=lambda s: cache[s][3])[:len(cache) - 6000]:
             del cache[s]
     hist.save_state()
+    try:
+        print(flow_data.add_info(password, kdf, cache))
+    except Exception as e:
+        print(f'Flow: industries were not added this run ({type(e).__name__}).', file=sys.stderr)
     info = info_rows(hist, syms)
     have_both = sum(1 for s in syms if s in info and (info[s][0] or info[s][1]) and info[s][2])
     left = len([s for s in order if due(s)])

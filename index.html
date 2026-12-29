@@ -372,6 +372,8 @@ a.btn.pri{color:#fff}
 .sac{margin:10px 0 0;font-size:13.5px}
 .sarun{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
 .sarun .btn{width:100%;justify-content:center}
+.mfb{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:0 0 12px;padding:10px 14px;border:0;border-radius:14px;background:#0f4a4f;color:#fff;font:inherit;text-align:start;cursor:pointer}.mfb span{flex:1;min-width:0}.mfb b{display:block;font-size:17px;line-height:1.3}.mfb small{display:block;font-size:13px;line-height:1.4;color:#cfe6e7}.mfb svg.i{flex:none;width:20px;height:20px}.mfb svg.i:first-child{width:30px;height:30px;color:#7fe0b0}
+#mfDlg{width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;border-radius:0;background:#0a1013;color:#e7eeee;overflow:hidden}#mfDlg[open]{display:flex;flex-direction:column}.mfh{flex:none;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 6px 0 14px;min-height:50px}.mfh h3{margin:0;font:400 20px/1.2 "Russo One","Noto Sans Thai",sans-serif}.mfh .x{background:#132024;color:#e7eeee}.mfw{flex:1;min-height:0}.mfw iframe{display:block;width:100%;height:100%;border:0;background:#0a1013;color-scheme:dark}
 .saclr{background:none;border:0;padding:0 2px;min-height:32px;color:var(--teal);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .saclrb{margin-top:12px}
 .satg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -623,6 +625,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
 <symbol id="ic-upa" viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></symbol>
 <symbol id="ic-dna" viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></symbol>
+<symbol id="ic-mflow" viewBox="0 0 24 24"><path d="M2.500 12c4 0 5-6.500 11-6.500M2.500 12c4 0 5-1.500 11-1.500M2.500 12c4 0 5 5.500 11 5.500"/><rect x="16" y="3.500" width="5.500" height="4" rx="1" fill="currentColor"/><rect x="16" y="9" width="5.500" height="4" rx="1" fill="currentColor"/><rect x="16" y="15.500" width="5.500" height="4" rx="1"/></symbol>
 <symbol id="ic-go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="ic-mcap" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 10v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4M5 14v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4"/></symbol>
 <symbol id="ic-office" viewBox="0 0 24 24"><path d="M3 21h18M5 21V6l7-3v18M12 9h7v12M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1"/></symbol>
@@ -701,6 +704,7 @@ a.btn.pri{color:#fff}
     <div id="closedWrap"></div>
   </section>
   <section id="v-scan" hidden>
+    <button type="button" class="mfb" id="mfOpen"><svg class="i"><use href="#ic-mflow"/></svg><span><b>กระแสตลาด</b><small>หุ้นที่ซื้อขายกันมากที่สุดวิ่งพร้อมกันในภาพเดียว เห็นว่าตัวไหนแรง ตัวไหนอ่อน</small></span><svg class="i"><use href="#ic-go"/></svg></button>
     <div id="scanAuto"></div>
     <div id="scanChk"></div>
     <div id="scanTop"></div>
@@ -903,6 +907,10 @@ a.btn.pri{color:#fff}
     <div class="chq"><input id="chSym" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ดูหุ้นตัวอื่น เช่น NVDA" aria-label="ชื่อหุ้นที่จะดูกราฟ"><button type="button" class="btn" id="chGo"><svg class="i"><use href="#ic-go"/></svg>เปิด</button></div>
     <p class="chn">แท่งเทียนรายวันจากราคาสิ้นวันของ Massive อัปเดตทุกเช้าราว 8:30 น. ย้อนหลังราว 2 ปี ดูได้ทุกหุ้นสามัญในตลาดสหรัฐ ไม่รวม ETF</p>
   </div>
+</dialog>
+<dialog id="mfDlg" aria-labelledby="mfT">
+  <div class="mfh"><h3 id="mfT">กระแสตลาด</h3><button type="button" class="x" data-close aria-label="ปิด กลับไปผลสแกน"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="mfw" id="mfWrap"></div>
 </dialog>
 <dialog id="tmDlg" aria-labelledby="tmT">
   <div class="dh"><div><h3 id="tmT">Time Machine</h3><p class="chsub" id="tmSub"></p></div><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
@@ -3933,6 +3941,10 @@ const AUTO=(()=>{
     shown=PAGE;list();save()});
   const save=()=>{if(store)store.putPref({id:'scanAuto',f:filt(),...tog(),mode:mode(),mas:mas(),at:Date.now()}).catch(()=>{})};
   document.addEventListener('input',e=>{if(e.target.id==='saQ'){q=e.target.value;shown=PAGE;list()}});
+  /* the market flow picture: a page of its own (flow/), loaded only when asked for and dropped again on closing.
+     It reads data/chart/flow.bin with the password kept on this device; one typed there also opens the scan results here. */
+  $('mfOpen').onclick=()=>{const f=document.createElement('iframe');f.title='กระแสตลาด';f.src='flow/index.html?v=109902f';f.onload=()=>f.focus();$('mfWrap').replaceChildren(f);$('mfDlg').showModal()};
+  $('mfDlg').addEventListener('close',()=>{$('mfWrap').replaceChildren();if(st==='lock'&&!busy&&getPw())load()});
   return{render,mark,zone,syms:()=>st==='ok'&&d?d.stocks.filter(x=>!x.u50&&!x.gx).map(x=>x.sym):[]};
 })();
 /* ---------- in-app candlestick chart, with trendlines and horizontal lines drawn by finger ----------
