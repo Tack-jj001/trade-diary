@@ -426,6 +426,13 @@ a.btn.pri{color:#fff}
 .tm5{list-style:none!important;padding:0!important}.tm5 li{display:flex;justify-content:space-between;gap:12px}.tm5 span{color:var(--soft)}.tm5 b{text-align:end}.tm5 em{font-style:normal;font-weight:600;font-size:12.5px;color:var(--soft)}.tm5 em.up{color:var(--up)}.tm5 em.dn{color:var(--dn)}
 .tmo{--k:light-dark(#8a6100,#f0b84a);margin:12px 0 0;border:1px solid var(--rule);border-top:4px solid var(--k);border-radius:16px;background:var(--bg);padding:12px 14px}.tmo.go{--k:var(--up)}.tmo.no{--k:var(--dn)}.tmo.thin{--k:var(--soft)}
 .tmo p{margin:4px 0 0;font-size:14.5px;line-height:1.5}.tmo p.tmoh,.tmo p.meta{font-size:12.5px;color:var(--soft);margin-top:0}.tmo p.meta{margin-top:6px}.tmo>strong{display:block;font-size:27px;line-height:1.35;color:var(--k)}.tmo p.tmoa{margin:0;font-size:18px;font-weight:700}
+/* Entry Timer inside the opinion: เข้าได้ / รอ / หมดจังหวะ */
+.tmet{--e:var(--soft);margin:10px 0;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--e) 45%,var(--rule));background:color-mix(in srgb,var(--e) 9%,var(--card))}
+.tmet.go{--e:var(--up)}.tmet.wait{--e:light-dark(#8a6100,#f0b84a)}
+.tmet h4{display:flex;align-items:center;gap:7px;margin:0;font-size:13px;font-weight:600;color:var(--soft)}.tmet h4 svg.i{width:20px;height:20px;color:var(--e);flex:none}.tmet h4 b{margin-left:auto;font-size:18px;font-weight:700;color:var(--e)}
+.etc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}.etc li{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;line-height:1.35;padding:3px 9px 3px 6px;border-radius:9px;border:1px solid var(--rule);background:var(--card);color:var(--soft)}
+.etc svg.i{width:14px;height:14px;flex:none}.etc .y{color:var(--up)}.etc .n{color:var(--dn)}.etc .m{padding-left:9px}
+.tmet table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.tmet table th{text-align:start;font-weight:500}.tmet table td,.tmet thead th:not(:first-child){text-align:end}.tmet .tmod{margin:4px 0 0}
 .tmo p.tmov{color:var(--soft)}.tmov span{font-weight:700}.tmoe{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 0;font-size:12.5px;color:var(--soft)}.tmoe b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}.tmoe b.up{color:var(--up)}.tmoe b.dn{color:var(--dn)}
 .tmot{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--rule)}.tmot h4{margin:0;font-size:15px}.tmo p.tmos{font-weight:700;font-size:16px}.tmo p.tmoc{margin-top:10px;font-size:13.5px}.tmod{margin:10px 0 0;font-size:13.5px;line-height:1.5}.tmod summary{cursor:pointer;min-height:44px;padding:6px 0;color:var(--soft)}.tmod summary b{color:var(--accent)}.tmot table{width:100%;border-collapse:collapse;margin:6px 0 0;font-size:13.5px;font-variant-numeric:tabular-nums}
 .tmot th,.tmot td{padding:5px 0 5px 6px;text-align:end;font-weight:500;white-space:nowrap}.tmot thead th{font-size:12px;color:var(--soft)}.tmot tbody th{text-align:start;padding-left:0;white-space:normal}.tmot tbody tr{border-top:1px solid var(--rule)}.tmot tr.on th,.tmot tr.on td{font-weight:700}
@@ -672,7 +679,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-news" viewBox="0 0 24 24"><path d="M16.5 8H20a1 1 0 0 1 1 1v8.5a2.5 2.5 0 0 1-2.5 2.5"/><path d="M4 4h11.5a1 1 0 0 1 1 1v12.5a2.500 2.500 0 0 0 2.500 2.500H6a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1z"/><path d="M6.300 12.300l2.200-2.500 2 1.500 2.900-3.500"/><path d="M6.500 16h6.700"/></symbol>
 <symbol id="ic-nw-up" viewBox="0 0 24 24"><path d="M12 3.200l8.800 15.300a1.200 1.200 0 0 1-1 1.800H4.200a1.200 1.200 0 0 1-1-1.800z"/><path d="M12 10v6.200M9.200 12.700L12 10l2.800 2.700"/></symbol>
 <symbol id="ic-nw-dn" viewBox="0 0 24 24"><path d="M12 20.800L3.200 5.500a1.200 1.200 0 0 1 1-1.800h15.600a1.200 1.200 0 0 1 1 1.800z"/><path d="M12 7.800V14M9.200 11.300L12 14l2.800-2.700"/></symbol>
-<symbol id="ic-nw-eq" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="4"/><path d="M8 12h8"/></symbol>
+<symbol id="ic-et-go" viewBox="0 0 24 24"><path d="M2.500 13.500h5M16.500 13.500h5"/><path d="M12 2.500v3M12 17v4.500"/><rect x="9" y="5.500" width="6" height="11.500" rx="1.400" fill="currentColor" stroke="none"/><path d="M17.500 6.200l1.700 1.700 3-3.600"/></symbol><symbol id="ic-et-wait" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7.500 3v3.200c0 2.700 4.500 3.700 4.500 5.800s-4.500 3.100-4.500 5.800V21M16.500 3v3.200c0 2.700-4.500 3.700-4.500 5.800s4.500 3.100 4.500 5.800V21"/><path d="M10 18.600h4" stroke-width="2.600"/></symbol><symbol id="ic-et-gone" viewBox="0 0 24 24"><path d="M19.800 9.200A8.500 8.500 0 1 0 20.500 12.600"/><path d="M12 7.500V12l-3 2"/><path d="M16.500 13.500l5 5M21.500 13.500l-5 5"/></symbol><symbol id="ic-et-none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500" stroke-dasharray="3.200 3.480"/><path d="M8.500 12h7"/></symbol><symbol id="ic-nw-eq" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="4"/><path d="M8 12h8"/></symbol>
 <symbol id="ic-nw-mix" viewBox="0 0 24 24"><path d="M12 4v16M7.500 20h9M4.500 7.500l15-2"/><path d="M4.500 7.500l-2.300 5.500a2.500 2.500 0 0 0 4.600 0zM19.500 5.500l-2.300 5.500a2.500 2.500 0 0 0 4.600 0z"/></symbol>
 <symbol id="ic-nw-fin" viewBox="0 0 24 24"><path d="M5 3h9.500L19 7.500V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M14 3.300V8h4.700"/><path d="M8.700 17.500v-3M12 17.500v-5.500M15.300 17.500v-4"/></symbol>
 <symbol id="ic-nw-th" viewBox="0 0 24 24"><path d="M3 13.500L6.700 4h.8l3.700 9.500M4.400 10.200h5.400"/><path d="M14 20.500v-6.200c-1-.6-1-1.600 0-2 .4-1.700 1.600-2.700 3.300-2.700 2.100 0 3.400 1.300 3.400 3.600v7.300"/><path d="M12.500 4.500h3a2 2 0 0 1 2 2M9.500 20h-2a2 2 0 0 1-2-2"/></symbol>
@@ -5452,6 +5459,45 @@ const TMOP=(()=>{
     T.say=T.go.ep<30||g.length<4||!d.length?'few':d[Math.floor(d.length*.025)]>0?'better':d[Math.floor(d.length*.975)]<0?'worse':'same';return T}
   return{view,votes,trade,past,tally,LEAD};
 })();
+/* ---------- Entry Timer: is it time to act on the opinion's entry? Daily bars, three answers: go เข้าได้, wait รอ, gone หมดจังหวะ ----------
+   It takes its entry from the opinion above and never outruns it: go only when the opinion is ควรซื้อ, gone never when it is, and no answer
+   when the opinion has no entry.
+   Breakout: a day must CLOSE above the 30-day high; a wick over it, or a close right at it, does not count. The volume that confirms is 1.5
+   times the average of the 50 days before, on a day that closed at a new high, today or in the 5 trading days before, and the price may not
+   be over 5% above that day's level. A break older than 5 days that has made no new high since is over.
+   Pullback: a day touched the average line and one closed back above it and above the day before, at most 5 trading days ago. Volume is
+   shown but not asked for.
+   Set before the back-test and not changed after it. ---------- */
+const ETM=(()=>{
+  const VX=1.5,VN=50,DAYS=5,EXT=5,PEXT=3,HN=30,LOOK=10;
+  /* the day's volume against the average of the 50 days before it */
+  function rv(b,i){if(i<20)return null;let s=0,n=0;for(let j=Math.max(0,i-VN);j<i;j++){s+=b[j].v;n++}return s>0?b[i].v/(s/n):null}
+  /* the highest price of the 30 days before day i, the same level the opinion uses */
+  function top(b,i){let p=-Infinity;for(let j=Math.max(0,i-HN);j<i;j++)if(b[j].h>p)p=b[j].h;return p}
+  function brk(b,o){const n=b.length-1,c=b[n].c,z=o.z,e=z.lo,r={k:'brk',g:(c/e-1)*100,rv:rv(b,n),a:null,x:null,e0:null},set=(s,w)=>{r.s=s;r.w=w;return r};
+    if(c>z.hi)return set('gone','far');
+    if(c===e)return set('wait','eq');
+    if(c>e){if(o.v!=='go')return set('wait','sig');
+      for(let i=n;i>=n-DAYS&&i>HN;i--){const p=top(b,i),v=rv(b,i);if(b[i].c>p&&v!=null&&v>=VX&&c<=p*(1+EXT/100)){r.x=i;r.a=n-i;r.rv=v;return set('go','')}}
+      return set('wait','vol')}
+    if(b[n].h>e)return set('wait','wick');
+    /* under today's level: is there a break in the last days that this price still belongs to? */
+    let x=-1;for(let i=n-1;i>=n-LOOK&&i>HN;i--)if(b[i].c>top(b,i))x=i;
+    if(x<0)return set('wait','under');
+    r.x=x;r.a=n-x;r.e0=top(b,x);
+    return c<=r.e0?set('wait','back'):r.a<=DAYS?set('wait','new'):set('gone','late')}
+  function pb(b,o){const n=b.length-1,c=b[n].c,z=o.z,m=z.m,r={k:'pb',g:(c/z.lo-1)*100,rv:null,a:null,x:null},set=(s,w)=>{r.s=s;r.w=w;return r};
+    if(c>z.hi)return set('gone','far');
+    if(c<=z.lo)return set('wait','touch');
+    if(o.v!=='go')return set('wait','sig');
+    /* the line as it stood on each day */
+    let s=0;for(let i=n-m+1;i<=n;i++)s+=b[i].c;let L=s/m,u=-1,t=false;
+    for(let i=n;i>=m;i--){const P=L+(b[i-m].c-b[i].c)/m;if(b[i].c<=L)break;if(i===n)t=b[i].l<=L;if(b[i].c>b[i-1].c&&(b[i].l<=L||b[i-1].l<=P)){u=i;break}L=P}
+    if(u<0)return set('wait',t?'dip':'near');
+    r.x=u;r.a=n-u;r.rv=rv(b,u);
+    return r.a<=DAYS?set('go',''):set('wait','old')}
+  /* o = the opinion on the same bars. No entry there, no timer here */
+  return{VX,DAYS,EXT,PEXT,rv,top,at:(b,o)=>!o||!o.z||o.v==='no'?null:o.z.k==='pb'?pb(b,o):brk(b,o)}})();
 const TMX=(()=>{
   const f=v=>nf2.format(v),n0=v=>nfq.format(v),HN=['1 เดือน','3 เดือน','6 เดือน'];let q=null,tok=0,hz=1,cs='m';
   const btn=(sym,e,s,t,k,lab)=>`<button type="button" class="btn" data-tm="${esc(sym)}" data-tmv="${e>0?[e,s,t].join(','):''}" data-tmk="${k||''}">${icon('tm')}${lab||'ความเห็นและ Time Machine'}</button>`;
@@ -5507,6 +5553,24 @@ const TMX=(()=>{
   /* the long test, run once on real past prices (AAPL, GOOG and GOOGL, IBM, MSFT) with the same rules; no later change to the rules */
   const LT=[['go','ควรซื้อ',16,47,'2.1',171],['wait','รอจนถึงราคา',17,43,'3.2',133],['no','ไม่ควรซื้อ แต่ซื้อ',16,50,'2.4',110],['any','ซื้อวันไหนก็ได้',16,46,'2.6','']];
   const NM=['วอลุ่ม','EMA','RSI','MACD','แรงซื้อขาย','แท่งเทียน'];
+  /* the opinion and the timer together, run once over 498 large US stocks, every 5th day: average result of a buy at the next open, held up to 63 days */
+  const ETBT=`<details class="tmod"><summary><b>ผลย้อนหลังของ Entry Timer</b> ยังไม่ช่วยให้กำไรดีกว่า</summary><table><thead><tr><th>เฉลี่ยต่อไม้</th><th>ตัด 7%</th><th>ตัด 20%</th><th>ครั้ง</th></tr></thead><tbody>${[['ควรซื้อ + เข้าได้','1.2','2.1','6,997'],['ควรซื้อ + รอ','1.3','2.2','7,065'],['ซื้อวันไหนก็ได้','1.2','2.4','']].map(([n,a,b,c])=>`<tr><th scope="row">${n}</th><td>+${a}%</td><td>+${b}%</td><td>${c}</td></tr>`).join('')}</tbody></table><p class="meta">หุ้นใหญ่ 498 ตัว ปี 2014 ถึง 2017 เป้า 3 เท่าของจุดตัด ถือไม่เกิน 3 เดือน ใช้เป็นวินัยไม่ไล่ราคา ยังไม่ได้ทดสอบกับหุ้นเล็ก</p></details>`;
+  /* the timer's own block, in the opinion's card. The entry, stop and target stand above and below it, so it does not repeat them */
+  function etui(){const o=q.op,T=ETM.at(q.b,o),p=v=>nfp.format(Math.abs(v)>=1?Math.round(v*100)/100:v),x1=v=>f(v)+' เท่า',ago=a=>a?`เมื่อ ${a} วันทำการก่อน`:'ในวันล่าสุด',L=[],li=(k,t)=>L.push(`<li class="${k}">${k==='y'?icon('ok'):k==='n'?icon('x'):k==='w'?icon('et-wait'):''}${t}</li>`);
+    const box=(s,n,t)=>`<div class="tmet ${s}"><h4>${icon('et-'+s)}Entry Timer<b>${n}</b></h4><p>${t}</p>${L.length?`<ul class="etc">${L.join('')}</ul>`:''}${s==='none'?'':ETBT}</div>`;
+    if(!T){if(o.back)li('m',`ห่างจากราคาที่ให้ดูใหม่ ${f(Math.abs(o.back/o.c-1)*100)}%`);return box('none','ยังไม่มีจุดเข้า','ความเห็นยังไม่ให้ซื้อ จึงยังไม่มีจังหวะให้นับ')}
+    const z=o.z,pb=T.k==='pb',c=o.c,e0=T.e0!=null?p(T.e0):'',a=T.a,left=ETM.DAYS-a;
+    const tx={go:pb?`ย่อแตะเส้นแล้วปิดเด้งขึ้น${ago(a)} ราคายังอยู่ในช่วงเข้า`:a?`ปิดทะลุพร้อมวอลุ่ม${ago(a)} วันล่าสุดยังปิดเหนือจุดเข้า`:'วันล่าสุดปิดทะลุพร้อมวอลุ่ม',
+      vol:'ราคาผ่านแล้ว ขาดแค่วอลุ่มยืนยัน รอวันที่ปิดในช่วงนี้พร้อมวอลุ่ม',eq:'ปิดเท่าจุดเข้าพอดี ยังไม่นับว่าทะลุ รอปิดสูงกว่านี้',sig:'ราคาถึงแล้ว แต่สัญญาณยังไม่ครบ จึงยังไม่เริ่มนับ',
+      wick:'ระหว่างวันขึ้นไปเหนือจุดเข้าแล้ว แต่ปิดกลับลงมา ยังไม่นับว่าทะลุ',under:'ยังไม่ทะลุ ต้องปิดเหนือจุดเข้าพร้อมวอลุ่ม แค่แตะระหว่างวันไม่นับ',
+      back:`ทะลุ ${e0} ${ago(a)} แล้วหลุดกลับลงมา รอทะลุรอบใหม่`,new:`ทะลุ ${e0} ${ago(a)} แต่วันล่าสุดยังไม่ทำจุดสูงใหม่ รอปิดเหนือจุดเข้า`,late:`รอบที่ทะลุ ${e0} ผ่านมา ${a} วันทำการแล้ว ไม่ไล่ซื้อ รอทะลุจุดเข้ารอบใหม่`,
+      far:'ราคาเลยช่วงเข้าไปแล้ว ไม่ไล่ซื้อ',touch:'ราคาปิดใต้เส้น รอปิดกลับขึ้นมาเหนือเส้น',near:'ยังไม่ย่อถึงเส้น รอแตะเส้นแล้วปิดเด้งขึ้น',dip:'แตะเส้นแล้ว รอวันที่ปิดเด้งขึ้น',old:`เด้งจากเส้นมา ${a} วันทำการแล้วยังไม่ไปต่อ รอแตะเส้นแล้วเด้งรอบใหม่`}[T.w||'go'];
+    const up=(z.lo/c-1)*100,dn=(1-z.hi/c)*100;
+    if(c<z.lo)li('w',`ห่างจุดเข้า ${f(up)}%`);else if(c>z.hi)li('n',`ต้องย่ออีก ${f(dn)}%`);else li(T.w==='eq'?'w':'y',T.w==='eq'?'เท่าจุดเข้า':`เหนือ${pb?'เส้น':'จุดเข้า'} ${f(T.g)}%`);
+    if(!pb&&T.w!=='far'&&T.w!=='late'&&T.rv!=null){if(T.s==='go')li('y',`วอลุ่มวันทะลุ ${x1(T.rv)}`);else if(c>z.lo)li(T.rv>=ETM.VX?'y':'n',`วอลุ่มวันล่าสุด ${x1(T.rv)}${T.rv>=ETM.VX?'':` ต้องถึง ${ETM.VX}`}`);else li('w',`รอวอลุ่ม ${ETM.VX} เท่า`)}
+    if(pb&&T.s==='go'&&T.rv!=null)li('m',`วอลุ่มวันเด้ง ${x1(T.rv)}`);
+    if(T.s==='go')li('m',left?`นับได้อีก ${left} วันทำการ`:'วันสุดท้ายที่นับได้');
+    return box(T.s,{go:'เข้าได้',wait:'รอ',gone:'หมดจังหวะ'}[T.s],tx)}
   function opin(){const o=q.op,p=v=>nfp.format(Math.abs(v)>=1?Math.round(v*100)/100:v),P=q.sug,z=o&&o.z;
     if(!o)return `<section class="tmo thin"><p class="tmoh">ความเห็น</p><strong>ข้อมูลไม่พอ</strong><p>${q.now?'วันที่คล้ายวันนี้มีน้อยเกินไป จึงยังไม่ให้ความเห็น':`มีราคา ${q.n} วัน ต้องมีอย่างน้อย 200 วันจึงจะดู EMA 200 ได้ จึงยังไม่ให้ความเห็น`}</p></section>`;
     const rg=z?`${p(z.lo)} ถึง ${p(z.hi)}`:'',T={go:'ควรซื้อ',wait:'รอก่อน',no:'ไม่ควรซื้อ'}[o.v],ln=z&&z.k==='pb'?`เส้นค่าเฉลี่ย ${z.m} วัน`:'',bad=NM.filter((_,i)=>o.V[i]<0),good=NM.filter((_,i)=>o.V[i]>0);
@@ -5517,7 +5581,7 @@ const TMX=(()=>{
       pull:`ขาขึ้นกำลังย่อตัว${o.sup&&o.sup.length?` แนวรับที่ดูอยู่ ${o.sup.slice(0,2).map(x=>`${x.t} ${p(x.p)}`).join(', ')}`:''}`,
       far:`ราคาวิ่งเลยจุดสูงสุด 30 วันก่อนหน้ามาแล้ว ${f(o.ext)}%`,ema:'ใกล้จุดเข้าแล้ว แต่ EMA 20 กับ 50 ยังไม่ชี้ขึ้นทั้งคู่',side:'ราคายังแกว่งไม่มีทิศทาง',mid:`ราคาอยู่กลางทาง${o.alt?` อีกจุดที่รอได้คือย่อมาที่เส้นค่าเฉลี่ย ${o.alt.m} วัน ${p(o.alt.lo)} ถึง ${p(o.alt.hi)}`:''}`,
       down:`โครงสร้างเป็นขาลง ดูใหม่เมื่อราคาปิดเหนือ ${o.back?p(o.back):''}`,u200:`ราคาอยู่ใต้เส้นค่าเฉลี่ย 200 วัน ดูใหม่เมื่อปิดเหนือ ${o.back?p(o.back):''}`}[o.why];
-    return `<section class="tmo ${o.v}"><p class="tmoh">ความเห็น · ราคาปิด ${p(o.c)}</p><strong>${T}</strong><p class="tmoa">${at}</p><p>${wy}</p>
+    return `<section class="tmo ${o.v}"><p class="tmoh">ความเห็น · ราคาปิด ${p(o.c)}</p><strong>${T}</strong><p class="tmoa">${at}</p><p>${wy}</p>${etui()}
       <p class="tmov">${good.length?`<span class="up">หนุน ${good.length}</span> ${good.join(' ')}`:''}${good.length&&bad.length?'<br>':''}${bad.length?`<span class="dn">ค้าน ${bad.length}</span> ${bad.join(' ')}`:''}</p>
       ${q.pe&&Math.abs(q.pe/P.e-1)>.005?`<p class="meta">หน้าวิเคราะห์กราฟเขียนจุดเข้า ${p(q.pe)} ซึ่งเป็นราคาที่จุดทะลุหรือที่เส้น ตรงนี้คิดจากราคาปิดล่าสุดที่ผ่านจุดนั้นมาแล้ว</p>`:''}
       ${o.v!=='no'?`<div class="tmoe"><span>ถ้าเข้าที่<b>${p(P.e)}</b></span><span>ตัดขาดทุน<b class="dn">${p(P.s)}</b></span><span>เป้า<b class="up">${p(P.t)}</b></span></div>`:''}
@@ -5559,7 +5623,7 @@ const TMX=(()=>{
         ${C.loss!=null&&C.loss-sp>=.05?`<li>ถ้าตัดขาดทุน เสียเฉลี่ย <b class="dn">${C.loss.toFixed(1)}%</b> มากกว่าแผน ${f(sp)}% เพราะบางวันราคาเปิดกระโดดผ่านจุดตัด</li>`:''}
         ${Math.abs(df)>=1?`<li>เริ่มนับจากวันที่ซื้อได้ที่ ${nfp.format(q.e)} ตอนนี้ราคาปิดล่าสุด ${nfp.format(d.c)} ${df>0?'สูงกว่า':'ต่ำกว่า'}จุดซื้อ ${f(Math.abs(df))}% ไม่ได้คิดโอกาสที่ราคาจะมาไม่ถึงจุดซื้อ</li>`:''}</ul></div>
       ${q.k?`<div class="tmx"><h4>ที่เคยเกิดจริงกับจุดเข้าแบบ${q.k==='brk'?'ซื้อตอนทะลุ':'ซื้อตอนย่อ'}</h4>${bt&&bt.tr.length?`<p>ถึงเป้า <b class="up">${bt.win}</b> · ตัดขาดทุน <b class="dn">${bt.loss}</b> · ยังไม่จบ <b>${bt.open}</b> ครั้ง</p><p class="meta">${dn<bt.min?`จบแล้วแค่ ${dn} ครั้ง น้อยเกินกว่าจะสรุปได้ `:''}นับจากราคาจริงของ ${esc(q.sym)} ด้วยกติกาเดียวกับผลย้อนหลังในหน้าวิเคราะห์กราฟ</p>`:'<p>ในช่วงนี้ไม่เคยเข้าเงื่อนไขแบบนี้แล้วราคาถึงจุดเข้า</p>'}</div>`:''}
-      <details class="scr"><summary>คิดยังไง</summary><ul><li>ความเห็นเริ่มจากจุดเข้าในหน้าวิเคราะห์กราฟ ควรซื้อ คือราคาอยู่ในช่วงเข้า (ทะลุจุดสูงสุด 30 วันไม่เกิน 5% หรือเหนือเส้นค่าเฉลี่ยไม่เกิน 3%) และใน 6 อย่าง ฝั่งหนุนมากกว่าฝั่งค้านอย่างน้อย 2</li><li>ผลย้อนหลังซื้อที่ราคาเปิดวันถัดไป ใช้จุดตัดกับเป้าที่ตั้งไว้ คำแนะนำเดิมที่ห่างกันไม่เกิน 10 วันนับเป็นครั้งเดียว กติกาตั้งไว้ก่อนทดสอบและไม่ได้ปรับตามผล</li><li>หุ้นที่ใช้ทดสอบคือตัวที่ยังซื้อขายอยู่วันนี้ ไม่รวมตัวที่ออกจากตลาดไปแล้ว</li><li>วันที่คล้าย ให้คะแนนรวมจาก 6 อย่างน้ำหนักเท่ากัน แล้วเอาวันที่ใกล้ที่สุดไม่เกิน 300 วัน วันที่ห่างเกินเกณฑ์ไม่นับ แม้จะเหลือน้อย</li><li>เทียบด้วยข้อมูลที่รู้แล้ว ณ วันนั้นเท่านั้น หาจากหุ้นตัวนี้และหุ้นอื่นในไฟล์ราคาชุดเดียวกัน แล้วปรับความแรงให้เท่าหุ้นตัวนี้</li><li>แต่ละรอบเดินตามราคาจริง ${TMSIM.SEG} วันหลังวันที่คล้าย จากนั้นสุ่มวันจริงของหุ้นตัวนี้มาต่อทีละ 5 วันติด</li><li>ช่วง % ด้านบน คือผลขยับได้แค่ไหนถ้าเจอวันที่คล้ายชุดอื่น</li><li>แรงซื้อขายเป็นค่าประมาณ ดูว่าราคาปิดค่อนไปทางสูงหรือต่ำของแต่ละวัน แล้วถ่วงด้วยวอลุ่ม ไม่ใช่คำสั่งซื้อขายจริง</li><li>หักแนวโน้มเฉลี่ยในอดีตออกแล้ว</li><li>วันที่แตะทั้งเป้าและจุดตัด นับเป็นตัดขาดทุน ถ้าราคาเปิดเลยจุดตัดหรือเป้า ใช้ราคาเปิดวันนั้น</li><li>ไม่รวมค่าธรรมเนียม และไม่รู้ข่าวหรืองบที่กำลังจะออก</li><li>ทดสอบย้อนหลังกับหุ้นใหญ่ 4 ตัว ปี 2004 ถึง 2012 การดู 6 อย่างนี้ยังวัดไม่ได้ว่าแม่นกว่าการไม่ดู จึงให้เห็นทั้งสองแบบ</li></ul></details>`}
+      <details class="scr"><summary>คิดยังไง</summary><ul><li>Entry Timer ใช้จุดเข้าเดียวกับความเห็น แบบทะลุต้องปิดเหนือจุดเข้าพร้อมวอลุ่ม 1.5 เท่าของเฉลี่ย 50 วันก่อนหน้า วันทะลุนับได้ 5 วันทำการ แบบย่อต้องแตะเส้นแล้วปิดเด้งขึ้นไม่เกิน 5 วันทำการ ไม่บังคับวอลุ่ม</li><li>ความเห็นเริ่มจากจุดเข้าในหน้าวิเคราะห์กราฟ ควรซื้อ คือราคาอยู่ในช่วงเข้า (ทะลุจุดสูงสุด 30 วันไม่เกิน 5% หรือเหนือเส้นค่าเฉลี่ยไม่เกิน 3%) และใน 6 อย่าง ฝั่งหนุนมากกว่าฝั่งค้านอย่างน้อย 2</li><li>ผลย้อนหลังซื้อที่ราคาเปิดวันถัดไป ใช้จุดตัดกับเป้าที่ตั้งไว้ คำแนะนำเดิมที่ห่างกันไม่เกิน 10 วันนับเป็นครั้งเดียว กติกาตั้งไว้ก่อนทดสอบและไม่ได้ปรับตามผล</li><li>หุ้นที่ใช้ทดสอบคือตัวที่ยังซื้อขายอยู่วันนี้ ไม่รวมตัวที่ออกจากตลาดไปแล้ว</li><li>วันที่คล้าย ให้คะแนนรวมจาก 6 อย่างน้ำหนักเท่ากัน แล้วเอาวันที่ใกล้ที่สุดไม่เกิน 300 วัน วันที่ห่างเกินเกณฑ์ไม่นับ แม้จะเหลือน้อย</li><li>เทียบด้วยข้อมูลที่รู้แล้ว ณ วันนั้นเท่านั้น หาจากหุ้นตัวนี้และหุ้นอื่นในไฟล์ราคาชุดเดียวกัน แล้วปรับความแรงให้เท่าหุ้นตัวนี้</li><li>แต่ละรอบเดินตามราคาจริง ${TMSIM.SEG} วันหลังวันที่คล้าย จากนั้นสุ่มวันจริงของหุ้นตัวนี้มาต่อทีละ 5 วันติด</li><li>ช่วง % ด้านบน คือผลขยับได้แค่ไหนถ้าเจอวันที่คล้ายชุดอื่น</li><li>แรงซื้อขายเป็นค่าประมาณ ดูว่าราคาปิดค่อนไปทางสูงหรือต่ำของแต่ละวัน แล้วถ่วงด้วยวอลุ่ม ไม่ใช่คำสั่งซื้อขายจริง</li><li>หักแนวโน้มเฉลี่ยในอดีตออกแล้ว</li><li>วันที่แตะทั้งเป้าและจุดตัด นับเป็นตัดขาดทุน ถ้าราคาเปิดเลยจุดตัดหรือเป้า ใช้ราคาเปิดวันนั้น</li><li>ไม่รวมค่าธรรมเนียม และไม่รู้ข่าวหรืองบที่กำลังจะออก</li><li>ทดสอบย้อนหลังกับหุ้นใหญ่ 4 ตัว ปี 2004 ถึง 2012 การดู 6 อย่างนี้ยังวัดไม่ได้ว่าแม่นกว่าการไม่ดู จึงให้เห็นทั้งสองแบบ</li></ul></details>`}
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-tm]');if(b){const [x,s,t]=(b.dataset.tmv||'').split(',').map(Number);open(b.dataset.tm,x,s,t,b.dataset.tmk);return}
     const c=e.target.closest('[data-tmc]');if(c&&q&&q.a){if(cs!==c.dataset.tmc){cs=c.dataset.tmc;ui()}return}
