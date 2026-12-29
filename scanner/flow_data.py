@@ -114,6 +114,19 @@ def collect(hist, uni, info):
     return days, out
 
 
+def why(hist, uni):
+    """Counts for the log when nothing was chosen (no prices, no symbols)."""
+    tail = []
+    for d in reversed(hist.days()):
+        rows = hist.get(d)['rows']
+        if rows:
+            tail.insert(0, (d, rows))
+            if len(tail) == NEED:
+                break
+    per = ', '.join(f'{d[5:]} {len(r)}/{sum(1 for s in r if s in uni)}/{sum(1 for v in r.values() if v[3])}' for d, r in tail)
+    return f'{len(uni)} listed, {len(pick([r for _, r in tail], uni))} chosen. Stored, listed, with volume per day: {per}'
+
+
 def sic(info, s):
     r = (info or {}).get(s)
     return r[2] if isinstance(r, list) and len(r) > 2 and isinstance(r[2], int) else 0
@@ -134,7 +147,7 @@ def write(hist, uni, password, kdf, today):
         return 'Flow: not enough stored days yet.'
     box = chart_data.Box(password, kdf)
     if not s:
-        return 'Flow: no stocks to show.'
+        return 'Flow: no stocks to show. ' + why(hist, uni)
     new = {'v': 1, 'last': days[-1], 'days': days[-SPAN:], 's': s}
     old = read(box)
     known = sum(1 for x in s if x['i'])
