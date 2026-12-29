@@ -2,7 +2,7 @@
 /* test page for the sample: s=ARMX,WAIT opens each in its own phone; i= step to stop at (0..), e=end card, x=closed, y=panel scroll, d=dark */
 const q=new URLSearchParams(location.search),W=+q.get('w')||393,H=+q.get('h')||760,o=[],w=ms=>new Promise(r=>setTimeout(r,ms));
 const R=document.getElementById('f').attachShadow({mode:'closed'}),box=document.createElement('div');box.style.cssText='display:flex;gap:6px';R.append(box);
-(async()=>{const L=(q.get('s')||'ARMX').split(',');const F=L.map(s=>{const i=document.createElement('iframe');i.width=W;i.height=H;i.style.cssText='border:0;background:#fff;flex:none';i.src='index.html?p=1&v='+(q.get('v')||1);box.append(i);return i});
+(async()=>{await new Promise(r=>setTimeout(r,3500));const L=(q.get('s')||'ARMX').split(',');const F=L.map(s=>{const i=document.createElement('iframe');i.width=W;i.height=H;i.style.cssText='border:0;background:#fff;flex:none';i.src='index.html?p=1&v='+(q.get('v')||1);box.append(i);return i});
 await Promise.all(F.map(i=>new Promise(r=>i.onload=r)));await w(1200);
 for(let k=0;k<L.length;k++){const f=F[k],win=f.contentWindow,d=win.document;if(q.get('d'))d.documentElement.dataset.theme='dark';d.querySelector('[data-chart="'+L[k].split(':')[0]+'"]').click()}
 await w(2500);const stp=q.get('i');
