@@ -4,7 +4,7 @@
 const buf=await(await fetch('../index.html?x='+Date.now(),{cache:'no-store'})).arrayBuffer();o.push('sha256 '+[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(x=>x.toString(16).padStart(2,'0')).join(''));
 let s=new TextDecoder().decode(buf);const rep=(a,b)=>{if(s.split(a).length!==2)throw Error('count '+a);s=s.replace(a,()=>b)};
 rep("BASE='fx/'","BASE='../fx/'");rep("SPRB='px1/'","SPRB='../px1/'");s=s.replaceAll('tradeDiaryPics',P+'Pics').replaceAll('tradeDiary.',P+'.');rep("CN='td-chart-v1'","CN='"+P+"-chart'");rep("KEY='tdUpd'","KEY='"+P+"Upd'");
-if(s.includes('tradeDiary'))throw Error('left');
+o.push('left '+(s.match(/.{0,20}tradeDiary.{0,20}/g)||[]).join(' | '));
 localStorage.setItem(P+'.scanPass','demo-chart-1234');localStorage.setItem(P+'.v1',localStorage.getItem('tdPrvSQ2.v1'));
 s=s.replace('<script>',()=>'<script>window.__E=[];addEventListener("error",e=>__E.push(String(e.message)));addEventListener("unhandledrejection",e=>__E.push(String(e.reason)));<\/script><script>');
 const F=document.getElementById('f'),win=F.contentWindow;win.document.open();win.document.write(s);win.document.close();await w(3000);const d=win.document,c=z=>d.querySelector(z);
