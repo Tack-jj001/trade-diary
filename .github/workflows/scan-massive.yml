@@ -12,6 +12,7 @@ name: Daily stock scan (Massive)
 # 5 a minute on the free plan) and pushes them as a second commit; later runs fill the rest.
 # Each run, the backup ones included, also reads the last week's stock news (data/news, encrypted).
 # With an email in the SEC_CONTACT secret it also reads companies' quarterly results from the SEC.
+# It also reads free float and short interest (data/chart/short.bin) for the chart's Short Squeeze button.
 on:
   schedule:
     - cron: '30 1 * * 2-6'
@@ -80,6 +81,22 @@ jobs:
           git add -A data/news
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "News $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin main
+          git push
+      - name: Read free float and short interest for the Short Squeeze button
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          SCAN_PASSWORD: ${{ secrets.SCAN_PASSWORD }}
+        run: python scanner/short_data.py
+      - name: Save free float and short interest
+        continue-on-error: true
+        run: |
+          if [ ! -f data/chart/short.bin ]; then exit 0; fi
+          git add data/chart/short.bin
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Short interest $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push
       - name: Add company market cap and industry (after the results are saved)
