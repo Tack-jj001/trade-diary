@@ -60,7 +60,7 @@ dialog{border:1px solid var(--rule);border-radius:12px;background:var(--bg);colo
 #sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#sv div{background:var(--card);border-radius:8px;padding:8px 10px}#sv span{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}#sv b{font:400 17px var(--hd);margin-inline-end:7px}#sv small{color:var(--soft)}
 @media(max-width:1099px){.show{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:1fr 1fr;margin-top:8px}}
 @media(max-width:699px){main{padding:0 12px 40px}#stage{margin:0 -12px;border-inline:0;border-radius:0}h1{font-size:23px}.ctl{width:100%}.ctl .chip{flex:1 1 0;justify-content:center;padding:0 4px}.ctl #replay{flex:0 0 98px}.hud{grid-template-columns:auto minmax(0,1fr);gap:6px 14px}#extremes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;line-height:1.4}#extremes b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hist{height:44px}.cnt{gap:8px}.cnt b{font-size:24px}.big,.low{grid-template-columns:minmax(0,1fr)}.low{gap:24px}.big{gap:16px}
-dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:14px 14px 0 0;border-inline:0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}#big{height:230px}}
+dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:14px 14px 0 0;border-inline:0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}#big{height:230px}}
 </style>
 </head>
 <body>
@@ -356,7 +356,7 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(s
 const PK='mfTest.scanPass',saved=()=>{try{return localStorage.getItem(PK)||''}catch(e){return''}};
 const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'short',year:'numeric'})};
 const MSG={load:'กำลังเปิดข้อมูลกระแสตลาด',ask:'ใส่รหัสสแกนตัวเดียวกับที่ใช้เปิดผลสแกน ใส่ครั้งเดียว เครื่องนี้จะจำไว้',pw:'รหัสไม่ตรง หรือรหัสใน GitHub ถูกเปลี่ยน ลองใส่ใหม่อีกครั้ง',nodata:'ยังไม่มีข้อมูลกระแสตลาดของรอบล่าสุด ระบบสร้างให้พร้อมการสแกนทุกวันหลังตลาดปิด ผลสแกนและกราฟยังใช้ได้ตามปกติ',net:'โหลดข้อมูลไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่',old:'เครื่องนี้เปิดหน้านี้ไม่ได้ ลองอัปเดต iOS หรือเปิดด้วย Safari เวอร์ชันใหม่'};
-function say(k){$('msg').hidden=!k;$('app').hidden=!!k;if(!k)return;$('mt').textContent=MSG[k];$('spin').hidden=k!=='load';$('pf').hidden=k!=='ask'&&k!=='pw';$('again').hidden=k!=='net'&&k!=='nodata';if(!$('pf').hidden)$('pw').focus()}
+function say(k){$('msg').hidden=!k;$('app').hidden=!!k;if(!k)return;$('mt').textContent=MSG[k];$('spin').toggleAttribute('hidden',k!=='load');$('pf').hidden=k!=='ask'&&k!=='pw';$('again').hidden=k!=='net'&&k!=='nodata';if(!$('pf').hidden)$('pw').focus()}
 let opening=false;
 async function open(pw,typed){
   if(opening)return;opening=true;say('load');
