@@ -56,7 +56,7 @@ dialog{border:1px solid var(--rule);border-radius:12px;background:var(--bg);colo
 #sc{list-style:none;margin:6px 0 14px;padding:0}#sc li{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:14px}#sc b{font-weight:600;color:var(--soft);text-align:end;font-size:13px}.ok .i{color:var(--ac)}.no .i{color:var(--soft)}
 #sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#sv div{background:var(--card);border-radius:8px;padding:8px 10px}#sv span{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}#sv b{font:400 17px var(--hd);margin-inline-end:7px}#sv small{color:var(--soft)}
 @media(max-width:1099px){.show{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:1fr 1fr;margin-top:8px}}
-@media(max-width:699px){main{padding:0 12px 40px}#stage{margin:0 -12px;border-inline:0;border-radius:0}h1{font-size:23px}.ctl{width:100%}.ctl .chip{flex:1;justify-content:center;padding:0 8px}.hud{grid-template-columns:auto minmax(0,1fr);gap:6px 14px}#extremes{grid-column:1/-1;gap:2px 16px;font-size:12.5px;justify-content:space-between}#hist{height:44px}.cnt{gap:8px}.cnt b{font-size:24px}.big,.low{grid-template-columns:minmax(0,1fr)}.low{gap:24px}.big{gap:16px}
+@media(max-width:699px){main{padding:0 12px 40px}#stage{margin:0 -12px;border-inline:0;border-radius:0}h1{font-size:23px}.ctl{width:100%}.ctl .chip{flex:1 1 0;justify-content:center;padding:0 4px}.ctl #replay{flex:0 0 98px}.hud{grid-template-columns:auto minmax(0,1fr);gap:6px 14px}#extremes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;line-height:1.4}#extremes b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hist{height:44px}.cnt{gap:8px}.cnt b{font-size:24px}.big,.low{grid-template-columns:minmax(0,1fr)}.low{gap:24px}.big{gap:16px}
 dialog{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:14px 14px 0 0;border-inline:0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}#big{height:230px}}
 </style>
 </head>
@@ -303,7 +303,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const cx=c=>{const r=c.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1),w=c.clientWidth||r.width,h=c.clientHeight||r.height;c.width=Math.round(w*d);c.height=Math.round(h*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,w,h]};
 let src=demo(),n=20,S,D,t=0,t0=0,raf=0,hi=null,follow=true,step=-1,dpr=2,W0=0;
 function setup(){
-  const vw=box.clientWidth;W0=vw;const phone=vw<700,H=phone?Math.max(440,Math.min(580,innerHeight-292)):Math.max(560,Math.min(720,innerHeight-250));
+  const vw=box.clientWidth;W0=vw;const phone=vw<700,H=phone?Math.max(440,Math.min(580,innerHeight-308)):Math.max(560,Math.min(720,innerHeight-250));
   S=plan(vw,H,phone);D=build(src,n,S.rows);place(S,D);dpr=Math.min(phone?2.5:2,Math.max(1.5,devicePixelRatio||1));
   cv.style.width=S.W+'px';cv.style.height=H+'px';cv.width=Math.round(S.W*dpr);cv.height=Math.round(H*dpr);
   document.body.classList.toggle('ph',phone);hi=null;step=-1;$('pick').hidden=true;cards();
@@ -319,7 +319,7 @@ function hud(){
   $('secs').replaceChildren(...r.map(([s,v])=>{const e=el('div','sr '+(v>=0?'up':'dn')),b=el('div','sb'),f=el('i');f.style.width=Math.abs(v)/m*50+'%';f.style[v>=0?'left':'right']='50%';b.append(f);e.append(el('span','',s.name),b,el('b','',pct(v,1)));return e}))
 }
 function tick(now){
-  raf=0;t=Math.min(S.end,now-t0);paint();
+  raf=0;t=Math.max(0,Math.min(S.end,now-t0)); /* the first frame can carry a time from just before the press */paint();
   if(S.phone&&follow){const k=ez((t-T.run-T.fan-60)/1500);box.scrollLeft=far()*k}
   if(t<S.end)raf=requestAnimationFrame(tick);else buttons();
 }
