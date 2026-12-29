@@ -407,7 +407,8 @@ def build(uni, universe_count, got, read, asof, source):
         # A recent Golden Cross (10, 20 and 50-day averages moved above the 200-day one) is kept even
         # when the stock does not pass the Trend Template; marked gx and shown only with that filter.
         gold = m.get('gc') is not None and 1 <= m['gc'] <= GC_DAYS
-        gx = not strict and not loose and gold
+        # So is a Double Bottom (W) that is forming or broke out lately; shown only with its own filter.
+        gx = not strict and not loose and (gold or bool(m.get('db')))
         if strict or loose or gx:
             passed.append({
                 'sym': s, 'name': uni[s]['name'], 'ex': uni[s]['ex'], 'rs': m['rs'],
@@ -431,6 +432,8 @@ def build(uni, universe_count, got, read, asof, source):
                 passed[-1]['gc'] = m['gc']
             if gx:
                 passed[-1]['gx'] = True
+            if m.get('db'):
+                passed[-1]['db'] = m['db']
     passed.sort(key=lambda x: (-x['rs'], x['fromHi'], x['sym']))
     # volume that came in over the last UV_NEW days first, then the most volume above normal
     outside.sort(key=lambda x: (x['fl']['l'] >= UV_NEW, -x['fl']['e'], x['sym']))
@@ -439,6 +442,7 @@ def build(uni, universe_count, got, read, asof, source):
         'asOf': asof,
         'universe': universe_count, 'read': read, 'liquid': n, 'count': sum(1 for x in passed if not x.get('u50') and not x.get('gx')), 'below50': sum(1 for x in passed if x.get('u50')),
         'golden': sum(1 for x in passed if x.get('gc')), 'gcDays': GC_DAYS,
+        'wdb': [sum(1 for x in passed if (x.get('db') or {}).get('s') == k) for k in 'bf'],
         'fl': {'x': UV_X, 'calm': UV_CALM, 'days': UV_DAYS, 'win': UV_WIN, 'build': UV_BUILD, 'heavy': UV_HEAVY, 'min': UV_MIN, 'new': UV_NEW},
         'rules': {'minPrice': MIN_PRICE, 'minVol50': MIN_VOL50, 'minRS': MIN_RS},
         'source': source,
