@@ -4976,18 +4976,18 @@ const CHART=(()=>{
     K.push({n:'ข่าวใหม่',s:f.news==null?-1:f.news>0?1:0,t:f.news==null?NC:f.news>0?`มี ${f.news} ข่าวใน 7 วัน`:'ไม่มีข่าวใน 7 วัน'});
     K.push({n:'หุ้นหมุนเวียนน้อย',s:!(f.flt>0)?-1:f.flt<SQL.flt?1:0,t:!(f.flt>0)?ND:`หมุนเวียน ${nM(f.flt)}หุ้น ${f.flt<SQL.flt?'น้อยกว่า':'ไม่น้อย เกณฑ์คือต่ำกว่า'} ${nM(SQL.flt)}หุ้น`});
     K.push({n:'วอลุ่มผิดปกติ',s:vi<0?-1:vx>=SQL.vol?1:0,t:vi<0?'ยังไม่ได้เช็ก ข้อมูลไม่พอ':`5 วันล่าสุดสูงสุด ${n1(vx)} เท่าของปกติ เกณฑ์คือ ${SQL.vol} เท่า`});
-    K.push({n:'คน Short เยอะ',s:pc==null?-1:pc>=SQL.shHi?1:0,t:pc==null?ND:`Short อยู่ ${n1(pc)}% ของหุ้นหมุนเวียน เกณฑ์คือ ${SQL.shHi}%${f.dtc>0?` ต้องใช้ ${n1(f.dtc)} วันกว่าจะซื้อคืนหมด`:''}${f.d?` ข้อมูล ${thShort(f.d)}`:''}`});
-    o.ok=K.filter(x=>x.s===1).length;o.un=K.filter(x=>x.s<0).length;o.kn=K.length-o.un;o.weak=pc!=null&&pc<SQL.shLo?pc:null;
+    K.push({n:'คน Short เยอะ',s:pc==null?-1:pc>=SQL.shHi?1:0,t:pc==null?ND:`Short อยู่ ${n1(pc)}% ของหุ้นหมุนเวียน เกณฑ์คือ ${SQL.shHi}%${f.dtc>0?` ต้องใช้ ${n1(f.dtc)} วันกว่าจะซื้อคืนหมด`:''}${f.d?` ยอดรายงานจริง ณ ${thShort(f.d)}`:''}`});
+    o.ok=K.filter(x=>x.s===1).length;o.un=K.filter(x=>x.s<0).length;o.kn=K.length-o.un;o.weak=pc!=null&&pc<SQL.shLo?pc:null;const asof=f.d?` ณ ${thShort(f.d)}`:'';
     if(n<60){o.head='ข้อมูลน้อยไป ยังหาจุดไม่ได้';o.why=`หุ้นนี้มีข้อมูลแค่ ${n} วัน ต้องมีอย่างน้อย 60 วัน`;return o}
     const atr=atrOf(b,14),q=o.q=sqAt(b,atr,sqPiv(b,atr).H,n-1),dir=st.ana?st.ana.dir:'';
     if(!q){o.head='ไม่มีจุด Short Squeeze ตอนนี้';o.why=`ใน ${SQ.look} วันล่าสุด ยังไม่มีแนวต้านที่ราคาขึ้นไปชนแล้วโดนขายกลับลงมาตั้งแต่ 2 ครั้ง`;return o}
     const L=(k,p)=>o.lots.push({k,p});if(q.k==='arm'){L(1,q.b1);L(2,q.b2);L(3,q.R)}else if(!q.fail)L(3,q.R);
     /* in a downtrend, or when few are short, no buy price is shown at all */
-    if(o.weak!=null||dir==='down')o.lots.length=0;o.skip=q.k==='brk'&&q.fail?'':o.weak!=null?`แต่คน Short มีแค่ <b>${n1(o.weak)}%</b> ของหุ้นหมุนเวียน แทบไม่มีใครถูกบีบให้ซื้อคืน ไม่ควรใช้เทคนิคนี้กับตัวนี้`:dir==='down'?'แต่แนวโน้มยังเป็นขาลง ราคายังทำจุดต่ำลง ยังไม่ซื้อ รอให้เลิกเป็นขาลงก่อน':'';
+    if(o.weak!=null||dir==='down')o.lots.length=0;o.skip=q.k==='brk'&&q.fail?'':o.weak!=null?`แต่ยอด Short${asof} มีแค่ <b>${n1(o.weak)}%</b> ของหุ้นหมุนเวียน แทบไม่มีใครถูกบีบให้ซื้อคืน ไม่ควรใช้เทคนิคนี้กับตัวนี้`:dir==='down'?'แต่แนวโน้มยังเป็นขาลง ราคายังทำจุดต่ำลง ยังไม่ซื้อ รอให้เลิกเป็นขาลงก่อน':'';
     let s=0;o.lots.forEach((x,i)=>{s+=x.p;x.avg=s/(i+1);x.stop=x.avg*(1-sp)});if(o.lots.length){const x=o.lots[o.lots.length-1];o.avg=x.avg;o.stop=x.stop;o.tgt=x.avg*(1+R.rr*sp);o.s1=o.lots[0].stop}
     const near=o.c<=q.R+SQ.zone*q.A;
     if(q.k==='brk'&&q.fail){o.head='ไม่ควรซื้อ ทะลุหลอก';o.why=`ราคาเคยปิดเหนือ ${fp(q.R)} เมื่อ ${thDate(b[q.bi].t)} แต่กลับลงมาปิดใต้แนวแล้ว แรงบีบน่าจะจบ`}
-    else if(o.weak!=null){o.head='ไม่ควรซื้อด้วยเทคนิคนี้ คน Short น้อย';o.why=`คน Short มีแค่ ${n1(o.weak)}% ของหุ้นหมุนเวียน ถึงราคาทะลุ ก็แทบไม่มีใครถูกบีบให้ซื้อคืน`}
+    else if(o.weak!=null){o.head='ไม่ควรซื้อด้วยเทคนิคนี้ คน Short น้อย';o.why=`ยอด Short${asof} มีแค่ ${n1(o.weak)}% ของหุ้นหมุนเวียน ถึงราคาทะลุ ก็แทบไม่มีใครถูกบีบให้ซื้อคืน`}
     else if(dir==='down'){o.v='wait';o.head='รอดู แนวโน้มยังเป็นขาลง';o.why='มีแนวต้านที่ชนหลายครั้งแล้ว แต่ราคายังทำจุดสูงและจุดต่ำต่ำลง รอให้เลิกเป็นขาลงก่อน'}
     else if(q.k==='arm'){o.v='buy';o.head=`ซื้อไม้ 1 ได้ เมื่อราคาขึ้นผ่าน ${fp(q.b1)}`;o.why=`ราคาย่อมาใกล้แนวรับ ${fp(q.D)} แล้ว ถ้าขึ้นผ่านราคาสูงสุดของวันล่าสุดได้ แปลว่ามีแรงรับ`}
     else if(q.k==='brk'){o.v=near?'buy':'wait';o.head=near?`ซื้อไม้ 3 ได้ ที่ ${fp(q.R)}`:`รอดู รอย่อกลับมาที่ ${fp(q.R)}`;o.why=`ราคาปิดทะลุแนวต้านเมื่อ ${thDate(b[q.bi].t)} ${near?'และย่อกลับมาใกล้แนวแล้ว':'แต่วิ่งห่างจากแนวแล้ว อย่าไล่ซื้อ'} ถ้ายังไม่มีไม้ 1 และ 2 ให้ซื้อแค่ไม้นี้ จุดนี้ใช้ได้ถึง ${SQ.brk} วันทำการหลังทะลุ`}
@@ -5000,7 +5000,7 @@ const CHART=(()=>{
     if(!q)add('e','',`${S} ${esc(o.why)}`);
     else{const g=q.g,l=g[g.length-1];
       add('e','R',`${S} ขึ้นไปชน ${B(q.R)} แล้วโดนขายกลับ ${g.length} ครั้ง คนที่ Short มักเข้าแถวนี้ เพราะคิดว่าราคาจะลง`,[{i:g[0].i,p:g[0].p},{i:l.i,p:l.p}]);
-      add('u','Z',`คน Short มักตั้งจุดตัดขาดทุนไว้เหนือแนว ราว ${B(q.R)} ถึง ${B(q.Z)} ถ้าราคาทะลุ เขาต้องซื้อคืน ราคาอาจพุ่ง`,[{p:(q.R+q.Z)/2}]);
+      add('u','Z',`ประเมินจากกราฟ คน Short น่าจะตั้งจุดตัดขาดทุนราว ${B(q.R)} ถึง ${B(q.Z)} ถ้าราคาทะลุ เขาต้องซื้อคืน ราคาอาจพุ่ง`,[{p:(q.R+q.Z)/2}]);
       if(o.skip)add('e','',o.skip,[{i:n-1,p:o.c}]);
       else if(q.k==='arm'){add('u','1',`ไม้ 1 ซื้อเมื่อราคาขึ้นผ่าน ${B(q.b1)} แปลว่ามีแรงรับแถว ${B(q.D)} แล้ว`,[{p:q.b1}]);
         add('u','23',`ไม้ 2 ซื้อที่ ${B(q.b2)} ตอนฟื้น ไม้ 3 รอปิดทะลุ แล้วย่อกลับมาที่ ${B(q.R)} ซื้อเท่ากันทุกไม้`,[{p:q.b2},{p:q.R}]);
