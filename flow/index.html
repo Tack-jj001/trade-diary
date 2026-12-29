@@ -55,6 +55,7 @@ dialog{border:1px solid var(--rule);border-radius:12px;background:var(--bg);colo
 .sh{display:flex;gap:12px;align-items:start}.sh>div{flex:1}#st{font:400 25px/1.1 var(--hd);margin:0}#sn{color:var(--soft);font-size:13.5px}
 .sq{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:6px 0}#sp{font:400 21px var(--hd)}#sx{font:400 21px var(--hd)}#sl{color:var(--soft);font-size:13px}
 #big{width:100%;height:270px;display:block;border:1px solid var(--rule);border-radius:8px}
+.act{display:flex;gap:8px;margin:2px 0 10px}.act .chip{flex:1 1 0;justify-content:center;padding:0 8px}#schart{background:#0f4a4f;border-color:var(--ac);color:#fff}.act .chip:disabled{color:var(--soft);cursor:default}#smsg{margin:-4px 0 10px;font-size:13.5px;color:var(--soft)}
 .lg{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12.5px;color:var(--soft);margin:7px 0 14px}.lg i{display:inline-block;width:14px;height:3px;margin-inline-end:5px;vertical-align:middle}
 #sc{list-style:none;margin:6px 0 14px;padding:0}#sc li{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:14px}#sc b{font-weight:600;color:var(--soft);text-align:end;font-size:13px}.ok .i{color:var(--ac)}.no .i{color:var(--soft)}
 #sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#sv div{background:var(--card);border-radius:8px;padding:8px 10px}#sv span{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}#sv b{font:400 17px var(--hd);margin-inline-end:7px}#sv small{color:var(--soft)}
@@ -72,6 +73,9 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:14px 14px 0 0;bor
 <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-na" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.4-5.6"/></symbol>
+<symbol id="i-candle" viewBox="0 0 24 24"><rect x="4.5" y="7" width="5" height="8" rx="1"/><path d="M7 3.5V7M7 15v5"/><rect x="14.5" y="9.5" width="5" height="5.500" rx="1"/><path d="M17 5v4.5M17 15v4"/></symbol>
 </defs></svg>
 <main>
 <div id="msg" role="status"><svg id="spin" viewBox="0 0 150 44" aria-hidden="true"><path stroke="#44d483" d="M4 24 30 20 50 27 76 12 98 17 122 6 146 9"/><path stroke="#ff6e6e" style="animation-delay:-.6s" d="M4 24 28 29 52 25 74 34 100 30 124 40 146 37"/></svg><p id="mt"></p>
@@ -94,7 +98,7 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:14px 14px 0 0;bor
 </div>
 </main>
 <dialog id="sheet" aria-labelledby="st"><div class="sh"><div><h2 id="st"></h2><div id="sn"></div></div><button class="chip" id="close" aria-label="ปิด"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-<div class="sq"><span id="sp"></span><span id="sx"></span><span id="sl"></span></div><canvas id="big" role="img" aria-label="กราฟแท่งเทียน 60 วัน"></canvas>
+<div class="sq"><span id="sp"></span><span id="sx"></span><span id="sl"></span></div><div class="act" id="sact" hidden><button class="chip" id="sadd"></button><button class="chip" id="schart"><svg class="i" aria-hidden="true"><use href="#i-candle"/></svg>ดูกราฟในแอป</button></div><p id="smsg" role="status" hidden></p><canvas id="big" role="img" aria-label="กราฟแท่งเทียน 60 วัน"></canvas>
 <div class="lg"><span><i style="background:#e6a800"></i>EMA 20</span><span><i style="background:#0fa3b1"></i>EMA 50</span><span><i style="background:var(--up)"></i>แนวรับ</span><span><i style="background:var(--dn)"></i>แนวต้าน</span><span>แท่งขวา: วอลลุ่มตามราคา</span></div>
 <h2 id="ss"></h2><ul id="sc"></ul><h2>ระดับราคา</h2><div id="sv"></div></dialog>
 <script>
@@ -335,8 +339,20 @@ function sheet(l){
   $('sc').replaceChildren(...l.ck.map(([a,ok,v])=>{const e=el('li',ok?'ok':'no');e.append(ico(ok===true?'i-ok':ok===null?'i-na':'i-x'),el('span','',a),el('b','',v));return e}));$('ss').textContent=`ตรงกับทิศที่หุ้น${u?'ขึ้น':'ลง'} ${l.sc} จาก ${CHECKS} ข้อ`;
   const row=[['แนวรับ ต่ำสุด 20 วัน',f.lo20],['แนวต้าน สูงสุด 20 วัน',f.hi20],['ราคาที่วอลลุ่มหนาสุด 60 วัน',f.vp.poc]];if(u)row.push(['ตัดขาดทุน 7% ถ้าเข้าราคานี้',f.px*.93],['เป้า 3 เท่าของความเสี่ยง',f.px*1.21]);
   $('sv').replaceChildren(...row.map(([a,v])=>{const e=el('div');e.append(el('span','',a),el('b','',price(v)),el('small','',pct((v/f.px-1)*100,1)));return e}));
+  cur=s.sym;acts();
   if(!d.open)d.showModal();d.scrollTop=0;const [g,w,h]=cx($('big'));candles(g,w,h,s,{n:60,right:54,vp:true,ema:[[f.e20,'#e6a800'],[f.e50,'#0fa3b1']],lv:[[f.lo20,C.up],[f.hi20,C.dn]]});
 }
+/* the two buttons of the stock panel. The diary around this page does the work (its list, its chart) and hands over APP;
+   opened by itself, this page has neither, so the buttons stay hidden. */
+const APP=(()=>{try{return EM&&window.frameElement&&window.frameElement.app||null}catch(e){return null}})();
+let cur='';
+function acts(m){
+  $('sact').hidden=!APP;$('smsg').hidden=!m;$('smsg').textContent=m||'';if(!APP)return;
+  const on=APP.has(cur),b=$('sadd');b.disabled=on;b.replaceChildren(ico(on?'i-in':'i-plus'),on?'อยู่ในรายการ':'เพิ่ม');
+  if(on)b.removeAttribute('aria-label');else b.setAttribute('aria-label',`เพิ่ม ${cur} ในหุ้นที่กำลังดู`);$('schart').setAttribute('aria-label',`ดูกราฟ ${cur} ในแอป`);
+}
+$('sadd').onclick=async()=>{const s=cur;$('sadd').disabled=true;let m;try{m=await APP.add(s,src.days[src.days.length-1])}catch(e){m='บันทึกไม่สำเร็จ ลองอีกครั้ง'}if(s===cur)acts(m)};
+$('schart').onclick=()=>APP.chart(cur);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});$('close').onclick=()=>$('sheet').close();
 function mark(l){hi=l;$('pick').hidden=!l;if(l){$('pt').textContent=l.s.sym+' '+pct(l.e);$('pt').className=l.up?'up':'dn'}cancelAnimationFrame(raf);raf=0;t=S.end;buttons();paint()}
 $('popen').onclick=()=>hi&&sheet(hi);$('pclear').onclick=()=>mark(null);
