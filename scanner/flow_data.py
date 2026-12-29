@@ -114,17 +114,14 @@ def collect(hist, uni, info):
     return days, out
 
 
-def why(hist, uni):
-    """Counts for the log when nothing was chosen (no prices, no symbols)."""
-    tail = []
+def covered(hist, uni):
+    """How many of the stocks stored for the latest trading day are in today's symbol list, 0 to 1.
+    Stored days hold listed stocks only, so a low share means the list came back incomplete."""
     for d in reversed(hist.days()):
         rows = hist.get(d)['rows']
         if rows:
-            tail.insert(0, (d, rows))
-            if len(tail) == NEED:
-                break
-    per = ', '.join(f'{d[5:]} {len(r)}/{sum(1 for s in r if s in uni)}/{sum(1 for v in r.values() if v[3])}' for d, r in tail)
-    return f'{len(uni)} listed, {len(pick([r for _, r in tail], uni))} chosen. Stored, listed, with volume per day: {per}'
+            return sum(1 for s in rows if s in uni) / len(rows)
+    return 0
 
 
 def sic(info, s):
@@ -142,12 +139,15 @@ def read(box):
 
 def write(hist, uni, password, kdf, today):
     """Write flow.bin when it differs from the one saved. Returns a one-line summary."""
+    share = covered(hist, uni)
+    if share < 0.8:
+        return f'Flow: the symbol list looks incomplete ({len(uni)} symbols, {share:.0%} of the stored stocks); the saved file is kept.'
     days, s = collect(hist, uni, hist.state.get('info'))
     if len(days) < 35:
         return 'Flow: not enough stored days yet.'
     box = chart_data.Box(password, kdf)
     if not s:
-        return 'Flow: no stocks to show. ' + why(hist, uni)
+        return 'Flow: no stocks to show.'
     new = {'v': 1, 'last': days[-1], 'days': days[-SPAN:], 's': s}
     old = read(box)
     known = sum(1 for x in s if x['i'])
