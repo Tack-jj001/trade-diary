@@ -4350,7 +4350,7 @@ const CHART=(()=>{
     let l=Infinity,h=-Infinity;for(let i=a;i<=z;i++){if(b[i].l<l)l=b[i].l;if(b[i].h>h)h=b[i].h}
     if(!isFinite(l)){const e=b[z<0?0:n-1];l=e.l;h=e.h}
     const pad=(h-l)*.08||h*.03;lo=Math.max(0,l-pad);hi=h+pad;
-    if(sqOn()){const o=sqNow(),z=o.q&&st.rx>=n-1?[o.q.Z,o.stop||o.q.D]:[];if(z.length&&z[0]<h*1.3&&z[1]>l*.7){hi=Math.max(hi,z[0]+pad*1.6);lo=Math.max(0,Math.min(lo,(Math.min(z[1],l)-.13*hi)/.87))}}
+    if(sqOn()){const o=sqNow(),z=o.q&&st.rx>=n-1?[o.q.Z,o.s1||o.q.D]:[];if(z.length&&z[0]<h*1.3&&z[1]>l*.7){hi=Math.max(hi,z[0]+pad*1.6);lo=Math.max(0,Math.min(lo,(Math.min(z[1],l)-.13*hi)/.87))}}
     if(pFree()){const r=hi-lo,m=(lo+hi)/2+st.po*r,hf=r/2/st.ps;lo=m-hf;hi=m+hf;if(lo<0){hi-=lo;lo=0}}}
   const nice=r=>{const e=Math.pow(10,Math.floor(Math.log10(r))),f=r/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
   const dpOf=s=>{for(let d=0;d<6;d++)if(Math.abs(Math.round(s*10**d)-s*10**d)<1e-6)return d;return 6};
@@ -4963,7 +4963,7 @@ const CHART=(()=>{
     const atr=atrOf(b,14),q=o.q=sqAt(b,atr,sqPiv(b,atr).H,n-1),dir=st.ana?st.ana.dir:'';
     if(!q){o.head='ไม่มีจุด Short Squeeze ตอนนี้';o.why=`ใน ${SQ.look} วันล่าสุด ยังไม่มีแนวต้านที่ราคาขึ้นไปชนแล้วโดนขายกลับลงมาตั้งแต่ 2 ครั้ง`;return o}
     const L=(k,p)=>o.lots.push({k,p});if(q.k==='arm'){L(1,q.b1);L(2,q.b2);L(3,q.R)}else if(!q.fail)L(3,q.R);
-    let s=0;o.lots.forEach((x,i)=>{s+=x.p;x.avg=s/(i+1);x.stop=x.avg*(1-sp)});if(o.lots.length){const x=o.lots[o.lots.length-1];o.avg=x.avg;o.stop=x.stop;o.tgt=x.avg*(1+R.rr*sp)}
+    let s=0;o.lots.forEach((x,i)=>{s+=x.p;x.avg=s/(i+1);x.stop=x.avg*(1-sp)});if(o.lots.length){const x=o.lots[o.lots.length-1];o.avg=x.avg;o.stop=x.stop;o.tgt=x.avg*(1+R.rr*sp);o.s1=o.lots[0].stop}
     const near=o.c<=q.R+SQ.zone*q.A;
     if(q.k==='brk'&&q.fail){o.head='ไม่ควรซื้อ ทะลุหลอก';o.why=`ราคาเคยปิดเหนือ ${fp(q.R)} เมื่อ ${thDate(b[q.bi].t)} แต่กลับลงมาปิดใต้แนวแล้ว แรงบีบน่าจะจบ`}
     else if(o.weak!=null){o.head='ไม่ควรซื้อด้วยเทคนิคนี้ คน Short น้อย';o.why=`คน Short มีแค่ ${n1(o.weak)}% ของหุ้นหมุนเวียน ถึงราคาทะลุ ก็แทบไม่มีใครถูกบีบให้ซื้อคืน`}
@@ -4982,13 +4982,13 @@ const CHART=(()=>{
       add('u','Z',`คน Short มักตั้งจุดตัดขาดทุนไว้เหนือแนว ราว ${B(q.R)} ถึง ${B(q.Z)} ถ้าราคาทะลุ เขาต้องซื้อคืน ราคาอาจพุ่ง`,[{p:(q.R+q.Z)/2}]);
       if(q.k==='arm'){add('u','1',`ไม้ 1 ซื้อเมื่อราคาขึ้นผ่าน ${B(q.b1)} แปลว่ามีแรงรับแถว ${B(q.D)} แล้ว`,[{p:q.b1}]);
         add('u','23',`ไม้ 2 ซื้อที่ ${B(q.b2)} ตอนฟื้น ไม้ 3 รอปิดทะลุ แล้วย่อกลับมาที่ ${B(q.R)} ซื้อเท่ากันทุกไม้`,[{p:q.b2},{p:q.R}]);
-        add('e','S',`ครบ 3 ไม้ ทุนเฉลี่ย ${B(o.avg)} ถ้าหลุด ${B(o.stop)} ตัดขาดทุนทั้งหมด เสียรวมเท่ากับซื้อไม้ปกติไม้เดียว`,[{p:o.stop}])}
+        add('e','S',`มีแค่ไม้ 1 ตัดขาดทุนที่ ${B(o.s1)} ถ้าครบ 3 ไม้ จุดตัดขยับเป็น ${B(o.stop)} เสียรวมเท่าซื้อไม้ปกติไม้เดียว`,[{p:o.s1}])}
       else if(q.fail)add('e','',`แต่ทะลุแล้วกลับลงมาปิดใต้แนว แบบนี้คือทะลุหลอก อย่าซื้อ`,[{i:n-1,p:o.c}]);
       else if(q.k==='brk'){add('u','23',`ราคาปิดทะลุแล้วเมื่อ ${esc(thShort(b[q.bi].t))} ไม้ 3 ซื้อตอนย่อกลับมาที่ ${B(q.R)} อย่าไล่ซื้อ`,[{i:q.bi,p:b[q.bi].c},{p:q.R}]);add('e','S',`ถ้าซื้อไม้นี้แล้วหลุด ${B(o.stop)} ให้ตัดขาดทุน`,[{p:o.stop}])}
       else add(q.k==='up'?'e':'u','23',q.k==='up'?`ตอนนี้ ${B(o.c)} เลยจุดซื้อไม้แรกมาแล้ว รอปิดเหนือ ${B(q.R)} แล้วค่อยซื้อตอนย่อ`:`ตอนนี้ ${B(o.c)} ยังไม่ใกล้แนวรับ ${B(q.D)} รอก่อน`,[{i:n-1,p:o.c}])}
     const y=o.chk.filter(x=>x.s===1).map(x=>x.n),no=o.chk.filter(x=>x.s===0).map(x=>x.n),un=o.chk.filter(x=>x.s<0).map(x=>x.n);
     if(n>=60)add('e','',`เช็กตัวหุ้นได้ ${o.kn} ข้อ ผ่าน <b>${o.ok}</b> ข้อ${no.length?` ไม่ผ่าน: ${no.join(', ')}`:''}${un.length?` ยังไม่ได้เช็ก: ${un.join(', ')}`:''}`);
-    if(q&&o.v!=='no'&&o.lots.length){r.rows=o.lots.map(x=>({n:'ไม้ '+x.k,p:x.p,s:1}));r.rows.push({n:'ตัดขาดทุน',p:o.stop,s:0})}
+    if(q&&o.v!=='no'&&o.lots.length){r.rows=o.lots.map(x=>({n:'ไม้ '+x.k,p:x.p,s:1}));r.rows.push({n:o.lots.length>1?'ตัดไม้ 1':'ตัดขาดทุน',p:o.s1,s:0})}
     r.end={t:o.v==='no'?esc(o.head):esc(o.head),n:q?'โซนตัดขาดทุนของคน Short ประมาณจากราคา ผลย้อนหลังในหุ้นใหญ่ยังไม่ชนะซื้อวันไหนก็ได้':'กดดูหุ้นตัวอื่น หรือกลับมาดูใหม่วันหลัง'};
     for(const x of r.st)x.ms=2600+55*x.h.replace(/<[^>]*>/g,'').length;VT.pl=r;return r}
   /* on the chart: 0 the zone (under the candles), 1 the touches, the lines and the prices. While the pair talks each part appears with its own line */
@@ -5002,9 +5002,9 @@ const CHART=(()=>{
     const A=al('R');if(A>0)q.g.forEach((g,j)=>{const x=xOf(g.i),y=yOf(g.p)-13;if(x<6||x>pw)return;ctx.globalAlpha=A;ctx.fillStyle=dn;ctx.beginPath();ctx.arc(x,y,7.5,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='700 10px Inter,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(j+1,x,y+.5)});
     ctx.globalAlpha=1;ctx.textBaseline='middle';
     const xe=xOf(n-1)+st.bs*.9,ln=(p,col,d,k)=>{const y=Math.round(yOf(p))+.5,a=al(k);if(a<=0||y<0||y>pbA)return 0;const s=Math.max(0,Math.min(xe,pw-24));ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.setLineDash(d);ctx.beginPath();ctx.moveTo(s,y);ctx.lineTo(s+(pw-s)*a,y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;ctx.lineWidth=1;return a},ar=y=>y<8?1:y>pbA-8?-1:0,T=(t,p,col,k)=>{if(al(k)<=.5)return;const y=yOf(p);lab(t+' '+fp(p),y,col,1,1,ar(y))};
-    const nb=o.v==='no';if(!nb)for(const x of o.lots)ln(x.p,EC,x.k===3?[]:[6,3],x.k===1?'1':'23');if(!nb&&o.stop)ln(o.stop,dn,[3,3],'S');if(q.k!=='brk'&&q.k!=='arm')ln(q.D,up,[3,3],'23');
+    const nb=o.v==='no';if(!nb)for(const x of o.lots)ln(x.p,EC,x.k===3?[]:[6,3],x.k===1?'1':'23');if(!nb&&o.stop)ln(o.s1,dn,[3,3],'S');if(q.k!=='brk'&&q.k!=='arm')ln(q.D,up,[3,3],'23');
     const l3=!nb&&o.lots.some(x=>x.k===3);if(!l3)T('แนวต้าน',q.R,dn,'R');
-    if(!nb)for(const x of o.lots.slice().reverse())T(x.k===3?'ไม้ 3 ย่อที่':'ไม้ '+x.k,x.p,EC,x.k===1?'1':'23');if(!nb&&o.stop)T('ตัดขาดทุน',o.stop,dn,'S');if(q.k!=='brk'&&q.k!=='arm')T('แนวรับ',q.D,up,'23');
+    if(!nb)for(const x of o.lots.slice().reverse())T(x.k===3?'ไม้ 3 ย่อที่':'ไม้ '+x.k,x.p,EC,x.k===1?'1':'23');if(!nb&&o.stop)T(o.lots.length>1?'ตัดไม้ 1':'ตัดขาดทุน',o.s1,dn,'S');if(q.k!=='brk'&&q.k!=='arm')T('แนวรับ',q.D,up,'23');
     const az=al('Z');st.sqP=az>0&&x0<pw-30?[pw-152,yZ-21,pw,yZ-1]:null;if(st.sqP)pill2('Stop ของคน Short (ประมาณ)',pw-76,yZ-11,dn,az,-1);
     ctx.restore();ctx.globalAlpha=1;ctx.lineWidth=1}
   /* the panel under the chart */
