@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Test frame</title><body style="margin:0;background:#888;font:12px system-ui"><div id="f" style="display:flex;gap:6px"></div><pre id="o" style="background:#fff;margin:0;white-space:pre-wrap"></pre><script>
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Test frame</title><body style="margin:0;background:#888;font:12px system-ui"><div id="f" aria-hidden="true" style="display:flex;gap:6px"></div><pre id="o" style="background:#fff;margin:0;white-space:pre-wrap"></pre><script>
 /* test page for the sample: s=ARMX,WAIT opens each in its own phone; i= step to stop at (0..), e=end card, x=closed, y=panel scroll, d=dark */
 const q=new URLSearchParams(location.search),W=+q.get('w')||393,H=+q.get('h')||760,o=[],w=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const L=(q.get('s')||'ARMX').split(',');const F=L.map(s=>{const i=document.createElement('iframe');i.width=W;i.height=H;i.style.cssText='border:0;background:#fff;flex:none';i.src='index.html?p=1';document.getElementById('f').append(i);return i});

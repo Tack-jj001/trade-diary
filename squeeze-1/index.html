@@ -4350,7 +4350,7 @@ const CHART=(()=>{
     let l=Infinity,h=-Infinity;for(let i=a;i<=z;i++){if(b[i].l<l)l=b[i].l;if(b[i].h>h)h=b[i].h}
     if(!isFinite(l)){const e=b[z<0?0:n-1];l=e.l;h=e.h}
     const pad=(h-l)*.08||h*.03;lo=Math.max(0,l-pad);hi=h+pad;
-    if(sqOn()){const o=sqNow(),z=o.q&&st.rx>=n-1?[o.q.Z,o.stop||o.q.D]:[];if(z.length&&z[0]<h*1.3&&z[1]>l*.7){hi=Math.max(hi,z[0]+pad*1.6);lo=Math.max(0,Math.min(lo,(Math.min(z[1],l)-.2*hi)/.8))}}
+    if(sqOn()){const o=sqNow(),z=o.q&&st.rx>=n-1?[o.q.Z,o.stop||o.q.D]:[];if(z.length&&z[0]<h*1.3&&z[1]>l*.7){hi=Math.max(hi,z[0]+pad*1.6);lo=Math.max(0,Math.min(lo,(Math.min(z[1],l)-.13*hi)/.87))}}
     if(pFree()){const r=hi-lo,m=(lo+hi)/2+st.po*r,hf=r/2/st.ps;lo=m-hf;hi=m+hf;if(lo<0){hi-=lo;lo=0}}}
   const nice=r=>{const e=Math.pow(10,Math.floor(Math.log10(r))),f=r/e;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
   const dpOf=s=>{for(let d=0;d<6;d++)if(Math.abs(Math.round(s*10**d)-s*10**d)<1e-6)return d;return 6};
@@ -4855,7 +4855,7 @@ const CHART=(()=>{
   function vtHid(x0,y0,x1,y1){let a=0;for(let i=Math.max(0,Math.ceil(iOf(x0))),z=Math.min(st.bars.length-1,Math.floor(iOf(x1)));i<=z;i++){const b=st.bars[i],h=Math.min(y1,yOf(b.l)+1)-Math.max(y0,yOf(b.h)-1);if(h>0)a+=h*Math.max(1,st.bs)}return a}
   const vtLap=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
   /* the price labels at the right edge of the chart, which nobody may stand on */
-  function vtTags(){if(sqOn())return st.sqT||[];const V=vtPlan().V,L=vtLX(),w=PW();return V&&V.tot>0?[[V.vah,0],[V.val,0],[V.pocP,34]].map(([p,k])=>[L+k-3,yOf(p)-9,w,yOf(p)+9]):[]}
+  function vtTags(){if(sqOn())return[...(st.sqT||[]),...(st.sqP?[st.sqP]:[])];const V=vtPlan().V,L=vtLX(),w=PW();return V&&V.tot>0?[[V.vah,0],[V.val,0],[V.pocP,34]].map(([p,k])=>[L+k-3,yOf(p)-9,w,yOf(p)+9]):[]}
   /* where the names of the prices to watch go: on or right beside their own line, at the spot that hides the fewest candles */
   function vtNm(){const pl=vtPlan(),L=vtLX(1),used=vtTags(),o=[];ctx.save();ctx.font='600 9.5px Inter,"Noto Sans Thai",system-ui,sans-serif';
     for(const l of pl.lv){const w=ctx.measureText(l.n).width+12,y=yOf(l.p);let B=null;for(const d of[0,-11,11])for(let x=L-20-w/2;x>=w/2+2;x-=6){const b=[x-w/2,y+d-8,x+w/2,y+d+8];let c=vtHid(...b)*2+Math.abs(d)*1.5+(L-x)*.12;for(const u of used)c+=vtLap(b,u)*6;for(const m of pl.lv)if(m!==l&&Math.abs(yOf(m.p)-y-d)<8)c+=60;if(!B||c<B[0])B=[c,x,y+d,b]}
@@ -4950,13 +4950,14 @@ const CHART=(()=>{
      the stop and target from the saved settings, and the check on the stock itself. SQI holds free float, short interest and news when they
      are available; whatever is missing is shown as not checked, never guessed */
   const SQI=window.SQINFO||{},SQL={flt:2e7,shHi:10,shLo:5,vol:2};let sqC=null;
+  const n1=x=>String(+(+x).toFixed(1)),nM=v=>v>=1e6?n1(v/1e6)+' ล้าน':nfq.format(Math.round(v));
   function sqNow(){const b=st.bars,n=b.length;if(sqC&&sqC.tok===st.tok&&sqC.n===n)return sqC;const R=rset(),sp=R.sp/100,o=sqC={tok:st.tok,n,sp,rr:R.rr,c:b[n-1].c,q:null,lots:[],stop:0,tgt:0,avg:0,v:'no',head:'',why:''};
     const f=SQI[st.sym]||{},pc=f.si>=0&&f.flt>0?f.si/f.flt*100:null,K=o.chk=[];let vx=0,vi=-1;
     if(n>=26){let s=0;for(let i=n-25;i<n-5;i++)s+=b[i].v;s/=20;if(s>0)for(let i=n-5;i<n;i++)if(b[i].v/s>vx){vx=b[i].v/s;vi=i}}
     K.push({n:'ข่าวใหม่',s:f.news==null?-1:f.news>0?1:0,t:f.news==null?'ยังไม่ได้เช็ก':f.news>0?`มี ${f.news} ข่าวใน 7 วัน`:'ไม่มีข่าวใน 7 วัน'});
-    K.push({n:'หุ้นหมุนเวียนน้อย',s:!(f.flt>0)?-1:f.flt<SQL.flt?1:0,t:!(f.flt>0)?'ยังไม่ได้เช็ก':`หมุนเวียน ${fv(f.flt)} หุ้น ${f.flt<SQL.flt?'น้อยกว่า':'ไม่น้อย เกณฑ์คือต่ำกว่า'} ${fv(SQL.flt)}`});
-    K.push({n:'วอลุ่มผิดปกติ',s:vi<0?-1:vx>=SQL.vol?1:0,t:vi<0?'ยังไม่ได้เช็ก ข้อมูลไม่พอ':`5 วันล่าสุดสูงสุด ${nf2.format(vx)} เท่าของปกติ เกณฑ์คือ ${SQL.vol} เท่า`});
-    K.push({n:'คน Short เยอะ',s:pc==null?-1:pc>=SQL.shHi?1:0,t:pc==null?'ยังไม่ได้เช็ก':`Short อยู่ ${nf2.format(pc)}% ของหุ้นหมุนเวียน เกณฑ์คือ ${SQL.shHi}%${f.dtc>0?` ต้องใช้ ${nf2.format(f.dtc)} วันซื้อคืน`:''}${f.d?` ข้อมูล ${thShort(f.d)}`:''}`});
+    K.push({n:'หุ้นหมุนเวียนน้อย',s:!(f.flt>0)?-1:f.flt<SQL.flt?1:0,t:!(f.flt>0)?'ยังไม่ได้เช็ก':`หมุนเวียน ${nM(f.flt)}หุ้น ${f.flt<SQL.flt?'น้อยกว่า':'ไม่น้อย เกณฑ์คือต่ำกว่า'} ${nM(SQL.flt)}หุ้น`});
+    K.push({n:'วอลุ่มผิดปกติ',s:vi<0?-1:vx>=SQL.vol?1:0,t:vi<0?'ยังไม่ได้เช็ก ข้อมูลไม่พอ':`5 วันล่าสุดสูงสุด ${n1(vx)} เท่าของปกติ เกณฑ์คือ ${SQL.vol} เท่า`});
+    K.push({n:'คน Short เยอะ',s:pc==null?-1:pc>=SQL.shHi?1:0,t:pc==null?'ยังไม่ได้เช็ก':`Short อยู่ ${n1(pc)}% ของหุ้นหมุนเวียน เกณฑ์คือ ${SQL.shHi}%${f.dtc>0?` ต้องใช้ ${n1(f.dtc)} วันกว่าจะซื้อคืนหมด`:''}${f.d?` ข้อมูล ${thShort(f.d)}`:''}`});
     o.ok=K.filter(x=>x.s===1).length;o.un=K.filter(x=>x.s<0).length;o.kn=K.length-o.un;o.weak=pc!=null&&pc<SQL.shLo?pc:null;
     if(n<60){o.head='ข้อมูลน้อยไป ยังหาจุดไม่ได้';o.why=`หุ้นนี้มีข้อมูลแค่ ${n} วัน ต้องมีอย่างน้อย 60 วัน`;return o}
     const atr=atrOf(b,14),q=o.q=sqAt(b,atr,sqPiv(b,atr).H,n-1),dir=st.ana?st.ana.dir:'';
@@ -4965,7 +4966,7 @@ const CHART=(()=>{
     let s=0;o.lots.forEach((x,i)=>{s+=x.p;x.avg=s/(i+1);x.stop=x.avg*(1-sp)});if(o.lots.length){const x=o.lots[o.lots.length-1];o.avg=x.avg;o.stop=x.stop;o.tgt=x.avg*(1+R.rr*sp)}
     const near=o.c<=q.R+SQ.zone*q.A;
     if(q.k==='brk'&&q.fail){o.head='ไม่ควรซื้อ ทะลุหลอก';o.why=`ราคาเคยปิดเหนือ ${fp(q.R)} เมื่อ ${thDate(b[q.bi].t)} แต่กลับลงมาปิดใต้แนวแล้ว แรงบีบน่าจะจบ`}
-    else if(o.weak!=null){o.head='ไม่ควรซื้อด้วยเทคนิคนี้ คน Short น้อย';o.why=`คน Short มีแค่ ${nf2.format(o.weak)}% ของหุ้นหมุนเวียน ถึงราคาทะลุ ก็แทบไม่มีใครถูกบีบให้ซื้อคืน`}
+    else if(o.weak!=null){o.head='ไม่ควรซื้อด้วยเทคนิคนี้ คน Short น้อย';o.why=`คน Short มีแค่ ${n1(o.weak)}% ของหุ้นหมุนเวียน ถึงราคาทะลุ ก็แทบไม่มีใครถูกบีบให้ซื้อคืน`}
     else if(dir==='down'){o.v='wait';o.head='รอดู แนวโน้มยังเป็นขาลง';o.why='มีแนวต้านที่ชนหลายครั้งแล้ว แต่ราคายังทำจุดสูงและจุดต่ำต่ำลง รอให้เลิกเป็นขาลงก่อน'}
     else if(q.k==='arm'){o.v='buy';o.head=`ซื้อไม้ 1 ได้ เมื่อราคาขึ้นผ่าน ${fp(q.b1)}`;o.why=`ราคาย่อมาใกล้แนวรับ ${fp(q.D)} แล้ว ถ้าขึ้นผ่านราคาสูงสุดของวันล่าสุดได้ แปลว่ามีแรงรับ`}
     else if(q.k==='brk'){o.v=near?'buy':'wait';o.head=near?`ซื้อไม้ 3 ได้ ที่ ${fp(q.R)}`:`รอดู รอย่อกลับมาที่ ${fp(q.R)}`;o.why=`ราคาปิดทะลุแนวต้านเมื่อ ${thDate(b[q.bi].t)} ${near?'และย่อกลับมาใกล้แนวแล้ว':'แต่วิ่งห่างจากแนวแล้ว อย่าไล่ซื้อ'} ถ้ายังไม่มีไม้ 1 และ 2 ให้ซื้อแค่ไม้นี้ จุดนี้ใช้ได้ถึง ${SQ.brk} วันทำการหลังทะลุ`}
@@ -5004,7 +5005,7 @@ const CHART=(()=>{
     const nb=o.v==='no';if(!nb)for(const x of o.lots)ln(x.p,EC,x.k===3?[]:[6,3],x.k===1?'1':'23');if(!nb&&o.stop)ln(o.stop,dn,[3,3],'S');if(q.k!=='brk'&&q.k!=='arm')ln(q.D,up,[3,3],'23');
     const l3=!nb&&o.lots.some(x=>x.k===3);if(!l3)T('แนวต้าน',q.R,dn,'R');
     if(!nb)for(const x of o.lots.slice().reverse())T(x.k===3?'ไม้ 3 ย่อที่':'ไม้ '+x.k,x.p,EC,x.k===1?'1':'23');if(!nb&&o.stop)T('ตัดขาดทุน',o.stop,dn,'S');if(q.k!=='brk'&&q.k!=='arm')T('แนวรับ',q.D,up,'23');
-    const az=al('Z');if(az>0)pill2('Stop ของคน Short (ประมาณ)',Math.max(x0+70,Math.min(pw*.55,(xOf(q.i0)+xOf(q.i1))/2)),yZ-10,dn,az,-1);
+    const az=al('Z');st.sqP=az>0&&x0<pw-30?[pw-152,yZ-21,pw,yZ-1]:null;if(st.sqP)pill2('Stop ของคน Short (ประมาณ)',pw-76,yZ-11,dn,az,-1);
     ctx.restore();ctx.globalAlpha=1;ctx.lineWidth=1}
   /* the panel under the chart */
   function sqUI(){const el=$('chSq');if(!el)return;const on=sqOn();el.hidden=!on;if(!on){el.innerHTML='';el.dataset.k='';return}const o=sqNow(),k=[st.tok,o.n,o.sp,o.rr].join('|');if(el.dataset.k===k)return;el.dataset.k=k;
@@ -5013,7 +5014,7 @@ const CHART=(()=>{
     if(q)h+=`<div class="chag"><div><span>แนวต้าน</span><b class="dn">${fp(q.R)}</b><small>ชนแล้วโดนขาย ${q.g.length} ครั้ง</small></div><div><span>Stop คน Short</span><b>ถึง ${fp(q.Z)}</b><small>ประมาณจากราคา</small></div><div><span>แนวรับ</span><b class="up">${fp(q.D)}</b><small>${esc(thShort(b[q.di>=0?q.di:q.si].t))}</small></div></div>`;
     if(q&&o.v!=='no'&&o.lots.length){const m=o.lots.length>1;
       h+=`<p><span class="chak">${m?'แบ่งซื้อ 3 ไม้ เท่ากันทุกไม้':'จุดซื้อที่รออยู่'}</span></p><table class="sqt"><thead><tr><th>ไม้</th><th>ซื้อที่</th><th>ทุนเฉลี่ย</th><th>ตัดขาดทุน</th><th>${per?'เสียถ้าโดนตัด':'ความเสี่ยงสะสม'}</th></tr></thead><tbody>${o.lots.map((x,i)=>`<tr><td><b>${x.k}</b><small>${x.k===1?'มีแรงรับ':x.k===2?'ตอนฟื้น':'ย่อหลังทะลุ'}</small></td><td><b style="color:#2f80ed">${fp(x.p)}</b></td><td>${fp(x.avg)}</td><td class="dn">${fp(x.stop)}</td><td>${per?'$'+f(per*(i+1)*(x.avg-x.stop)):m?`${i+1} ใน 3`:'1 ใน 3'}<small>${per?nfq.format(per*(i+1))+' หุ้น':i===2?'เท่าไม้ปกติ':'ของไม้ปกติ'}</small></td></tr>`).join('')}</tbody></table>
-      <p>จุดตัดขาดทุนคือ ${f(o.sp*100)}% ใต้ทุนเฉลี่ย ขยับตามทุนทุกครั้งที่ซื้อเพิ่ม เป้า ${f(o.rr)} เท่าอยู่ที่ <b class="up">${fp(o.tgt)}</b> (+${f(o.rr*o.sp*100)}%)</p>`;
+      <p>จุดตัดขาดทุนคือ ${n1(o.sp*100)}% ใต้ทุนเฉลี่ย ขยับตามทุนทุกครั้งที่ซื้อเพิ่ม เป้า ${n1(o.rr)} เท่าอยู่ที่ <b class="up">${fp(o.tgt)}</b> (+${n1(o.rr*o.sp*100)}%)</p>`;
       if(m&&o.stop>q.D)h+=`<p class="sqw">ครบ 3 ไม้แล้ว จุดตัด ${fp(o.stop)} จะอยู่เหนือแนวรับ ${fp(q.D)} แค่ราคาย่อกลับมาที่แนวรับก็โดนตัดแล้ว ถ้าซื้อแค่ 2 ไม้แรก จุดตัดจะอยู่ที่ ${fp(o.lots[1].stop)}</p>`}
     h+=`<p><span class="chak">เช็กตัวหุ้น ผ่าน ${o.ok} จาก ${o.chk.length} ข้อ${o.un?` ยังไม่ได้เช็ก ${o.un} ข้อ`:''}</span></p><ul class="sqc">${o.chk.map(x=>`<li class="${x.s===1?'y':x.s===0?'n':''}">${I(ic(x))}<span>${esc(x.n)}<small>${esc(x.t)}</small></span></li>`).join('')}</ul>`;
     h+=`<div class="chbt"><p class="chah"><b>ผลย้อนหลังของกติกานี้</b></p><p class="chvs">หุ้นใหญ่ในสหรัฐ 505 ตัว ปี 2013 ถึง 2018 ตัดขาดทุน 7% เป้า 3 เท่า</p><div class="chag"><div><span>ซื้อตามกติกานี้</span><b>ถึงเป้า 32%</b><small>เฉลี่ย +1.9% ต่อครั้ง</small></div><div><span>ซื้อวันไหนก็ได้</span><b>ถึงเป้า 37%</b><small>เฉลี่ย +3.3% ต่อครั้ง</small></div><div><span>จำนวนที่ทดสอบ</span><b>3,107 ครั้ง</b><small>จุดคุ้มทุนคือ 25%</small></div></div>
