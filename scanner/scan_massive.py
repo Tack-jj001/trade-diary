@@ -597,6 +597,24 @@ def info_main(dst):
                           'salt': b64(salt), 'iv': b64(iv), 'data': b64(ct)})
 
 
+LIST_TRIES, LIST_WAIT = 4, float(os.environ.get('SCAN_LIST_WAIT', '45'))
+
+
+def listed(hist):
+    """Today's symbol list, or None when it keeps coming back incomplete. Nasdaq Trader now and then
+    answers with an empty or partial list; a scan with it would replace good results with next to
+    nothing and store the day's prices without most stocks. Compared with the last stored day."""
+    for i in range(LIST_TRIES):
+        if i:
+            time.sleep(LIST_WAIT)
+        uni = scan.universe()
+        if uni and (not any(hist.get(d)['rows'] for d in hist.days()[-10:]) or flow_data.covered(hist, uni) >= 0.8):
+            return uni
+        print(f'The symbol list looks incomplete ({len(uni)} symbols), try {i + 1} of {LIST_TRIES}.')
+    print('Nothing was scanned; the saved results are kept for the next run.')
+    return None
+
+
 def main(dst):
     t0 = time.time()
     key, password = os.environ.get('MASSIVE_API_KEY', '').strip(), os.environ.get('SCAN_PASSWORD', '')
@@ -604,8 +622,10 @@ def main(dst):
         raise Stop('MASSIVE_API_KEY is not set. Add it under Settings > Secrets and variables > Actions.')
     if len(password) < 8:
         raise Stop('SCAN_PASSWORD is missing or shorter than 8 characters. Add it under Settings > Secrets and variables > Actions.')
-    uni = scan.universe()
     api, hist = Api(key), History(password)
+    uni = listed(hist)
+    if not uni:
+        return
     today = datetime.date.fromisoformat(os.environ['SCAN_TODAY']) if os.environ.get('SCAN_TODAY') else datetime.datetime.now(NY).date()
     new = fetch_days(api, hist, uni, today, t0)
     fetch_splits(api, hist, today)
