@@ -301,7 +301,7 @@ const REAL=(()=>{
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('cv'),box=$('stage'),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},ico=(n,c)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','i '+(c||''));s.setAttribute('aria-hidden','true');const u=document.createElementNS(s.namespaceURI,'use');u.setAttribute('href','#'+n);s.append(u);return s};
 const cx=c=>{const r=c.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1),w=c.clientWidth||r.width,h=c.clientHeight||r.height;c.width=Math.round(w*d);c.height=Math.round(h*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,w,h]};
-let src=demo(),n=20,S,D,t=0,t0=0,raf=0,hi=null,follow=true,step=-1,dpr=2,W0=0;
+let src=demo(),n=20,S,D,t=0,t0=0,from=null,raf=0,hi=null,follow=true,step=-1,dpr=2,W0=0;
 function setup(){
   const vw=box.clientWidth;W0=vw;const phone=vw<700,H=phone?Math.max(440,Math.min(580,innerHeight-308)):Math.max(560,Math.min(720,innerHeight-250));
   S=plan(vw,H,phone);D=build(src,n,S.rows);place(S,D);dpr=Math.min(phone?2.5:2,Math.max(1.5,devicePixelRatio||1));
@@ -319,14 +319,15 @@ function hud(){
   $('secs').replaceChildren(...r.map(([s,v])=>{const e=el('div','sr '+(v>=0?'up':'dn')),b=el('div','sb'),f=el('i');f.style.width=Math.abs(v)/m*50+'%';f.style[v>=0?'left':'right']='50%';b.append(f);e.append(el('span','',s.name),b,el('b','',pct(v,1)));return e}))
 }
 function tick(now){
-  raf=0;t=Math.max(0,Math.min(S.end,now-t0)); /* the first frame can carry a time from just before the press */paint();
+  raf=0;if(from!=null){t0=now-from;from=null} /* count from the frame clock alone; a button's clock can be seconds apart from it */
+  t=Math.min(S.end,now-t0);paint();
   if(S.phone&&follow){const k=ez((t-T.run-T.fan-60)/1500);box.scrollLeft=far()*k}
   if(t<S.end)raf=requestAnimationFrame(tick);else buttons();
 }
 function paint(){frame(cv.getContext('2d'),S,D,t,hi,dpr,mk);hud()}
 function go(){raf=requestAnimationFrame(tick)}
-function play(){cancelAnimationFrame(raf);hi=null;$('pick').hidden=true;follow=true;step=-1;S.cc=null;if(S.phone)box.scrollLeft=0;if(calm){t=S.end;paint();return}t0=performance.now();buttons(1);go()}
-function skip(){t0=performance.now()-settled();if(S.phone&&follow)box.scrollTo({left:far()});if(!raf)go()}
+function play(){cancelAnimationFrame(raf);hi=null;$('pick').hidden=true;follow=true;step=-1;S.cc=null;if(S.phone)box.scrollLeft=0;if(calm){t=S.end;paint();return}from=0;buttons(1);go()}
+function skip(){from=settled();if(S.phone&&follow)box.scrollTo({left:far()});if(!raf)go()}
 function buttons(on){$('replay').querySelector('span').textContent=on?'ข้าม':'เล่นใหม่';$('replay').querySelector('use').setAttribute('href',on?'#i-skip':'#i-replay')}
 function cards(){
   const top=u=>S.tiles.filter(c=>c.l.up===u&&c.c===3).map(c=>c.l).concat(S.tiles.filter(c=>c.l.up===u&&c.c===2).map(c=>c.l)).slice(0,3);
