@@ -232,7 +232,7 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 .shr .btn{flex:none;padding:0 12px}.sh .err,.sh .shw{margin:8px 0 0;font-size:13px}.shw{color:var(--soft)}
 .shs{padding-left:22px;margin:0 0 12px}.shs li{margin:0 0 8px}
 .shp{white-space:pre;font:12px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;max-height:150px;overflow:auto;margin:8px 0 12px;user-select:all;-webkit-user-select:all}
-#shDlg label{display:block;font-weight:600;margin:0 0 8px}#shDlg input{width:100%;margin-top:6px}.shok{color:var(--up);font-weight:600;font-size:14px;margin:0 0 10px}
+#shDlg label,#rtDlg label{display:block;font-weight:600;margin:0 0 8px}#shDlg input,#rtDlg input{width:100%;margin-top:6px}.shok{color:var(--up);font-weight:600;font-size:14px;margin:0 0 10px}
 
 .pcs{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
 .pcx{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pcx svg.i{width:20px;height:20px;color:var(--accent)}.pcx span{font-size:13px;color:var(--soft)}
@@ -531,6 +531,15 @@ a.btn.pri{color:#fff}
 .chsub{margin:2px 0 0;font-size:12.5px;color:var(--soft);line-height:1.35}
 .chb{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px 12px 14px;overflow:auto;overscroll-behavior:contain}.chb>*{flex-shrink:0}
 .chi{margin:0;font-size:13px;line-height:1.45;color:var(--soft);min-height:38px}.chi b{color:var(--ink);font-weight:600}.chi b.up{color:var(--up)}.chi b.dn{color:var(--dn)}
+.rt{--k:var(--soft)}.rt[data-k=live]{--k:var(--up)}.rt[data-k=lost],.rt[data-k=stop]{--k:var(--dn)}.rt[data-k=slow]{--k:light-dark(#9a5b00,#f3b44b)}
+.rtt{display:flex;align-items:center;justify-content:space-between;gap:10px}.rtp{margin:0;display:flex;flex-direction:column;line-height:1.15;font-variant-numeric:tabular-nums}.rtp[hidden]{display:none}.rtp b{font-size:23px;font-weight:700;letter-spacing:-.01em;border-radius:7px;width:max-content}.rtp span{font-size:13px;font-weight:600;white-space:nowrap}
+.rt[data-k=lost] .rtp>*,.rt[data-k=stop] .rtp>*{color:var(--soft)}
+.rtp b.fu{animation:rtU .7s ease-out}.rtp b.fd{animation:rtD .7s ease-out}@keyframes rtU{0%{background:var(--upbg);color:var(--up)}}@keyframes rtD{0%{background:var(--dnbg);color:var(--dn)}}@media(prefers-reduced-motion:reduce){.rtp b.fu,.rtp b.fd,.rt[data-k=live] .rtd{animation:none!important}}
+.rtf{display:flex;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-left:auto;flex:none}.rtf button{border:0;border-left:1px solid var(--rule);background:var(--card);min-height:44px;padding:0 13px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}.rtf button:first-child{border-left:0}.rtf button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rts{display:flex;align-items:center;gap:7px;margin-top:5px;padding:0 0 0 10px;border-radius:10px;font-size:13px;line-height:1.3;min-height:36px;background:color-mix(in srgb,var(--k) 11%,transparent)}.rts b{color:var(--k);white-space:nowrap;flex:none}.rts span{color:var(--soft);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtd{width:9px;height:9px;border-radius:50%;background:var(--k);flex:none}.rt[data-k=live] .rtd{animation:rtB 1.6s ease-in-out infinite}.rt[data-k=lost] .rtd,.rt[data-k=stop] .rtd{border-radius:2px}.rt[data-k=shut] .rtd,.rt[data-k=off] .rtd,.rt[data-k=wait] .rtd{background:none;border:2px solid var(--k)}@keyframes rtB{50%{opacity:.35}}
+#rtSetB{border:0;background:none;color:var(--soft);width:44px;height:36px;margin-left:auto;flex:none;display:grid;place-items:center;cursor:pointer;position:relative}#rtSetB::after{content:"";position:absolute;inset:-4px 0}#rtSetB .i{width:19px;height:19px}.rtsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:374px){.rtf button{padding:0 10px;font-size:13.5px}.rtp b{font-size:21px}}
 .chw{position:relative;flex:none;height:420px;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
 .chw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .chm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;background:var(--bg)}.chm[hidden]{display:none}.chm p{margin:0;max-width:30em}
@@ -643,6 +652,7 @@ a.btn.pri{color:#fff}
 <symbol id="ic-upa" viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></symbol>
 <symbol id="ic-dna" viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></symbol>
 <symbol id="ic-mflow" viewBox="0 0 24 24"><path d="M2.500 12c4 0 5-6.500 11-6.500M2.500 12c4 0 5-1.500 11-1.500M2.500 12c4 0 5 5.500 11 5.500"/><rect x="16" y="3.500" width="5.500" height="4" rx="1" fill="currentColor"/><rect x="16" y="9" width="5.500" height="4" rx="1" fill="currentColor"/><rect x="16" y="15.500" width="5.500" height="4" rx="1"/></symbol>
+<symbol id="ic-rtset" viewBox="0 0 24 24"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="2.600"/><circle cx="10" cy="17" r="2.600"/></symbol>
 <symbol id="ic-go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="ic-mcap" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 10v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4M5 14v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4"/></symbol>
 <symbol id="ic-office" viewBox="0 0 24 24"><path d="M3 21h18M5 21V6l7-3v18M12 9h7v12M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1"/></symbol>
@@ -887,6 +897,10 @@ a.btn.pri{color:#fff}
 <dialog id="chDlg" aria-labelledby="chT">
   <div class="dh"><div><h3 id="chT">กราฟ</h3><p class="chsub" id="chSub"></p></div><button type="button" class="btn chab" id="chAnaB" aria-pressed="false" aria-label="วิเคราะห์กราฟ"><svg class="i"><use href="#ic-ana"/></svg><span>วิเคราะห์</span><span class="chabl">กราฟ</span></button><button type="button" class="btn chab chvb" id="chVpB" aria-pressed="false" aria-label="Volume Profile และ VWAP"><svg class="i"><use href="#ic-vp"/></svg><span class="chabw">Volume Profile</span><span class="chabn">วอลุ่ม</span></button><button type="button" class="btn chab chsq" id="chSqB" aria-pressed="false" aria-label="Short Squeeze"><svg class="i"><use href="#ic-sqz"/></svg><span class="chabw">Short Squeeze</span><span class="chabn">Squeeze</span></button><button class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
   <div class="db chb">
+    <div class="rt" id="chRt" data-k="off">
+      <div class="rtt"><p class="rtp" id="rtPx" hidden><b id="rtP"></b><span id="rtC"></span></p><div class="rtf" role="group" aria-label="แท่งเทียนแท่งละ"><button type="button" data-chtf="1" aria-pressed="false">1 นาที</button><button type="button" data-chtf="5" aria-pressed="false">5 นาที</button><button type="button" data-chtf="0" aria-pressed="true">วัน</button></div></div>
+      <div class="rts"><i class="rtd" aria-hidden="true"></i><b id="rtT"></b><span id="rtW"></span><button type="button" id="rtSetB" aria-label="ตั้งค่าราคาสด"><svg class="i"><use href="#ic-rtset"/></svg></button></div><span class="rtsr" id="rtSay" role="status"></span>
+    </div>
     <div class="chiw" id="chIw"><p class="chi" id="chInfo" aria-live="polite"></p><div class="vxw" id="chVx" hidden><button type="button" class="vxb" data-vx><svg class="i"><use href="#ic-vpx"/></svg>อธิบาย</button><button type="button" class="vxb" data-vt="r"><svg class="i"><use href="#ic-redraw"/></svg>เล่าใหม่</button></div><div class="vtc" id="chVt" role="status" hidden></div></div>
     <div class="chw" id="chWrap"><canvas id="chCv" aria-label="กราฟแท่งเทียน ลากนิ้วเพื่อเลื่อนหรือวาดเส้น"></canvas><div class="chm" id="chMsg" hidden></div><div class="chsum" id="chSum" hidden></div></div>
     <div class="chz" id="chZoom" role="group" aria-label="ซูมกราฟ">
@@ -924,7 +938,20 @@ a.btn.pri{color:#fff}
     </div>
     <p class="chn" id="chCount"></p>
     <div class="chq"><input id="chSym" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ดูหุ้นตัวอื่น เช่น NVDA" aria-label="ชื่อหุ้นที่จะดูกราฟ"><button type="button" class="btn" id="chGo"><svg class="i"><use href="#ic-go"/></svg>เปิด</button></div>
-    <p class="chn">แท่งเทียนรายวันจากราคาสิ้นวันของ Massive อัปเดตทุกเช้าราว 8:30 น. ย้อนหลังราว 2 ปี ดูได้ทุกหุ้นสามัญในตลาดสหรัฐ ไม่รวม ETF</p>
+    <p class="chn" id="chSrc2" hidden>แท่งนาทีและราคาสดมาจาก Webull ผ่านเซิร์ฟเวอร์ราคาของคุณ เวลาบนกราฟเป็นเวลาไทย แถบสีจางคือช่วงก่อนเปิดและหลังปิดตลาด เส้นที่ตีบนแท่งนาทีเก็บแยกจากแท่งรายวัน วิเคราะห์ วอลุ่ม และ Squeeze ใช้แท่งรายวันเท่านั้น</p>
+    <p class="chn" id="chSrc">แท่งเทียนรายวันจากราคาสิ้นวันของ Massive อัปเดตทุกเช้าราว 8:30 น. ย้อนหลังราว 2 ปี ดูได้ทุกหุ้นสามัญในตลาดสหรัฐ ไม่รวม ETF</p>
+  </div>
+</dialog>
+<dialog id="rtDlg" aria-labelledby="rtDT">
+  <div class="dh"><h3 id="rtDT">ตั้งค่าราคาสด</h3><button type="button" class="x" data-close aria-label="ปิด"><svg class="i"><use href="#ic-x"/></svg></button></div>
+  <div class="db">
+    <p class="sample" style="margin:0 0 10px">ราคาสดมาจาก Webull ผ่านเซิร์ฟเวอร์ราคาของคุณเอง ใส่ที่อยู่และรหัสของเซิร์ฟเวอร์นั้น ห้ามใส่ App Key หรือ App Secret ของ Webull ที่นี่</p>
+    <p class="sample" id="rtDemo" style="margin:0 0 10px;font-weight:600" hidden>หน้าตัวอย่างใช้ราคาสมมุติ ช่องด้านล่างจึงยังกรอกไม่ได้</p>
+    <label for="rtU">ที่อยู่เซิร์ฟเวอร์ราคา<input id="rtU" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"></label>
+    <label for="rtPw">รหัสของเซิร์ฟเวอร์<input id="rtPw" type="password" autocomplete="off"></label>
+    <p class="sample" style="margin:0 0 12px">ค่าทั้งสองเก็บไว้ในเครื่องนี้เท่านั้น ไม่อยู่ในไฟล์สำรอง</p>
+    <p id="rtMsg" class="err" role="alert" hidden></p>
+    <div class="fbtn"><button type="button" class="btn" id="rtOff" hidden>เลิกใช้</button><button type="button" class="btn" id="rtLink" hidden>ขออนุญาตจาก Webull</button><button type="button" class="btn pri" id="rtGo">ทดสอบและบันทึก</button></div>
   </div>
 </dialog>
 <dialog id="mfDlg" aria-labelledby="mfT">
@@ -4011,6 +4038,65 @@ const AUTO=(()=>{
   $('mfDlg').addEventListener('close',()=>{$('mfWrap').replaceChildren();if(st==='lock'&&!busy&&getPw())load()});
   return{wOf,wbt,render,mark,zone,syms:()=>st==='ok'&&d?d.stocks.filter(x=>!x.u50&&!x.gx).map(x=>x.sym):[]};
 })();
+/* ---------- live prices ----------
+   Where the live price and the minute candles come from: the user's own small price server (price-server/ in this repo), which asks
+   Webull. This page never holds a Webull key. The server's address and passcode stay on this phone only, and are not in the backup file.
+   With no server set up, nothing here asks for anything and the chart works from the daily files as before. */
+const LIVE=(()=>{
+  const K='tradeDiary.live',DEMO=null,ERR={pass:1,link:1,nosym:1,busy:1,setup:1,noright:1,up:1};
+  let skew=0;
+  const fin=x=>typeof x==='number'&&isFinite(x);
+  function conf(){try{const o=JSON.parse(localStorage.getItem(K)||'null');return o&&typeof o.u==='string'&&/^https:\/\//.test(o.u)&&typeof o.p==='string'&&o.p?{u:o.u,p:o.p}:null}catch(e){return null}}
+  function save(o){try{if(o)localStorage.setItem(K,JSON.stringify(o));else localStorage.removeItem(K);return true}catch(e){return false}}
+  /* only an https address with no user name, query or fragment in it */
+  function cleanUrl(s){try{const u=new URL(String(s||'').trim());if(u.protocol!=='https:'||u.username||u.password)return null;return(u.origin+u.pathname).replace(/\/+$/,'')}catch(e){return null}}
+  const on=()=>!!(DEMO||conf()),now=()=>DEMO?DEMO.now():Date.now()+skew;
+  async function ask(c,path,opt){
+    let r;const ac=new AbortController(),t=setTimeout(()=>ac.abort(),7000);
+    try{
+      try{r=await fetch(c.u+path,{method:opt&&opt.post?'POST':'GET',headers:{Authorization:'Bearer '+c.p},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:ac.signal})}catch(e){throw new Error('net')}
+      let j=null;try{j=await r.json()}catch(e){}
+      if(!r.ok)throw new Error(r.status===401?'pass':j&&typeof j.error==='string'&&ERR[j.error]?j.error:r.status===429?'busy':'net');
+      if(!j||typeof j!=='object')throw new Error('net');return j;
+    }finally{clearTimeout(t)}
+  }
+  const need=()=>{const c=conf();if(!c)throw new Error('setup');return c};
+  /* q: {s, p price, t time of that trade, ses 'reg' or 'ext', pc last close to compare with, ch change, cp change %, d the New York day,
+     o h l of the regular session, v volume of the day, now the server's clock} */
+  function cleanQ(j,sym){if(j.s!==sym||!fin(j.p)||!(j.p>0)||!fin(j.t)||!(j.t>1e12))throw new Error('net');
+    const n=x=>fin(x)?x:null,q={s:sym,p:j.p,t:j.t,ses:j.ses==='ext'?'ext':'reg',pc:n(j.pc),ch:n(j.ch),cp:n(j.cp),o:n(j.o),h:n(j.h),l:n(j.l),c:n(j.c),v:n(j.v)||0,rt:n(j.rt)};
+    if(q.ch==null&&q.pc>0){q.ch=q.p-q.pc;q.cp=q.ch/q.pc*100}return q}
+  async function quote(sym){if(DEMO)return cleanQ(await DEMO.quote(sym),sym);
+    const j=await ask(need(),'/v1/quote?s='+encodeURIComponent(sym));if(fin(j.now)&&j.now>1e12)skew=j.now-Date.now();return cleanQ(j,sym)}
+  /* minute candles, oldest first: {t:'YYYY-MM-DDTHH:MM' in UTC, o,h,l,c,v, x:1 outside regular hours} */
+  const key=ms=>new Date(ms).toISOString().slice(0,16),msOf=t=>Date.parse(t+(t.length>10?':00Z':'T00:00:00Z'));
+  async function bars(sym,tf){const j=DEMO?await DEMO.bars(sym,tf):await ask(need(),`/v1/bars?s=${encodeURIComponent(sym)}&t=${tf}`),m=new Map(),w=tf*6e4;
+    for(const v of Array.isArray(j.b)?j.b:[]){if(!Array.isArray(v)||v.length<5||!v.slice(0,5).every(fin)||!(v[1]>0&&v[2]>0&&v[3]>0&&v[4]>0))continue;
+      const ms=Math.floor(v[0]/w)*w,t=key(ms),[,o,h,l,c,vol]=v;m.set(t,{t,o,h:Math.max(h,o,c),l:Math.min(l,o,c),c,v:fin(vol)&&vol>0?vol:0,x:sesAt(ms)==='reg'?0:1})}
+    return[...m.values()].sort((a,b)=>a.t<b.t?-1:1)}
+  /* the New York clock: which part of the trading day a moment falls in. Holidays and half days are not known here */
+  let nf=null;function ny(ms){nf=nf||new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+    const o={};for(const p of nf.formatToParts(new Date(ms)))o[p.type]=p.value;return{day:`${o.year}-${o.month}-${o.day}`,wd:o.weekday,m:+o.hour*60+ +o.minute}}
+  let hK=-1,hV='';/* one answer holds for a whole 5 minutes */
+  function sesAt(ms){const k=Math.floor(ms/3e5);if(k===hK)return hV;const q=ny(ms);hK=k;return hV=q.wd==='Sat'||q.wd==='Sun'||q.m<240||q.m>=1200?'off':q.m<570?'pre':q.m<960?'reg':'post'}
+  const thP=ms=>new Date(ms+252e5).toISOString(),hms=ms=>thP(ms).slice(11,19),hm=ms=>thP(ms).slice(11,16);
+  const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],dm=ms=>{const s=thP(ms);return`${+s.slice(8,10)} ${TM[+s.slice(5,7)-1]}`};
+  const ago=ms=>{const s=Math.max(0,Math.round(ms/1000));if(s<90)return s+' วินาที';const m=Math.round(s/60);if(m<90)return m+' นาที';const h=Math.round(m/60);return h<36?h+' ชั่วโมง':Math.round(h/24)+' วัน'};
+  const TXT={net:'ติดต่อเซิร์ฟเวอร์ราคาไม่ได้',up:'Webull ไม่ตอบ',busy:'ขอราคาถี่เกินไป กำลังรอ',pass:'รหัสเซิร์ฟเวอร์ราคาไม่ถูกต้อง',link:'ต้องกดอนุญาตในแอป Webull ใหม่',noright:'บัญชี API ยังไม่มีสิทธิ์รับราคา',nosym:'Webull ไม่มีราคาของหุ้นตัวนี้',setup:'ยังไม่ได้ต่อราคาสด'};
+  const why=e=>TXT[e]||TXT.net;
+  /* what the strip says. k: off, wait, live, slow, lost, shut, stop.  R: {q, f fails in a row, err, due when the next answer is expected} and T, the phone's own clock */
+  function status(R,T){const n=now(),q=R.q;
+    if(!on())return{k:'off',t:'ยังไม่ได้ต่อราคาสด',s:''};
+    if(R.err&&/^(pass|link|noright|nosym|setup)$/.test(R.err))return{k:'stop',t:why(R.err),s:q?'ราคาค้างที่ '+hms(q.t):''};
+    if(R.f>=2||q&&T-R.due>9000)return{k:'lost',t:'ขาดการเชื่อมต่อ',s:q?`ราคาค้างที่ ${hms(q.t)}`:'กำลังต่อใหม่'};
+    if(!q)return{k:'wait',t:'กำลังต่อราคาสด',s:''};
+    const S=sesAt(n),old=n-q.t;
+    if(S==='off')return{k:'shut',t:'ตลาดปิด',s:`ราคาล่าสุด ${dm(q.t)} ${hm(q.t)}`};
+    /* a thinly traded stock can go minutes with no trade before the open and after the close, so the limit is wider then */
+    if(old>(S==='reg'?6e4:3e5))return{k:'slow',t:'ราคาช้า '+ago(old),s:`ซื้อขายล่าสุด ${n-q.t>72e6?dm(q.t)+' ':''}${hms(q.t)}`};
+    return{k:'live',t:'สด',s:`${S==='reg'?'ตลาดเปิด':S==='pre'?'ก่อนเปิดตลาด':'หลังปิดตลาด'} ${hms(q.t)}`}}
+  return{on,now,conf,save,cleanUrl,ask,quote,bars,key,msOf,ny,sesAt,hms,hm,dm,why,status,demo:!!DEMO}
+})();
 /* ---------- in-app candlestick chart, with trendlines and horizontal lines drawn by finger ----------
    Daily candles come from data/chart, written by the daily scan from the Massive history it keeps,
    encrypted with the same password as the scan results (Massive allows personal use only).
@@ -4021,7 +4107,7 @@ const CHART=(()=>{
   const COL=['#2f80ed','#f2994a','#a35bdc','#e0457b'],AX=60,AY=22,TOPP=12;
   const TM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
   let key=null,keyPw='',idx=null,idxAt=0,cache=null;
-  const st={sym:'',bars:[],map:new Map(),lines:[],sel:null,mode:'p',meas:null,bs:8,rx:0,ps:1,po:0,cross:null,tok:0,undo:[],mag:false,col:0,clr:0,last:''};
+  const st={sym:'',bars:[],map:new Map(),lines:[],sel:null,mode:'p',meas:null,bs:8,rx:0,ps:1,po:0,cross:null,tok:0,undo:[],mag:false,col:0,clr:0,last:'',tf:0};
   try{st.mag=localStorage.getItem(MGK)==='1'}catch(e){}
   /* EMA 20/50/100/200, MACD 12/26/9 and RSI 14; which ones show is a setting on this device */
   const IK='tradeDiary.chInd',EMAS=[[20,'#e6a800'],[50,'#0fa3b1'],[100,'#a0703f'],[200,'']],MC='#2f80ed',SC='#f2994a',RC='#8e5bd8';
@@ -4309,8 +4395,8 @@ const CHART=(()=>{
   }
 
   /* ----- lines, kept per stock ----- */
-  const did=sym=>'cd_'+Array.from(new TextEncoder().encode(sym),b=>b.toString(16).padStart(2,'0')).join('');
-  const okPt=p=>p&&typeof p.t==='string'&&/^\d{4}-\d\d-\d\d$/.test(p.t)&&Number.isInteger(p.f)&&Math.abs(p.f)<5000&&fin(p.p)&&p.p>0;
+  const did=sym=>'cd_'+Array.from(new TextEncoder().encode(sym),b=>b.toString(16).padStart(2,'0')).join('')+(st.tf?'_m'+st.tf:'');
+  const okPt=p=>p&&typeof p.t==='string'&&/^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/.test(p.t)&&Number.isInteger(p.f)&&Math.abs(p.f)<5000&&fin(p.p)&&p.p>0;
   function readLines(sym){
     const o=prefs[did(sym)];if(!o||!Array.isArray(o.lines))return[];
     return o.lines.filter(l=>l&&typeof l.id==='string'&&l.id.length<40&&(l.k==='h'?fin(l.p)&&l.p>0:l.k==='v'?okPt(l.a)&&l.a.f===0:l.k==='r'?okPt(l.a)&&Number.isInteger(l.n)&&l.n>=1&&l.n<=3000&&fin(l.tp)&&fin(l.sl)&&l.sl>0&&l.sl<l.a.p&&l.tp>l.a.p:l.k==='t'&&okPt(l.a)&&okPt(l.b))).slice(0,500)
@@ -4333,8 +4419,8 @@ const CHART=(()=>{
   const PW=()=>W-AX,PH=()=>H-AY,mH=()=>st.ind&&st.ind.m&&st.bars.length?Math.round(PH()*(st.ind.r?.19:.25)):0,rH=()=>st.ind&&st.ind.r&&st.bars.length?Math.round(PH()*(st.ind.m?.15:.2)):0,rG=()=>rH()?rH()+10:0,pBot=()=>PH()-mH()-(mH()?10:0)-rG(),volH=()=>pBot()*0.17,priceH=()=>Math.max(40,pBot()-volH()-TOPP-8);
   const xOf=i=>PW()-(st.rx-i)*st.bs,iOf=x=>st.rx-(PW()-x)/st.bs;
   const yOf=p=>TOPP+(hi-p)/(hi-lo)*priceH(),pOf=y=>hi-(y-TOPP)/priceH()*(hi-lo);
-  const wd=(a,b)=>{/* weekdays after a up to b (a<b) */let n=0;const d=new Date(a+'T00:00:00Z'),e=new Date(b+'T00:00:00Z');while(d<e){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6)n++}return n};
-  const addWd=(a,k)=>{const d=new Date(a+'T00:00:00Z');let n=Math.abs(k);const s=k<0?-1:1;while(n>0){d.setUTCDate(d.getUTCDate()+s);const w=d.getUTCDay();if(w&&w<6)n--}return d.toISOString().slice(0,10)};
+  const wd=(a,b)=>{/* weekdays after a up to b (a<b); on minute candles, candles by the clock */if(st.tf)return Math.round((LIVE.msOf(b)-LIVE.msOf(a))/(st.tf*6e4));let n=0;const d=new Date(a+'T00:00:00Z'),e=new Date(b+'T00:00:00Z');while(d<e){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6)n++}return n};
+  const addWd=(a,k)=>{if(st.tf)return LIVE.key(LIVE.msOf(a)+k*st.tf*6e4);const d=new Date(a+'T00:00:00Z');let n=Math.abs(k);const s=k<0?-1:1;while(n>0){d.setUTCDate(d.getUTCDate()+s);const w=d.getUTCDay();if(w&&w<6)n--}return d.toISOString().slice(0,10)};
   function ixOf(pt){
     const b=st.bars,n=b.length;let j=st.map.get(pt.t);
     if(j==null){
@@ -4376,7 +4462,7 @@ const CHART=(()=>{
       if(c.length>1)return{l,part:null,amb:c};if(c.length)return{l,part:c[0]};
       if(x>=G.x1&&x<=G.x2&&y>=G.yt&&y<=G.ys)return{l,part:'mv'}}
     return null}
-  function rrNew(x,y){const r=prefs.scanRisk||{},sp=+r.stopPct>0&&+r.stopPct<50?+r.stopPct:7,k=+r.rr>0&&+r.rr<=20?+r.rr:3,e=pAt(y);
+  function rrNew(x,y){const r=prefs.scanRisk||{};let sp=+r.stopPct>0&&+r.stopPct<50?+r.stopPct:7;const k=+r.rr>0&&+r.rr<=20?+r.rr:3,e=pAt(y);if(st.tf)sp=Math.max(.1,Math.min(sp,(hi-lo)/e*12));
     return{id:nid(),k:'r',a:toPt(iOf(x),e),n:Math.max(5,Math.min(400,Math.round(PW()*.3/st.bs))),tp:e*(1+k*sp/100),sl:e*(1-sp/100)}}
   /* the measure runs from where the finger went down (a) to where it is now or was lifted (b); it is not saved */
   function meas(){const m=st.meas;if(!m||!st.bars.length||!(m.a.p>0))return null;const d=m.b.p-m.a.p;
@@ -4389,7 +4475,7 @@ const CHART=(()=>{
   function reset(){st.bs=Math.max(3,PW()/90);st.rx=st.bars.length-1+(anaOn()||vpOn()||sqOn()?Math.max(4,PW()/st.bs*.3):4);const wd0=wNow();if(wd0){st.bs=Math.max(3,Math.min(9,PW()*.74/(st.bars.length+13-wd0.a)));st.rx=st.bars.length-1+PW()/st.bs*.26}st.ps=1;st.po=0;st.cross=null;clamp()}
   /* the price axis: st.ps stretches it (1 = fit the candles on screen), st.po moves it up or down in parts of that fitted range */
   /* st.w: the Double Bottom of the stock opened from its scan row; while it shows, the analysis, Volume Profile and Squeeze stay off without changing what was saved */
-  const anaOn=()=>!!(!st.w&&st.ind&&st.ind.a&&st.ana),vpOn=()=>!!(!st.w&&st.ind&&st.ind.v&&st.bars.length),sqOn=()=>!!(!st.w&&st.ind&&st.ind.s&&st.bars.length);
+  const anaOn=()=>!!(!st.w&&!st.tf&&st.ind&&st.ind.a&&st.ana),vpOn=()=>!!(!st.w&&!st.tf&&st.ind&&st.ind.v&&st.bars.length),sqOn=()=>!!(!st.w&&!st.tf&&st.ind&&st.ind.s&&st.bars.length);
   /* its points as bars of this chart; the prices come from the chart's own bars */
   function wNow(){const w=st.w,b=st.bars;if(!w||!b.length)return null;const a=st.map.get(w.a[0]),m=st.map.get(w.m[0]),c=st.map.get(w.c[0]);if(a==null||m==null||c==null)return null;let x=-1;const N=b[m].h;for(let i=c+1;i<b.length;i++)if(b[i].c>N){x=i;break}
     return{a,m,c,x,N,la:b[a].l,lc:b[c].l}}
@@ -4423,6 +4509,7 @@ const CHART=(()=>{
   function range(){const b=st.bars,n=b.length,a=Math.max(0,Math.floor(iOf(0))),z=Math.min(n-1,Math.ceil(st.rx));
     let l=Infinity,h=-Infinity;for(let i=a;i<=z;i++){if(b[i].l<l)l=b[i].l;if(b[i].h>h)h=b[i].h}
     if(!isFinite(l)){const e=b[z<0?0:n-1];l=e.l;h=e.h}
+    if(RT.q&&!st.tf&&st.rx>=n&&!anaOn()&&!vpOn()&&!sqOn()&&!st.w){const D=rtDay(),p=RT.q.p;if(D){l=Math.min(l,D.l);h=Math.max(h,D.h)}if(p>l*.7&&p<h*1.3){l=Math.min(l,p);h=Math.max(h,p)}}
     const pad=(h-l)*.08||h*.03;lo=Math.max(0,l-pad);hi=h+pad;
     if(sqOn()){const o=sqNow(),z=o.q&&st.rx>=n-1?[o.q.Z,o.s1||o.q.D]:[];if(z.length&&z[0]<h*1.3&&z[1]>l*.7){hi=Math.max(hi,z[0]+pad*1.6);lo=Math.max(0,Math.min(lo,(Math.min(z[1],l)-.13*hi)/.87))}}
     if(pFree()){const r=hi-lo,m=(lo+hi)/2+st.po*r,hf=r/2/st.ps;lo=m-hf;hi=m+hf;if(lo<0){hi-=lo;lo=0}}}
@@ -4482,8 +4569,14 @@ const CHART=(()=>{
     /* dates */
     const a=Math.max(0,Math.floor(iOf(0))),z=Math.min(n-1,Math.ceil(st.rx));
     const per=st.bs*21,every=per>=46?1:per*2>=46?2:per*3>=46?3:per*6>=46?6:12,days=st.bs>=11;
-    ctx.textAlign='center';let lastX=-99;
-    for(let i=Math.max(1,a);i<=z;i++){const t=b[i].t,pt=b[i-1].t,x=xOf(i);
+    ctx.textAlign='center';let lastX=-99;const tx=[];
+    if(st.tf){/* minute candles: a pale band behind the hours outside the regular session, Thai time along the bottom, the date where the Thai day changes */
+      ctx.globalAlpha=.07;ctx.fillStyle=soft;for(let i=a;i<=z;i++)if(b[i].x)ctx.fillRect(xOf(i)-st.bs/2,0,st.bs+.6,pBot());ctx.globalAlpha=1;
+      const sm=[5,10,15,30,60,120,240,480].find(m=>m/st.tf*st.bs>=58)||1440,tm=t=>LIVE.msOf(t)+252e5,DY=864e5;
+      for(const day of[1,0])for(let i=Math.max(1,a);i<=z;i++){const u=tm(b[i].t),v=tm(b[i-1].t),nd=Math.floor(u/DY)!==Math.floor(v/DY),x=xOf(i);if(day?!nd:nd||Math.floor(u/(sm*6e4))===Math.floor(v/(sm*6e4)))continue;
+        if(x<18||x>pw-16||tx.some(q=>Math.abs(q-x)<(day?52:44)))continue;tx.push(x);
+        ctx.strokeStyle=rule;ctx.beginPath();ctx.moveTo(Math.round(x)+.5,0);ctx.lineTo(Math.round(x)+.5,ph);ctx.stroke();ctx.fillStyle=nd?ink:soft;ctx.fillText(nd?LIVE.dm(LIVE.msOf(b[i].t)):LIVE.hm(LIVE.msOf(b[i].t)),x,ph+AY/2)}}
+    else for(let i=Math.max(1,a);i<=z;i++){const t=b[i].t,pt=b[i-1].t,x=xOf(i);
       const nm=t.slice(5,7)!==pt.slice(5,7),m=+t.slice(5,7)-1;let lab='';
       if(nm&&(m%every===0))lab=m===0?String(+t.slice(0,4)+543):TM[m];
       else if(days&&!nm&&new Date(t+'T00:00:00Z').getUTCDay()<new Date(pt+'T00:00:00Z').getUTCDay())lab=String(+t.slice(8));
@@ -4671,7 +4764,10 @@ const CHART=(()=>{
       for(const [p,col] of tg){const y=yOf(p);if(y>9&&y<pb-9&&used.every(u=>Math.abs(y-u)>=18)){tag(y,fp(p),col,'#fff');used.push(y)}}}
     if(SQV){sqDraw(SQV,1,now,{pw,pb,pbA,bg,ink,up,dn,rgba,pill2,lab});st.sqT=labs.map(q=>[q[0]-3,q[1]-9,pw,q[1]+9]);ctx.font=font;ctx.textBaseline='middle'}
     if(st.w){wDraw({pw,pbA,bg,up,lab,pill2});ctx.font=font;ctx.textBaseline='middle'}
-    tag(Math.min(Math.max(ly,9),pb-9),fp(L.c),lc,'#fff');
+    tag(Math.min(Math.max(ly,9),pb-9),fp(L.c),!st.tf||RT.k==='live'||RT.k==='wait'?lc:soft,'#fff');
+    if(!st.tf&&RT.q&&RT.q.s===st.sym){const q=RT.q,D=AN||VP||SQV||st.w?null:rtDay(),y=yOf(q.p),ok=RT.k==='live'||RT.k==='slow'||RT.k==='shut',col=ok?ink:soft;
+      if(D&&xOf(n)<pw+st.bs){ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pb);ctx.clip();const x=Math.round(xOf(n)),k=D.c>=D.o?up:dn,yo=yOf(D.o),yc=yOf(D.c);ctx.strokeStyle=ctx.fillStyle=k;ctx.beginPath();ctx.moveTo(x+.5,yOf(D.h));ctx.lineTo(x+.5,yOf(D.l));ctx.stroke();if(w>=3){const t=Math.min(yo,yc);ctx.fillStyle=bg;ctx.fillRect(x-Math.floor(w/2)+.5,t,w-(w%2?0:1),Math.max(1,Math.abs(yo-yc)));ctx.strokeRect(x-Math.floor(w/2)+.5,t,w-(w%2?0:1),Math.max(1,Math.abs(yo-yc)))}ctx.restore()}
+      if(y>0&&y<pb){ctx.setLineDash([2,3]);ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(0,Math.round(y)+.5);ctx.lineTo(pw,Math.round(y)+.5);ctx.stroke();ctx.setLineDash([]);tag(Math.min(Math.max(y,9),pb-9),fp(q.p),col,bg)}}
     /* the bull and the bear: while a layer draws in, the one whose side it is walks to the tip of the line or zone that is growing
        and draws it with a pencil (the bull the rising lows, Demand, SSL, the buy marker and the target; the bear the falling highs,
        Supply, BSL and the stop); then the bull cheers when there is a plan, or the bear holds up "ยังไม่ซื้อ", and both walk to
@@ -4787,7 +4883,9 @@ const CHART=(()=>{
       const t=c.i>=0&&c.i<n?b[c.i].t:'';if(t){const lab=thShort(t);ctx.font=font;const tw=ctx.measureText(lab).width+12,tx=Math.min(Math.max(x-tw/2,0),pw-tw);ctx.fillStyle=ink;ctx.fillRect(tx,ph+2,tw,AY-4);ctx.fillStyle=bg;ctx.textAlign='center';ctx.fillText(lab,tx+tw/2,ph+AY/2)}}
     function tag(y,txt,fill,col){ctx.font=font;ctx.fillStyle=fill;ctx.fillRect(pw+1,y-9,AX-2,18);ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,pw+5,y)}
   }
-  const thShort=t=>`${+t.slice(8)} ${TM[+t.slice(5,7)-1]} ${String(+t.slice(0,4)+543).slice(2)}`;
+  /* a candle's time in words: the date, or on minute candles the Thai date and time */
+  const bT=t=>t.length>10?LIVE.dm(LIVE.msOf(t))+' '+LIVE.hm(LIVE.msOf(t)):thDate(t);
+  const thShort=t=>t.length>10?bT(t):`${+t.slice(8)} ${TM[+t.slice(5,7)-1]} ${String(+t.slice(0,4)+543).slice(2)}`;
   const redraw=()=>{if(!raf)raf=requestAnimationFrame(draw)};
   function size(){if(!cv)return;const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;dpr=Math.min(3,window.devicePixelRatio||1);
     const nw=r.width,nh=r.height,first=!W;W=nw;H=nh;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(first&&st.bars.length)reset();draw()}
@@ -4873,13 +4971,16 @@ const CHART=(()=>{
   }
 
   /* ----- the dialog ----- */
-  function info(){const el=$('chInfo');if(!el)return;const b=st.bars;if(!b.length){el.innerHTML='';fit();return}
+  function info(live){const el=$('chInfo');if(!el)return;const b=st.bars;el.setAttribute('aria-live',live?'off':'polite');if(!b.length){el.innerHTML='';fit();return}
     const i=st.cross&&st.cross.i>=0&&st.cross.i<b.length?st.cross.i:b.length-1,k=b[i],pv=b[i-1],ch=pv?(k.c/pv.c-1)*100:null;
-    el.innerHTML=`<b>${esc(thDate(k.t))}</b>${i===b.length-1?' (แท่งล่าสุด)':''}<br>เปิด <b>${fp(k.o)}</b> สูง <b>${fp(k.h)}</b> ต่ำ <b>${fp(k.l)}</b> ปิด <b>${fp(k.c)}</b>${ch==null?'':` <b class="${cls(ch)}">${pct(ch)}</b>`} · วอลุ่ม <b>${fv(k.v)}</b>${indInfo(i)}`;fit()}
+    el.innerHTML=`<b>${esc(bT(k.t))}</b>${i===b.length-1?' (แท่งล่าสุด)':k.x?' (นอกเวลาตลาด)':''}<br>เปิด <b>${fp(k.o)}</b> สูง <b>${fp(k.h)}</b> ต่ำ <b>${fp(k.l)}</b> ปิด <b>${fp(k.c)}</b>${ch==null?'':` <b class="${cls(ch)}">${pct(ch)}</b>`} · วอลุ่ม <b>${fv(k.v)}</b>${indInfo(i)}`;
+    /* while the price runs, a line that wraps or unwraps must not make the chart jump */
+    if(live&&st.tf){if(el.offsetHeight>(+el.dataset.h||0)){el.dataset.h=el.offsetHeight;el.style.minHeight=el.offsetHeight+'px'}}else{el.dataset.h=0;el.style.minHeight=''}fit()}
   /* the chart takes the rest of the first screen under the info lines, leaving the zoom row in view, so price, MACD and RSI all show without scrolling */
   function fit(){const d=$('chDlg'),b=d&&d.querySelector('.chb'),w=$('chWrap'),z=$('chZoom'),inf=$('chInfo');if(!b||!d.open||!w||!z||!inf)return;
     const cs=getComputedStyle(b),gap=parseFloat(cs.rowGap)||8,pt=parseFloat(cs.paddingTop)||0;if(!b.clientHeight)return;
-    const h=Math.max(260,Math.floor(b.clientHeight-pt-inf.offsetHeight-z.offsetHeight-gap*2-2));if(Math.abs(w.offsetHeight-h)>1)w.style.height=h+'px'}
+    let used=0;for(const e of b.children){if(e!==w&&e.offsetHeight)used+=e.offsetHeight+gap;if(e===z)break}
+    const h=Math.max(260,Math.floor(b.clientHeight-pt-used-2));if(Math.abs(w.offsetHeight-h)>1)w.style.height=h+'px'}
   function indInfo(i){const C=st.calc;if(!C)return'';const pc=[];
     for(const [n,col] of EMAS)if(st.ind.e[n]){const v=C.ema[n][i];pc.push(`<span class="chiv"><i style="background:${col||'var(--ink)'}"></i>${n} <b>${v==null?'–':(i<C.sure[n]?'≈':'')+fp(v)}</b></span>`)}
     let t=pc.length?'<br>EMA '+pc.join(' '):'';
@@ -5237,7 +5338,7 @@ const CHART=(()=>{
     for(const b of el.querySelectorAll('[data-chm],[data-chmag],[data-chclr]'))b.disabled=!ready;
     $('chMag').setAttribute('aria-pressed',st.mag);
     for(const b of document.querySelectorAll('#chInd [data-che]'))b.setAttribute('aria-pressed',!!st.ind.e[b.dataset.che]);
-    $('chAnaB').setAttribute('aria-pressed',!st.w&&!!st.ind.a);$('chVpB').setAttribute('aria-pressed',!st.w&&!!st.ind.v);$('chSqB').setAttribute('aria-pressed',!st.w&&!!st.ind.s);anaUI();pUI();wUI();
+    $('chAnaB').setAttribute('aria-pressed',!st.w&&!st.tf&&!!st.ind.a);$('chVpB').setAttribute('aria-pressed',!st.w&&!st.tf&&!!st.ind.v);$('chSqB').setAttribute('aria-pressed',!st.w&&!st.tf&&!!st.ind.s);anaUI();pUI();wUI();
     $('chMacd').setAttribute('aria-pressed',!!st.ind.m);$('chRsi').setAttribute('aria-pressed',!!st.ind.r);$('chWrap').classList.toggle('mac',!!st.ind.m);$('chWrap').classList.toggle('rsi',!!st.ind.r);
     const C=st.calc,lt=C&&st.bars.length?[...EMAS.filter(([n])=>st.ind.e[n]&&st.bars.length-1<C.sure[n]).map(([n])=>'EMA '+n),...(st.ind.m&&st.bars.length-1<C.macd.sure?['MACD']:[]),...(st.ind.r&&st.bars.length-1<C.rsi.sure?['RSI']:[])]:[];
     $('chIndN').textContent=C?(lt.length?`${lt.join(', ')} ยังมีข้อมูลย้อนหลังไม่พอให้นิ่ง จึงเป็นเส้นประทั้งเส้น ค่าเป็นค่าประมาณ อาจต่างจาก TradingView ได้หลายเปอร์เซ็นต์`:'ส่วนที่เป็นเส้นประคือช่วงต้นที่ข้อมูลยังน้อย ค่าอาจต่างจาก TradingView เล็กน้อย'):'';
@@ -5262,11 +5363,12 @@ const CHART=(()=>{
     nodata:()=>'<p>ข้อมูลกราฟยังไม่พร้อม ระบบสแกนรอบเช้าจะสร้างให้เอง แล้วเปิดใหม่อีกครั้งได้เลย</p>',
     nosym:()=>`<p>ไม่มีข้อมูลกราฟของ ${esc(st.sym)} กราฟนี้มีเฉพาะหุ้นสามัญที่จดทะเบียนในตลาดสหรัฐ ไม่รวม ETF และกองทุน</p>`,
     net:()=>'<p>โหลดข้อมูลกราฟไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่</p><button type="button" class="btn" id="chRetry">ลองใหม่</button>',
+    rt:e=>`<p>${e==='setup'?'แท่งนาทีต้องต่อราคาสดก่อน':esc(LIVE.why(e))+' จึงยังไม่มีแท่งนาที'}</p>${e==='setup'||e==='pass'||e==='link'?'<button type="button" class="btn" id="chRtSet">ตั้งค่าราคาสด</button>':'<button type="button" class="btn" id="chRetry">ลองใหม่</button>'}`,
     old:()=>'<p>เครื่องนี้เปิดกราฟไม่ได้ ลองอัปเดต iOS หรือเปิดด้วย Safari เวอร์ชันใหม่</p>'
   };
   function msg(k,arg){const el=$('chMsg');if(!k){el.hidden=true;el.innerHTML='';return}el.innerHTML=MSG[k](arg);el.hidden=false;if(k==='pw')setTimeout(()=>{const i=$('chPw');if(i)i.focus()},50)}
   async function load(){
-    const tok=++st.tok;st.bars=[];st.map=new Map();st.calc=null;st.ana=null;st.vpa=st.vpz=null;draw();info();ui();
+    const tok=++st.tok;st.bars=[];st.map=new Map();st.calc=null;st.ana=null;st.vpa=st.vpz=null;draw();info();ui();if(st.tf){loadTf(tok);return}
     if(typeof DecompressionStream!=='function'||!window.crypto||!crypto.subtle){msg('old');return}
     const pw=getPw();if(!pw){msg('pw');return}
     msg('load');
@@ -5275,14 +5377,14 @@ const CHART=(()=>{
     if(tok!==st.tok)return;
     if(!r.bars.length){msg('nosym');ui();return}
     st.bars=r.bars;st.map=new Map(r.bars.map((b,i)=>[b.t,i]));st.last=r.last;st.calc=calc(r.bars);st.ana=analyse(r.bars);msg('');
-    $('chSub').textContent=`แท่งรายวัน ${r.bars.length} วัน ตั้งแต่ ${thDate(r.bars[0].t)} ถึง ${thDate(r.bars[r.bars.length-1].t)} · ราคาปิดสิ้นวัน ไม่ใช่ราคาสด`;
+    $('chSub').textContent=`แท่งรายวัน ${r.bars.length} วัน ตั้งแต่ ${thDate(r.bars[0].t)} ถึง ${thDate(r.bars[r.bars.length-1].t)} · ราคาปิดสิ้นวัน${LIVE.on()?'':' ไม่ใช่ราคาสด'}`;
     size();reset();draw();info();ui();if(st.w);else if(st.ind.a)startAnim();else if(st.ind.v&&!VT.done.has(st.sym)||st.ind.s&&!VT.done.has('q:'+st.sym))vtStart();
   }
   async function pwGo(){const i=$('chPw'),pw=i?i.value:'';if(!pw)return;$('chPwGo').disabled=true;
     try{await getKey(pw);try{localStorage.setItem(PK,pw)}catch(e){}load()}
     catch(e){if(e.message==='pw')msg('pw',true);else msg(e.message==='nodata'?'nodata':'net')}}
   function open(sym,w){sym=String(sym||'').trim().toUpperCase();if(!okSym(sym)){toast('ชื่อหุ้นไม่ถูกต้อง');return}
-    st.w=w||null;st.sym=sym;st.lines=readLines(sym);st.sel=null;st.mode='p';st.meas=null;st.undo=[];st.cross=null;st.clr=0;
+    if(w||!rtOpen())st.tf=0;st.w=w||null;st.sym=sym;st.lines=readLines(sym);reTf();st.sel=null;st.mode='p';st.meas=null;st.undo=[];st.cross=null;st.clr=0;
     $('chT').innerHTML='<span class="chtw">กราฟ </span>'+esc(sym);$('chSub').textContent='';$('chSym').value='';
     st.ps=1;st.po=0;
     const d=$('chDlg');if(!d.open)d.showModal();const bd=d.querySelector('.chb');if(bd)bd.scrollTop=0;fit();
@@ -5295,11 +5397,72 @@ const CHART=(()=>{
       cv.addEventListener('gesturestart',e=>e.preventDefault());cv.addEventListener('contextmenu',e=>e.preventDefault());
       if(window.ResizeObserver)new ResizeObserver(()=>size()).observe($('chWrap'));else addEventListener('resize',size);
       addEventListener('resize',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit)}
-    W=0;requestAnimationFrame(size);load();
+    W=0;requestAnimationFrame(size);load();rtStart(1);
   }
+  /* ----- live price and minute candles. st.tf: 0 daily, or 1 / 5 minutes. The analysis, Volume Profile, Squeeze and Time Machine only
+     ever use the closed daily bars: in daily mode the live price is drawn over them and never put into st.bars ----- */
+  const RT={q:null,f:0,err:'',due:0,run:0,T:0,U:0,bT:0,bk:0,dv:null,day:'',nd:'',k:'',dir:0};
+  const rtOpen=()=>$('chDlg').open;
+  function rtStop(){RT.run++;clearTimeout(RT.T);clearInterval(RT.U);RT.U=0}
+  function rtStart(fresh){rtStop();if(fresh){RT.q=null;RT.dv=null;RT.k=''}RT.f=0;RT.err='';RT.due=Date.now()+3000;rtUI();if(!LIVE.on()||!rtOpen()||document.hidden)return;
+    RT.U=setInterval(rtUI,1000);rtTick(RT.run)}
+  async function rtTick(run){if(run!==RT.run)return;const sym=st.sym;let wait=1000;
+    try{const q=await LIVE.quote(sym);if(run!==RT.run||sym!==st.sym)return;RT.f=0;RT.err='';rtQuote(q);if(LIVE.sesAt(LIVE.now())==='off')wait=30000}
+    catch(e){if(run!==RT.run)return;RT.f++;RT.err=e.message;wait=/^(pass|link|noright|nosym|setup)$/.test(e.message)?0:Math.min(10000,1000*2**Math.min(4,RT.f-1))}
+    if(wait){if(!RT.f)RT.due=Date.now()+wait;RT.T=setTimeout(()=>rtTick(run),wait)}
+    rtUI();if(st.tf&&!RT.f&&st.bars.length&&Date.now()>RT.bT)rtBars(run)}
+  /* the day's own candle, once the regular session of a day newer than the last daily bar has begun */
+  const rtDay=()=>{const q=RT.q,b=st.bars;return!st.tf&&q&&b.length&&q.o>0&&q.h>0&&q.l>0&&RT.day>b[b.length-1].t?{o:q.o,c:q.c>0?q.c:q.p,h:Math.max(q.h,q.o),l:Math.min(q.l,q.o)}:null};
+  function rtQuote(q){const o=RT.q;RT.dir=o&&q.p!==o.p?(q.p>o.p?1:-1):0;RT.q=q;RT.day=LIVE.ny(q.rt||q.t).day;
+    if(st.tf&&st.bars.length&&q.s===st.sym){const b=st.bars,n=b.length,w=st.tf*6e4,ms=Math.floor(q.t/w)*w,t=LIVE.key(ms),k=b[n-1],dv=RT.dv!=null&&q.v>=RT.dv?q.v-RT.dv:0;
+      if(t===k.t){k.c=q.p;if(q.p>k.h)k.h=q.p;if(q.p<k.l)k.l=q.p;k.v+=dv;st.calc=calc(b)}
+      else if(t>k.t){const fol=st.rx>=n-1;b.push({t,o:q.p,h:q.p,l:q.p,c:q.p,v:dv,x:LIVE.sesAt(ms)==='reg'?0:1});st.map.set(t,n);st.calc=calc(b);if(fol)rtShift(1);RT.bT=Math.min(RT.bT,Date.now()+2500)}
+      if(!st.cross)info(1)}
+    RT.dv=q.v;redraw()}
+  /* moves the view along with new candles, also under a finger that is dragging */
+  function rtShift(d){st.rx+=d;if(g){if(g.rx0!=null)g.rx0+=d;if(g.ci!=null)g.ci+=d}if(st.cross&&d&&st.cross.i>=0&&!g)st.cross=null}
+  /* the server's candles again, once a minute and just after a new candle starts: the finished ones get their true high, low and volume */
+  async function rtBars(run){if(RT.bk)return;RT.bk=1;RT.bT=Date.now()+60000;const sym=st.sym,tf=st.tf;
+    try{const nb=await LIVE.bars(sym,tf);if(run!==RT.run||sym!==st.sym||tf!==st.tf||!st.bars.length||!nb.length)return;
+      const old=st.bars,n0=old.length,lt=old[n0-1].t,m=new Map(old.map(b=>[b.t,b]));for(const b of nb)m.set(b.t,b);
+      const b=[...m.values()].sort((x,y)=>x.t<y.t?-1:1),live=old[n0-1],q=RT.q;
+      const cur=b[b.length-1];if(q&&cur&&LIVE.key(Math.floor(q.t/(tf*6e4))*tf*6e4)===cur.t){cur.c=q.p;cur.h=Math.max(cur.h,q.p,cur.t===live.t?live.h:q.p);cur.l=Math.min(cur.l,q.p,cur.t===live.t?live.l:q.p)}
+      const fol=st.rx>=n0-1;st.bars=b;st.map=new Map(b.map((k,i)=>[k.t,i]));st.calc=calc(b);rtShift(fol?b.length-n0:st.map.get(lt)-(n0-1));info(1);redraw()}
+    catch(e){RT.bT=Date.now()+15000}finally{RT.bk=0}}
+  async function loadTf(tok){msg('load');let b;
+    try{if(!LIVE.on())throw new Error('setup');b=await LIVE.bars(st.sym,st.tf)}catch(e){if(tok===st.tok)msg('rt',e.message);return}
+    if(tok!==st.tok)return;if(!b.length){msg('rt','nosym');return}
+    st.bars=b;st.map=new Map(b.map((k,i)=>[k.t,i]));st.last='';st.calc=calc(b);msg('');RT.bT=Date.now()+20000;RT.dv=null;
+    $('chSub').textContent=`แท่ง ${st.tf} นาที ${b.length} แท่ง ตั้งแต่ ${bT(b[0].t)} · เวลาไทย`;
+    size();reset();draw();info();ui()}
+  function setTf(tf){if(st.tf===tf)return;if(tf&&!LIVE.on()){rtSet();return}
+    st.tf=tf;st.w=null;st.sel=null;st.mode='p';st.meas=null;st.undo=[];st.cross=null;st.clr=0;st.anim=0;st.chr=0;vtOff();st.lines=readLines(st.sym);reTf();load()}
+  const reTf=()=>{for(const x of document.querySelectorAll('#chRt [data-chtf]'))x.setAttribute('aria-pressed',+x.dataset.chtf===st.tf);$('chSrc').hidden=!!st.tf;$('chSrc2').hidden=!st.tf};
+  function rtUI(){const el=$('chRt');if(!el)return;const q=RT.q&&RT.q.s===st.sym?RT.q:null,S=LIVE.status({...RT,q},Date.now()),dead=S.k==='lost'||S.k==='stop';
+    if(RT.k!==S.k){const was=RT.k;RT.k=S.k;el.dataset.k=S.k;$('rtSay').textContent=was?S.t:'';redraw()}
+    const set=(id,t)=>{const x=$(id);if(x.textContent!==t)x.textContent=t};set('rtT',S.t);set('rtW',S.s);
+    $('rtPx').hidden=!q;if(q){set('rtP',fp(q.p));const c=$('rtC'),sg=q.ch>0?'+':q.ch<0?'−':'';set('rtC',q.ch==null?'':`${sg}${fp(Math.abs(q.ch))} (${sg}${nf2.format(Math.abs(q.cp))}%)`);c.className=q.ch>0?'up':q.ch<0?'dn':'';
+      const p=$('rtP');if(RT.dir&&!dead){p.classList.remove('fu','fd');void p.offsetWidth;p.classList.add(RT.dir>0?'fu':'fd')}RT.dir=0}}
+  /* the settings: the server's address and passcode */
+  function rtSet(){const d=$('rtDlg'),c=LIVE.conf();$('rtU').value=c?c.u:'';$('rtPw').value='';$('rtPw').placeholder=c?'เว้นว่างถ้าใช้รหัสเดิม':'';$('rtOff').hidden=$('rtLink').hidden=!c;rtMsg('');
+    for(const id of['rtU','rtPw','rtGo'])$(id).disabled=LIVE.demo;$('rtDemo').hidden=!LIVE.demo;if(!d.open)d.showModal()}
+  const rtMsg=(t,ok)=>{const e=$('rtMsg');e.textContent=t;e.hidden=!t;e.className=ok?'shok':'err'};
+  async function rtSave(){const old=LIVE.conf(),u=LIVE.cleanUrl($('rtU').value),p=$('rtPw').value||(old&&old.u===u?old.p:'');
+    if(!u){rtMsg('ใส่ที่อยู่เซิร์ฟเวอร์ที่ขึ้นต้นด้วย https://');return}if(!p){rtMsg('ใส่รหัสของเซิร์ฟเวอร์ราคา');return}
+    $('rtGo').disabled=true;rtMsg('กำลังทดสอบ',true);
+    try{const s=await LIVE.ask({u,p},'/v1/status');if(!LIVE.save({u,p}))throw new Error('store');$('rtPw').value='';$('rtOff').hidden=$('rtLink').hidden=false;
+      rtMsg({ready:'ต่อเซิร์ฟเวอร์ราคาได้แล้ว',setup:'เซิร์ฟเวอร์ตอบแล้ว แต่ยังไม่ได้ใส่ App Key ของ Webull ที่เซิร์ฟเวอร์',pending:'ต่อเซิร์ฟเวอร์ได้แล้ว เหลือกดอนุญาตในแอป Webull ก่อนราคาจะมา'}[s.webull]||'ต่อเซิร์ฟเวอร์ได้แล้ว กดขออนุญาตจาก Webull ด้านล่างต่อได้เลย',true);rtStart(1);if(st.tf)load()}
+    catch(e){rtMsg(e.message==='store'?'เครื่องนี้บันทึกค่าไม่ได้':LIVE.why(e.message))}$('rtGo').disabled=false}
+  async function rtLink(){const c=LIVE.conf();if(!c)return;$('rtLink').disabled=true;
+    try{const s=await LIVE.ask(c,'/v1/link',{post:1});rtMsg(s.webull==='ready'?'อนุญาตอยู่แล้ว ใช้งานได้เลย':'ส่งคำขอแล้ว เปิดแอป Webull ไปที่ข้อความ OpenAPI แล้วกดอนุญาตภายใน 5 นาที จากนั้นกลับมากดทดสอบ',true)}
+    catch(e){rtMsg(LIVE.why(e.message))}$('rtLink').disabled=false}
+  document.addEventListener('visibilitychange',()=>{if(!rtOpen())return;if(document.hidden)rtStop();else{RT.bT=0;rtStart()}});
   document.addEventListener('click',e=>{
     const o=e.target.closest('[data-chart]');if(o){e.preventDefault();open(o.dataset.chart,o.dataset.wdb?AUTO.wOf(o.dataset.chart):null);return}
     if(!e.target.closest('#chDlg'))return;
+    const tf=e.target.closest('[data-chtf]');if(tf){setTf(+tf.dataset.chtf);return}
+    if(e.target.closest('#rtSetB,#chRtSet')){rtSet();return}
+    if(st.tf){const x=e.target.closest('#chAnaB,#chVpB,#chSqB');if(x){st.ind.a=x.id==='chAnaB'?1:0;st.ind.v=x.id==='chVpB'?1:0;st.ind.s=x.id==='chSqB'?1:0;saveInd();setTf(0);toast('กลับมาแท่งรายวันแล้ว ส่วนนี้คำนวณจากแท่งรายวัน');return}}
     const m=e.target.closest('[data-chm]');if(m){st.mode=st.mode===m.dataset.chm?'p':m.dataset.chm;st.sel=null;if(st.mode==='m')st.meas=null;ui();redraw();
       if(st.mode!=='p'){const bd=$('chDlg').querySelector('.chb');if(bd&&bd.scrollTop>0)bd.scrollTo({top:0,behavior:'smooth'})}return}
     const zb=e.target.closest('[data-chz]');if(zb){if(!st.bars.length)return;const k=zb.dataset.chz;
@@ -5338,12 +5501,13 @@ const CHART=(()=>{
     if(e.target.closest('#chPwGo')){pwGo();return}
     if(e.target.closest('#chRetry')){idx=null;load();return}
   });
+  $('rtDlg').addEventListener('click',e=>{if(e.target.closest('#rtGo'))rtSave();else if(e.target.closest('#rtLink'))rtLink();else if(e.target.closest('#rtOff')){LIVE.save(null);$('rtDlg').close();toast('เลิกใช้ราคาสดแล้ว');if(st.tf)setTf(0);rtStart(1)}});
   document.addEventListener('change',e=>{const id=e.target.id;if(id!=='chRE'&&id!=='chRT'&&id!=='chRS')return;const s=selL();if(!s||s.k!=='r')return;
     const v=parseFloat(String(e.target.value).replace(/[,\s]/g,''));const n={e:s.a.p,tp:s.tp,sl:s.sl};n[id==='chRE'?'e':id==='chRT'?'tp':'sl']=v;
     if(!(fin(v)&&v>0)||!(n.sl<n.e&&n.e<n.tp)){toast(!(fin(v)&&v>0)?'ใส่ราคาเป็นตัวเลข':'ตัดขาดทุนต้องต่ำกว่าจุดเข้า และเป้าต้องสูงกว่าจุดเข้า');e.target.value='';e.target.blur();ui();return}
     push(snap());s.a={...s.a,p:n.e};s.tp=n.tp;s.sl=n.sl;save();ui();redraw()});
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&/^chR[ETS]$/.test(e.target.id)){e.preventDefault();e.target.blur();return}if(e.key!=='Enter')return;if(e.target.id==='chSym'){e.preventDefault();const v=e.target.value.trim().toUpperCase();if(v)open(v)}else if(e.target.id==='chPw'){e.preventDefault();pwGo()}});
-  $('chDlg').addEventListener('close',()=>{P.clear();g=null;st.tok++;vtOff()});
+  $('chDlg').addEventListener('close',()=>{P.clear();g=null;st.tok++;vtOff();rtStop()});
   const btn=(sym,lab)=>okSym(sym)&&!/\.BK$/.test(sym)?`<button type="button" class="btn" data-chart="${esc(sym)}">${icon('candle')}${lab||'กราฟ ตีเส้น'}</button>`:'';
   /* daily bars of one stock, and of the others in the same files, for Time Machine; and the past results of an entry type with the
      stop and reward of the plan asked about */

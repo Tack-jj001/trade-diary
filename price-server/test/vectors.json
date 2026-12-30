@@ -1,0 +1,39 @@
+[
+ {
+  "path": "/market-data/stocks/snapshots/list",
+  "query": {
+   "symbols": "DEMO1",
+   "category": "US_STOCK",
+   "extend_hour_required": "true"
+  },
+  "body": null,
+  "sig": "3xqbRDHF3f9p/Nq4MtTQKkTjdmsAZVIah/mCao1HJDM="
+ },
+ {
+  "path": "/market-data/stocks/bars/list",
+  "query": {},
+  "body": "{\"symbols\":[\"DEMO1\"],\"category\":\"US_STOCK\",\"timespan\":\"M1\",\"count\":1000,\"trading_sessions\":\"PRE,RTH,ATH\"}",
+  "sig": "dT7fH29ZHTvoxhT7OfWlU3uJb8gHX5Qu9MGonS0VS4c="
+ },
+ {
+  "path": "/auth/tokens/create",
+  "query": {},
+  "body": "{}",
+  "sig": "+h831Kkvvmr1Zbk/NzyMGlLJLvhT1udKFcVjpx26u3g="
+ },
+ {
+  "path": "/openapi/config",
+  "query": {},
+  "body": null,
+  "sig": "xNVFDfx9cY8W8p6Y7jZ/wBgRF28T7lnsat75Abm6U3k="
+ },
+ {
+  "path": "/x",
+  "query": {
+   "host": "a b*('é)!~",
+   "z": "1&2=3+4"
+  },
+  "body": "{\"t\":\"ราคา / \\\"x\\\"\"}",
+  "sig": "bJ3rHC+Ok13Jj+3QivHI+jXlGWKI1YVPwNNkBuLv5E8="
+ }
+]

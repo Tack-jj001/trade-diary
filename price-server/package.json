@@ -1,0 +1,7 @@
+{
+  "name": "price-receiver",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node node.mjs", "test": "node --test" }
+}
