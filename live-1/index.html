@@ -5550,6 +5550,7 @@ const CHART=(()=>{
     if(typeof DecompressionStream!=='function'||!window.crypto||!crypto.subtle)throw new Error('old');
     const pw=getPw();if(!pw)throw new Error('pw');await getKey(pw);return loadBars(sym)}
   function past(b,k,sp,rr){if(b.length<61)return null;const A=analyse(b);return A.dirs?{...backtest(b,A.dirs,A.eu,k,sp,rr),min:BTMIN}:null}
+  if(/[?&]n=1/.test(location.search))window.__T={st,prefs:()=>prefs};
   return{open,btn,data,past,ana:analyse,calc,atr:atrOf,_st:st,_bucket:bucket};
 })();
 /* ---------- Time Machine: does this plan tend to reach the target first, the stop first, or neither ----------
