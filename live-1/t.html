@@ -19,7 +19,7 @@ async function all(){const F=await frame(),A=F.N.__T.st;F.$('[data-chart="DEMO1"
   F.$('[data-chm="h"]').click();await drag(F,120,120,140,150);ok('daily line saved',F.N.__T.prefs().cd_44454d4f31?.lines?.length>=1,F.N.__T.prefs().cd_44454d4f31?.lines?.length);const dl=st(F).lines.length;
   for(const tf of[1,5]){F.$('[data-chtf="'+tf+'"]').click();await w(100);await ready(F);await w(1300);s=st(F);const n=s.bars.length,p1=s.bars[n-1].c;
     ok(tf+'m bars',n>400&&/T/.test(s.bars[0].t),[n,s.bars[0].t,s.bars[n-1].t]);ok(tf+'m order',s.bars.every((b,i)=>!i||b.t>s.bars[i-1].t));ok(tf+'m hi/lo',s.bars.every(b=>b.h>=Math.max(b.o,b.c)&&b.l<=Math.min(b.o,b.c)));
-    ok(tf+'m no daily lines',s.lines.length===(tf===1?0:0),s.lines.length);const seen=new Set();for(let k=0;k<8;k++){await w(900);seen.add(st(F).bars.at(-1).c)}ok(tf+'m price moves',seen.size>3,[...seen]);ok(tf+'m strip = last bar',F.$('#rtP').textContent===st(F).bars.at(-1).c.toFixed(2));
+    ok(tf+'m no daily lines',s.lines.length===(tf===1?0:0),s.lines.length);const seen=new Set(),hs=[];for(let k=0;k<8;k++){await w(900);seen.add(st(F).bars.at(-1).c);hs.push(F.$('#chWrap').offsetHeight)}ok(tf+'m chart height only shrinks',hs.every((x,i)=>!i||x<=hs[i-1]),hs.join());ok(tf+'m price moves',seen.size>3,[...seen]);ok(tf+'m strip = last bar',F.$('#rtP').textContent===st(F).bars.at(-1).c.toFixed(2));
     ok(tf+'m EMA MACD RSI',s.calc.ema[20].at(-1)>0&&s.calc.macd.m.at(-1)!=null&&s.calc.rsi.v.at(-1)>0);
     F.$('[data-chm="t"]').click();await drag(F,80,150,200,110);ok(tf+'m trendline',st(F).lines.length===1&&F.N.__T.prefs()['cd_44454d4f31_m'+tf]?.lines?.length===1,st(F).lines[0]);
     F.$('[data-chm="r"]').click();await drag(F,150,140,150,140);const rr=st(F).lines.find(l=>l.k==='r');ok(tf+'m RR box',!!rr,rr&&{e:rr.a.p,tp:rr.tp,sl:rr.sl});
@@ -31,7 +31,7 @@ async function all(){const F=await frame(),A=F.N.__T.st;F.$('[data-chart="DEMO1"
   ok('order after refresh',st(F).bars.every((b,i,a)=>!i||b.t>a[i-1].t));
   for(const [m,k,ms] of[['pre','live',1200],['slow','slow',1200],['lost','lost',7500],['shut','shut',1200],['live','live',1500]]){F.$('[data-dmo="'+m+'"]').click();await w(ms);ok('state '+m,F.$('#chRt').dataset.k===k,strip(F)+' over '+over(F)+' cut '+cut(F))}
   await ready(F);for(const [id,fl] of[['chAnaB','a'],['chVpB','v'],['chSqB','s']]){F.$('[data-chtf="5"]').click();await w(100);await ready(F);F.$('#'+id).click();await w(300);await ready(F);await w(900);ok(id+' goes to daily',!st(F).tf&&st(F).ind[fl]===1&&F.d.getElementById(id).getAttribute('aria-pressed')==='true',[st(F).tf,F.$('#toast').textContent]);if(id==='chAnaB')ok('same analysis with live price on',JSON.stringify(st(F).ana)===a0)}
-  F.$('#chSqB').click();await w(200);F.$('#rtSetB').click();await w(300);ok('settings open',F.$('#rtDlg').open,F.$('#rtDemo').textContent);F.$('#rtDlg [data-close]').click();
+  F.$('#chSqB').click();await w(200);F.$('#rtSetB').click();await w(300);ok('settings open',F.$('#rtDlg').open&&!F.$('#rtOff').offsetHeight&&!F.$('#rtLink').offsetHeight,F.$('#rtDemo').textContent);F.$('#rtDlg [data-close]').click();
   F.$('#chSym').value='DEMO3';F.$('#chGo').click();await w(200);await ready(F);await w(1300);ok('other stock',strip(F).includes('| ')&&st(F).sym==='DEMO3',strip(F));
   F.$('#chSym').value='NOPE';F.$('#chGo').click();await w(1500);ok('unknown stock',F.$('#chRt').dataset.k==='stop',strip(F)+' / '+F.$('#chMsg').textContent);
   F.$('#chDlg [data-close]').click();await w(2500);ok('no page errors',!F.N.__E.length,F.N.__E)}
