@@ -4726,7 +4726,7 @@ const CHART=(()=>{
         else if(o.lock){vx=(ft[0]-x)/dt;vy=(ft[1]-y)/dt;x=ft[0];y=ft[1]}
         else{const e=Math.exp(-WS*dt),sp1=(p0,v0,t1)=>{const x0=p0-t1,k=v0+WS*x0;return[t1+(x0+k*dt)*e,(v0-WS*k*dt)*e]};[x,vx]=sp1(x,vx,ft[0]);[y,vy]=sp1(y,vy,ft[1])}
         const sp=Math.hypot(vx,vy),ot=MZ.pos[(c[0]==='u'?'e':'u')+c[1]],dist=Math.hypot(x-P0.x,y-P0.y);
-        if(o.face){face=tf||o.face;if(tf)P0.tv=tf!==o.face}else if(Math.abs(vx)>25)face=vx>0?1:-1;else if(mode==='rest'||sp<8)face=o.nf||(o.p==='g'&&mode!=='rest'?1:(ot.x>=x?1:-1));
+        if(o.face){face=tf||o.face;if(tf)P0.tv=tf!==o.face}else if(Math.abs(vx)>25)face=vx>0?1:-1;else if(mode==='rest'||sp<8)face=o.nf||(o.p==='g'?1:(ot.x>=x?1:-1));
         P0.x=x;P0.y=y;P0.f=face;P0.vx=vx;P0.vy=vy;
         acStep(c[0],B,{pose:o.p||'i',dist:dist/zs,go:sp>6,face,q:o.face&&P0.tv,still:mode==='rest'||!dt&&B.a==null,now},dt);
         dr.push([c,x,y,o.p||'i',B])}
