@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a1013">
+<title>กระแสตลาด</title>
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1013;--ink:#e7eeee;--soft:#9fb0b3;--ac:#5cc3ca;--rule:#24343a;--card:#132024;--up:#44d483;--dn:#ff6e6e;--hd:"Russo One","Noto Sans Thai",sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.up{color:var(--up)}.dn{color:var(--dn)}
+#msg{min-height:70dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}#msg p{margin:0;max-width:34ch;text-wrap:pretty}
+#spin{width:150px;height:44px}#spin path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60 200;animation:run 1.5s linear infinite}@keyframes run{from{stroke-dashoffset:60}to{stroke-dashoffset:-200}}@media(prefers-reduced-motion:reduce){#spin path{animation:none;stroke-dasharray:none}}
+#pf{display:grid;gap:8px;width:min(300px,100%);text-align:start}#pf label{font-size:13.5px;color:var(--soft)}#pf .chip,#again{justify-content:center;background:#0f4a4f;border-color:var(--ac);color:#fff}
+#stale{margin:4px 0 0;color:#f0c674;font-size:13px}#day{color:var(--ink)!important}
+.em h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.em header{padding-top:8px}
+main{max-width:1500px;margin:0 auto;padding:0 20px 48px}
+header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:end;padding:14px 0 8px}
+h1{font:400 26px/1.15 var(--hd);margin:0}header p{margin:2px 0 0;color:var(--soft);font-size:13.5px}header>div:first-child{flex:1 1 280px}
+.ctl{display:flex;gap:6px;align-items:center}
+.chip{min-height:44px;padding:0 13px;border:1px solid var(--rule);border-radius:8px;background:var(--card);display:inline-flex;gap:7px;align-items:center;white-space:nowrap;font-weight:600;font-size:14px}
+.chip[aria-pressed=true],.chip.on{background:#0f4a4f;border-color:var(--ac);color:#fff}
+#replay{border-color:var(--ac);color:#d6fbff}
+.hud{display:grid;grid-template-columns:auto minmax(0,380px) 1fr;gap:18px;align-items:end;padding-bottom:8px}
+.cnt{display:flex;gap:16px}.cnt div{font-size:12.5px;color:var(--soft);line-height:1.3}.cnt b{display:block;font:400 27px/1.05 var(--hd);min-width:2.1em}.cnt span{display:inline-flex;gap:4px;align-items:center}.cnt .i{width:11px;height:11px;stroke-width:3}
+#hist{width:100%;height:50px;display:block}
+#extremes{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:13px;color:var(--soft)}#extremes b{font-weight:600}
+.show{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}
+#stage{overflow-x:auto;overflow-y:hidden;border:1px solid var(--rule);border-radius:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}#stage::-webkit-scrollbar{display:none}
+#cv{display:block;cursor:pointer}
+.jump{display:none;gap:6px;padding:8px 0 0}.ph .jump{display:flex}.jump .chip{flex:1;justify-content:center}
+#pick{display:flex;gap:10px;align-items:center;padding:8px 12px;margin-top:8px;border:1px solid var(--rule);border-radius:8px;background:var(--card)}#pt{font:400 17px var(--hd);flex:1}.ph .jump:has(+#pick:not([hidden])){display:none}.ph #pick{padding:0 0 0 12px;min-height:44px}
+.note{color:var(--soft);font-size:13.5px;margin:10px 0 0;max-width:78ch}
+h2{font:400 17px/1.3 var(--hd);margin:0 0 8px}
+.big{display:grid;gap:10px;align-content:start}.big h2{display:flex;gap:7px;align-items:center;margin:0;font-size:15px}.grp{display:grid;gap:8px}
+.card{display:block;width:100%;text-align:start;border:1px solid;border-radius:9px;padding:8px 10px;font-size:13px}.card.up{background:#0d3323;border-color:#2b8a58}.card.dn{background:#431820;border-color:#a34b50}.card.up,.card.dn{color:var(--ink)}
+.ch{display:flex;justify-content:space-between;gap:8px}.sym{font:400 18px/1.15 var(--hd);display:block}.ch small{color:#c3d0d1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp{display:flex;gap:5px;align-items:center;font:400 18px var(--hd)}.cp b{font-weight:400}.card.up .cp{color:var(--up)}.card.dn .cp{color:var(--dn)}
+.cs{display:flex;gap:8px;align-items:center;color:#c3d0d1;font-size:12.5px;margin-top:2px}.pp{display:inline-flex;gap:2px}.pp i{width:9px;height:6px;background:rgba(231,238,238,.2)}.card.up .on{background:var(--up)}.card.dn .on{background:var(--dn)}
+.mini{width:100%;height:86px;display:block;margin-top:4px}.none{color:var(--soft);margin:0}
+.low{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:26px}
+.sr{display:grid;grid-template-columns:minmax(0,9.6em) 1fr 4.2em;gap:10px;align-items:center;padding:4px 0;font-size:14px}.sr b{text-align:end;font:400 14px var(--hd)}.sr.up b{color:var(--up)}.sr.dn b{color:var(--dn)}.sr span{color:var(--ink)}
+.sb{position:relative;height:10px;background:linear-gradient(var(--soft),var(--soft)) center/1px 100% no-repeat}.sb i{position:absolute;top:1px;bottom:1px}.sr.up i{background:var(--up)}.sr.dn i{background:var(--dn)}
+.how ul{margin:0;padding-inline-start:18px}.how li{margin:5px 0}
+#pw{min-height:44px;width:100%;font-size:16px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+dialog{border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);padding:16px;width:min(720px,calc(100vw - 32px));max-height:88dvh;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:rgba(0,0,0,.66)}
+.sh{display:flex;gap:12px;align-items:start}.sh>div{flex:1}#st{font:400 25px/1.1 var(--hd);margin:0}#sn{color:var(--soft);font-size:13.5px}
+.sq{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:6px 0}#sp{font:400 21px var(--hd)}#sx{font:400 21px var(--hd)}#sl{color:var(--soft);font-size:13px}
+#big{width:100%;height:270px;display:block;border:1px solid var(--rule);border-radius:8px}
+.act{display:flex;gap:8px;margin:2px 0 10px}.act .chip{flex:1 1 0;justify-content:center;padding:0 8px}#schart{background:#0f4a4f;border-color:var(--ac);color:#fff}.act .chip:disabled{color:var(--soft);cursor:default}#smsg{margin:-4px 0 10px;font-size:13.5px;color:var(--soft)}
+.lg{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12.5px;color:var(--soft);margin:7px 0 14px}.lg i{display:inline-block;width:14px;height:3px;margin-inline-end:5px;vertical-align:middle}
+#sc{list-style:none;margin:6px 0 14px;padding:0}#sc li{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:14px}#sc b{font-weight:600;color:var(--soft);text-align:end;font-size:13px}.ok .i{color:var(--ac)}.no .i{color:var(--soft)}
+#sv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#sv div{background:var(--card);border-radius:8px;padding:8px 10px}#sv span{display:block;color:var(--soft);font-size:12.5px;line-height:1.35}#sv b{font:400 17px var(--hd);margin-inline-end:7px}#sv small{color:var(--soft)}
+@media(max-width:1099px){.show{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:1fr 1fr;margin-top:8px}}
+@media(max-width:699px){main{padding:0 12px 40px}#stage{margin:0 -12px;border-inline:0;border-radius:0}h1{font-size:23px}.ctl{width:100%}.ctl .chip{flex:1 1 0;justify-content:center;padding:0 4px}.ctl #replay{flex:0 0 98px}.hud{grid-template-columns:auto minmax(0,1fr);gap:6px 14px}#extremes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;line-height:1.4}#extremes b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hist{height:44px}.cnt{gap:8px}.cnt b{font-size:24px}.big,.low{grid-template-columns:minmax(0,1fr)}.low{gap:24px}.big{gap:16px}
+dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:14px 14px 0 0;border-inline:0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}#big{height:230px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7.5 7.5 0 1 0 2.4-5.5M7.8 2.5 7 7l4.500 1"/></symbol>
+<symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM19 5v14"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M4 18 11 9l4 4 6-8M15 5h6v6"/></symbol>
+<symbol id="i-dn" viewBox="0 0 24 24"><path d="M4 6l7 9 4-4 6 8M15 19h6v-6"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-na" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.4-5.6"/></symbol>
+<symbol id="i-candle" viewBox="0 0 24 24"><rect x="4.5" y="7" width="5" height="8" rx="1"/><path d="M7 3.5V7M7 15v5"/><rect x="14.5" y="9.5" width="5" height="5.500" rx="1"/><path d="M17 5v4.5M17 15v4"/></symbol>
+</defs></svg>
+<main>
+<div id="msg" role="status"><svg id="spin" viewBox="0 0 150 44" aria-hidden="true"><path stroke="#44d483" d="M4 24 30 20 50 27 76 12 98 17 122 6 146 9"/><path stroke="#ff6e6e" style="animation-delay:-.6s" d="M4 24 28 29 52 25 74 34 100 30 124 40 146 37"/></svg><p id="mt"></p>
+<form id="pf" hidden><label for="pw">รหัสสแกน</label><input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button class="chip">เปิดกระแสตลาด</button></form><button class="chip" id="again" hidden><svg class="i" aria-hidden="true"><use href="#i-replay"/></svg>ลองใหม่</button></div>
+<div id="app" hidden>
+<header><div><h1>กระแสตลาด</h1><p id="day"></p><p id="stale" hidden>ข้อมูลเก่ากว่าปกติ ระบบสแกนรายวันอาจหยุดทำงาน</p><p id="sub">แต่ละเส้นคือหุ้น 1 ตัว เริ่มที่ราคาปิดเมื่อ 20 วันทำการก่อน</p></div>
+<div class="ctl"><button class="chip" data-n="5" aria-pressed="false">5 วัน</button><button class="chip" data-n="10" aria-pressed="false">10 วัน</button><button class="chip" data-n="20" aria-pressed="true">20 วัน</button><button class="chip" id="replay"><svg class="i" aria-hidden="true"><use href="#i-replay"/></svg><span>เล่นใหม่</span></button></div></header>
+<div class="hud"><div class="cnt"><div><b id="nu" class="up">0</b><span><svg class="i up" aria-hidden="true"><use href="#i-up"/></svg>ขึ้น</span></div><div><b id="nd" class="dn">0</b><span><svg class="i dn" aria-hidden="true"><use href="#i-dn"/></svg>ลง</span></div></div>
+<canvas id="hist" role="img" aria-label="จำนวนหุ้นที่แต่ละระดับการเปลี่ยนแปลง"></canvas>
+<div id="extremes"><span>แรงสุด <b id="best" class="up"></b></span><span>อ่อนสุด <b id="worst" class="dn"></b></span></div></div>
+<div class="show"><div>
+<div id="stage" tabindex="0" role="region" aria-label="ภาพกระแสตลาด เลื่อนซ้ายขวาได้"><canvas id="cv" role="img"></canvas></div>
+<div class="jump"><button class="chip on" id="goL">เส้นราคา</button><button class="chip" id="goT">กระดานหุ้น</button></div>
+<div id="pick" hidden><span id="pt"></span><button class="chip" id="popen">ดูกราฟ</button><button class="chip" id="pclear" aria-label="เลิกเลือก"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<p class="note">แตะที่เส้นหรือกล่องหุ้นเพื่อดูกราฟ กล่องใหญ่คือหุ้นที่เครื่องมือวัดตรงกับทิศของราคามากข้อที่สุด เป็นการสรุปสภาพกราฟวันนี้ ไม่ใช่คำทำนายว่าจะไปต่อ</p>
+</div>
+<div class="big"><section class="grp"><h2 class="up"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>ฝั่งขึ้นเด่น</h2><div class="grp" id="cu"></div></section><section class="grp"><h2 class="dn"><svg class="i" aria-hidden="true"><use href="#i-dn"/></svg>ฝั่งลงเด่น</h2><div class="grp" id="cd"></div></section></div></div>
+<div class="low"><section><h2>กลุ่มไหนแรง กลุ่มไหนอ่อน</h2><p class="none" id="nosec" hidden>ยังไม่มีข้อมูลกลุ่มพอจะเทียบกัน ระบบจะทยอยเติมให้พร้อมการสแกนรายวัน</p><div id="secs"></div><p class="note" id="secn"></p></section>
+<section class="how"><h2>ช่อง 5 ช่องบนกล่องคืออะไร</h2><p style="margin:0 0 4px">นับว่ามีกี่ข้อที่ชี้ทางเดียวกับหุ้น ฝั่งลงใช้ข้อเดียวกันแบบกลับด้าน</p><ul><li>ราคาอยู่เหนือ EMA 20</li><li>EMA 20 อยู่เหนือ EMA 50</li><li>RSI 14 สูงกว่า 50</li><li>MACD 12 26 9 อยู่เหนือเส้นสัญญาณ</li><li>วอลลุ่มล่าสุดสูงกว่าค่าเฉลี่ย 20 วัน (ใช้แบบเดียวกันทั้งสองฝั่ง)</li></ul><p class="note">แท่งแนวนอนในกล่องคือวอลลุ่มที่แต่ละราคาใน 60 วัน เขียวคือวันที่ปิดสูงกว่าราคาเปิด แดงคือวันที่ปิดต่ำกว่า เส้นขาวคือราคาล่าสุด ข้อมูลรายวันบอกไม่ได้ว่าในวันนั้นใครซื้อหรือขาย</p></section></div>
+</div>
+</main>
+<dialog id="sheet" aria-labelledby="st"><div class="sh"><div><h2 id="st"></h2><div id="sn"></div></div><button class="chip" id="close" aria-label="ปิด"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div class="sq"><span id="sp"></span><span id="sx"></span><span id="sl"></span></div><div class="act" id="sact" hidden><button class="chip" id="sadd"></button><button class="chip" id="schart"><svg class="i" aria-hidden="true"><use href="#i-candle"/></svg>ดูกราฟในแอป</button></div><p id="smsg" role="status" hidden></p><canvas id="big" role="img" aria-label="กราฟแท่งเทียน 60 วัน"></canvas>
+<div class="lg"><span><i style="background:#e6a800"></i>EMA 20</span><span><i style="background:#0fa3b1"></i>EMA 50</span><span><i style="background:var(--up)"></i>แนวรับ</span><span><i style="background:var(--dn)"></i>แนวต้าน</span><span>แท่งขวา: วอลลุ่มตามราคา</span></div>
+<h2 id="ss"></h2><ul id="sc"></ul><h2>ระดับราคา</h2><div id="sv"></div></dialog>
+<script>
+/* ----- numbers: indicators, picking the tiles. No page code here. ----- */
+const SECT={TE:'เทคโนโลยี',HC:'สุขภาพและการแพทย์',FI:'การเงิน',EN:'พลังงาน',CO:'สินค้าอุปโภคบริโภค',RT:'ค้าปลีกและค้าส่ง',IN:'อุตสาหกรรม',MT:'วัสดุและเหมืองแร่',CM:'สื่อสารและบันเทิง',RE:'อสังหาฯและก่อสร้าง',TR:'ขนส่ง',UT:'สาธารณูปโภค',SV:'บริการ',AG:'เกษตรและอาหาร'};
+const SHOW=60,CHECKS=5;
+/* same sums as the app's chart: an EMA starts from the simple average of its first n closes, MACD's signal is a 9-day simple average, RSI uses Wilder smoothing.
+   A stock with a long history comes with z, where those sums stood just before its first bar here: EMA 12, 26, 20, 50, RSI's average gain and loss, and the close. */
+function emaOf(v,n,z){const o=new Array(v.length).fill(null),k=2/(n+1);let e=0,i=0;if(z==null){if(v.length<n)return o;for(;i<n;i++)e+=v[i];e/=n;o[n-1]=e}else e=z;for(;i<v.length;i++){e=k*v[i]+(1-k)*e;o[i]=e}return o}
+function rsiLast(c,z,n=14){let g=0,l=0,i=1;if(z){[,,,,g,l]=z;c=[z[6],...c]}else{if(c.length<=n)return null;for(;i<=n;i++){const d=c[i]-c[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}g/=n;l/=n}for(;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n}return l===0?100:100-100/(1+g/l)}
+function facts(s){
+  const b=s.b,z=s.z||[],c=b.map(x=>x.c),n=c.length-1,e20=emaOf(c,20,z[2]),e50=emaOf(c,50,z[3]),f=emaOf(c,12,z[0]),w=emaOf(c,26,z[1]),m=c.map((_,i)=>f[i]!=null&&w[i]!=null?f[i]-w[i]:null);
+  let sg=null;if(n>=33){sg=0;for(let i=n-8;i<=n;i++)sg+=m[i];sg/=9}
+  let va=0,k=0;for(let i=Math.max(0,n-20);i<n;i++){va+=b[i].v;k++}va=k?va/k:0;
+  const w20=b.slice(-20),last=b.slice(-SHOW);let lo=Infinity,hi=-Infinity;for(const x of last){lo=Math.min(lo,x.l);hi=Math.max(hi,x.h)}
+  const B=18,up=new Array(B).fill(0),dn=new Array(B).fill(0),st=(hi-lo)/B||1;
+  for(const x of last){const a=Math.max(0,Math.min(B-1,Math.floor((x.l-lo)/st))),z=Math.max(a,Math.min(B-1,Math.floor((x.h-lo)/st)));const p=x.c>=x.o?up:dn;for(let i=a;i<=z;i++)p[i]+=x.v/(z-a+1)}
+  let mx=0,mi=0;for(let i=0;i<B;i++)if(up[i]+dn[i]>mx){mx=up[i]+dn[i];mi=i}
+  s.f={px:c[n],day:(c[n]/c[n-1]-1)*100,e20,e50,rsi:rsiLast(c,s.z),macd:m[n],sig:sg,vr:va?b[n].v/va:null,lo20:Math.min(...w20.map(x=>x.l)),hi20:Math.max(...w20.map(x=>x.h)),vp:{up,dn,mx,lo,hi,st,poc:lo+(mi+.5)*st}};
+}
+const num=(x,d=1)=>x==null?'ไม่มีข้อมูล':x.toFixed(d);
+const price=x=>x>=1000?x.toLocaleString('en-US',{maximumFractionDigits:0}):x>=1?x.toFixed(2):x.toFixed(4);
+const pct=(x,d=2)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d)+'%';
+/* five yes/no checks, each asking whether an indicator points the same way as the stock's own move. The score is how many say yes. */
+function checks(s,up){const f=s.f,n=f.e20.length-1,a=f.e20[n],b=f.e50[n],w=(x,y)=>x==null||y==null?null:up?x>y:x<y,D=up?'เหนือ':'ใต้';
+  return[[`ราคาอยู่${D} EMA 20`,w(f.px,a),`ราคา ${price(f.px)} เส้น ${a==null?'ไม่มี':price(a)}`],[`EMA 20 อยู่${D} EMA 50`,w(a,b),b==null?'ข้อมูลไม่พอ':`${price(a)} กับ ${price(b)}`],
+    [`RSI 14 ${up?'สูงกว่า':'ต่ำกว่า'} 50`,w(f.rsi,50),num(f.rsi)],[`MACD อยู่${D}เส้นสัญญาณ`,w(f.macd,f.sig),f.sig==null?'ข้อมูลไม่พอ':`${f.macd.toFixed(2)} กับ ${f.sig.toFixed(2)}`],
+    ['วอลลุ่มล่าสุดสูงกว่าค่าเฉลี่ย 20 วัน',f.vr==null?null:f.vr>1,f.vr==null?'ไม่มีข้อมูล':`${f.vr.toFixed(2)} เท่า`]]}
+/* everything the picture needs for one period: each stock's path in % from the close n trading days ago */
+function build(src,n,cols){
+  const L=[];
+  for(const s of src.stocks){const b=s.b.slice(-n-1);if(b.length<n+1)continue;const p=b.map(x=>(x.c/b[0].c-1)*100);if(!s.f)facts(s);const e=p[n];L.push({s,p,e,up:e>0,ck:null,sc:0})}
+  L.sort((a,b)=>b.e-a.e||(a.s.sym<b.s.sym?-1:1));
+  for(const l of L){l.ck=checks(l.s,l.up);l.sc=l.ck.filter(c=>c[1]===true).length}
+  const nu=L.filter(l=>l.up).length,tot=cols.reduce((a,b)=>a+b,0);
+  const pick=u=>L.filter(l=>l.up===u&&(u||l.e<0)).sort((a,b)=>b.sc-a.sc||Math.abs(b.e)-Math.abs(a.e)).slice(0,tot);
+  const secs=[];for(const k in SECT){const m=L.filter(l=>l.s.sec===k);if(m.length>=3)secs.push({k,name:SECT[k],n:m.length,v:Array.from({length:n+1},(_,i)=>m.reduce((a,l)=>a+l.p[i],0)/m.length)})}
+  const days=src.days.slice(-n-1);
+  const cnt=Array.from({length:n+1},(_,i)=>{let u=0,d=0;for(const l of L)l.p[i]>0?u++:l.p[i]<0?d++:0;return[u,d]});
+  return{n,L,nu,nd:L.length-nu,up:pick(true),dn:pick(false),secs,days,cnt};
+}
+/* % at a point between two days */
+const at=(p,x)=>{const i=Math.min(p.length-1,Math.floor(x));return i>=p.length-1?p[p.length-1]:p[i]+(p[i+1]-p[i])*(x-i)};
+/* ----- the picture, drawn on a canvas ----- */
+const C={bg:'#0a1013',ink:'#e7eeee',soft:'#9fb0b3',up:'#44d483',dn:'#ff6e6e',ac:'#5cc3ca',rule:'#24343a'};
+const FN='"Russo One","Noto Sans Thai",system-ui,sans-serif';
+const T={run:3800,fan:900,flow:900,step:46,pop:420,tail:2200};
+const ez=x=>{x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},eo=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+const mix=(a,b,k)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),x=h(a),y=h(b);return`rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*k)).join(',')})`};
+const squash=p=>Math.asinh(p/7),CAP=60;
+/* phone: the stage is wider than the screen and the view follows the action; wide screens show all of it at once */
+function plan(vw,H,phone){
+  const S={H,phone,top:10,bot:H-24};
+  if(phone){S.x0=38;S.x1=vw-78;S.xb=vw-20;S.xt=vw+84;S.cw=[74,82,98,118];S.rows=[6,5,3,2];S.gap=5}
+  else{const w=vw;S.x0=42;S.x1=w*.36;S.xb=w*.42;S.xt=w*.505;const t=w-S.xt-2,g=6;S.gap=g;const u=(t-g*3)/4.5;S.cw=[u*.86,u,u*1.2,u*1.44];S.rows=[8,5,4,3]}
+  S.W=phone?Math.ceil(S.xt+S.cw.reduce((a,b)=>a+b,0)+S.gap*3+12):vw;return S;
+}
+function place(S,D){
+  const h=S.bot-S.top,sh=Math.max(.3,Math.min(.7,D.nu/Math.max(1,D.L.length)));S.y0=S.top+h*sh;S.ym=S.top+h*Math.max(.42,Math.min(.58,sh));
+  let mu=2,md=2;for(const l of D.L)for(const v of l.p)v>0?mu=Math.max(mu,v):md=Math.max(md,-v);mu=Math.min(mu,CAP);md=Math.min(md,CAP);S.mu=mu;S.md=md;
+  S.k=Math.min((S.y0-S.top-4)/squash(mu),(S.bot-S.y0-4)/squash(md));
+  S.y=p=>S.y0-S.k*squash(Math.max(-CAP,Math.min(CAP,p)));S.x=i=>S.x0+(S.x1-S.x0)*i/D.n;
+  const nu=D.nu,nd=D.nd;D.L.forEach((l,i)=>{l.yb=l.up?S.top+(S.y0-S.top)*(i+.5)/Math.max(1,nu):S.y0+(S.bot-S.y0)*(i-nu+.5)/Math.max(1,nd);l.t=null});
+  S.tiles=[];
+  for(const [list,y1,y2] of[[D.up,S.top,S.ym-3],[D.dn,S.ym+3,S.bot]]){
+    let q=list.slice(),x=S.xt+S.cw.reduce((a,b)=>a+b,0)+S.gap*3;
+    /* best scores go to the last, largest column */
+    for(let c=3;c>=0;c--){x-=S.cw[c];const take=q.splice(0,S.rows[c]),n=S.rows[c],hh=(y2-y1-S.gap*(n-1))/n;take.forEach((l,i)=>{const t={l,c,x,y:y1+i*(hh+S.gap),w:S.cw[c],h:hh};l.t=t;S.tiles.push(t)});x-=S.gap}
+  }
+  S.tiles.sort((a,b)=>a.c-b.c||a.y-b.y);S.tiles.forEach((t,i)=>t.at=T.run+T.fan+240+i*T.step);
+  S.end=T.run+T.fan+240+S.tiles.length*T.step+T.pop+T.tail;return S;
+}
+const tint=(e,m)=>mix('#d8e4e4',e>0?C.up:C.dn,Math.min(1,.25+Math.abs(squash(e))/squash(Math.max(4,m*.45))*.75));
+function grid(g,S,D){
+  g.textBaseline='middle';g.font='10px '+FN;g.lineWidth=1;
+  for(const p of[-40,-20,-10,-5,5,10,20,40]){const y=S.y(p);if(p>0?p>S.mu||y<S.top+4:-p>S.md||y>S.bot-4)continue;g.strokeStyle='rgba(159,176,179,.13)';g.beginPath();g.moveTo(S.x0,y);g.lineTo(S.x1,y);g.stroke();g.fillStyle=C.soft;g.textAlign='right';g.fillText((p>0?'+':'−')+Math.abs(p),S.x0-9,y)}
+  g.fillStyle=C.ink;g.textAlign='right';g.fillText('0%',S.x0-9,S.y0);
+  g.fillStyle=C.up;g.fillRect(S.x0-4,S.top,3,S.y0-S.top);g.fillStyle=C.dn;g.fillRect(S.x0-4,S.y0,3,S.bot-S.y0);
+}
+/* all the lines up to day x (a fraction while it runs); above zero green, below zero red */
+function paths(g,S,D,x,dim){
+  const n=Math.min(D.n,Math.floor(x)),fr=x-n,M=Math.max(S.mu,S.md);g.lineJoin='round';
+  for(const up of[1,0]){g.save();g.beginPath();up?g.rect(0,0,S.xb,S.y0):g.rect(0,S.y0,S.xb,S.H);g.clip();
+    for(const l of D.L){let hit=false;for(let i=0;i<=Math.min(D.n,n+1);i++)if(up?l.p[i]>0:l.p[i]<0){hit=true;break}if(!hit)continue;
+      g.strokeStyle=tint(up?Math.max(.1,Math.max(...l.p)):Math.min(-.1,Math.min(...l.p)),M);g.globalAlpha=dim?.1:.5;g.lineWidth=1;
+      g.beginPath();g.moveTo(S.x(0),S.y0);for(let i=1;i<=n;i++)g.lineTo(S.x(i),S.y(l.p[i]));if(fr>0&&n<D.n)g.lineTo(S.x(x),S.y(at(l.p,x)));g.stroke()}
+    g.restore()}
+}
+function fan(g,S,D,k,dim){
+  const x=S.x1+(S.xb-S.x1)*k;g.lineWidth=1;
+  for(const l of D.L){const a=S.y(l.e);g.strokeStyle=l.up?C.up:C.dn;g.globalAlpha=dim?.08:.42;g.beginPath();g.moveTo(S.x1,a);g.lineTo(x,a+(l.yb-a)*k);g.stroke()}
+  g.globalAlpha=1;
+}
+function bar(g,S,D,k,dim){
+  const R=(S.phone?12:S.W*.02),M=Math.max(S.mu,S.md),h=Math.max(1,(S.bot-S.top)/D.L.length*.62);
+  for(const l of D.L){g.globalAlpha=(dim?.3:.95)*k;g.fillStyle=l.up?C.up:C.dn;g.fillRect(S.xb,l.yb-h/2,2+R*Math.min(1,squash(Math.abs(l.e))/squash(M))*k,h)}
+  g.globalAlpha=k;g.fillStyle='#f3fbfb';g.fillRect(S.xb-1.5,S.top,2.5,S.bot-S.top);g.globalAlpha=1;
+}
+const bez=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d};
+function curve(g,x1,y1,x2,y2,k){const m=(x1+x2)/2;g.beginPath();g.moveTo(x1,y1);const N=Math.ceil(26*k);for(let i=1;i<=N;i++){const t=k*i/N;g.lineTo(bez(x1,m,m,x2,t),bez(y1,y1,y2,y2,t))}g.stroke()}
+function flows(g,S,D,t,hi){
+  const t0=T.run+T.fan-120;
+  const xs=S.xb+(S.phone?13:S.W*.021);
+  for(const c of S.tiles){const k=ez((t-t0-(c.at-T.run-T.fan-240)*.5)/T.flow);if(k<=0)continue;const y2=c.y+c.h/2,on=hi===c.l;
+    g.strokeStyle=c.l.up?C.up:C.dn;g.globalAlpha=hi?(on?1:.08):.5;g.lineWidth=on?2:1.1;curve(g,xs,c.l.yb,S.xt,y2,k);
+    if(c.c>0&&k>=1){g.globalAlpha*=.6;g.beginPath();g.moveTo(S.xt,y2);g.lineTo(c.x,y2);g.stroke()}
+    /* small lights running along the curves until the picture settles */
+    if(k>=1&&!hi&&t<S.end){const u=((t*.0007+c.at*.0013)%1),m=(xs+S.xt)/2;g.globalAlpha=.9*Math.min(1,(S.end-t)/600);g.fillStyle='#f3fbfb';g.beginPath();g.arc(bez(xs,m,m,S.xt,u),bez(c.l.yb,c.l.yb,y2,y2,u),1.5,0,7);g.fill()}}
+  const k=ez((t-t0)/T.flow);if(k>0){g.strokeStyle='#f3fbfb';g.globalAlpha=hi?.4:.95;g.lineWidth=2;curve(g,S.xb,S.y0,S.xt,S.ym,k);if(k>=1){g.globalAlpha*=.8;g.beginPath();g.moveTo(S.xt,S.ym);g.lineTo(S.W-(S.phone?12:2),S.ym);g.stroke()}}
+  g.globalAlpha=1;
+}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function pips(g,x,y,n,col,w){for(let i=0;i<CHECKS;i++){g.fillStyle=i<n?col:'rgba(231,238,238,.2)';g.fillRect(x+i*(w+1.5),y,w,5)}}
+function profile(g,f,x,y,w,h,k){const v=f.vp,B=v.up.length,bh=h/B;for(let i=0;i<B;i++){const yy=y+h-(i+1)*bh,a=v.up[i]/v.mx*w*k,b=v.dn[i]/v.mx*w*k;g.fillStyle=C.up;g.fillRect(x,yy,a,Math.max(.8,bh-.8));g.fillStyle=C.dn;g.fillRect(x+a,yy,b,Math.max(.8,bh-.8))}
+  return y+h-(f.px-v.lo)/(v.hi-v.lo||1)*h}
+function tiles(g,S,D,t,hi){
+  for(const c of S.tiles){const q=eo((t-c.at)/T.pop);if(q<=0)continue;const l=c.l,f=l.s.f,col=l.up?C.up:C.dn,x=c.x+(1-q)*14,big=c.h>62,p=big?7:5;
+    g.save();g.globalAlpha=q*(hi&&hi!==l?.35:1);rr(g,x,c.y,c.w,c.h,5);g.fillStyle=l.up?'#0d3323':'#431820';g.fill();g.strokeStyle=hi===l?'#f3fbfb':l.up?'rgba(68,212,131,.55)':'rgba(255,110,110,.55)';g.lineWidth=hi===l?2:1;g.stroke();rr(g,x,c.y,c.w,c.h,5);g.clip();
+    g.textBaseline='top';g.textAlign='left';
+    const fs=Math.min(15,Math.max(11,c.w*.125));g.font=fs+'px '+FN;
+    if(big){const top=c.y+p,ty=top+fs*2+11,ph=c.y+c.h-p-ty;
+      const my=profile(g,f,x,ty,c.w*.92,ph,ez((t-c.at-160)/500));
+      g.fillStyle='#fff';g.fillText(l.s.sym,x+p,top);g.fillStyle=col;g.font=(fs-1)+'px '+FN;g.fillText(pct(l.e,1),x+p,top+fs+3);pips(g,x+c.w-p-5*5.5,top+3,l.sc,col,4);
+      const yy=Math.max(ty+7,Math.min(c.y+c.h-9,my));g.strokeStyle='rgba(243,251,251,.85)';g.lineWidth=1;g.beginPath();g.moveTo(x,my);g.lineTo(x+c.w,my);g.stroke();
+      g.font='10px '+FN;const s=price(f.px),w=g.measureText(s).width+8;rr(g,x+c.w-w-3,yy-7,w,14,3);g.fillStyle='#f3fbfb';g.fill();g.fillStyle='#0a1013';g.textBaseline='middle';g.fillText(s,x+c.w-w+1,yy+.5);
+    }else{const tx=x+p,ty=c.y+Math.max(3,(c.h-25)/2);g.font='11px '+FN;const vx=x+c.w*.6;const my=profile(g,f,vx,c.y+4,c.w*.37,c.h-8,ez((t-c.at-160)/500));g.strokeStyle='#f3fbfb';g.lineWidth=1;g.beginPath();g.moveTo(vx,my);g.lineTo(x+c.w,my);g.stroke();
+      g.fillStyle='#fff';g.fillText(l.s.sym,tx,ty);g.fillStyle=col;g.font='10px '+FN;g.fillText(pct(l.e,1),tx,ty+13);if(c.h>=40)pips(g,tx,ty+27,l.sc,col,4)}
+    g.restore()}
+}
+function axis(g,S,D){g.textBaseline='middle';g.font='10px '+FN;g.fillStyle=C.soft;const m=Math.round(D.n/2),short=d=>D.real?d.slice(8)+'/'+d.slice(5,7):d;
+  g.textAlign='left';g.fillText(short(D.days[0]),S.x0-4,S.H-10);g.textAlign='center';if(!S.phone||D.n>5)g.fillText(short(D.days[m]),S.x(m),S.H-10);g.textAlign='right';g.fillText(short(D.days[D.n]),S.x1+10,S.H-10)}
+/* one frame at time t. `mk` makes a spare canvas, used to keep finished parts instead of drawing them again */
+function frame(g,S,D,t,hi,dpr,mk){
+  g.setTransform(dpr,0,0,dpr,0,0);g.globalAlpha=1;g.fillStyle=C.bg;g.fillRect(0,0,S.W,S.H);
+  const x=D.n*Math.min(1,t/T.run),keep=(id,on,f)=>{if(!on||!mk){f(g);return}S.cc=S.cc||{};const key=id+(hi?'d':'');if(!S.cc[key]){const c=mk(Math.ceil((S.xb+40)*dpr),Math.ceil(S.H*dpr)),q=c.getContext('2d');q.setTransform(dpr,0,0,dpr,0,0);f(q);S.cc[key]=c}g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(S.cc[key],0,0);g.restore()};
+  grid(g,S,D);axis(g,S,D);
+  keep('l',t>=T.run,q=>{paths(q,S,D,x,!!hi);q.globalAlpha=1});
+  if(t>=T.run){const k=ez((t-T.run)/T.fan);keep('f',k>=1,q=>{fan(q,S,D,k,!!hi);if(k>.7)bar(q,S,D,(k-.7)/.3,!!hi)})}
+  g.strokeStyle='#f3fbfb';g.lineWidth=1.6;g.globalAlpha=.9;g.beginPath();g.moveTo(S.x0-4,S.y0);g.lineTo(t<T.run?S.x(x):S.x1+(S.xb-S.x1)*ez((t-T.run)/T.fan),S.y0);g.stroke();g.globalAlpha=1;
+  if(t<T.run){const X=S.x(x),q=g.createLinearGradient(X-46,0,X,0);q.addColorStop(0,'rgba(92,195,202,0)');q.addColorStop(1,'rgba(92,195,202,.3)');g.fillStyle=q;g.fillRect(Math.max(S.x0,X-46),S.top,Math.min(46,X-S.x0),S.bot-S.top);g.fillStyle='#d6fbff';g.fillRect(X-1,S.top,2,S.bot-S.top)}
+  flows(g,S,D,t,hi);tiles(g,S,D,t,hi);
+  if(hi){const l=hi;g.strokeStyle='#fff';g.lineWidth=2.4;g.lineJoin='round';g.beginPath();g.moveTo(S.x(0),S.y0);for(let i=1;i<=D.n;i++)g.lineTo(S.x(i),S.y(l.p[i]));g.lineTo(S.xb,l.yb);g.stroke();
+    g.font='12px '+FN;const s=l.s.sym+' '+pct(l.e,1),w=g.measureText(s).width+12,yy=Math.max(S.top+11,Math.min(S.bot-11,S.y(l.e)));rr(g,S.x1-w,yy-10,w,20,4);g.fillStyle=l.up?C.up:C.dn;g.fill();g.fillStyle='#0a1013';g.textAlign='left';g.textBaseline='middle';g.fillText(s,S.x1-w+6,yy+.5)}
+}
+/* how many stocks stand at each % change */
+function hist(g,w,h,D,x){g.clearRect(0,0,w,h);const B=Math.floor(w/9)|1,R=B/2,m=Math.max(6,Math.min(30,D.L.reduce((a,l)=>Math.max(a,Math.abs(l.e)),0)*.8)),n=new Array(B).fill(0);
+  for(const l of D.L)n[Math.max(0,Math.min(B-1,Math.floor(at(l.p,x)/m*R+R)))]++;const M=Math.max(...n,D.L.length*.13),bw=w/B;
+  n.forEach((v,i)=>{const hh=v/M*(h-3);g.fillStyle=i===(B-1)/2?'#9fb0b3':i>R-1?C.up:C.dn;g.fillRect(i*bw+1,h-1-hh,bw-2,hh)});g.fillStyle='rgba(231,238,238,.4)';g.fillRect(0,h-1,w,1)}
+/* candles with EMA 20 (and more in the large view) */
+function candles(g,w,h,s,o){
+  const b=s.b.slice(-o.n),off=s.b.length-b.length,f=s.f,R=o.right,P=o.vp?w*.2:0;let lo=Infinity,hi=-Infinity;for(const x of b){lo=Math.min(lo,x.l);hi=Math.max(hi,x.h)}const pad=(hi-lo)*.05;lo-=pad;hi+=pad;
+  const W=w-R-P,y=p=>4+(h-8)*(1-(p-lo)/(hi-lo)),x=i=>W*(i+.5)/b.length;g.clearRect(0,0,w,h);
+  if(o.vp){const v=f.vp,B=v.up.length;for(let i=0;i<B;i++){const y1=y(v.lo+(i+1)*v.st),bh=y(v.lo+i*v.st)-y1,a=v.up[i]/v.mx*P*.92,c=v.dn[i]/v.mx*P*.92;g.globalAlpha=.75;g.fillStyle=C.up;g.fillRect(W+4,y1,a,bh-1);g.fillStyle=C.dn;g.fillRect(W+4+a,y1,c,bh-1)}g.globalAlpha=1}
+  g.setLineDash([3,3]);g.lineWidth=1;for(const [p,c] of o.lv){g.strokeStyle=c;g.beginPath();g.moveTo(0,y(p));g.lineTo(W,y(p));g.stroke()}g.setLineDash([]);
+  const bw=Math.max(1.4,W/b.length*.62);b.forEach((k,i)=>{const c=k.c>=k.o?C.up:C.dn;g.strokeStyle=g.fillStyle=c;g.lineWidth=1;g.beginPath();g.moveTo(x(i),y(k.h));g.lineTo(x(i),y(k.l));g.stroke();const a=y(Math.max(k.o,k.c));g.fillRect(x(i)-bw/2,a,bw,Math.max(1,y(Math.min(k.o,k.c))-a))});
+  for(const [e,c] of o.ema){g.strokeStyle=c;g.lineWidth=1.6;g.beginPath();let on=0;b.forEach((_,i)=>{const v=e[off+i];if(v==null||v<lo||v>hi){on=0;return}on?g.lineTo(x(i),y(v)):g.moveTo(x(i),y(v));on=1});g.stroke()}
+  g.font='10px '+FN;g.textBaseline='middle';g.textAlign='left';let used=[];
+  for(const [p,c,bg] of[[f.px,'#0a1013','#f3fbfb'],...o.lv.map(z=>[z[0],z[1],null])]){let yy=Math.max(8,Math.min(h-8,y(p)));if(used.some(u=>Math.abs(u-yy)<13)){if(!bg){const d=yy<=used[0]?-13:13;yy=used[0]+d;if(yy<7||yy>h-7||used.some(u=>Math.abs(u-yy)<12))continue}}used.push(yy);const t=price(p),X=w-R+3;if(bg){rr(g,X,yy-7,R-4,14,3);g.fillStyle=bg;g.fill()}g.fillStyle=c;g.fillText(t,X+3,yy+.5)}
+}
+/* ----- the data: one file made by the daily scan (scanner/flow_data.py), opened on this device with the scan password.
+   Nothing is sent anywhere. ----- */
+const DATA=(()=>{
+  const CHECK='trade-diary-chart-v1',b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),fin=x=>typeof x==='number'&&isFinite(x),okSym=s=>typeof s==='string'&&/^[A-Z][A-Z0-9.\-]{0,9}$/.test(s);
+  /* SEC industry codes to the app's groups; a code that is not listed falls back to its broader group */
+  const SIC=new Map('100:AG|200:AG|700:AG|800:AG|900:AG|1000:MT|1040:MT|1090:MT|1220:EN|1221:EN|1311:EN|1381:EN|1382:EN|1389:EN|1400:MT|1520:RE|1531:RE|1540:RE|1600:RE|1623:RE|1700:RE|1731:RE|2000:AG|2011:AG|2013:AG|2015:AG|2020:AG|2024:AG|2030:AG|2033:AG|2040:AG|2050:AG|2052:AG|2060:AG|2070:AG|2080:AG|2082:AG|2086:AG|2090:AG|2092:AG|2100:CO|2111:CO|2200:CO|2211:CO|2221:CO|2250:CO|2253:CO|2273:CO|2300:CO|2320:CO|2330:CO|2340:CO|2390:CO|2400:MT|2421:MT|2430:MT|2451:RE|2452:RE|2510:CO|2511:CO|2520:IN|2522:IN|2531:IN|2540:IN|2590:CO|2600:MT|2611:MT|2621:MT|2631:MT|2650:MT|2670:MT|2673:MT|2711:CM|2721:CM|2731:CM|2732:CM|2741:CM|2750:IN|2761:IN|2771:CO|2780:IN|2790:IN|2800:MT|2810:MT|2820:MT|2821:MT|2833:HC|2834:HC|2835:HC|2836:HC|2840:CO|2842:CO|2844:CO|2851:MT|2860:MT|2870:MT|2890:MT|2891:MT|2911:EN|2950:MT|2990:EN|3011:CO|3021:CO|3050:IN|3060:IN|3080:MT|3081:MT|3086:MT|3089:MT|3100:CO|3140:CO|3211:MT|3220:MT|3221:MT|3231:MT|3241:MT|3250:MT|3260:MT|3270:MT|3272:MT|3281:MT|3290:MT|3310:MT|3312:MT|3317:MT|3320:MT|3330:MT|3334:MT|3341:MT|3350:MT|3357:MT|3360:MT|3390:MT|3411:MT|3412:MT|3420:IN|3430:IN|3433:IN|3440:IN|3442:IN|3443:IN|3444:IN|3448:IN|3451:IN|3452:IN|3460:IN|3470:IN|3480:IN|3490:IN|3510:IN|3523:IN|3524:IN|3530:IN|3531:IN|3532:IN|3533:EN|3537:IN|3540:IN|3541:IN|3550:IN|3555:IN|3559:TE|3560:IN|3561:IN|3562:IN|3564:IN|3567:IN|3569:IN|3570:TE|3571:TE|3572:TE|3575:TE|3576:TE|3577:TE|3578:TE|3579:TE|3580:IN|3585:IN|3590:IN|3600:TE|3612:IN|3613:IN|3620:IN|3621:IN|3630:CO|3634:CO|3640:IN|3651:CO|3652:CM|3661:TE|3663:TE|3669:TE|3670:TE|3672:TE|3674:TE|3677:TE|3678:TE|3679:TE|3690:IN|3695:TE|3711:CO|3713:IN|3714:CO|3715:IN|3716:CO|3720:IN|3721:IN|3724:IN|3728:IN|3730:IN|3743:IN|3751:CO|3760:IN|3790:IN|3812:IN|3821:HC|3822:IN|3823:TE|3824:TE|3825:TE|3826:HC|3827:TE|3829:TE|3841:HC|3842:HC|3843:HC|3844:HC|3845:HC|3851:HC|3861:CO|3873:CO|3910:CO|3911:CO|3931:CO|3942:CO|3944:CO|3949:CO|3950:CO|3960:CO|3990:IN|4011:TR|4013:TR|4100:TR|4210:TR|4213:TR|4220:TR|4231:TR|4400:TR|4412:TR|4512:TR|4513:TR|4522:TR|4581:TR|4610:EN|4700:TR|4731:TR|4812:CM|4813:CM|4822:CM|4832:CM|4833:CM|4841:CM|4899:CM|4900:UT|4911:UT|4922:EN|4923:UT|4924:UT|4931:UT|4932:UT|4941:UT|4950:UT|4953:UT|4955:UT|4961:UT|4991:UT|5000:RT|5010:RT|5013:RT|5020:RT|5030:RT|5031:RT|5040:RT|5045:TE|5047:HC|5050:RT|5051:RT|5063:RT|5064:RT|5065:TE|5070:RT|5072:RT|5080:RT|5082:RT|5084:RT|5090:RT|5094:RT|5099:RT|5110:RT|5122:HC|5130:RT|5140:RT|5141:RT|5150:RT|5160:RT|5171:EN|5172:EN|5180:RT|5190:RT|5200:RT|5211:RT|5271:RT|5311:RT|5331:RT|5399:RT|5400:RT|5411:RT|5412:RT|5500:RT|5531:RT|5600:RT|5621:RT|5651:RT|5661:RT|5700:RT|5712:RT|5731:RT|5734:RT|5735:RT|5810:RT|5812:RT|5900:RT|5912:RT|5940:RT|5944:RT|5945:RT|5960:RT|5961:RT|5990:RT|6021:FI|6022:FI|6029:FI|6035:FI|6036:FI|6099:FI|6111:FI|6141:FI|6153:FI|6159:FI|6162:FI|6163:FI|6172:FI|6189:FI|6199:FI|6200:FI|6211:FI|6221:FI|6282:FI|6311:FI|6321:FI|6324:HC|6331:FI|6351:FI|6361:FI|6399:FI|6411:FI|6500:RE|6510:RE|6512:RE|6513:RE|6519:RE|6531:RE|6532:RE|6552:RE|6770:FI|6792:EN|6794:FI|6795:MT|6798:RE|6799:FI|7000:SV|7011:SV|7200:SV|7310:CM|7311:CM|7320:FI|7330:SV|7331:CM|7340:SV|7350:SV|7359:SV|7361:SV|7363:SV|7370:TE|7371:TE|7372:TE|7373:TE|7374:TE|7377:TE|7380:SV|7381:SV|7384:SV|7385:CM|7389:SV|7500:SV|7510:SV|7600:SV|7812:CM|7819:CM|7822:CM|7829:CM|7830:CM|7841:CM|7900:CM|7948:CM|7990:CM|7997:CM|8000:HC|8011:HC|8050:HC|8051:HC|8060:HC|8062:HC|8071:HC|8082:HC|8090:HC|8093:HC|8111:SV|8200:SV|8300:SV|8351:SV|8600:SV|8700:SV|8711:SV|8731:HC|8734:SV|8741:SV|8742:SV|8744:SV|8880:OT|8888:OT|8900:SV|9721:OT|9995:OT'.split('|').map(x=>x.split(':')).map(([a,b])=>[+a,b])),sec=c=>{const g=SIC.get(c)||SIC.get(c-c%10)||SIC.get(c-c%100)||'';return SECT[g]?g:''};
+  /* 'no-cache' asks the server whether the copy on the phone is still the newest one */
+  const get=async u=>{for(let i=0;;i++){let r=null;try{r=await fetch(u,{cache:'no-cache'})}catch(e){}if(r&&r.ok)return r;if(r&&r.status===404)throw Error('nodata');if(i>=2)throw Error('net');await new Promise(r=>setTimeout(r,500*(i+1)))}};
+  async function load(dir,pw){
+    if(typeof DecompressionStream!=='function'||!window.crypto||!crypto.subtle)throw Error('old');
+    const [j,buf]=await Promise.all([get(dir+'key.json').then(r=>r.json()),get(dir+'flow.bin').then(r=>r.arrayBuffer())]),it=Number(j.iter);
+    if(!(it>=1e5&&it<=5e6)||typeof j.salt!=='string'||typeof j.check!=='string')throw Error('nodata');
+    const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(j.salt),iterations:it,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']),c=b64(j.check);
+    let ok=false;try{ok=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:c.slice(0,12)},key,c.slice(12)))===CHECK}catch(e){}if(!ok)throw Error('pw');
+    let o;try{const u=new Uint8Array(buf),p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12));o=JSON.parse(await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}catch(e){throw Error('net')}
+    return read(o);
+  }
+  function read(o){
+    if(!o||o.v!==1||!Array.isArray(o.days)||!Array.isArray(o.s))throw Error('nodata');
+    const days=o.days.filter(d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)),last=days.slice(-21),stocks=[];
+    if(days.length!==o.days.length||days.length<35)throw Error('nodata');
+    for(const x of o.s){if(!x||!okSym(x.y)||!'ohlcv'.split('').every(k=>Array.isArray(x[k])&&x[k].length===(x.c||[]).length&&x[k].length<=days.length))continue;
+      const at=days.length-x.c.length,b=[];
+      for(let i=0;i<x.c.length;i++){const [o,h,l,c]=[x.o[i],x.h[i],x.l[i],x.c[i]];if([o,h,l,c].every(v=>fin(v)&&v>0))b.push({t:days[at+i],o,h:Math.max(h,o,c),l:Math.min(l,o,c),c,v:fin(x.v[i])&&x.v[i]>0?x.v[i]:0})}
+      const has=new Set(b.map(q=>q.t));if(b.length<35||!last.every(d=>has.has(d)))continue;
+      stocks.push({sym:x.y,name:typeof x.n==='string'?x.n.slice(0,60):'',sec:Number.isInteger(x.i)?sec(x.i):'',b,z:Array.isArray(x.z)&&x.z.length===7&&x.z.every(fin)?x.z:null})}
+    if(!stocks.length)throw Error('nodata');
+    return{days,stocks};
+  }
+  return{load,read};
+})();
+/* ----- the page ----- */
+{
+const EM=parent!==window;document.documentElement.classList.toggle('em',EM);
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('cv'),box=$('stage'),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},ico=(n,c)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','i '+(c||''));s.setAttribute('aria-hidden','true');const u=document.createElementNS(s.namespaceURI,'use');u.setAttribute('href','#'+n);s.append(u);return s};
+const cx=c=>{const r=c.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1),w=c.clientWidth||r.width,h=c.clientHeight||r.height;c.width=Math.round(w*d);c.height=Math.round(h*d);const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,w,h]};
+let src=null,n=20,S,D,t=0,t0=0,from=null,raf=0,hi=null,follow=true,step=-1,dpr=2,W0=0;
+function setup(){
+  const vw=box.clientWidth;W0=vw;const phone=vw<700,H=phone?Math.max(440,Math.min(580,innerHeight-(EM?276:308))):Math.max(560,Math.min(720,innerHeight-250));
+  S=plan(vw,H,phone);D=build(src,n,S.rows);place(S,D);dpr=Math.min(phone?2.5:2,Math.max(1.5,devicePixelRatio||1));
+  cv.style.width=S.W+'px';cv.style.height=H+'px';cv.width=Math.round(S.W*dpr);cv.height=Math.round(H*dpr);
+  document.body.classList.toggle('ph',phone);hi=null;step=-1;$('pick').hidden=true;cards();
+  cv.setAttribute('aria-label',`เส้นราคาหุ้น ${D.L.length} ตัวใน ${n} วันทำการ ขึ้น ${D.nu} ตัว ลง ${D.L.filter(l=>l.e<0).length} ตัว`);
+}
+const settled=()=>S.end-T.tail,far=()=>S.W-box.clientWidth;
+function hud(){
+  const x=D.n*Math.min(1,t/T.run),i=Math.floor(x);if(!$('hist').width||step!==i||t<T.run){const [g,w,h]=cx($('hist'));hist(g,w,h,D,x)}
+  if(i===step)return;step=i;$('nu').textContent=D.cnt[i][0];$('nd').textContent=D.cnt[i][1];
+  const r=D.secs.map(s=>[s,s.v[i]]).sort((a,b)=>b[1]-a[1]);if(r.length){$('best').textContent=r[0][0].name+' '+pct(r[0][1],1);$('worst').textContent=r[r.length-1][0].name+' '+pct(r[r.length-1][1],1)}
+  $('extremes').hidden=!r.length;
+  const m=Math.max(1,...D.secs.map(s=>Math.max(...s.v.map(Math.abs))));
+  $('secs').replaceChildren(...r.map(([s,v])=>{const e=el('div','sr '+(v>=0?'up':'dn')),b=el('div','sb'),f=el('i');f.style.width=Math.abs(v)/m*50+'%';f.style[v>=0?'left':'right']='50%';b.append(f);e.append(el('span','',s.name),b,el('b','',pct(v,1)));return e}))
+}
+function tick(now){
+  raf=0;if(from!=null){t0=now-from;from=null} /* count from the frame clock alone; a button's clock can be seconds apart from it */
+  const was=t;t=Math.min(S.end,now-t0);paint();
+  if(S.phone&&follow){const k=ez((t-T.run-T.fan-60)/1500);box.scrollLeft=far()*k}
+  if(t>=settled()&&was<settled())buttons();
+  if(t<S.end)raf=requestAnimationFrame(tick);else buttons();
+}
+function paint(){frame(cv.getContext('2d'),S,D,t,hi,dpr,mk);hud()}
+function go(){raf=requestAnimationFrame(tick)}
+function play(){cancelAnimationFrame(raf);hi=null;$('pick').hidden=true;follow=true;step=-1;S.cc=null;if(S.phone)box.scrollLeft=0;if(calm){t=S.end;paint();return}from=0;buttons(1);go()}
+function skip(){from=settled();if(S.phone&&follow)box.scrollTo({left:far()});if(!raf)go()}
+function buttons(on){$('replay').querySelector('span').textContent=on?'ข้าม':'เล่นใหม่';$('replay').querySelector('use').setAttribute('href',on?'#i-skip':'#i-replay')}
+function cards(){
+  const top=u=>S.tiles.filter(c=>c.l.up===u&&c.c===3).map(c=>c.l).concat(S.tiles.filter(c=>c.l.up===u&&c.c===2).map(c=>c.l)).slice(0,3);
+  for(const u of[true,false]){const L=top(u);$(u?'cu':'cd').replaceChildren(...L.map(l=>{const f=l.s.f,b=el('button','card '+(u?'up':'dn'));b.type='button';
+    const h=el('div','ch'),a=el('div');a.append(el('b','sym',l.s.sym),el('small','',l.s.name));const p=el('div','cp');p.append(ico(u?'i-up':'i-dn'),el('b','',pct(l.e)));h.append(a,p);
+    const s=el('div','cs');const q=el('span','pp');for(let i=0;i<CHECKS;i++)q.append(el('i',i<l.sc?'on':''));s.append(q,el('span','',`ตรงทิศ ${l.sc} จาก ${CHECKS} ข้อ`));
+    const c=el('canvas','mini');b.append(h,s,c);b.onclick=()=>sheet(l);b.draw=()=>{const [g,w,hh]=cx(c);candles(g,w,hh,l.s,{n:40,right:50,ema:[[f.e20,'#e6a800']],lv:[[f.lo20,C.up],[f.hi20,C.dn]]})};return b}));
+    if(!L.length)$(u?'cu':'cd').append(el('p','none','ไม่มีหุ้นฝั่งนี้ในช่วงที่เลือก'))}
+  for(const b of document.querySelectorAll('.card'))b.draw();
+}
+function sheet(l){
+  const s=l.s,f=s.f,u=l.up,d=$('sheet');$('st').textContent=s.sym;$('sn').textContent=[s.name,s.sec?SECT[s.sec]:''].filter(Boolean).join(' · ');$('sp').textContent=price(f.px);$('sx').textContent=pct(l.e);$('sx').className=u?'up':l.e<0?'dn':'';$('sl').textContent=`ใน ${n} วันทำการ · วันล่าสุด ${pct(f.day)}`;
+  $('sc').replaceChildren(...l.ck.map(([a,ok,v])=>{const e=el('li',ok?'ok':'no');e.append(ico(ok===true?'i-ok':ok===null?'i-na':'i-x'),el('span','',a),el('b','',v));return e}));$('ss').textContent=`ตรงกับทิศที่หุ้น${u?'ขึ้น':'ลง'} ${l.sc} จาก ${CHECKS} ข้อ`;
+  const row=[['แนวรับ ต่ำสุด 20 วัน',f.lo20],['แนวต้าน สูงสุด 20 วัน',f.hi20],['ราคาที่วอลลุ่มหนาสุด 60 วัน',f.vp.poc]];if(u)row.push(['ตัดขาดทุน 7% ถ้าเข้าราคานี้',f.px*.93],['เป้า 3 เท่าของความเสี่ยง',f.px*1.21]);
+  $('sv').replaceChildren(...row.map(([a,v])=>{const e=el('div');e.append(el('span','',a),el('b','',price(v)),el('small','',pct((v/f.px-1)*100,1)));return e}));
+  cur=s.sym;acts();
+  if(!d.open)d.showModal();d.scrollTop=0;const [g,w,h]=cx($('big'));candles(g,w,h,s,{n:60,right:54,vp:true,ema:[[f.e20,'#e6a800'],[f.e50,'#0fa3b1']],lv:[[f.lo20,C.up],[f.hi20,C.dn]]});
+}
+/* the two buttons of the stock panel. The diary around this page does the work (its list, its chart) and hands over APP;
+   opened by itself, this page has neither, so the buttons stay hidden. */
+const APP=(()=>{try{return EM&&window.frameElement&&window.frameElement.app||null}catch(e){return null}})();
+let cur='';
+function acts(m){
+  $('sact').hidden=!APP;$('smsg').hidden=!m;$('smsg').textContent=m||'';if(!APP)return;
+  const on=APP.has(cur),b=$('sadd');b.disabled=on;b.replaceChildren(ico(on?'i-in':'i-plus'),on?'อยู่ในรายการ':'เพิ่ม');
+  if(on)b.removeAttribute('aria-label');else b.setAttribute('aria-label',`เพิ่ม ${cur} ในหุ้นที่กำลังดู`);$('schart').setAttribute('aria-label',`ดูกราฟ ${cur} ในแอป`);
+}
+$('sadd').onclick=async()=>{const s=cur;$('sadd').disabled=true;let m;try{m=await APP.add(s,src.days[src.days.length-1])}catch(e){m='บันทึกไม่สำเร็จ ลองอีกครั้ง'}if(s===cur)acts(m)};
+$('schart').onclick=()=>APP.chart(cur);
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))$('sheet').close()});$('close').onclick=()=>$('sheet').close();
+function mark(l){hi=l;$('pick').hidden=!l;if(l){$('pt').textContent=l.s.sym+' '+pct(l.e);$('pt').className=l.up?'up':'dn'}cancelAnimationFrame(raf);raf=0;t=S.end;buttons();paint()}
+$('popen').onclick=()=>hi&&sheet(hi);$('pclear').onclick=()=>mark(null);
+cv.addEventListener('click',e=>{
+  if(t<settled()){skip();return}
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,c=S.tiles.find(c=>x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h);
+  if(c){mark(c.l);sheet(c.l);return}
+  if(x>S.x0-6&&x<S.xb+16){const i=Math.max(0,Math.min(D.n,(x-S.x0)/(S.x1-S.x0)*D.n));let b=null,bd=26;for(const l of D.L){const yy=x>S.x1?S.y(l.e)+(l.yb-S.y(l.e))*Math.min(1,(x-S.x1)/(S.xb-S.x1)):S.y(at(l.p,i)),q=Math.abs(yy-y);if(q<bd){bd=q;b=l}}mark(b===hi?null:b);return}
+  if(hi)mark(null)});
+for(const k of['pointerdown','wheel','touchstart'])box.addEventListener(k,()=>{follow=false},{passive:true});
+$('replay').onclick=()=>{if(raf&&t<settled()){follow=true;skip()}else play()};
+$('goL').onclick=()=>{follow=false;box.scrollTo({left:0,behavior:calm?'auto':'smooth'})};$('goT').onclick=()=>{follow=false;box.scrollTo({left:far(),behavior:calm?'auto':'smooth'})};
+box.addEventListener('scroll',()=>{const r=box.scrollLeft>far()/2;$('goL').classList.toggle('on',!r);$('goT').classList.toggle('on',r)},{passive:true});
+for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{n=+b.dataset.n;for(const x of document.querySelectorAll('[data-n]'))x.setAttribute('aria-pressed',x===b);$('sub').textContent=`แต่ละเส้นคือหุ้น 1 ตัว เริ่มที่ราคาปิดเมื่อ ${n} วันทำการก่อน`;setup();play()};
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(src&&!opening&&box.clientWidth!==W0){const e=t>=settled();setup();if(e){t=S.end;paint()}else play()}},150)});
+/* opening the file: with the password the app keeps on this device, or one typed here, which is then kept in the same place */
+const PK='tdPrvTW1.scanPass',saved=()=>{try{return localStorage.getItem(PK)||''}catch(e){return''}};
+const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'short',year:'numeric'})};
+const MSG={load:'กำลังเปิดข้อมูลกระแสตลาด',ask:'ใส่รหัสสแกนตัวเดียวกับที่ใช้เปิดผลสแกน ใส่ครั้งเดียว เครื่องนี้จะจำไว้',pw:'รหัสไม่ตรง หรือรหัสใน GitHub ถูกเปลี่ยน ลองใส่ใหม่อีกครั้ง',nodata:'ยังไม่มีข้อมูลกระแสตลาดของรอบล่าสุด ระบบสร้างให้พร้อมการสแกนทุกวันหลังตลาดปิด ผลสแกนและกราฟยังใช้ได้ตามปกติ',net:'โหลดข้อมูลไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่',old:'เครื่องนี้เปิดหน้านี้ไม่ได้ ลองอัปเดต iOS หรือเปิดด้วย Safari เวอร์ชันใหม่'};
+function say(k){$('msg').hidden=!k;$('app').hidden=!!k;if(!k)return;$('mt').textContent=MSG[k];$('spin').toggleAttribute('hidden',k!=='load');$('pf').hidden=k!=='ask'&&k!=='pw';$('again').hidden=k!=='net'&&k!=='nodata';if(!$('pf').hidden)$('pw').focus()}
+let opening=false;
+async function open(pw,typed){
+  if(opening)return;opening=true;say('load');
+  try{src=await DATA.load('../data/chart/',pw);if(typed)try{localStorage.setItem(PK,pw)}catch(e){}$('pw').value='';
+    const m=src.stocks.length,k=src.stocks.filter(s=>s.sec).length,last=src.days[src.days.length-1];
+    $('day').textContent=`ราคาปิด${day(last)} · หุ้นที่ซื้อขายกันมากที่สุด ${m} ตัว`;$('stale').hidden=Date.now()-Date.parse(last)<6*864e5;
+    $('secn').textContent='ค่าเฉลี่ยของหุ้นทุกตัวในกลุ่ม ให้น้ำหนักเท่ากัน'+(k<m?` ตอนนี้รู้กลุ่มแล้ว ${k} จาก ${m} ตัว ตัวที่เหลือไม่ถูกนับในส่วนนี้`:'');
+    say('');setup();$('nosec').hidden=D.secs.length>0;play()}
+  catch(x){src=null;say(MSG[x.message]?x.message:'net')}
+  opening=false}
+$('pf').onsubmit=e=>{e.preventDefault();const v=$('pw').value;if(v)open(v,true)};$('again').onclick=()=>begin();
+const begin=()=>{const p=saved();p?open(p):say('ask')};
+document.addEventListener('keydown',e=>{if(EM&&e.key==='Escape'&&!$('sheet').open){e.preventDefault();try{parent.document.getElementById('mfDlg').close()}catch(x){}}});
+say('load');
+(document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load('14px "Russo One"'),document.fonts.load('12px "Noto Sans Thai"','ล')]),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(begin,begin);
+}
+
+</script>
+</body>
+</html>
