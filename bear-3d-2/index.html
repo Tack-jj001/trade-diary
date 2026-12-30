@@ -4471,7 +4471,7 @@ const CHART=(()=>{
   const acBusy=(c,Q,o)=>Q.a!==({c:-4,g:-3,d:2,r:5}[o.pose]||0)||Math.abs((o.face<0?360-AC[c].y:AC[c].y)-Q.y)>.5||Q.w%4>.001;
   /* draws one of them with the feet at 0,0 of the current transform */
   function acDraw(c,Q,zs){if(!acWarm(c))return false;const R=AC[c],n=R.f[Q.k],[w,h,x,y]=R.c;ctx.drawImage(R.im,n%R.n*w,Math.floor(n/R.n)*h,w,h,(x/3-30)*zs,(y/3-64)*zs,w/3*zs,h/3*zs);return true}
-  window.__AC={acStep,acDraw,acWarm,ctx:c=>{const o=ctx;ctx=c;return()=>{ctx=o}}};window.__D=()=>{const p=MZ.pos||{};return['e0','u0'].map(k=>{const q=p[k]||{},b=q.b||{};return [Math.round(q.x),'f'+q.f,'y'+Math.round(b.y),'a'+(b.a||0).toFixed(1),b.k,q.tv?'t':''].join(' ')}).join(' | ')};
+  window.__AC={acStep,acDraw,acWarm,ctx:c=>{const o=ctx;ctx=c;return()=>{ctx=o}}};
   function mzWarm(){acWarm('u');acWarm('e')}
   function draw(){raf=0;if(!ctx||!W||!H)return;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
