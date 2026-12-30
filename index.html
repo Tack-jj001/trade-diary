@@ -293,7 +293,7 @@ body{padding-top:var(--alh,0px)}.tabs{top:var(--alh,0px)}
 .card.al-s{border:2px solid var(--dn);background:linear-gradient(180deg,var(--dnbg),var(--card) 160px)}
 .card.al-t{border:2px solid var(--up);background:linear-gradient(180deg,var(--upbg),var(--card) 160px)}
 .alrb{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:3px 12px 3px 8px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
-.wth{display:flex;align-items:center;gap:8px}.wth svg.i{color:var(--accent)}.wts{display:flex;flex-wrap:wrap;gap:2px 16px;margin:-4px 0 10px;padding:0;list-style:none;font-size:14px;color:var(--soft)}.wts b{font-variant-numeric:tabular-nums}#watchWrap:not(:empty){margin-bottom:28px}
+.wth{display:flex;align-items:center;gap:8px}.wth svg.i{color:var(--accent)}.wts{display:flex;flex-wrap:wrap;gap:2px 14px;margin:-4px 0 10px;padding:0;list-style:none;font-size:14px;color:var(--soft)}.wts b{font-variant-numeric:tabular-nums}#watchWrap:not(:empty){margin-bottom:28px}
 .alrb.nr{background:var(--upbg);color:var(--up);box-shadow:inset 0 0 0 1.5px var(--up)}
 .al-s .alrb{background:#c4232b}.al-t .alrb{background:#0e7a3c}.alrb svg.i{width:16px;height:16px}
 
@@ -2022,7 +2022,7 @@ function render(){
       </ol></div>`:`<div class="empty">กำลังโหลด…</div>`;
   }else{
     const wl=watchList(open),ws=new Set(wl.map(w=>w.s)),rest=open.filter(s=>!ws.has(s)),cn=r=>wl.filter(w=>w.r===r).length;
-    $('watchWrap').innerHTML=wl.length?`<h2 class="wth">${icon('watch')}หุ้นที่ต้องดูวันนี้ (${wl.length})</h2>${wl.length>1?`<ul class="wts">${[[0,'หลุดจุดตัดขาดทุน','dn'],[1,'ถึงเป้าขาย','up'],[2,`ห่างเป้าขายไม่เกิน ${NEAR}%`,'up']].filter(x=>cn(x[0])).map(x=>`<li>${x[1]} <b class="${x[2]}">${cn(x[0])}</b> ตัว</li>`).join('')}</ul>`:''}`+wl.map(w=>holdCard(w.s,w.r===2)).join(''):'';
+    $('watchWrap').innerHTML=wl.length?`<h2 class="wth">${icon('watch')}หุ้นที่ต้องดูวันนี้ (${wl.length})</h2>${wl.length>1?`<ul class="wts">${[[0,'หลุดจุดตัดขาดทุน','dn'],[1,'ถึงเป้าขาย','up'],[2,'ใกล้เป้าขาย','up']].filter(x=>cn(x[0])).map(x=>`<li>${x[1]} <b class="${x[2]}">${cn(x[0])}</b> ตัว</li>`).join('')}</ul>`:''}`+wl.map(w=>holdCard(w.s,w.r===2)).join(''):'';
     $('holdList').innerHTML=(open.length?rest.length?`<h2>${wl.length?'หุ้นที่ถืออยู่ตัวอื่น':'หุ้นที่ถืออยู่'} (${rest.length})</h2>`:'':'<h2>ตอนนี้ไม่ได้ถือหุ้นตัวไหน</h2>')+rest.map(s=>holdCard(s)).join('');layBars($('watchWrap'));layBars($('holdList'));
   }
   renderCash();
