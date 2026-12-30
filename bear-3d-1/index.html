@@ -4452,15 +4452,15 @@ const CHART=(()=>{
   const BR={im:null,c:[134, 138, 47, 58],n:9,f:{}},BRA='g65i1d34r',BRN='i0 i1 i2 i3 i4 i5 i6 i7 is d0 d1 d2 d3 d4 d5 d6 d7 ds r0 r1 r2 r3 r4 r5 r6 r7 rs g0 g1 g2 g3 g4 g5 g6 g7 gs 10 12 14 16 1s 30 32 34 36 3s 40 42 44 46 4s 50 52 54 56 5s 60 62 64 66 6s it ih ib db rb gb'.split(' ');BRN.forEach((k,i)=>BR.f[k]=i);
   function brWarm(){if(BR.im)return BR.im.ok;const i=new Image();BR.im=i;i.onload=()=>{i.ok=1;redraw()};i.onerror=()=>{setTimeout(()=>{BR.im=null},4000)};i.src=SPRB+'bear-a.webp';return 0}
   function brStep(Q,o,dt){/* o: pose, dist (px walked in units of the drawing), go (walking), face, still, now */
-    const to={g:-3,i:0,d:2,r:5}[o.pose]||0;
+    let to={g:-3,i:0,d:2,r:5}[o.pose]||0;
     if(o.still||Q.a==null){Q.a=to;Q.t=o.face;Q.w=0;Q.q=0;Q.go=0}
-    else{const d=to-Q.a,v=Math.min(Math.abs(d),dt*Math.max(9,Math.min(24,Math.abs(d)*11)));Q.a+=Math.sign(d)*v;
-      const e=o.face-Q.t;Q.t+=Math.sign(e)*Math.min(Math.abs(e),dt*9);
+    else{const tn=o.face*Q.t<0;if(tn)to=0;/* the arm comes down before it turns round */const d=to-Q.a,v=Math.min(Math.abs(d),dt*Math.max(9,Math.min(24,Math.abs(d)*11)));Q.a+=Math.sign(d)*v;
+      const e=tn&&Math.abs(Q.a)>1?0:o.face-Q.t;Q.t+=Math.sign(e)*Math.min(Math.abs(e),dt*9);
       if(o.go){Q.w=(Q.w+Math.min(o.dist/30*8,dt*22))%8;Q.go=Math.min(1,Q.go+dt*6)}else{Q.go=Math.max(0,Q.go-dt*6);if(Q.w%4>.001)Q.w=Math.min(Math.ceil(Q.w/4-1e-6)*4,Q.w+dt*16)%8}}
     const wk=!o.still&&(o.go||Q.w%4>.001),A=BRA[Math.max(0,Math.min(8,Math.round(Q.a)+3))],bl=o.still||wk?0:(o.now+700)%3700;
-    let k;if(A==='i'&&Math.abs(Q.t)<.5)k='it';else if(wk)k=A+(/[idrg]/.test(A)?Math.floor(Q.w)%8:Math.floor(Q.w/2)*2%8);
+    let k;if(/[i15]/.test(A)&&Math.abs(Q.t)<.5)k='it';else if(wk)k=A+(/[idrg]/.test(A)?Math.floor(Q.w)%8:Math.floor(Q.w/2)*2%8);
     else k=bl>0&&bl<170&&/[idrg]/.test(A)?(A==='i'&&(bl<50||bl>120)?'ih':A+'b'):A+'s';
-    Q.sx=A==='i'?(Q.t<0?-1:1):Math.max(.3,Math.abs(Q.t))*(Q.t<0?-1:1);Q.k=k;return Q}
+    Q.sx=Q.t<0?-1:1;Q.k=k;return Q}
   /* draws the bear with its feet at 0,0 of the current transform */
   function brDraw(Q,zs){if(!brWarm())return false;const n=BR.f[Q.k]==null?BR.f.is:BR.f[Q.k],[w,h,x,y]=BR.c;ctx.drawImage(BR.im,n%BR.n*w,Math.floor(n/BR.n)*h,w,h,(x/3-30)*zs,(y/3-64)*zs,w/3*zs,h/3*zs);return true}
   function mzImg(kind,pose,f){const k=kind+pose+f;let im=MZ.img[k];
