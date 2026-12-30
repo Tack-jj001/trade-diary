@@ -12,11 +12,11 @@ async function drag(F,x1,y1,x2,y2){const r=F.$('#chCv').getBoundingClientRect();
 const ok=(n,c,x)=>o.push((c?'ok   ':'FAIL ')+n+(x!==undefined?'  '+(typeof x==='string'?x:JSON.stringify(x)):''));
 async function shots(){for(const x of L){const F=await frame(),[s,tf,m,b,y]=x.split(':');F.$('[data-chart="'+s+'"]').click();await ready(F);if(tf&&tf!=='0'){F.$('[data-chtf="'+tf+'"]').click();await w(200);await ready(F)}if(m){F.$('[data-dmo="'+m+'"]').click();await w(m==='lost'?6500:900);await ready(F)}if(b){F.$('#'+b).click();await w(q.get('b')?+q.get('b'):1500)}if(+y)F.$('.chb').scrollTop=+y;await w(700);
   const cb=F.$('.chb'),z=F.$('#chZoom').getBoundingClientRect();o.push(x+' | '+strip(F)+' | over '+over(F)+' cut '+cut(F)+' zoomrow '+Math.round(z.bottom)+'/'+H+' chart '+F.$('#chWrap').offsetHeight+' err '+JSON.stringify(F.N.__E))}}
-async function all(){const F=await frame(),A=F.N.__T.st;F.$('[data-chart="DEMO1"]').click();await ready(F);await w(1500);let s=st(F);
+async function all(){const F=await frame(),A=F.N.__T.st;for(const k of Object.keys(F.N.__T.prefs()))if(/^cd_/.test(k))delete F.N.__T.prefs()[k];F.$('[data-chart="DEMO1"]').click();await ready(F);await w(1500);let s=st(F);
   const n0=s.bars.length,last=s.bars[n0-1].t;ok('daily opens',last==='2026-12-29',[n0,last]);ok('daily live strip',/^live/.test(strip(F)),strip(F));
   const b0=JSON.stringify(s.bars);await w(2500);ok('daily bars untouched by live price',JSON.stringify(st(F).bars)===b0);
   const a0=JSON.stringify(s.ana);ok('analysis from closed days',s.ana&&s.ana.n===n0);
-  F.$('[data-chm="h"]').click();await drag(F,120,120,140,150);ok('daily line saved',F.N.__T.prefs().cd_44454d4f31?.lines?.length>=1,F.N.__T.prefs().cd_44454d4f31?.lines?.length);const dl=st(F).lines.length;
+  F.$('[data-chm="h"]').click();await drag(F,120,120,140,150);ok('daily line saved',F.N.__T.prefs().cd_44454d4f31?.lines?.length===1,F.N.__T.prefs().cd_44454d4f31?.lines?.length);const dl=st(F).lines.length;
   for(const tf of[1,5]){F.$('[data-chtf="'+tf+'"]').click();await w(100);await ready(F);await w(1300);s=st(F);const n=s.bars.length,p1=s.bars[n-1].c;
     ok(tf+'m bars',n>400&&/T/.test(s.bars[0].t),[n,s.bars[0].t,s.bars[n-1].t]);ok(tf+'m order',s.bars.every((b,i)=>!i||b.t>s.bars[i-1].t));ok(tf+'m hi/lo',s.bars.every(b=>b.h>=Math.max(b.o,b.c)&&b.l<=Math.min(b.o,b.c)));
     ok(tf+'m no daily lines',s.lines.length===(tf===1?0:0),s.lines.length);const seen=new Set(),hs=[];for(let k=0;k<8;k++){await w(900);seen.add(st(F).bars.at(-1).c);hs.push(F.$('#chWrap').offsetHeight)}ok(tf+'m chart height only shrinks',hs.every((x,i)=>!i||x<=hs[i-1]),hs.join());ok(tf+'m price moves',seen.size>3,[...seen]);ok(tf+'m strip = last bar',F.$('#rtP').textContent===st(F).bars.at(-1).c.toFixed(2));
