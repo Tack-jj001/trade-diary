@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Test frame</title><body style="margin:0;background:#888;font:12px system-ui"><div id="f"></div><pre id="o" style="background:#fff;margin:0;white-space:pre-wrap"></pre><script>
 const q=new URLSearchParams(location.search),W=+q.get('w')||393,H=+q.get('h')||852,o=[],w=ms=>new Promise(r=>setTimeout(r,ms)),L=(q.get('s')||'').split(',');
 const box=document.createElement('div');box.style.cssText='display:flex;gap:6px';const R=document.getElementById('f').attachShadow({mode:'closed'});R.append(box);
-const mk=async()=>{const i=document.createElement('iframe');i.width=W;i.height=H;i.style.cssText='border:0;background:#fff;flex:none';if(q.get('d'))i.style.colorScheme='dark';i.src='index.html?v='+Date.now();box.append(i);await new Promise(r=>i.onload=r);await w(1200);const d=i.contentDocument;d.head.insertAdjacentHTML('beforeend','<style>::-webkit-scrollbar{display:none}</style>');d.documentElement.dataset.theme=q.get('d')?'dark':'light';d.documentElement.style.colorScheme=q.get('d')?'dark':'light';return i};
+const mk=async()=>{const i=document.createElement('iframe');i.width=W;i.height=H;i.style.cssText='border:0;background:#fff;flex:none';if(q.get('d'))i.style.colorScheme='dark';i.src=(q.get('live')?'../index.html':'index.html')+'?v='+Date.now();box.append(i);await new Promise(r=>i.onload=r);await w(1200);const d=i.contentDocument;d.head.insertAdjacentHTML('beforeend','<style>::-webkit-scrollbar{display:none}</style>');d.documentElement.dataset.theme=q.get('d')?'dark':'light';d.documentElement.style.colorScheme=q.get('d')?'dark':'light';return i};
 const act=async(i,a)=>{const d=i.contentDocument,N=i.contentWindow,k=a.indexOf(':'),c=a.slice(0,k),v=a.slice(k+1);if(c==='tab'){d.getElementById('tb-'+v).click();await w(500)}else if(c==='y')N.scrollTo(0,+v);else if(c==='to'){d.querySelector(v).scrollIntoView({block:'start'})}else if(c==='c'){d.querySelector(v).click();await w(500)}else if(c==='in'){const e=d.querySelector(v);let p=e;while(p&&!(p.scrollHeight>p.clientHeight+10&&/auto|scroll/.test(N.getComputedStyle(p).overflowY)))p=p.parentElement;if(p)p.scrollTop+=e.getBoundingClientRect().top-120}else if(c==='w')await w(+v);else if(c==='e')N.__ev(v)};
 const over=i=>{const d=i.contentDocument;return d.documentElement.scrollWidth>W?'OVERFLOW '+d.documentElement.scrollWidth:'ok'};
 async function test(){let bad=0;const ck=(n,c,x='')=>{if(!c)bad++;o.push((c?'ok   ':'FAIL ')+n+(x!==''?' | '+x:''))};
@@ -37,6 +37,22 @@ async function test(){let bad=0;const ck=(n,c,x='')=>{if(!c)bad++;o.push((c?'ok 
  window.__i=i;o.push('errors '+JSON.stringify(N.__E));ck('no script error',!N.__E.length);
  const before=E('JSON.stringify(trades)');const names=E("typeof makeBak+' '+typeof parseBak+' '+typeof saveBak");o.push('bak '+names);
  ck('other storage untouched',other()===o0,Object.keys(localStorage).join(' '));o.push(bad?'BAD '+bad:'ALL OK')}
-(async()=>{if(q.get('test'))await test();else{for(const l of L){const i=await mk();for(const a of l.split('|').filter(Boolean))await act(i,a);o.push(l+' | '+over(i)+' '+JSON.stringify(i.contentWindow.__E))}}
+// live app check: only where the live app has no trades of its own (never on a device in use); puts everything back after
+async function liveT(){const K='tradeDiary.v1',tr=x=>{try{return JSON.parse(x).trades||[]}catch(e){return[]}},ks=()=>Object.keys(localStorage).filter(k=>/^tradeDiary/.test(k));
+ if(tr(localStorage.getItem(K)).length){o.push('STOP live app has trades here, nothing done');return}
+ const seed=localStorage.getItem('tdPrvTW1.v1');if(!seed||!tr(seed).length){o.push('no sample data');return}
+ const keep=ks().map(k=>[k,localStorage.getItem(k)]);let bad=0;const ck=(n,c,x='')=>{if(!c)bad++;o.push((c?'ok   ':'FAIL ')+n+(x!==''?' | '+x:''))};
+ try{localStorage.setItem(K,seed);for(const m of['top','near','rest','form','dash']){const i=await mk(),d=i.contentDocument,N=i.contentWindow,S=id=>[...d.querySelectorAll(id+' .sym')].map(e=>e.dataset.open),T=x=>(d.querySelector(x)||{}).textContent||'';
+  d.querySelectorAll('.alf [data-alack]').forEach(b=>b.click());await w(300);
+  if(m==='top'){const a=S('#watchWrap'),b=S('#holdList');ck('order',a.join(' ')==='SNKX FLYX TWIN UPLB',a.join(' '));ck('no stock twice',new Set([...a,...b]).size===a.length+b.length,b.join(' '));ck('counts',T('#watchWrap h2').includes('('+a.length+')')&&T('#holdList h2').includes('('+b.length+')'),T('#watchWrap h2')+' / '+T('#holdList h2'));ck('near stop label',/ใกล้จุดตัดขาดทุน/.test(d.querySelectorAll('#watchWrap .card')[2].querySelector('.alrb').textContent));ck('no sample banner',!/หน้าตัวอย่าง/.test(d.body.innerText));
+   for(const v of['scan','hist','dash','news','office']){d.getElementById('tb-'+v).click();await w(700);ck('tab '+v,d.querySelector('.band').offsetHeight<60&&over(i)==='ok',d.querySelector('.band').offsetHeight+' '+T('#miniSum'))}d.getElementById('tb-hold').click();await w(400)}
+  if(m==='near'){d.querySelectorAll('#watchWrap .card')[2].scrollIntoView();N.scrollBy(0,-90)}
+  if(m==='rest'){d.querySelector('#holdList h2').scrollIntoView();N.scrollBy(0,-90)}
+  if(m==='form'){[...d.querySelectorAll('button')].find(b=>b.textContent.trim()==='จดไม้ใหม่').click();await w(400);d.querySelector('label[for=suD]').click();ck('entry methods',d.querySelectorAll('input[name=setup]').length===5,[...d.querySelectorAll('#suWrap label')].map(e=>e.textContent).join(' '));d.getElementById('suWrap').scrollIntoView({block:'center'})}
+  if(m==='dash'){d.getElementById('tb-hist').click();await w(500);const e=d.querySelector('#setupWrap');ck('stats',/Double Bottom/.test(e.textContent)&&/Squeeze/.test(e.textContent));e.scrollIntoView();N.scrollBy(0,-90)}
+  await w(300)}
+  ck('trades untouched by the live app',JSON.stringify(tr(localStorage.getItem(K)))===JSON.stringify(tr(seed)),tr(seed).length+' trades')}
+ finally{for(const k of ks())localStorage.removeItem(k);for(const[k,v]of keep)localStorage.setItem(k,v)}o.push('put back '+keep.length+' keys');o.push(bad?'BAD '+bad:'ALL OK')}
+(async()=>{if(q.get('live'))await liveT();else if(q.get('test'))await test();else{for(const l of L){const i=await mk();for(const a of l.split('|').filter(Boolean))await act(i,a);o.push(l+' | '+over(i)+' '+JSON.stringify(i.contentWindow.__E))}}
 await w(500);document.getElementById('o').textContent=o.join('\n');document.title='done'})().catch(e=>{document.getElementById('o').textContent=o.join('\n')+' CRASH '+e.stack;document.title='done'})
 </script>
