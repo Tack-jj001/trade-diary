@@ -48,10 +48,10 @@ h1{font:400 clamp(27px,8vw,34px)/1.05 "Russo One",var(--sans);letter-spacing:.01
 .big small{font-size:.45em;font-weight:600;margin-inline-start:6px}.cur{font-size:13px;font-weight:600;opacity:.85;margin:22px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}.cur:first-child{margin-top:0;padding-top:0;border:0}
 .note{font-size:13px;opacity:.85;margin:10px 0 0}
 /* every tab but the holdings: one row with the name and the total */
-.band.mini{padding:10px 0}.band.mini .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.band.mini{padding:10px 0}.band.mini .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
 .band.mini h1{font-size:17px;white-space:nowrap}.band.mini #status,.band.mini #fxBar,.band.mini #sumWrap{display:none}
-.mns{margin:0;text-align:end;font-size:13px;line-height:1.3}.mns>span{display:block}.mns>span+span{margin-top:4px}.mns i{font-style:normal;opacity:.85;margin-inline-end:6px}
-.mns b{display:inline-block;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}.mns b.up,.mns b.dn{padding:1px 8px}
+.mns{display:grid;grid-template-columns:auto auto;gap:4px 8px;align-items:baseline;justify-content:end;margin:0 0 0 auto;font-size:13px;line-height:1.3}.mns[hidden]{display:none}.mns>span{display:contents}.mns i{font-style:normal;opacity:.85}
+.mns b{justify-self:end;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}.mns b.up,.mns b.dn{padding:1px 8px}
 .tabs{display:flex;gap:8px;padding-top:14px;padding-bottom:6px;position:sticky;top:0;background:var(--bg);z-index:3}
 .tabs button{flex:1;min-height:46px;border:1px solid var(--rule);background:var(--card);border-radius:12px;font-weight:600;display:flex;gap:8px;align-items:center;justify-content:center;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -154,7 +154,7 @@ dialog::backdrop{background:rgba(5,15,18,.55)}
 .chk{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;min-height:44px;font-weight:600}.chk[hidden]{display:none!important}.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--teal)}
 .tag.su{background:var(--card);color:var(--soft);border:1px solid var(--rule);font-weight:600}
 .fsu{display:grid;gap:6px}.fsu>p{margin:0;font-size:14px;font-weight:600}.fsu>p span{font-weight:400;color:var(--soft)}
-.seg.su5{gap:1px;background:var(--rule)}.seg.su5 label{background:var(--bg);font-size:15px;min-height:44px;padding:4px 6px;text-align:center}.seg.su5 label[for=suN]{grid-column:1/-1}
+.seg.su5{gap:1px;background:var(--rule)}.seg.su5 label{background:var(--bg);font-size:15px;min-height:44px;padding:4px 6px;text-align:center}.seg.su5 label[for=suN]{grid-column:1/-1}.seg.su5 input:not(:checked)+label[for=suN]{color:var(--soft)}
 .seg.su3{grid-template-columns:repeat(3,minmax(0,1fr))}.seg.su3 label{font-size:14px;line-height:1.25;min-height:44px;padding:4px 6px;text-align:center}
 .rsb{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 12px;border-radius:14px;border:1px solid transparent}
 .rsb b{font-size:24px;line-height:1.2}.rsb span{font-size:14px}
@@ -293,8 +293,8 @@ body{padding-top:var(--alh,0px)}.tabs{top:var(--alh,0px)}
 .card.al-s{border:2px solid var(--dn);background:linear-gradient(180deg,var(--dnbg),var(--card) 160px)}
 .card.al-t{border:2px solid var(--up);background:linear-gradient(180deg,var(--upbg),var(--card) 160px)}
 .alrb{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:3px 12px 3px 8px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
-.wth{display:flex;align-items:center;gap:8px}.wth svg.i{color:var(--accent)}.wts{margin:-4px 0 10px}
-.card.nr-t{border:2px solid var(--up)}.alrb.nr{background:var(--upbg);color:var(--up);box-shadow:inset 0 0 0 1.5px var(--up)}
+.wth{display:flex;align-items:center;gap:8px}.wth svg.i{color:var(--accent)}.wts{display:flex;flex-wrap:wrap;gap:2px 16px;margin:-4px 0 10px;padding:0;list-style:none;font-size:14px;color:var(--soft)}.wts b{font-variant-numeric:tabular-nums}#watchWrap:not(:empty){margin-bottom:28px}
+.alrb.nr{background:var(--upbg);color:var(--up);box-shadow:inset 0 0 0 1.5px var(--up)}
 .al-s .alrb{background:#c4232b}.al-t .alrb{background:#0e7a3c}.alrb svg.i{width:16px;height:16px}
 
 /* buy-and-keep stocks */
@@ -787,7 +787,7 @@ a.btn.pri{color:#fff}
       <label>จำนวนหุ้น<input id="fQty" inputmode="decimal" placeholder="0"></label>
       <label>ราคาต่อหุ้น (<b class="cu">บาท</b>)<input id="fPx" inputmode="decimal" placeholder="0.00"></label>
     </div>
-    <div class="fsu" id="suWrap"><p>วิธีเข้าไม้ <span>ใช้ทำสถิติว่าแบบไหนได้ผลดีกว่า</span></p><div class="seg su5" role="radiogroup" aria-label="วิธีเข้าไม้"><input type="radio" name="setup" id="suN" value="" checked><label for="suN">ไม่ระบุ</label><input type="radio" name="setup" id="suB" value="bo"><label for="suB">ทะลุจุดสูงสุด</label><input type="radio" name="setup" id="suP" value="pb"><label for="suP">ซื้อตอนย่อ</label><input type="radio" name="setup" id="suD" value="db"><label for="suD">Double Bottom</label><input type="radio" name="setup" id="suS" value="sq"><label for="suS">Squeeze</label></div></div>
+    <div class="fsu" id="suWrap"><p>วิธีเข้าไม้ <span>ใช้ทำสถิติว่าแบบไหนได้ผลดีกว่า</span></p><div class="seg su5" role="radiogroup" aria-label="วิธีเข้าไม้"><input type="radio" name="setup" id="suB" value="bo"><label for="suB">ทะลุจุดสูงสุด</label><input type="radio" name="setup" id="suP" value="pb"><label for="suP">ซื้อตอนย่อ</label><input type="radio" name="setup" id="suD" value="db"><label for="suD">Double Bottom</label><input type="radio" name="setup" id="suS" value="sq"><label for="suS">Squeeze</label><input type="radio" name="setup" id="suN" value="" checked><label for="suN">ไม่ระบุ</label></div></div>
     <label class="chk" id="openWrap"><input type="checkbox" id="fOpen">เป็นยอดยกมา (หุ้นที่ถือไว้ก่อนเริ่มจด)</label>
     <p class="sample" id="openHint" style="margin:-4px 0 0" hidden>ยอดยกมาไม่หักเงินสด ถ้าเป็นไม้ที่เพิ่งซื้อ ไม่ต้องติ๊กช่องนี้</p>
     <label id="fCashWrap" hidden><span id="fCashLbl" style="color:inherit;font-weight:600">จ่ายจากบัญชีเงินสด</span><select id="fCash"></select></label>
@@ -2022,7 +2022,7 @@ function render(){
       </ol></div>`:`<div class="empty">กำลังโหลด…</div>`;
   }else{
     const wl=watchList(open),ws=new Set(wl.map(w=>w.s)),rest=open.filter(s=>!ws.has(s)),cn=r=>wl.filter(w=>w.r===r).length;
-    $('watchWrap').innerHTML=wl.length?`<h2 class="wth">${icon('watch')}หุ้นที่ต้องดูวันนี้ (${wl.length})</h2><p class="sample wts">${[[0,'หลุดจุดตัดขาดทุน'],[1,'ถึงเป้าขาย'],[2,`ใกล้เป้าขาย (อีกไม่เกิน ${NEAR}%)`]].filter(x=>cn(x[0])).map(x=>`${x[1]} ${cn(x[0])} ตัว`).join(' · ')}</p>`+wl.map(w=>holdCard(w.s,w.r===2)).join(''):'';
+    $('watchWrap').innerHTML=wl.length?`<h2 class="wth">${icon('watch')}หุ้นที่ต้องดูวันนี้ (${wl.length})</h2>${wl.length>1?`<ul class="wts">${[[0,'หลุดจุดตัดขาดทุน','dn'],[1,'ถึงเป้าขาย','up'],[2,`ห่างเป้าขายไม่เกิน ${NEAR}%`,'up']].filter(x=>cn(x[0])).map(x=>`<li>${x[1]} <b class="${x[2]}">${cn(x[0])}</b> ตัว</li>`).join('')}</ul>`:''}`+wl.map(w=>holdCard(w.s,w.r===2)).join(''):'';
     $('holdList').innerHTML=(open.length?rest.length?`<h2>${wl.length?'หุ้นที่ถืออยู่ตัวอื่น':'หุ้นที่ถืออยู่'} (${rest.length})</h2>`:'':'<h2>ตอนนี้ไม่ได้ถือหุ้นตัวไหน</h2>')+rest.map(s=>holdCard(s)).join('');layBars($('watchWrap'));layBars($('holdList'));
   }
   renderCash();
@@ -2355,7 +2355,7 @@ function holdCard(s,near){
   }
   /* a sell can come before the plan says so: every card still held gets a plain sell button, unless the stop or target button already shows */
   const al=alertHTML(s,p),sb=s.qty>0&&!al.includes('data-sellnow')?`<button class="btn" data-sellnow="${esc(s.sym)}" data-sk="m">${icon('dna')}บันทึกขาย</button>`:'',cb=CHART.btn(s.sym),early=sb||cb?`<div class="acts">${sb}${cb}</div>`:'';
-  return `<div class="card${AL.cls(s,p)}${near?' nr-t':''}">${near?`<div class="alrw"><p class="alrb nr">${icon('al-up')}<span>ใกล้เป้าขาย อีก ${nf2.format(planState(s.sym,p).t.d)}%</span></p></div>`:AL.ribbon(s,p)}
+  return `<div class="card${AL.cls(s,p)}">${near?`<div class="alrw"><p class="alrb nr">${icon('al-up')}<span>ใกล้เป้าขาย อีก ${nf2.format(planState(s.sym,p).t.d)}%</span></p></div>`:AL.ribbon(s,p)}
     <div class="hd"><button class="sym" data-open="${esc(s.sym)}" aria-label="ดูทุกไม้ของ ${esc(s.sym)}">${esc(s.sym)}${icon('go')}</button>
     ${u?`<div class="plv ${cls(u.pl)}">${arrow(u.pl)}${sg(u.pl)} <span style="font-size:13px">${cu(s.cur)}</span><small>${pct(u.pct)}</small></div>`:'<div class="plv flat" style="font-size:14px;font-weight:600">กรอกราคาปัจจุบัน<small>เพื่อดูกำไรขาดทุน</small></div>'}</div>
     <p class="meta">ถือ <b>${nfq.format(s.qty)}</b> หุ้น · ต้นทุนเฉลี่ย <b>${nfp.format(s.avg)}</b> · ต้นทุนรวม <b>${m2(s.cost)}</b> ${cu(s.cur)}</p>
