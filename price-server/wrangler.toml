@@ -1,6 +1,12 @@
 name = "price-receiver"
 main = "worker.mjs"
 compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# no request logs are kept, so the passcode header can never end up in one
+[observability]
+enabled = false
 
 [[durable_objects.bindings]]
 name = "RECEIVER"

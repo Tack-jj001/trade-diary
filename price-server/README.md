@@ -22,11 +22,28 @@
 
 ห้ามใส่ค่าเหล่านี้ใน repo นี้ เพราะหน้าเว็บของ repo เปิดเป็นสาธารณะ
 
-## วางบน Cloudflare Workers
+## วางบน Cloudflare Workers (แบบฟรี)
 
-1. หน้า Workers & Pages กด Create application เลือก GitHub แล้วเลือก repo นี้ ตั้ง root directory เป็น `price-server` ชื่อ Worker ต้องเป็น `price-receiver`
-2. ตั้งให้ build เฉพาะเมื่อไฟล์ใน `price-server` เปลี่ยน เพราะ repo นี้มีข้อมูลใหม่เข้าทุกวัน
-3. Settings, Variables and Secrets ใส่ 3 ค่าข้างบน ชนิด Secret แล้วกด Deploy
+ต้องมีโฟลเดอร์ `price-server` อยู่บน branch ที่ Cloudflare ใช้ (ค่าเริ่มต้นคือ `main`) ก่อนเชื่อม
+
+1. Workers & Pages กด Create application เลือก GitHub ให้สิทธิ์แบบ Only select repositories เฉพาะ repo นี้
+2. ชื่อ Worker ต้องเป็น `price-receiver` ช่อง root directory ใส่ `price-server` ช่อง build command เว้นว่าง ช่อง deploy command ใช้ค่าเดิม `npx wrangler deploy` แล้วกด Save and Deploy
+3. Settings, Build, Build watch paths ใส่ `price-server/*` เพราะ repo นี้มีข้อมูลใหม่เข้าทุกวัน
+4. Settings, Variables and Secrets ใส่ 3 ค่าข้างบน เลือกชนิด Secret เท่านั้น แล้วกด Deploy
+
+ก่อนใส่ค่าครบ เซิร์ฟเวอร์จะไม่ให้ราคาใคร
+
+### โควตาแบบฟรี (อ่านจากเอกสาร Cloudflare ที่บันทึกไว้ 30 ถึง 31 ธ.ค. 2026)
+
+| โควตาต่อวัน | แบบฟรีให้ | เปิดกราฟค้างไว้ 16 ชั่วโมง (ก่อนเปิดถึงหลังปิดตลาด) |
+|---|---|---|
+| คำขอ | 100,000 | ไม่เกินราว 58,600 |
+| เวลาทำงานของ Durable Object | 13,000 GB-s | ไม่เกินราว 7,400 |
+
+แอปถามราคาใหม่ราว 1 วินาทีหลังได้คำตอบ และหยุดถามเมื่อปิดกราฟหรือสลับไปแอปอื่น เปิดค้างพร้อมกันสองเครื่องทั้งวันอาจเกิน
+ถ้าเกิน ราคาหยุดจน 7:00 น. เวลาไทย (00:00 UTC)
+
+ใช้วิธีถามราคาแทนการต่อสตรีม MQTT ของ Webull: Durable Object ที่เปิดสายออกค้างไว้ถูกกันไม่ให้หลับได้แค่ 15 นาทีต่อสาย และสตรีมส่งได้สูงสุด 3 ครั้งต่อวินาที จึงเร็วขึ้นไม่มาก
 
 ## วางบนเครื่องที่รัน Node 20 ขึ้นไป
 
