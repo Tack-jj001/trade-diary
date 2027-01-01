@@ -408,7 +408,8 @@ def build(uni, universe_count, got, read, asof, source):
         # when the stock does not pass the Trend Template; marked gx and shown only with that filter.
         gold = m.get('gc') is not None and 1 <= m['gc'] <= GC_DAYS
         # So is a Double Bottom (W) that is forming or broke out lately; shown only with its own filter.
-        gx = not strict and not loose and (gold or bool(m.get('db')))
+        # And a stock whose EMA 9 closed above EMA 15 on the last day (ema_cross.py).
+        gx = not strict and not loose and (gold or bool(m.get('db')) or bool(m.get('ec')))
         if strict or loose or gx:
             passed.append({
                 'sym': s, 'name': uni[s]['name'], 'ex': uni[s]['ex'], 'rs': m['rs'],
@@ -434,6 +435,8 @@ def build(uni, universe_count, got, read, asof, source):
                 passed[-1]['gx'] = True
             if m.get('db'):
                 passed[-1]['db'] = m['db']
+            if m.get('ec'):
+                passed[-1]['ec'] = m['ec']
     passed.sort(key=lambda x: (-x['rs'], x['fromHi'], x['sym']))
     # volume that came in over the last UV_NEW days first, then the most volume above normal
     outside.sort(key=lambda x: (x['fl']['l'] >= UV_NEW, -x['fl']['e'], x['sym']))
@@ -443,6 +446,8 @@ def build(uni, universe_count, got, read, asof, source):
         'universe': universe_count, 'read': read, 'liquid': n, 'count': sum(1 for x in passed if not x.get('u50') and not x.get('gx')), 'below50': sum(1 for x in passed if x.get('u50')),
         'golden': sum(1 for x in passed if x.get('gc')), 'gcDays': GC_DAYS,
         'wdb': [sum(1 for x in passed if (x.get('db') or {}).get('s') == k) for k in 'bf'],
+        # EMA 9 over EMA 15 on the last day: price above EMA 200, and still at or under it
+        'wec': [sum(1 for x in passed if x.get('ec') and (x['px'] > x['ec'][2]) == up) for up in (True, False)],
         'fl': {'x': UV_X, 'calm': UV_CALM, 'days': UV_DAYS, 'win': UV_WIN, 'build': UV_BUILD, 'heavy': UV_HEAVY, 'min': UV_MIN, 'new': UV_NEW},
         'rules': {'minPrice': MIN_PRICE, 'minVol50': MIN_VOL50, 'minRS': MIN_RS},
         'source': source,
