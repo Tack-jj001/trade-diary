@@ -5148,7 +5148,7 @@ const CHART=(()=>{
     if(!on){I.style.minHeight='';fit();return}const pl=vtPlan();if(VT.k===1&&VT.i>=pl.st.length)VT.k=2;
     const x='<button type="button" class="vtx" data-vt="x" aria-label="ปิด ให้กระทิงกับหมีกลับไป"><svg class="i"><use href="#ic-x"/></svg></button>',s=pl.st[VT.i],pc=v=>`${v>=pl.c?'+':'−'}${nf2.format(Math.abs(v/pl.c-1)*100)}%`;
     const h=VT.k===1?`<button type="button" class="vtb" data-vt="n"><b class="vtw">${s.w==='u'?'กระทิง':'หมี'}<small>${VT.i+1}/${pl.st.length} แตะเพื่อไปต่อ</small></b>${s.h}</button>${x}<i class="vtt"></i>`
-      :`<div class="vte"><p class="vth">${pl.end.t}</p>${(pl.rows||pl.lv).length?`<div class="vtl">${(pl.rows||pl.lv).map(l=>`<span class="vtr">${l.n} <b class="${l.s?'up':'dn'}">${fp(l.p)}</b> <small>${pc(l.p)}</small></span>`).join('')}</div>`:''}<div class="vta"><p class="vtn">${pl.end.n}</p><button type="button" class="vxb" data-vt="r"><svg class="i"><use href="#ic-redraw"/></svg>เล่าใหม่</button><button type="button" class="vxb" data-vx><svg class="i"><use href="#ic-vpx"/></svg>อธิบาย</button></div></div>${x}`;
+      :`<div class="vte"><p class="vth">${pl.end.t}</p>${(pl.rows||pl.lv).length?`<div class="vtl">${(pl.rows||pl.lv).map(l=>`<span class="vtr">${l.n} <b class="${l.s?'up':'dn'}">${fp(l.p)}</b> <small>${l.x!=null?l.x:pc(l.p)}</small></span>`).join('')}</div>`:''}<div class="vta"><p class="vtn">${pl.end.n}</p><button type="button" class="vxb" data-vt="r"><svg class="i"><use href="#ic-redraw"/></svg>เล่าใหม่</button><button type="button" class="vxb" data-vx><svg class="i"><use href="#ic-vpx"/></svg>อธิบาย</button></div></div>${x}`;
     if(h!==VT.html){const nu=VT.key!==VT.k+'|'+VT.i;VT.key=VT.k+'|'+VT.i;VT.html=h;e.innerHTML=h;if(nu){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}}
     /* one height for the whole talk, so the chart does not jump from step to step */
     e.style.minHeight='0';const need=Math.max(98,e.offsetHeight,parseFloat(I.style.minHeight)||0);e.style.minHeight='';I.style.minHeight=need+'px';fit();
@@ -5292,7 +5292,7 @@ const CHART=(()=>{
         if(s.est)add('u','B',`กติกาให้ซื้อตอนตลาดเปิดวันถัดไป ราคาปิดล่าสุดคือ ${B(s.bp)} ราคาที่ซื้อได้จริงอาจต่างจากนี้`,[{i:n,p:s.bp}]);
         else add('u','B',`กติกาให้ซื้อตอนตลาดเปิดวันถัดไป รอบนั้นคือ <b>${esc(thShort(b[s.bi].t))}</b> ที่ราคา ${B(s.bp)}`,[{i:s.bi,p:s.bp}]);
         if(!s.end){
-          add('e','S',`ถ้าราคาลงถึง ${s.est?'ราว ':''}${B(s.st)} คือ 20% ใต้ราคาซื้อ ให้ขายทันที`,[{p:s.st}]);
+          add('e','S',`ถ้าราคาลงถึง${s.est?'ราว':''} ${B(s.st)} คือ 20% ใต้ราคาซื้อ ให้ขายทันที`,[{p:s.st}]);
           if(s.armed)add('e','L',`อีกทางออกคือเส้น EMA 200 ตอนนี้ ${B(o.l)} ถ้าราคาปิดที่เส้นหรือต่ำกว่า ให้ขายตอนตลาดเปิดวันถัดไป`,[{i:z,p:o.l}]);
           else add('e','L',`ระวัง ราคายังอยู่<b>ใต้ EMA 200</b> ที่ ${B(o.l)} เส้นนี้ยังใช้บอกจุดขายไม่ได้ จนกว่าราคาจะปิดเหนือเส้นก่อน ระหว่างนี้มีแค่จุดตัด 20% คุ้มครอง`,[{i:z,p:o.l}]);
           add('u','',`เทคนิคนี้ไม่มีเป้าขาย ${s.armed?'ถือไปจนกว่าจะถึงจุดออกข้อใดข้อหนึ่ง':'พอราคาปิดเหนือ EMA 200 ได้ ก็ใช้เส้นนั้นเป็นจุดออกต่อ'}`)}
@@ -5300,25 +5300,27 @@ const CHART=(()=>{
         else add('e','E',s.why==='ema'?`รอบนั้นจบแล้ว ราคาปิดใต้ EMA 200 จึงขายตอนเปิดวันที่ <b>${esc(thDate(b[s.xi].t))}</b> ที่ ${B(s.xp)} ผล <b class="${s.pc>=0?'up':'dn'}">${exPc(s.pc)}</b>`
           :`รอบนั้นจบแล้ว ราคาลงถึงจุดตัด 20% เมื่อ <b>${esc(thDate(b[s.xi].t))}</b> ขายที่ ${B(s.xp)} ผล <b class="dn">${exPc(s.pc)}</b>`,[{i:s.xi,p:s.xp}])}
       if(o.v==='wait')add('e','',`${s&&!s.end?`แต่สัญญาณนี้ผ่านมาแล้ว ${o.ago} วันทำการ ถ้ายังไม่มีหุ้น อย่าไล่ซื้อ `:''}${lo9?'ตอนนี้ EMA 9 อยู่ใต้ EMA 15 รอให้ตัดขึ้นก่อนค่อยซื้อ':'รอ EMA 9 ลงไปแล้วตัดขึ้นใหม่'}`,[{i:z,p:o.f}]);
-      if(s&&!s.end){r.rows=[{n:s.est?'ซื้อราว':'ราคาซื้อ',p:s.bp,s:1},{n:'ตัดขาดทุน',p:s.st,s:0}];if(s.armed)r.rows.push({n:'EMA 200',p:o.l,s:0})}
+      if(s&&!s.end){r.rows=[{n:s.est?'ซื้อราว':'ราคาซื้อ',p:s.bp,s:1,x:s.est?'':null},{n:'ตัดขาดทุน',p:s.st,s:0,x:s.est?'−20%':null}];if(s.armed)r.rows.push({n:'EMA 200',p:o.l,s:0})}
       r.end={t:esc(o.head),n:s&&!s.end&&!s.armed?'ยังใต้ EMA 200 มีแค่จุดตัด 20% ไม่มีเป้าขาย':'คำนวณจากราคาสิ้นวัน คุณเป็นคนตัดสินใจเอง'}}
     for(const x of r.st)x.ms=2900+62*x.h.replace(/<[^>]*>/g,'').length;VT.pl=r;return r}
   /* while the pair talks, each part of the latest trade appears with its own line; earlier trades stay faint */
   function exDraw(o,E){if(!o.E)return;const {pw,pbA,bg,ink,up,dn,pill2,lab,pen}=E,EC='#2f80ed',b=st.bars,n=b.length,pl=VT.k===1?exTalk():null,calm=vtCalm(),s=o.s;
     const al=k=>{if(!pl)return 1;const j=pl.st.findIndex(x=>x.k===k);if(j<0||j<VT.i)return 1;if(j>VT.i)return 0;return calm?1:Math.max(0,Math.min(1,(VT.t-700)/900))};
+    /* a mark that waits for the next open sits where the EMA 200 label would be when price is near that line: the label then goes below it, and the stop's label makes room */
+    const yL=yOf(o.l),m=yOf(b[n-1].l)+9,low=s&&s.est&&yL>m-12&&yL<m+32,LY=low?m+32:s&&s.end&&s.xi==null?Math.max(yL,m+5):yL;
     ctx.save();ctx.beginPath();ctx.rect(0,0,pw,pbA);ctx.clip();
     const tri=(x,y,d,col,a,hol)=>{ctx.globalAlpha=a;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-5,y+8*d);ctx.lineTo(x+5,y+8*d);ctx.closePath();ctx.fillStyle=hol?bg:col;ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.fill();ctx.stroke();ctx.globalAlpha=1;ctx.lineWidth=1};
-    const buy=(i,p,a,t,hol)=>{const x=xOf(i);if(a<=0||x<-20||x>pw+20)return;const y=(i<n?yOf(b[i].l):yOf(p))+4;tri(x,y,1,EC,a,hol);pill2(t,x,y+17,EC,a,1)};
+    const buy=(i,p,a,t,hol)=>{const x=xOf(i);if(a<=0||x<-20||x>pw+20)return;const y=yOf(b[Math.min(i,n-1)].l)+(i<n?4:9);tri(x,y,1,EC,a,hol);pill2(t,x,y+17,EC,a,1)};
     const sell=(i,p,a,t,col,hol)=>{const x=xOf(i);if(a<=0||x<-20||x>pw+20)return;const y=(i<n?yOf(b[i].h):yOf(p))-4;tri(x,y,-1,col,a,hol);pill2(t,x,y-17,col,a,-1)};
     const old=o.T.filter(t=>!(s&&!s.est&&t.sig===s.sig)),f=pl?.35:.75;for(const t of old){if(t.bi!=null)buy(t.bi,t.bp,f,'ซื้อ');if(t.xi!=null)sell(t.xi,t.xp,f,'ขาย '+exPc(t.pc),t.pc>=0?up:dn)}
     if(s){const ax=al('X'),ab=al('B'),as=al('S'),ae=al('E'),X=xOf(s.sig);
       if(ax>0&&X>-6&&X<pw+6){ctx.globalAlpha=ax;ctx.strokeStyle=EXC[0];ctx.lineWidth=2;ctx.beginPath();ctx.arc(X,yOf((o.E.f[s.sig]+o.E.s[s.sig])/2),7,0,7);ctx.stroke();ctx.globalAlpha=1;ctx.lineWidth=1}
-      if(!s.end){const y=Math.round(yOf(s.st))+.5,x0=Math.max(0,Math.min(xOf(s.bi==null?n:s.bi),pw-30));
+      if(!s.end){const y=Math.round(yOf(s.st))+.5,x0=Math.max(0,Math.min(xOf(s.bi==null?n:s.bi),pw-190));
         if(as>0&&y>0&&y<pbA){ctx.globalAlpha=as;ctx.strokeStyle=dn;ctx.lineWidth=1.8;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x0+(pw-x0)*as,y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;ctx.lineWidth=1}
-        if(as>.5)lab('ตัดขาดทุน 20% '+fp(s.st),yOf(s.st),dn,1,1,yOf(s.st)>pbA-8?-1:0)}
+        if(as>.5)lab('ตัดขาดทุน 20% '+fp(s.st),low?Math.max(yOf(s.st),LY+16):yOf(s.st),dn,1,1,yOf(s.st)>pbA-8?-1:0)}
       if(s.est)buy(n,s.bp,ab,'ซื้อวันถัดไป',1);else buy(s.bi,s.bp,ab,'ซื้อ');
       if(s.end){if(s.xi==null)sell(n,o.c,ae,'ขายวันถัดไป',dn,1);else sell(s.xi,s.xp,ae,'ขาย '+exPc(s.pc),s.pc>=0?up:dn)}}
-    if(al('L')>.5||!s||s.end){const y=yOf(o.l);lab((o.sure?'':'≈ ')+'EMA 200 '+fp(o.l),y,ink,1,1,y<8?1:y>pbA-8?-1:0)}
+    if(al('L')>.5||!s||s.end){const y=LY;lab((o.sure?'':'≈ ')+'EMA 200 '+fp(o.l),y,ink,1,1,y<8?1:y>pbA-8?-1:0)}
     ctx.restore();ctx.globalAlpha=1;ctx.lineWidth=1}
   /* the bull's confetti and the bear's sign, the same as in วิเคราะห์กราฟ; drawn inside the pair's own clip */
   function exShow(pose,Q,B,tc,zs,E){const {pw,bg,up,dn}=E,x=Q.x,y=Q.y;
