@@ -1038,7 +1038,7 @@ const pid=sym=>'p_'+Array.from(new TextEncoder().encode(sym),b=>b.toString(16).p
 const icon=n=>`<svg class="i"><use href="#ic-${n}"/></svg>`;
 
 let cash={},trades=[],prices={},plans={},flows={},snaps={},prefs={},rng='all',S={},view='hold',filt='',store=null,pending=false,ready=false;
-window.__ev=x=>eval(x);const NEAR=5,DAY=864e5,FX0=33.86;
+const NEAR=5,DAY=864e5,FX0=33.86;
 let inTHB=false;try{inTHB=localStorage.getItem('tdPrvEX1.view')==='THB'}catch(e){}
 /* ---------- prices from a Google Sheet: only on the standalone site, where nothing else can fetch for us ---------- */
 const SPRB='../px1/',SK='tdPrvEX1.sheet',SHON=!window.claude;
