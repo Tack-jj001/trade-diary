@@ -1238,11 +1238,11 @@ function planState(sym,p){
   if(pl.stop>0){const d=(p-pl.stop)/p*100;o.s={lv:pl.stop,d,hit:p<=pl.stop+EPS,near:p>pl.stop+EPS&&d<=NEAR}}
   return o;
 }
-/* holdings that need a look now, by the same plan rule as the alerts: past the stop (furthest first), at the target, near the stop, then near the target (nearest first) */
+/* holdings that need a look now, by the same plan rule as the alerts: past the stop (furthest first), told to sell by the EMA 9/15 rule, at the target, near the stop, then near the target (nearest first) */
 function watchList(open){
   const o=[];
-  for(const s of open){const st=planState(s.sym,prices[s.sym]?.price);if(!st)continue;
-    if(st.s&&st.s.hit)o.push({s,r:0,d:st.s.d});else if(st.t&&st.t.hit)o.push({s,r:1,d:st.t.d});else if(st.s&&st.s.near)o.push({s,r:2,d:st.s.d});else if(st.t&&st.t.near)o.push({s,r:3,d:st.t.d})}
+  for(const s of open){const st=planState(s.sym,prices[s.sym]?.price),ex=EXH.sell(s);if(!st&&!ex)continue;
+    if(st&&st.s&&st.s.hit)o.push({s,r:0,d:st.s.d});else if(ex)o.push({s,r:.5,d:0});else if(st.t&&st.t.hit)o.push({s,r:1,d:st.t.d});else if(st.s&&st.s.near)o.push({s,r:2,d:st.s.d});else if(st.t&&st.t.near)o.push({s,r:3,d:st.t.d})}
   return o.sort((a,b)=>a.r-b.r||a.d-b.d);
 }
 const ago=at=>{if(!at)return'';const d=new Date(at);return d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})};
@@ -2025,7 +2025,7 @@ function render(){
       </ol></div>`:`<div class="empty">กำลังโหลด…</div>`;
   }else{
     const wl=watchList(open),ws=new Set(wl.map(w=>w.s)),rest=open.filter(s=>!ws.has(s)),cn=r=>wl.filter(w=>w.r===r).length;
-    $('watchWrap').innerHTML=wl.length?`<h2 class="wth">${icon('watch')}หุ้นที่ต้องดูวันนี้ (${wl.length})</h2>${wl.length>1?`<ul class="wts">${[[0,'หลุดจุดตัดขาดทุน','dn'],[1,'ถึงเป้าขาย','up'],[2,'ใกล้จุดตัดขาดทุน','dn'],[3,'ใกล้เป้าขาย','up']].filter(x=>cn(x[0])).map(x=>`<li>${x[1]} <b class="${x[2]}">${cn(x[0])}</b> ตัว</li>`).join('')}</ul>`:''}`+wl.map(w=>holdCard(w.s,{2:'s',3:'t'}[w.r])).join(''):'';
+    $('watchWrap').innerHTML=wl.length?`<h2 class="wth">${icon('watch')}หุ้นที่ต้องดูวันนี้ (${wl.length})</h2>${wl.length>1?`<ul class="wts">${[[0,'หลุดจุดตัดขาดทุน','dn'],[.5,'ปิดใต้ EMA 200','dn'],[1,'ถึงเป้าขาย','up'],[2,'ใกล้จุดตัดขาดทุน','dn'],[3,'ใกล้เป้าขาย','up']].filter(x=>cn(x[0])).map(x=>`<li>${x[1]} <b class="${x[2]}">${cn(x[0])}</b> ตัว</li>`).join('')}</ul>`:''}`+wl.map(w=>holdCard(w.s,{.5:'e',2:'s',3:'t'}[w.r])).join(''):'';
     $('holdList').innerHTML=(open.length?rest.length?`<h2>${wl.length?'หุ้นที่ถืออยู่ตัวอื่น':'หุ้นที่ถืออยู่'} (${rest.length})</h2>`:'':'<h2>ตอนนี้ไม่ได้ถือหุ้นตัวไหน</h2>')+rest.map(s=>holdCard(s)).join('');layBars($('watchWrap'));layBars($('holdList'));
   }
   renderCash();
@@ -2077,11 +2077,12 @@ const EXH=(()=>{const C={};let run=false;
     const L=nfp.format(Math.round(r.l*100)/100)+(r.sure?'':' โดยประมาณ');
     if(r.sell!=null)return`<p class="exln sell" data-exh="${esc(s.sym)}">ปิดใต้ EMA 200 แล้วเมื่อ ${esc(thDate(r.day))} กติกาให้ขายตอนตลาดเปิดวันถัดไป</p>`;
     return w(r.armed?`EMA 200 อยู่ที่ <b>${L}</b> ยังไม่ปิดใต้เส้น (ราคาปิด ${esc(thDate(r.last))})`:`ราคายังไม่เคยปิดเหนือ EMA 200 (<b>${L}</b>) ระหว่างนี้มีแค่จุดตัด 20% คุ้มครอง`)}
-  async function fill(){if(run||view!=='hold'||!pw()||!AUTO.day())return;run=true;
+  /* a stock the rule now tells to sell moves up to the ones that need a look, but not while a price is being typed */
+  async function fill(){if(run||view!=='hold'||!pw()||!AUTO.day())return;run=true;let up=0;
     try{for(const s of Object.values(S)){const d=exHeld(s);if(!d||!us(s))continue;const k=key(s,d);if(C[s.sym]&&C[s.sym].k===k)continue;
       let r=null;try{r=EX.held((await CHART.data(s.sym)).bars,d)}catch(e){r=null}
-      C[s.sym]={k,r};const el=[...document.querySelectorAll('[data-exh]')].find(x=>x.dataset.exh===s.sym);if(el)el.outerHTML=line(s,d)}}
-    finally{run=false}}
+      C[s.sym]={k,r};if(r&&r.sell!=null)up=1;const el=[...document.querySelectorAll('[data-exh]')].find(x=>x.dataset.exh===s.sym);if(el)el.outerHTML=line(s,d)}}
+    finally{run=false}if(up&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))render()}
   return{line,fill,sell:s=>{const d=exHeld(s),c=d&&C[s.sym];return!!(c&&c.r&&c.k===key(s,d)&&c.r.sell!=null)}};
 })();
 function planHTML(s,p){
@@ -2382,7 +2383,7 @@ function holdCard(s,near){
   }
   /* a sell can come before the plan says so: every card still held gets a plain sell button, unless the stop or target button already shows */
   const al=alertHTML(s,p),sb=s.qty>0&&!al.includes('data-sellnow')?`<button class="btn" data-sellnow="${esc(s.sym)}" data-sk="m">${icon('dna')}บันทึกขาย</button>`:'',cb=exHeld(s)?CHART.btn(s.sym,'กราฟ EMA 9 ตัด 15',1):CHART.btn(s.sym),early=sb||cb?`<div class="acts">${sb}${cb}</div>`:'';
-  return `<div class="card${AL.cls(s,p)}">${near?`<div class="alrw"><p class="alrb nr${near==='s'?' lo':''}">${icon(near==='s'?'al-dn':'al-up')}<span>${near==='s'?'ใกล้จุดตัดขาดทุน':'ใกล้เป้าขาย'} อีก ${nf2.format(planState(s.sym,p)[near].d)}%</span></p></div>`:AL.ribbon(s,p)}
+  return `<div class="card${AL.cls(s,p)}">${near==='e'?`<div class="alrw"><p class="alrb s">${icon('al-dn')}<span>ปิดใต้ EMA 200 ขายวันถัดไป</span></p></div>`:near?`<div class="alrw"><p class="alrb nr${near==='s'?' lo':''}">${icon(near==='s'?'al-dn':'al-up')}<span>${near==='s'?'ใกล้จุดตัดขาดทุน':'ใกล้เป้าขาย'} อีก ${nf2.format(planState(s.sym,p)[near].d)}%</span></p></div>`:AL.ribbon(s,p)}
     <div class="hd"><button class="sym" data-open="${esc(s.sym)}" aria-label="ดูทุกไม้ของ ${esc(s.sym)}">${esc(s.sym)}${icon('go')}</button>
     ${u?`<div class="plv ${cls(u.pl)}">${arrow(u.pl)}${sg(u.pl)} <span style="font-size:13px">${cu(s.cur)}</span><small>${pct(u.pct)}</small></div>`:'<div class="plv flat" style="font-size:14px;font-weight:600">กรอกราคาปัจจุบัน<small>เพื่อดูกำไรขาดทุน</small></div>'}</div>
     <p class="meta">ถือ <b>${nfq.format(s.qty)}</b> หุ้น · ต้นทุนเฉลี่ย <b>${nfp.format(s.avg)}</b> · ต้นทุนรวม <b>${m2(s.cost)}</b> ${cu(s.cur)}</p>
