@@ -26,6 +26,7 @@ import scan  # universe(), measure(), build(), write_json()
 import chart_data  # daily candles for the diary's chart
 import flow_data  # one combined file for the diary's market flow picture
 import double_bottom  # the W pattern on daily bars
+import ema_cross  # EMA 9 over EMA 15 on the last day
 
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -649,10 +650,14 @@ def main(dst):
     stale = stale or (bool(prev) and 'fl' not in prev)
     # results saved before the Double Bottom check are scanned once more
     stale = stale or (bool(prev) and 'wdb' not in prev)
+    # so are results saved before the EMA 9 over EMA 15 check
+    stale = stale or (bool(prev) and 'wec' not in prev)
     if new == 0 and prev.get('asOf') == last and not stale and not os.environ.get('SCAN_FORCE'):
         print(f'The results for the last trading day are already saved; nothing new to scan.')
         chart_step(api, hist, uni, password, today, t0)
         return
+    # EMA 200 needs all the days kept for the chart; with the scan's own year it would differ from the chart's line
+    full, _ = series(hist, uni)
     got = {}
     for sym, rows in bars.items():
         if sym not in uni or len(rows) < MIN_TRADING_DAYS:
@@ -662,6 +667,7 @@ def main(dst):
             got[sym] = m
             if m['px'] >= scan.MIN_PRICE and (m['v50'] or 0) >= scan.MIN_VOL50 and dates[sym][-1] == last:
                 m['db'] = double_bottom.find(dates[sym], rows)
+                m['ec'] = ema_cross.fresh([r[0] for r in full.get(sym, ())])
     scan.mark_flows(got, bars, dates, trading)
     current = sum(1 for s in bars if s in uni)
     out = scan.build(uni, len(uni), got, len(got), last, 'Nasdaq Trader symbol lists, Massive daily market summary')
@@ -689,6 +695,7 @@ def main(dst):
           f"over the last {scan.UV_WIN} days after a quiet spell and {out['uvxAll']} more outside the scan, "
           f"Double Bottom: {out['wdb'][0]} broke out and {out['wdb'][1]} forming "
           f"({sum(1 for x in out['stocks'] if 'db' in x and not x.get('u50') and not x.get('gx'))} of them pass the scan), "
+          f"EMA 9 over EMA 15 today: {out['wec'][0]} above EMA 200 and {out['wec'][1]} under it, "
           f"{len(out['stocks'])} stocks in the file, in {int(time.time() - t0)}s")
     chart_step(api, hist, uni, password, today, t0)
 
