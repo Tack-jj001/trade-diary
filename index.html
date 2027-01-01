@@ -2066,7 +2066,9 @@ function exHeld(s){if(!s||!(s.qty>0)||!EX.is(plans[s.sym])||isAcc(plans[s.sym]))
   for(const r of s.rows){const t=r.t;if(t.side!=='buy')continue;if(!(r.held>EPS)){su='';d=t.date}if(!su&&SUN[t.setup])su=t.setup}
   return d&&(!su||su===EX.KEY)?d:''}
 /* the sell rule the stop can't show: has it closed above EMA 200 since, and did it close back under? Read from the chart's own daily prices, once per scan day */
-const EXH=(()=>{const C={};let run=false;
+const EXH=(()=>{const C={};let run=false,more=false,due=false;
+  const busy=()=>/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''),regroup=()=>{if(busy()){due=true;return}due=false;render()};
+  document.addEventListener('focusout',()=>{if(due)setTimeout(()=>{if(due)regroup()},300)});
   const pw=()=>{try{return localStorage.getItem('tradeDiary.scanPass')||''}catch(e){return''}},us=s=>s.cur==='USD'&&!/\.BK$/.test(s.sym);
   const key=(s,d)=>d+'|'+AUTO.day()+'|'+today();
   function line(s,d){const c=C[s.sym],r=c&&c.k===key(s,d)?c.r:undefined,w=t=>`<p class="exln" data-exh="${esc(s.sym)}">${t}</p>`;
@@ -2078,11 +2080,11 @@ const EXH=(()=>{const C={};let run=false;
     if(r.sell!=null)return`<p class="exln sell" data-exh="${esc(s.sym)}">ปิดใต้ EMA 200 แล้วเมื่อ ${esc(thDate(r.day))} กติกาให้ขายตอนตลาดเปิดวันถัดไป</p>`;
     return w(r.armed?`EMA 200 อยู่ที่ <b>${L}</b> ยังไม่ปิดใต้เส้น (ราคาปิด ${esc(thDate(r.last))})`:`ราคายังไม่เคยปิดเหนือ EMA 200 (<b>${L}</b>) ระหว่างนี้มีแค่จุดตัด 20% คุ้มครอง`)}
   /* a stock the rule now tells to sell moves up to the ones that need a look, but not while a price is being typed */
-  async function fill(){if(run||view!=='hold'||!pw()||!AUTO.day())return;run=true;let up=0;
+  async function fill(){if(run){more=true;return}if(view!=='hold'||!pw()||!AUTO.day())return;run=true;more=false;
     try{for(const s of Object.values(S)){const d=exHeld(s);if(!d||!us(s))continue;const k=key(s,d);if(C[s.sym]&&C[s.sym].k===k)continue;
       let r=null;try{r=EX.held((await CHART.data(s.sym)).bars,d)}catch(e){r=null}
-      C[s.sym]={k,r};if(r&&r.sell!=null)up=1;const el=[...document.querySelectorAll('[data-exh]')].find(x=>x.dataset.exh===s.sym);if(el)el.outerHTML=line(s,d)}}
-    finally{run=false}if(up&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))render()}
+      C[s.sym]={k,r};const el=[...document.querySelectorAll('[data-exh]')].find(x=>x.dataset.exh===s.sym);if(el)el.outerHTML=line(s,d);if(r&&r.sell!=null)regroup()}}
+    finally{run=false}if(more)fill()}
   return{line,fill,sell:s=>{const d=exHeld(s),c=d&&C[s.sym];return!!(c&&c.r&&c.k===key(s,d)&&c.r.sell!=null)}};
 })();
 function planHTML(s,p){
