@@ -2079,7 +2079,7 @@ const EXH=(()=>{const C={};let run=false;
     return w(r.armed?`EMA 200 อยู่ที่ <b>${L}</b> ยังไม่ปิดใต้เส้น (ราคาปิด ${esc(thDate(r.last))})`:`ราคายังไม่เคยปิดเหนือ EMA 200 (<b>${L}</b>) ระหว่างนี้มีแค่จุดตัด 20% คุ้มครอง`)}
   async function fill(){if(run||view!=='hold'||!pw()||!AUTO.day())return;run=true;
     try{for(const s of Object.values(S)){const d=exHeld(s);if(!d||!us(s))continue;const k=key(s,d);if(C[s.sym]&&C[s.sym].k===k)continue;
-      let r=null;try{r=EX.held(await CHART.data(s.sym),d)}catch(e){r=null}
+      let r=null;try{r=EX.held((await CHART.data(s.sym)).bars,d)}catch(e){r=null}
       C[s.sym]={k,r};const el=[...document.querySelectorAll('[data-exh]')].find(x=>x.dataset.exh===s.sym);if(el)el.outerHTML=line(s,d)}}
     finally{run=false}}
   return{line,fill,sell:s=>{const d=exHeld(s),c=d&&C[s.sym];return!!(c&&c.r&&c.k===key(s,d)&&c.r.sell!=null)}};
@@ -3626,7 +3626,7 @@ const SCAN=(()=>{
     if(b){if(!store){toast('ยังโหลดข้อมูลไม่เสร็จ รอสักครู่');return}
       const x=items().find(i=>i.sym===b.dataset.scbuy);if(!x)return;const {e:en,st,tg}=nums(x);
       openForm(null,x.sym);setCur('USD');$(x.ec?'suE':+x.dbn>0?'suD':x.ma>0?'suP':'suB').checked=true;fillCash();if(en)$('fPx').value=en;{const z=RISK.fit(x.sym,en,st);if(z&&z.n>0)$('fQty').value=z.n}
-      $('fWhy').value=[whyOf(x),st?'ตัดขาดทุน '+st:'',tg?'เป้าขาย '+tg:'',x.note||''].filter(Boolean).join(' · ');preview();return}
+      $('fWhy').value=(x.ec?[x.note||whyOf(x)]:[whyOf(x),st?'ตัดขาดทุน '+st:'',tg?'เป้าขาย '+tg:'',x.note||'']).filter(Boolean).join(' · ');preview();return}
     const m=e.target.closest('[data-scmove]');
     if(m&&store){const x=items().find(i=>i.sym===m.dataset.scmove);if(!x)return;const sym=x.sym;
       if(plans[sym]){toast(`${sym} มีแผนเทรดอยู่แล้ว แก้ได้ที่แท็บหุ้นที่ถือ`);return}
